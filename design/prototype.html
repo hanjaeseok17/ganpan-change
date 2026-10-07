@@ -1,0 +1,1176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ganpan Change Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0" rel="stylesheet">
+<style>
+/* ===== Page chrome (outside the phone) ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Roboto,'Noto Sans KR',system-ui,sans-serif;background:#E6E8EC;color:#1A1C20;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+@media (prefers-color-scheme:dark){body{background:#0B0D12;color:#E7E9EE}}
+button{font:inherit;color:inherit;cursor:pointer}
+.stage{min-height:100%;display:flex;align-items:flex-start;justify-content:center;gap:40px;padding:24px}
+.panel{width:280px;flex:none;display:flex;flex-direction:column;gap:16px;font-size:13px;line-height:18px}
+.panel h1{font-size:18px;line-height:24px;font-weight:700}
+.panel h2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-bottom:6px}
+.panel .box{background:rgba(255,255,255,.7);border:1px solid rgba(0,0,0,.08);border-radius:12px;padding:12px}
+@media (prefers-color-scheme:dark){.panel .box{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}}
+.panel .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.panel .pb{border:1px solid rgba(127,127,127,.35);background:transparent;border-radius:8px;padding:6px 8px;text-align:left;font-size:12px}
+.panel .pb:hover{background:rgba(127,127,127,.12)}
+.panel .pb.on{background:#1F2A44;color:#fff;border-color:#1F2A44}
+.panel .seg{display:flex;gap:6px}.panel .seg .pb{flex:1;text-align:center}
+.panel label{display:flex;gap:8px;align-items:center;padding:3px 0}
+.panel .muted{opacity:.65}
+.panel kbd{font-family:ui-monospace,monospace;font-size:11px;border:1px solid rgba(127,127,127,.4);border-radius:4px;padding:0 4px}
+.phone-wrap{flex:none;width:380px}
+@media (max-width:760px){
+  .panel{display:none}
+  .stage{padding:0}
+  .phone-wrap{width:100vw;height:100dvh!important}
+  .phone{width:100vw!important;height:100dvh!important;border-radius:0!important;box-shadow:none!important;transform:none!important;margin:0!important}
+}
+
+/* ===== Design tokens (spec §4.2.1) ===== */
+.phone{
+  --primary:#1F2A44;--onPrimary:#FFFFFF;--primaryContainer:#E3E8F2;--onPrimaryContainer:#1F2A44;
+  --accent:#F57C00;--onAccent:#1F2A44;--background:#F5F6F8;--surface:#FFFFFF;--surfaceVariant:#ECEEF2;
+  --textPrimary:#1A1C20;--textSecondary:#5B6270;--textDisabled:#A0A6B1;--outline:#D5D9E0;
+  --success:#2E7D32;--successContainer:#E8F5E9;--error:#C62828;--errorContainer:#FDECEA;--star:#FFB300;
+  --scrim:rgba(0,0,0,.4);--sh1:0 1px 3px rgba(16,24,40,.10);--sh2:0 2px 8px rgba(16,24,40,.14);
+  --inv:#2E3138;--onInv:#EFF0F4;--invAct:#FFB870;
+}
+.phone[data-theme=dark]{
+  --primary:#AFC3E8;--onPrimary:#11151C;--primaryContainer:#2B3650;--onPrimaryContainer:#DCE5F7;
+  --accent:#FF9A3D;--onAccent:#11151C;--background:#11151C;--surface:#1A202B;--surfaceVariant:#242B38;
+  --textPrimary:#E7E9EE;--textSecondary:#A5ADBB;--textDisabled:#5F6775;--outline:#343C4A;
+  --success:#81C784;--successContainer:#1E3323;--error:#EF9A9A;--errorContainer:#3A1F22;--star:#FFC94D;
+  --scrim:rgba(0,0,0,.6);--sh1:none;--sh2:none;
+  --inv:#E7E9EE;--onInv:#1A1C20;--invAct:#B4531A;
+}
+
+/* ===== Phone frame ===== */
+.phone{width:360px;height:800px;position:relative;overflow:hidden;border-radius:36px;margin:10px;
+  background:var(--background);color:var(--textPrimary);transform-origin:top left;
+  box-shadow:0 0 0 10px #0E1117,0 0 0 11px #2A2F3A,0 30px 60px rgba(0,0,0,.35)}
+.statusbar{position:absolute;top:0;left:0;right:0;height:24px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;font:500 13px/1 Roboto;z-index:50;pointer-events:none;color:var(--textPrimary)}
+.statusbar .ms{font-size:16px}
+.phone.sb-light .statusbar{color:#fff}
+.gesture{position:absolute;bottom:0;left:0;right:0;height:16px;display:grid;place-items:center;z-index:50;pointer-events:none}
+.gesture i{width:108px;height:4px;border-radius:2px;background:var(--textPrimary);opacity:.45}
+.phone.sb-light .gesture i{background:#fff}
+#host{position:absolute;inset:0}
+
+/* ===== Type & icons ===== */
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;direction:ltr;font-feature-settings:'liga';-webkit-font-smoothing:antialiased;font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;user-select:none}
+.ms.f{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
+.ko{font-family:'Noto Sans KR',sans-serif}
+
+/* ===== Screens ===== */
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;padding-top:24px;background:var(--background)}
+.scr.full{padding-bottom:16px}
+.scr.enter{animation:slideIn .3s cubic-bezier(.2,.8,.2,1)}
+.scr.fade{animation:fadeIn .15s ease-out}
+@keyframes slideIn{from{transform:translateX(100%)}to{transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.phone.rm .scr.enter,.phone.rm .scr.fade{animation:fadeIn .1s}
+.appbar{height:64px;flex:none;display:flex;align-items:center;gap:4px;padding:0 4px 0 16px;background:var(--background);transition:background .15s;border-bottom:1px solid transparent}
+.appbar.scrolled{background:var(--surface);border-bottom-color:var(--outline)}
+.appbar.sub{padding:0 4px}
+.appbar .ttl{flex:1;min-width:0}
+.appbar h1{font:600 24px/32px Roboto,'Noto Sans KR',sans-serif}
+.appbar .asub{font:500 14px/20px Roboto;color:var(--textSecondary)}
+.appbar .t{flex:1;min-width:0;font:600 18px/24px Roboto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;border:0;background:transparent;color:var(--textPrimary);position:relative}
+.ib:hover{background:color-mix(in srgb,var(--textPrimary) 8%,transparent)}
+.ib:disabled{opacity:.38;cursor:default;background:transparent}
+.ib.on{color:var(--primary)}
+.ib.on::before{content:'';position:absolute;inset:6px;border-radius:50%;background:var(--primaryContainer);z-index:-1}
+.content{flex:1;overflow-y:auto;padding:8px 16px 16px;overscroll-behavior:contain}
+.sec{font:600 18px/24px Roboto;margin:16px 0 8px}
+
+/* Buttons (CMP-06..09) */
+.btn{height:48px;border-radius:12px;border:0;padding:0 20px;font:500 16px/20px Roboto;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn.lg{height:56px;width:100%}
+.btn.sm{height:40px;padding:0 16px;font-size:14px}
+.btn.filled{background:var(--primary);color:var(--onPrimary)}
+.btn.tonal{background:var(--primaryContainer);color:var(--onPrimaryContainer)}
+.btn.outline{background:transparent;border:1px solid var(--outline);color:var(--primary)}
+.btn.text{background:transparent;color:var(--primary);padding:0 12px}
+.btn.text.danger{color:var(--error)}
+.btn:not(:disabled):hover{filter:brightness(1.06)}
+.btn.text:not(:disabled):hover,.btn.outline:not(:disabled):hover{background:color-mix(in srgb,var(--primary) 8%,transparent);filter:none}
+.btn:disabled{background:color-mix(in srgb,var(--textPrimary) 12%,transparent);color:var(--textDisabled);border-color:transparent;cursor:default}
+.btn.text:disabled{background:transparent}
+
+/* Progress (CMP-10) */
+.bar{height:4px;border-radius:2px;background:var(--surfaceVariant);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:2px;transition:width .25s}
+
+/* Bottom nav (CMP-02) */
+.nav{flex:none;height:96px;padding-bottom:16px;background:var(--surface);display:flex;box-shadow:0 -1px 0 var(--outline)}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;background:none;color:var(--textSecondary);font:500 12px/16px Roboto}
+.nav .pill{width:64px;height:32px;border-radius:16px;display:grid;place-items:center;transition:background .15s}
+.nav button[aria-selected=true]{color:var(--textPrimary);font-weight:700}
+.nav button[aria-selected=true] .pill{background:var(--primaryContainer);color:var(--primary)}
+
+/* Chips (CMP-14) */
+.chip{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:8px;background:var(--surfaceVariant);font:500 12px/16px Roboto;color:var(--textSecondary);align-self:flex-start}
+
+/* ===== Sign rendering (CMP-03, spec §4.5) ===== */
+.bd{width:100%;height:100%;display:grid;place-items:center;container-type:size;position:relative;overflow:hidden}
+.bd-wall{background:repeating-linear-gradient(0deg,rgba(60,40,20,.05) 0 1px,transparent 1px 7cqh),linear-gradient(#E4DED5,#D6CFC4)}
+.bd-con{background:linear-gradient(#D4DAE0,#C9CFD6)}
+.bd-glass{background:linear-gradient(115deg,transparent 16%,rgba(255,255,255,.32) 16% 21%,transparent 21% 26%,rgba(255,255,255,.32) 26% 27.5%,transparent 27.5%),linear-gradient(135deg,#CFE3EE,#A9C6D6)}
+.sg{background:var(--bg);color:var(--fg);font-family:'Noto Sans KR',sans-serif;font-weight:900;position:relative;display:grid;place-items:center;container-type:size;box-shadow:0 .8cqh 2cqh rgba(0,0,0,.28);line-height:1}
+.sg .tx{position:relative;white-space:nowrap}
+.sg-h{width:min(88cqw,206cqh);aspect-ratio:2.6/1;border-radius:4px}
+.sg-h::before{content:'';position:absolute;inset:7cqh 2.6cqw;border:max(1px,4.5cqh) solid var(--bd);border-radius:2px}
+.sg-h .tx{font-size:min(55cqh,calc(78cqw / var(--n) / 1.12));letter-spacing:.08em;margin-right:-.08em}
+.sg-h .subt{position:absolute;right:6cqw;bottom:15cqh;font-size:9cqh;font-weight:500;opacity:.9;font-family:Roboto,sans-serif}
+.sg-v{height:min(85cqh,280cqw);aspect-ratio:1/3.2;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqh}
+.sg-v::before{content:'';position:absolute;inset:5cqw;border:max(1px,3.5cqw) solid var(--bd);border-radius:4px}
+.sg-v span{position:relative;font-size:min(60cqw,calc(78cqh / var(--n) / 1.25))}
+.sg-p{width:min(88cqw,160cqh);aspect-ratio:2/1;border-radius:4cqh;display:flex;align-items:center;padding:0 7cqw;gap:3cqw}
+.sg-p .pic{font-size:50cqh;flex:none;font-variation-settings:'FILL' 1,'wght' 500,'GRAD' 0,'opsz' 48}
+.sg-p .tx{flex:1;text-align:center;line-height:1.1;font-size:min(calc(68cqh / (var(--l) + .7)),calc(56cqw / var(--n) / 1.08))}
+.sg-s.rect{width:min(80cqw,140cqh);aspect-ratio:2/1;border-radius:6cqh;border:max(1px,3cqh) solid var(--bd)}
+.sg-s.circle{width:min(70cqw,70cqh);aspect-ratio:1;border-radius:50%;border:max(1px,3.5cqw) solid var(--bd)}
+.sg-s .tx{text-align:center;line-height:1.1;font-size:min(calc(76cqh / (var(--l) + .5)),calc(76cqw / var(--n) / 1.1))}
+.sg-s.circle .tx{font-size:min(calc(60cqh / (var(--l) + .5)),calc(72cqw / var(--n) / 1.1))}
+@container (max-width:140px){.sg-h .subt{display:none}}
+.thumb{width:56px;height:56px;border-radius:12px;overflow:hidden;flex:none}
+
+/* ===== App icon / splash (§4.17) ===== */
+.appicon{width:var(--sz,96px);height:var(--sz,96px);border-radius:calc(var(--sz,96px)*.25);background:#1F2A44;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.appicon b{width:72%;aspect-ratio:2.2;background:#F57C00;color:#fff;border-radius:calc(var(--sz,96px)*.06);display:grid;place-items:center;font:900 calc(var(--sz,96px)*.3)/1 'Noto Sans KR',sans-serif}
+.splash{background:#1F2A44;align-items:center;justify-content:center;gap:20px}
+.splash .nm{color:#fff;font:600 20px/28px Roboto;opacity:.9}
+
+/* ===== Onboarding (SCR-01) ===== */
+.onb-top{height:64px;flex:none;display:flex;justify-content:flex-end;align-items:center;padding:0 4px}
+.onb .pager{flex:1}
+.onb-page{flex:0 0 100%;display:flex;flex-direction:column;align-items:center;padding:24px 32px 0;text-align:center}
+.onb-ill{width:240px;height:240px;border-radius:28px;overflow:hidden;background:var(--surface);box-shadow:var(--sh2);display:grid;place-items:center;position:relative;flex:none}
+.onb-page h2{font:600 24px/32px Roboto;margin-top:32px}
+.onb-page p{font:400 16px/24px Roboto;color:var(--textSecondary);margin-top:12px}
+.dots{display:flex;gap:8px;justify-content:center;padding:16px 0}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--outline);transition:background .2s}
+.dots i.on{background:var(--primary)}
+.onb-cta{padding:8px 16px 24px}
+.ill-card{width:150px;height:190px;border-radius:16px;background:var(--surface);box-shadow:0 4px 14px rgba(0,0,0,.18);overflow:hidden;padding:10px}
+.ill-hand{position:absolute;right:46px;bottom:40px;font-size:48px;color:var(--primary);animation:hand 1.2s ease-in-out infinite}
+@keyframes hand{0%{transform:translateX(0);opacity:0}15%{opacity:1}70%{transform:translateX(-90px);opacity:1}100%{transform:translateX(-90px);opacity:0}}
+.phone.rm .ill-hand{animation:none}
+.ill-q{width:180px;display:flex;flex-direction:column;gap:10px}
+.ill-q i{height:30px;border-radius:8px;border:1px solid var(--outline);background:var(--surface)}
+.ill-q i.ok{border:2px solid var(--success);background:var(--successContainer);animation:okpulse 2.4s infinite}
+@keyframes okpulse{0%,40%{border-color:var(--outline);background:var(--surface)}55%,100%{border-color:var(--success);background:var(--successContainer)}}
+
+/* ===== Learn tab (SCR-10) ===== */
+.deck{display:flex;gap:16px;align-items:center;padding:16px;min-height:88px;width:100%;border-radius:16px;background:var(--surface);box-shadow:var(--sh1);margin-bottom:12px;border:0;text-align:left;color:var(--textPrimary)}
+.deck:hover{filter:brightness(.98)}
+.deck .meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.deck .lbl{font:500 14px/20px Roboto;color:var(--textSecondary)}
+.deck .name{font:600 18px/24px Roboto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deck .sub{font:500 14px/20px Roboto;color:var(--textSecondary)}
+.deck .bar{margin-top:6px}
+.deck .chev{color:var(--textSecondary)}
+.deck.hero{background:var(--primary);color:var(--onPrimary)}
+.deck.hero .sub,.deck.hero .chev{color:inherit;opacity:.8}
+.deck.hero .bar{background:color-mix(in srgb,var(--onPrimary) 22%,transparent)}
+.deck.cont{background:var(--primaryContainer);color:var(--onPrimaryContainer);padding:12px 16px;box-shadow:none}
+.deck.cont .lbl{color:inherit;opacity:.75}
+.deck.cont .sub{color:inherit;opacity:.85}
+.deck.cont>.ms{width:40px;height:40px;border-radius:50%;background:var(--primary);color:var(--onPrimary);display:grid;place-items:center}
+
+/* ===== Card viewer (SCR-11/12) ===== */
+.pager{flex:1;overflow:hidden;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.track{display:flex;height:100%;transition:transform .3s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.track.nt{transition:none}
+.page{flex:0 0 100%;height:100%;padding:16px 24px;display:flex;align-items:center;justify-content:center}
+.flip{width:100%;height:100%;max-height:520px;perspective:1400px;cursor:pointer}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .3s cubic-bezier(.4,0,.2,1);transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:20px;background:var(--surface);box-shadow:var(--sh2);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.face.front{padding:16px}
+.face.front .bdw{width:100%;height:100%;border-radius:12px;overflow:hidden}
+.face.back{transform:rotateY(180deg);display:flex;flex-direction:column}
+.phone.rm .flip-in{transform:none!important;transition:none}
+.phone.rm .face{transition:opacity .1s}
+.phone.rm .face.back{transform:none;opacity:0}
+.phone.rm .flip.on .face.back{opacity:1}
+.phone.rm .flip.on .face.front{opacity:0}
+.face .starb,.sheet .starb{position:absolute;top:8px;right:8px;z-index:3}
+.face.front .starb{background:color-mix(in srgb,var(--surface) 88%,transparent)}
+.starb .ms{color:var(--textSecondary)}
+.starb.on .ms{color:var(--star);font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
+.starb.pop .ms{animation:pop .2s}
+@keyframes pop{50%{transform:scale(1.2)}}
+.bk{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column}
+.bk .kw-row{display:flex;align-items:center;gap:8px;padding-right:36px}
+.bk .kw{font:700 36px/44px 'Noto Sans KR',sans-serif}
+.bk .pr{font:400 16px/24px Roboto,'Noto Sans KR';color:var(--textSecondary);margin-top:2px}
+.bk .mn{font:600 28px/36px Roboto;color:var(--primary);margin-top:24px}
+.bk .loan{margin-top:8px}
+.bk .note{font:400 16px/24px Roboto,'Noto Sans KR';margin-top:16px;word-break:keep-all}
+.bk .cat{margin-top:auto;padding-top:16px}
+.say{color:var(--primary)}
+.say.off{color:var(--textDisabled)}
+.say.playing .ms{animation:pulse .8s infinite}
+@keyframes pulse{50%{opacity:.4}}
+.hint{height:24px;flex:none;text-align:center;font:400 12px/16px Roboto;color:var(--textSecondary);transition:opacity .2s}
+.hint.hide{opacity:0}
+.controls{height:64px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+.circ{border:1px solid var(--outline);background:var(--surface)}
+.pos{font:500 16px/20px Roboto}
+.vprog{flex:none;padding:4px 24px 12px}
+.done{width:100%;height:100%;max-height:520px;border-radius:20px;background:var(--surface);box-shadow:var(--sh2);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;gap:12px}
+.done .big{font-size:72px;color:var(--accent)}
+.done h2{font:600 24px/32px Roboto}
+.done p{font:400 16px/24px Roboto;color:var(--textSecondary);margin-bottom:12px}
+.done .btn.lg{height:48px}
+
+/* ===== Quiz tab (SCR-20) ===== */
+.qinfo{background:var(--surfaceVariant);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.qinfo .qi-t{font:600 18px/24px Roboto;margin-bottom:4px}
+.qinfo .qi-r{display:flex;gap:10px;align-items:center;font:500 14px/20px Roboto}
+.qinfo .qi-r .ms{font-size:20px;color:var(--primary)}
+.qinfo .qi-r.off{color:var(--textDisabled)}.qinfo .qi-r.off .ms{color:var(--textDisabled)}
+.qinfo em{font-style:normal;font-weight:400}
+.qitem{display:flex;align-items:center;gap:12px;min-height:72px;padding:12px 12px 12px 16px;border-radius:16px;background:var(--surface);box-shadow:var(--sh1);margin-bottom:12px;cursor:pointer}
+.qitem.dis{cursor:default}
+.qitem .meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.qitem .name{font:600 18px/24px Roboto;display:flex;align-items:center;gap:6px}
+.qitem .name .ms{font-size:20px;color:var(--star)}
+.qitem .sub{font:400 12px/16px Roboto;color:var(--textSecondary)}
+.qitem .btn{width:88px}
+
+/* ===== Quiz run (SCR-21) ===== */
+.qcount{font:500 14px/20px Roboto;color:var(--textSecondary);padding-right:12px}
+.qbody{flex:1;overflow-y:auto;padding:20px 24px 24px;transition:padding .2s}
+.qbody.pad{padding-bottom:200px}
+.prompt{height:220px;border-radius:20px;background:var(--surface);box-shadow:var(--sh2);overflow:hidden}
+.prompt.a{padding:12px}.prompt.a .bdw{width:100%;height:100%;border-radius:12px;overflow:hidden}
+.prompt.b{display:grid;place-items:center;font:600 28px/36px Roboto;text-align:center;padding:24px;color:var(--primary)}
+.prompt.c{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.bigsay{width:96px;height:96px;border-radius:50%;background:var(--primary);color:var(--onPrimary);border:0;display:grid;place-items:center}
+.bigsay .ms{font-size:40px}
+.bigsay.playing .ms{animation:pulse .8s infinite}
+.prompt.c .cap{font:400 12px/16px Roboto;color:var(--textSecondary)}
+.qtext{text-align:center;color:var(--textSecondary);margin:16px 0 20px;font:400 16px/24px Roboto}
+.choice{width:100%;min-height:56px;border-radius:12px;border:1px solid var(--outline);background:var(--surface);color:var(--textPrimary);display:flex;align-items:center;padding:12px 16px;margin-bottom:12px;font:400 18px/24px Roboto;text-align:left;gap:12px;transition:background .15s,border-color .15s,color .15s}
+.choice.koc{font:500 22px/28px 'Noto Sans KR',sans-serif}
+.choice .ms{margin-left:auto}
+.choice:not(:disabled):hover{border-color:var(--primary)}
+.choice:not(:disabled):active{background:var(--primaryContainer);border-color:var(--primary)}
+.choice.ok{background:var(--successContainer);border:2px solid var(--success);padding:11px 15px}
+.choice.ok .ms{color:var(--success)}
+.choice.bad{background:var(--errorContainer);border:2px solid var(--error);padding:11px 15px}
+.choice.bad .ms{color:var(--error)}
+.choice.dim{color:var(--textDisabled)}
+.choice:disabled{cursor:default}
+.fb{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:20px 20px 0 0;box-shadow:0 -4px 16px rgba(0,0,0,.14);padding:16px 16px 32px;transform:translateY(105%);transition:transform .2s ease-out;z-index:5}
+.phone[data-theme=dark] .fb{box-shadow:0 -1px 0 var(--outline)}
+.fb.show{transform:none}
+.fb .fb-t{font:600 18px/24px Roboto;display:flex;align-items:center;gap:6px}
+.fb .fb-t.ok{color:var(--success)}.fb .fb-t.bad{color:var(--error)}
+.fb .fb-i{display:flex;align-items:center;gap:4px;margin:4px 0 12px;font:400 16px/24px Roboto,'Noto Sans KR';color:var(--textSecondary)}
+.fb .fb-i b{font-family:'Noto Sans KR';color:var(--textPrimary)}
+
+/* ===== Result (SCR-22) ===== */
+.res-body{display:flex;flex-direction:column;align-items:center;padding-top:0}
+.ring{width:160px;height:160px;position:relative;margin-top:8px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12}
+.ring .trk{stroke:var(--surfaceVariant)}
+.ring .val{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
+.ring-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-c b{font:700 40px/48px Roboto}
+.ring-c span{font:500 14px/20px Roboto;color:var(--textSecondary)}
+.res-msg{font:600 22px/28px Roboto;margin-top:16px;text-align:center}
+.badge{display:inline-flex;gap:4px;align-items:center;margin-top:8px;padding:4px 12px;border-radius:8px;background:var(--accent);color:var(--onAccent);font:600 14px/20px Roboto}
+.badge .ms{font-size:18px}
+.secrow{align-self:stretch;display:flex;align-items:center;justify-content:space-between;margin:24px 0 8px}
+.secrow h2{font:600 18px/24px Roboto}
+.mitem{align-self:stretch;display:flex;align-items:center;gap:16px;min-height:72px;padding:8px 4px 8px 8px;border-radius:16px;background:var(--surface);box-shadow:var(--sh1);margin-bottom:12px;cursor:pointer}
+.mitem .meta{flex:1;min-width:0}
+.mitem .name{font:600 18px/24px 'Noto Sans KR',sans-serif}
+.mitem .sub{font:500 14px/20px Roboto;color:var(--textSecondary)}
+.perfect{display:flex;flex-direction:column;align-items:center;gap:8px;margin:24px 0;color:var(--textSecondary);text-align:center}
+.perfect .ms{font-size:64px;color:var(--accent)}
+.resbtns{align-self:stretch;display:flex;flex-direction:column;gap:12px;margin-top:12px}
+
+/* ===== Saved tab (SCR-30) ===== */
+.sacts{display:flex;gap:12px;margin-bottom:16px}.sacts .btn{flex:1}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{height:168px;border-radius:16px;background:var(--surface);box-shadow:var(--sh1);padding:8px;display:flex;flex-direction:column;cursor:pointer;transition:opacity .2s,transform .2s}
+.tile.gone{opacity:0;transform:scale(.95)}
+.tile .tb{height:96px;border-radius:10px;overflow:hidden;flex:none}
+.tile .tr{display:flex;align-items:center;margin-top:4px;height:32px}
+.tile .tk{flex:1;font:600 18px/24px 'Noto Sans KR',sans-serif;padding-left:4px}
+.tile .tr .ib{width:40px;height:40px;margin-right:-4px}
+.tile .tm{font:500 14px/20px Roboto;color:var(--textSecondary);padding-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:24px}
+.empty .ms{font-size:96px;color:var(--textDisabled)}
+.empty h2{font:600 18px/24px Roboto}
+.empty p{font:400 16px/24px Roboto;color:var(--textSecondary);margin-bottom:12px}
+
+/* ===== Settings (SCR-40) ===== */
+.sgroup{font:500 14px/20px Roboto;color:var(--primary);padding:16px 16px 4px}
+.srow{display:flex;align-items:center;gap:16px;min-height:56px;padding:8px 16px;width:100%;border:0;background:none;text-align:left;color:var(--textPrimary)}
+button.srow:hover{background:color-mix(in srgb,var(--textPrimary) 5%,transparent)}
+.srow .st{flex:1;display:flex;flex-direction:column}
+.srow .st b{font:400 16px/24px Roboto}
+.srow .st span{font:400 14px/20px Roboto;color:var(--textSecondary)}
+.srow.danger .st b{color:var(--error)}
+.srow .val{color:var(--textSecondary);font:400 14px/20px Roboto}
+.srow>.ms{color:var(--textSecondary)}
+.sw{width:52px;height:32px;border-radius:16px;background:var(--surfaceVariant);border:2px solid var(--outline);position:relative;flex:none;transition:background .15s}
+.sw::after{content:'';position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:50%;background:var(--textSecondary);transition:transform .15s,background .15s}
+.sw.on{background:var(--primary);border-color:var(--primary)}
+.sw.on::after{transform:translateX(20px);background:var(--onPrimary)}
+
+/* ===== Overlays: snackbar, dialog, sheet ===== */
+#snack{position:absolute;left:16px;right:16px;bottom:112px;min-height:48px;border-radius:8px;background:var(--inv);color:var(--onInv);display:flex;align-items:center;gap:8px;padding:4px 4px 4px 16px;font:400 14px/20px Roboto;z-index:60;opacity:0;transform:translateY(8px);transition:opacity .15s,transform .15s;pointer-events:none}
+#snack.show{opacity:1;transform:none;pointer-events:auto}
+#snack span{flex:1}
+#snack .btn{color:var(--invAct);height:40px}
+#dlg,#sheet{position:absolute;inset:0;z-index:70;display:none}
+#dlg.show,#sheet.show{display:block}
+.scrim{position:absolute;inset:0;background:var(--scrim);animation:fadeIn .15s}
+.dlg{position:absolute;left:24px;right:24px;top:50%;transform:translateY(-50%);background:var(--surface);border-radius:28px;padding:24px 24px 16px;animation:fadeIn .15s}
+.dlg h2{font:400 24px/32px Roboto}
+.dlg p{font:400 14px/20px Roboto;color:var(--textSecondary);margin-top:16px}
+.dlg-acts{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:60%;background:var(--surface);border-radius:28px 28px 0 0;display:flex;flex-direction:column;animation:sheetIn .2s ease-out;padding-bottom:16px}
+@keyframes sheetIn{from{transform:translateY(100%)}to{transform:none}}
+.sheet .grab{width:32px;height:4px;border-radius:2px;background:var(--outline);margin:12px auto 0;flex:none}
+.sheet .bk{padding-top:12px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="stage">
+  <aside class="panel" aria-label="Prototype controls">
+    <div>
+      <h1>Ganpan Change</h1>
+      <div class="muted">Interactive prototype · spec v0.3 §4 · 360×800dp</div>
+    </div>
+    <div class="box">
+      <h2>Jump to screen</h2>
+      <div class="grid" id="jump"></div>
+    </div>
+    <div class="box">
+      <h2>Theme</h2>
+      <div class="seg" id="themeSeg">
+        <button class="pb" data-theme="system">System</button>
+        <button class="pb" data-theme="light">Light</button>
+        <button class="pb" data-theme="dark">Dark</button>
+      </div>
+    </div>
+    <div class="box">
+      <h2>Simulate</h2>
+      <label><input type="checkbox" id="simNoVoice"> No Korean voice installed</label>
+      <label><input type="checkbox" id="simRm"> Reduce motion</label>
+      <div class="muted" id="voiceStatus" style="margin-top:6px">Korean voice: checking…</div>
+    </div>
+    <div class="box">
+      <h2>Device</h2>
+      <div class="seg">
+        <button class="pb" id="sysBack">◁ Back</button>
+        <button class="pb" id="resetAll">Reset data</button>
+      </div>
+      <div class="muted" style="margin-top:8px">Keys: <kbd>←</kbd> <kbd>→</kbd> prev/next · <kbd>Space</kbd> flip · <kbd>Esc</kbd> back</div>
+    </div>
+  </aside>
+  <div class="phone-wrap" id="wrap">
+    <div class="phone" id="phone" data-theme="light">
+      <div class="statusbar"><span>9:41</span><span><span class="ms">signal_cellular_alt</span> <span class="ms">wifi</span> <span class="ms">battery_full</span></span></div>
+      <div id="host"></div>
+      <div id="snack" role="status" aria-live="polite"></div>
+      <div id="sheet"></div>
+      <div id="dlg"></div>
+      <div class="gesture"><i></i></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   Content: 50 signs (spec §5, §6.2). Style types: storefront,
+   vertical, public, sticker. Signs are drawn in code (FR-20).
+   ========================================================= */
+const CATS=[
+  {id:'food',title:'Food & Drink'},
+  {id:'shopping',title:'Shopping & Services'},
+  {id:'transport',title:'Getting Around'},
+  {id:'health',title:'Health & Safety'},
+  {id:'facility',title:'Facilities'}
+];
+const SIGNS=[];
+function S(cat,ko,pron,roman,meaning,note,style,loan){
+  SIGNS.push({id:roman.replace(/ /g,'-'),korean:ko,pron,roman,meaning,note,category:cat,style,loan:loan||null});
+}
+const H=(bg,fg,bd,sub)=>({t:'storefront',bg,fg,bd,sub});
+const V=(bg,fg,bd)=>({t:'vertical',bg,fg,bd});
+const P=(bg,fg,icon)=>({t:'public',bg,fg,icon});
+const K=(bg,fg,shape,bd)=>({t:'sticker',bg,fg,shape,bd});
+
+// Food & Drink
+S('food','식당','식땅','sikdang','Restaurant','General word for a place to eat. Often the last part of a name, e.g. 김밥식당 (gimbap restaurant).',H('#B71C1C','#FFFFFF','#FFD54F','☎ 02-123-4567'));
+S('food','분식',null,'bunsik','Korean snack food','Cheap, casual eats like tteokbokki, gimbap and ramyeon. Great for a quick meal.',H('#F9A825','#3E2723','#3E2723'));
+S('food','포장',null,'pojang','Takeout','To go. Say “포장이요” (pojang-iyo) when you want to take your food away.',K('#FFFFFF','#D32F2F','rect'));
+S('food','배달',null,'baedal','Delivery','A sticker on the door means the shop delivers, usually through an app.',K('#1565C0','#FFFFFF','rect'));
+S('food','카페',null,'kape','Café','Sound it out and you already know it — a loanword from French.',H('#3E2723','#FFF3E0','#A1887F'),'café');
+S('food','치킨',null,'chikin','Fried chicken','Korean fried chicken shop. Often paired with beer: 치맥 (chimaek).',H('#FFC107','#B71C1C','#B71C1C'),'chicken');
+S('food','빵집','빵찝','ppangjip','Bakery','빵 (ppang) means bread, 집 (jip) means house or shop.',H('#FFF8E1','#6D4C41','#A1887F'));
+S('food','술집','술찝','suljip','Bar / pub','술 (sul) means alcohol. Usually opens in the evening.',H('#1A237E','#FFEB3B','#FFEB3B'));
+S('food','맛집','맏찝','matjip','Popular eatery','A place famous for tasty food. Shops proudly put it on their signs.',H('#E65100','#FFFFFF','#FFFFFF'));
+S('food','메뉴',null,'menyu','Menu','Look for this on boards outside restaurants.',K('#FFFFFF','#212121','rect'),'menu');
+// Shopping & Services
+S('shopping','편의점','펴니점','pyeonuijeom','Convenience store','Open 24 hours in most places — snacks, drinks and transit card top-ups.',H('#37474F','#FFFFFF','#80CBC4','24'));
+S('shopping','영업중','영업쭝','yeongeopjung','Open (now)','Hung on the door while the shop is open for business.',K('#2E7D32','#FFFFFF','circle'));
+S('shopping','준비중',null,'junbijung','Closed (preparing)','Not open yet or on a break. Come back later.',K('#C62828','#FFFFFF','circle'));
+S('shopping','환전',null,'hwanjeon','Currency exchange','Common near tourist areas like Myeongdong.',H('#0D47A1','#FFD54F','#FFD54F'));
+S('shopping','은행',null,'eunhaeng','Bank','Most banks are open on weekdays from 9 am to 4 pm.',H('#1565C0','#FFFFFF',null));
+S('shopping','노래방',null,'noraebang','Karaoke room','Rent a private room by the hour and sing with friends.',H('#6A1B9A','#FFEB3B','#F06292'));
+S('shopping','미용실',null,'miyongsil','Hair salon','Where you get a haircut or a perm.',H('#F8BBD0','#880E4F','#880E4F'));
+S('shopping','할인','하린','harin','Discount','Often shown with a percentage, e.g. 30% 할인.',K('#FFEB3B','#D50000','rect'));
+S('shopping','세일',null,'seil','Sale','A loanword from English with the same meaning.',K('#D50000','#FFFFFF','rect'),'sale');
+S('shopping','찜질방',null,'jjimjilbang','Korean sauna & spa','Heated rooms, baths and snacks. Many are open all night.',H('#BF360C','#FFFFFF','#FFCC80'));
+// Getting Around
+S('transport','지하철',null,'jihacheol','Subway','Follow this sign to find the station entrance.',P('#263238','#FFFFFF','subway'));
+S('transport','버스 정류장','버스 정뉴장','beoseu jeongnyujang','Bus stop','버스 is “bus”, 정류장 is “stop”.',P('#1565C0','#FFFFFF','directions_bus'));
+S('transport','택시',null,'taeksi','Taxi','A loanword — it sounds just like “taxi”.',P('#F9A825','#212121','local_taxi'),'taxi');
+S('transport','주차장',null,'juchajang','Parking lot','Where cars park. Often shown with a big P.',P('#1565C0','#FFFFFF','local_parking'));
+S('transport','매표소',null,'maepyoso','Ticket office','Where you buy tickets at stations and attractions.',P('#37474F','#FFFFFF','confirmation_number'));
+S('transport','갈아타는 곳','가라타는 곧','garataneun got','Transfer','In subway stations, follow this to change lines.',P('#2E7D32','#FFFFFF','transfer_within_a_station'));
+S('transport','공항',null,'gonghang','Airport','Look for 공항철도 (airport railroad) at Seoul Station.',P('#0277BD','#FFFFFF','flight'));
+S('transport','기차역',null,'gichayeok','Train station','기차 means train, 역 means station.',P('#455A64','#FFFFFF','train'));
+S('transport','횡단보도',null,'hoengdanbodo','Crosswalk','Painted on roads and shown on signs near crossings.',P('#FFFFFF','#212121','directions_walk'));
+S('transport','타는 곳','타는 곧','taneun got','Boarding area','Literally “the place where you get on” — platforms and taxi stands.',P('#263238','#FFEB3B','departure_board'));
+// Health & Safety
+S('health','약국','약꾹','yakguk','Pharmacy','Look for the big red 약 (medicine) sign. Most close around 9 pm.',V('#FFFFFF','#D32F2F','#D32F2F'));
+S('health','병원',null,'byeongwon','Hospital / Clinic','Used for big hospitals and small neighborhood clinics.',H('#FFFFFF','#00695C','#00897B'));
+S('health','응급실','응급씰','eunggeupsil','Emergency room','For emergencies, call 119 for an ambulance.',P('#C62828','#FFFFFF','emergency'));
+S('health','금연','그면','geumyeon','No smoking','Smoking is banned in most public places and near entrances.',K('#FFFFFF','#C62828','circle','#C62828'));
+S('health','치과','치꽈','chigwa','Dentist','Dental clinic.',V('#0277BD','#FFFFFF','#FFFFFF'));
+S('health','한의원','하니원','hanuiwon','Korean medicine clinic','Traditional treatments like acupuncture and herbal medicine.',V('#5D4037','#FFE0B2','#FFE0B2'));
+S('health','위험',null,'wiheom','Danger','Stay away from the marked area.',P('#FFD600','#212121','warning'));
+S('health','비상구',null,'bisanggu','Emergency exit','Usually a green sign above doors.',P('#2E7D32','#FFFFFF','directions_run'));
+S('health','소화기',null,'sohwagi','Fire extinguisher','Found in hallways, stations and on buses.',P('#C62828','#FFFFFF','fire_extinguisher'));
+S('health','경찰서','경찰써','gyeongchalseo','Police station','Smaller police boxes are called 파출소 or 지구대.',H('#0D47A1','#FFFFFF','#FFFFFF'));
+// Facilities
+S('facility','화장실',null,'hwajangsil','Restroom','Usually free in subway stations and public buildings.',P('#37474F','#FFFFFF','wc'));
+S('facility','출구',null,'chulgu','Exit','Subway exits are numbered, e.g. 3번 출구 (Exit 3).',P('#FFD600','#212121','logout'));
+S('facility','입구','입꾸','ipgu','Entrance','The way in. Often paired with 출구 (exit).',P('#2E7D32','#FFFFFF','login'));
+S('facility','당기세요',null,'danggiseyo','Pull','Seen on doors — the polite form of 당기다 (to pull).',K('#FFFFFF','#1565C0','rect'));
+S('facility','미세요',null,'miseyo','Push','Seen on doors — the polite form of 밀다 (to push).',K('#FFFFFF','#C62828','rect'));
+S('facility','엘리베이터',null,'ellibeiteo','Elevator','A loanword from English.',P('#455A64','#FFFFFF','elevator'),'elevator');
+S('facility','계단',null,'gyedan','Stairs','Look for it when the elevator line is long.',P('#455A64','#FFFFFF','stairs'));
+S('facility','안내',null,'annae','Information','Help desks in stations and malls.',P('#1565C0','#FFFFFF','info'));
+S('facility','남자',null,'namja','Men','Seen on restroom doors.',P('#1565C0','#FFFFFF','man'));
+S('facility','여자',null,'yeoja','Women','Seen on restroom doors.',P('#C62828','#FFFFFF','woman'));
+
+const byId=Object.fromEntries(SIGNS.map(s=>[s.id,s]));
+
+/* ===== Persistence (prototype stand-in for DataStore, §6.1) ===== */
+const KEY='ganpan-proto-v1', PKEY='ganpan-proto-prefs';
+const DEF={saved:{},lastPos:{},lastDeck:null,shuffle:{},best:{},showRoman:true,onboardingDone:false,hintFlipped:false,hintSwiped:false};
+function fresh(){return JSON.parse(JSON.stringify(DEF))}
+function load(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v?Object.assign(d,v):d}catch(e){return d}}
+let DB=load(KEY,fresh());
+let PREF=load(PKEY,{theme:'system',noVoice:false,rm:false});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
+function savePref(){try{localStorage.setItem(PKEY,JSON.stringify(PREF))}catch(e){}}
+
+/* ===== Helpers ===== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function shuffleArr(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const catTitle=id=>(CATS.find(c=>c.id===id)||{}).title||id;
+const deckTitle=id=>id==='all'?'All Signs':id==='saved'?'Saved':catTitle(id);
+function deckIds(id){
+  if(id==='all')return SIGNS.map(s=>s.id);
+  if(id==='saved')return Object.entries(DB.saved).filter(([k])=>byId[k]).sort((a,b)=>b[1]-a[1]).map(([k])=>k);
+  return SIGNS.filter(s=>s.category===id).map(s=>s.id);
+}
+const fmtDate=d=>new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const isSaved=id=>!!DB.saved[id];
+function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+
+function signHTML(s){
+  const st=s.style, txt=s.korean;
+  const vars=`--bg:${st.bg};--fg:${st.fg};--bd:${st.bd||'transparent'};--n:${[...txt].length}`;
+  const aria=`role="img" aria-label="Sign: ${esc(txt)}"`;
+  if(st.t==='vertical'){
+    const chars=[...txt.replace(/ /g,'')];
+    return `<div class="bd bd-wall" ${aria}><div class="sg sg-v" style="${vars};--n:${chars.length}">${chars.map(c=>`<span>${c}</span>`).join('')}</div></div>`;
+  }
+  // Multi-word public/sticker signs wrap at the space, like real two-line signs
+  const lines=txt.split(' '), lv=`--n:${Math.max(...lines.map(l=>[...l].length))};--l:${lines.length}`, ltx=lines.map(esc).join('<br>');
+  if(st.t==='public')return `<div class="bd bd-con" ${aria}><div class="sg sg-p" style="${vars};${lv}"><span class="ms pic">${st.icon}</span><span class="tx">${ltx}</span></div></div>`;
+  if(st.t==='sticker')return `<div class="bd bd-glass" ${aria}><div class="sg sg-s ${st.shape||'rect'}" style="${vars};${lv}"><span class="tx">${ltx}</span></div></div>`;
+  return `<div class="bd bd-wall" ${aria}><div class="sg sg-h" style="${vars}"><span class="tx">${esc(txt)}</span>${st.sub?`<span class="subt">${esc(st.sub)}</span>`:''}</div></div>`;
+}
+function pronLine(s){
+  const p=s.pron?`[${esc(s.pron)}]`:'';
+  if(!DB.showRoman)return p;
+  return p?`${p} · ${esc(s.roman)}`:esc(s.roman);
+}
+function sayBtn(text,cls=''){
+  const ok=ttsOK();
+  return `<button class="ib say ${ok?'':'off'} ${cls}" data-act="say" data-say="${esc(text)}" aria-label="Play pronunciation"><span class="ms">volume_up</span></button>`;
+}
+function starBtn(id,extra=''){
+  const on=isSaved(id);
+  return `<button class="ib starb ${on?'on':''} ${extra}" data-act="star" data-id="${id}" aria-label="${on?'Remove from saved':'Save sign'}" aria-pressed="${on}"><span class="ms">star</span></button>`;
+}
+function backHTML(s){
+  return `<div class="bk">
+    <div class="kw-row"><span class="kw">${esc(s.korean)}</span>${sayBtn(s.korean)}</div>
+    ${pronLine(s)?`<div class="pr">${pronLine(s)}</div>`:''}
+    <div class="mn">${esc(s.meaning)}</div>
+    ${s.loan?`<span class="chip loan">from ${esc(s.loan)}</span>`:''}
+    <div class="note">${esc(s.note)}</div>
+    <span class="chip cat">#${esc(catTitle(s.category))}</span>
+  </div>`;
+}
+const appIcon=(sz=96)=>`<div class="appicon" style="--sz:${sz}px"><b>간</b></div>`;
+
+/* ===== Text-to-speech (FR-30..32) ===== */
+const synth=window.speechSynthesis||null;
+let koVoice=null, voicesChecked=!synth;
+function loadVoices(){
+  if(!synth)return;
+  const v=synth.getVoices();
+  koVoice=v.find(x=>/^ko([-_]|$)/i.test(x.lang))||null;
+  if(v.length)voicesChecked=true;
+  updatePanel();
+}
+function initVoices(){
+  if(!synth)return;
+  loadVoices();synth.onvoiceschanged=loadVoices;
+  setTimeout(()=>{voicesChecked=true;updatePanel();if(cur().name==='settings'||cur().name==='tabs')render(false)},1500);
+}
+const ttsOK=()=>!PREF.noVoice&&!!koVoice;
+function setPlaying(text,on){
+  document.querySelectorAll('[data-act=say]').forEach(b=>{
+    if(b.dataset.say!==text)return;
+    b.classList.toggle('playing',on);
+    const i=b.querySelector('.ms'); if(i&&!b.classList.contains('bigsay'))i.textContent=on?'graphic_eq':'volume_up';
+    b.setAttribute('aria-label',on?'Playing':'Play pronunciation');
+  });
+}
+function speak(text){
+  if(!ttsOK()){dlgVoice();return}
+  synth.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='ko-KR';u.voice=koVoice;u.rate=.9;
+  u.onstart=()=>setPlaying(text,true);
+  u.onend=u.onerror=()=>setPlaying(text,false);
+  synth.speak(u);
+}
+function stopSpeech(){if(synth)synth.cancel()}
+
+/* ===== Navigation stack (spec §4.3) ===== */
+let stack=[{name:'splash',p:{}}];
+let anim='';
+const cur=()=>stack[stack.length-1];
+function push(name,p={}){stack.push({name,p});anim='enter';render()}
+function pop(){stopSpeech();if(stack.length>1)stack.pop();if(!stack.length)stack=[{name:'tabs',p:{tab:'learn'}}];anim='fade';render()}
+function replace(name,p={}){stack[stack.length-1]={name,p};anim='enter';render()}
+function popToTabs(){stopSpeech();while(stack.length>1&&cur().name!=='tabs')stack.pop();if(cur().name!=='tabs')stack=[{name:'tabs',p:{tab:'learn'}}];anim='fade';render()}
+function setTab(t){const b=stack.find(x=>x.name==='tabs');stack=[b||{name:'tabs',p:{}}];stack[0].p.tab=t;anim='fade';render()}
+
+function back(){
+  if($('#dlg').classList.contains('show')){closeDialog();return}
+  if($('#sheet').classList.contains('show')){closeSheet();return}
+  const t=cur();
+  switch(t.name){
+    case 'splash':return;
+    case 'quiz':dlgQuit();return;
+    case 'tabs':
+      if(t.p.tab!=='learn'){setTab('learn')}else snack('Prototype: the app would close here');
+      return;
+    case 'onboarding':
+      if(t.p.first){snack('Prototype: the app would close here');return}
+      pop();return;
+    case 'result':popToTabs();return;
+    default:pop();
+  }
+}
+
+/* ===== Overlays ===== */
+let snackT=null;
+function snackBottom(){
+  const n=cur().name;
+  if(n==='tabs')return 112;
+  if(n==='viewer')return 120;
+  if(n==='quiz')return 24;
+  return 32;
+}
+function snack(text,action,fn){
+  const o=$('#snack');clearTimeout(snackT);
+  o.innerHTML=`<span>${esc(text)}</span>${action?`<button class="btn text">${esc(action)}</button>`:''}`;
+  o.style.bottom=snackBottom()+'px';
+  o.classList.add('show');
+  if(action)o.querySelector('button').onclick=()=>{hideSnack();fn&&fn()};
+  snackT=setTimeout(hideSnack,4000);
+}
+function hideSnack(){$('#snack').classList.remove('show')}
+function dialog({title,body,actions}){
+  const o=$('#dlg');
+  o.innerHTML=`<div class="scrim"></div><div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlgT" aria-describedby="dlgB"><h2 id="dlgT">${esc(title)}</h2><p id="dlgB">${esc(body)}</p><div class="dlg-acts">${actions.map((a,i)=>`<button class="btn text ${a.danger?'danger':''}" data-i="${i}">${esc(a.label)}</button>`).join('')}</div></div>`;
+  o.classList.add('show');
+  o.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{closeDialog();const f=actions[b.dataset.i].fn;f&&f()});
+  o.querySelector('.scrim').onclick=closeDialog;
+  o.querySelector('[data-i]').focus();
+}
+function closeDialog(){const o=$('#dlg');o.classList.remove('show');o.innerHTML=''}
+function sheet(html){
+  const o=$('#sheet');
+  o.innerHTML=`<div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div>`;
+  o.classList.add('show');
+  o.querySelector('.scrim').onclick=closeSheet;
+}
+function closeSheet(){const o=$('#sheet');o.classList.remove('show');o.innerHTML='';stopSpeech()}
+function dlgQuit(){dialog({title:'Quit quiz?',body:"Your answers in this round won't be saved.",actions:[{label:'Keep going'},{label:'Quit',fn:()=>{Q=null;pop()}}]})}
+function dlgReset(){dialog({title:'Reset all progress?',body:"Saved signs, deck positions and quiz scores will be deleted. This can't be undone.",actions:[{label:'Cancel'},{label:'Reset',danger:true,fn:()=>{const keep={onboardingDone:DB.onboardingDone,hintFlipped:DB.hintFlipped,hintSwiped:DB.hintSwiped,showRoman:DB.showRoman};DB=Object.assign(fresh(),keep);save();render(false);snack('Progress reset')}}]})}
+function dlgVoice(){dialog({title:'Korean voice not installed',body:"To hear pronunciations, add Korean in your device's text-to-speech settings.",actions:[{label:'Not now'},{label:'Open settings',fn:()=>snack('Prototype: would open system TTS settings')}]})}
+
+/* ===== Saving (FR-50..53) ===== */
+function toggleSave(id,el){
+  const was=DB.saved[id];
+  if(was){delete DB.saved[id]}else{DB.saved[id]=Date.now()}
+  save();
+  const undo=()=>{if(was)DB.saved[id]=was;else delete DB.saved[id];save();afterSaveChange(id)};
+  snack(was?'Removed from Saved':'Saved to your list','Undo',undo);
+  afterSaveChange(id,true);
+}
+function afterSaveChange(id,popAnim){
+  const n=cur().name;
+  if(n==='viewer'||n==='quiz'||$('#sheet').classList.contains('show')){
+    document.querySelectorAll(`[data-act=star][data-id="${id}"]`).forEach(b=>{
+      const on=isSaved(id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
+      b.setAttribute('aria-label',on?'Remove from saved':'Save sign');
+      if(popAnim){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+    });
+    if(n!=='viewer'&&n!=='quiz')render(false);
+  }else render(false);
+}
+
+/* =========================================================
+   Screens
+   ========================================================= */
+const SCREENS={splash:scrSplash,onboarding:scrOnboarding,tabs:scrTabs,viewer:scrViewer,quiz:scrQuiz,result:scrResult,settings:scrSettings,error:scrError};
+
+function render(withAnim=true){
+  const host=$('#host'), t=cur();
+  host.innerHTML=SCREENS[t.name](t.p);
+  const scr=host.firstElementChild;
+  if(withAnim&&anim&&scr)scr.classList.add(anim);
+  anim='';
+  $('#phone').classList.toggle('sb-light',t.name==='splash');
+  const after=AFTER[t.name];after&&after(t.p);
+  const content=host.querySelector('.content');
+  const bar=host.querySelector('.appbar');
+  if(content&&bar)content.addEventListener('scroll',()=>bar.classList.toggle('scrolled',content.scrollTop>0));
+  updatePanel();
+}
+const AFTER={};
+
+/* ---- SCR-00 Splash ---- */
+function scrSplash(){return `<div class="scr splash">${appIcon(112)}<div class="nm">Ganpan Change</div></div>`}
+AFTER.splash=()=>setTimeout(()=>{
+  if(cur().name!=='splash')return;
+  stack=[{name:'tabs',p:{tab:'learn'}}];
+  if(!DB.onboardingDone)stack.push({name:'onboarding',p:{first:true}});
+  anim='fade';render();
+},900);
+
+/* ---- SCR-01 Onboarding ---- */
+const ONB=[
+  {t:'Read the signs around you',d:'You can already sound out Hangul. Now learn what the signs actually mean.',ill:()=>`<div style="width:100%;height:100%">${signHTML(byId.sikdang)}</div>`},
+  {t:'Swipe for the next sign',d:'Swipe left for the next sign, right to go back. Tap a card to see its meaning.',ill:()=>`<div class="ill-card">${signHTML(byId.yakguk)}</div><span class="ms ill-hand">swipe_left</span>`},
+  {t:'Test yourself',d:'Take quick quizzes and save the signs you miss.',ill:()=>`<div class="ill-q"><i></i><i class="ok"></i><i></i><i></i></div>`}
+];
+let onbIdx=0;
+function scrOnboarding(){
+  onbIdx=0;
+  return `<div class="scr full onb">
+    <div class="onb-top"><button class="btn text" data-act="onbDone">Skip</button></div>
+    <div class="pager" id="pager"><div class="track" id="track">${ONB.map(o=>`<div class="onb-page"><div class="onb-ill">${o.ill()}</div><h2>${o.t}</h2><p>${o.d}</p></div>`).join('')}</div></div>
+    <div class="dots" id="dots">${ONB.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>
+    <div class="onb-cta"><button class="btn filled lg" data-act="onbNext" id="onbBtn">Next</button></div>
+  </div>`;
+}
+AFTER.onboarding=()=>{
+  const ctl={count:()=>ONB.length,index:()=>onbIdx,go:i=>{onbIdx=i;onbUpdate()}};
+  attachSwipe($('#pager'),$('#track'),ctl);
+  onbUpdate(true);
+};
+function onbUpdate(instant){
+  positionTrack($('#track'),$('#pager'),onbIdx,instant);
+  document.querySelectorAll('#dots i').forEach((d,i)=>d.classList.toggle('on',i===onbIdx));
+  $('#onbBtn').textContent=onbIdx===ONB.length-1?'Get started':'Next';
+}
+function onbFinish(){
+  const first=cur().p.first;
+  DB.onboardingDone=true;save();
+  if(first){stack=[{name:'tabs',p:{tab:'learn'}}];anim='fade';render()}else pop();
+}
+
+/* ---- Tabs: SCR-10 / SCR-20 / SCR-30 ---- */
+function scrTabs(p){
+  const tab=p.tab||'learn';
+  let title,sub='',body;
+  if(tab==='learn'){title='Ganpan Change';body=learnBody()}
+  else if(tab==='quiz'){title='Quiz';body=quizTabBody()}
+  else{const n=deckIds('saved').length;title='Saved';sub=n?`${n} sign${n>1?'s':''}`:'';body=savedBody()}
+  return `<div class="scr tabs">
+    <header class="appbar"><div class="ttl"><h1>${title}</h1>${sub?`<div class="asub">${sub}</div>`:''}</div>
+      <button class="ib" data-act="settings" aria-label="Settings"><span class="ms">settings</span></button></header>
+    <main class="content">${body}</main>
+    <nav class="nav" role="tablist">${[['learn','menu_book','Learn'],['quiz','quiz','Quiz'],['saved','star','Saved']].map(([id,ic,l])=>
+      `<button role="tab" aria-selected="${tab===id}" data-act="tab" data-tab="${id}"><span class="pill"><span class="ms ${tab===id?'f':''}">${ic}</span></span>${l}</button>`).join('')}</nav>
+  </div>`;
+}
+function learnBody(){
+  let h='';
+  const ld=DB.lastDeck;
+  if(ld){
+    const ids=deckIds(ld), pid=DB.lastPos[ld], i=ids.indexOf(pid);
+    if(i>0)h+=`<button class="deck cont" data-act="continue" aria-label="Continue ${esc(deckTitle(ld))}, sign ${i+1} of ${ids.length}">
+      <div class="thumb">${signHTML(byId[pid])}</div>
+      <div class="meta"><span class="lbl">Continue</span><span class="name">${esc(deckTitle(ld))}</span><span class="sub">Sign ${i+1} of ${ids.length}</span></div>
+      <span class="ms f">play_arrow</span></button>`;
+  }
+  h+=`<h2 class="sec">Decks</h2>`+deckItem('all',true);
+  CATS.forEach(c=>{if(deckIds(c.id).length)h+=deckItem(c.id)});
+  return h;
+}
+function deckItem(id,hero){
+  const ids=deckIds(id), pid=DB.lastPos[id], i=pid?ids.indexOf(pid):-1;
+  const sub=i>=0?`${ids.length} signs · ${i+1}/${ids.length}`:`${ids.length} signs`;
+  const pct=i>=0?(i+1)/ids.length*100:0;
+  return `<button class="deck ${hero?'hero':''}" data-act="openDeck" data-deck="${id}" aria-label="${esc(deckTitle(id))}, ${sub}">
+    <div class="thumb">${signHTML(byId[ids[0]])}</div>
+    <div class="meta"><span class="name">${esc(deckTitle(id))}</span><span class="sub">${sub}</span><div class="bar"><i style="width:${pct}%"></i></div></div>
+    <span class="ms chev">chevron_right</span></button>`;
+}
+function quizTabBody(){
+  const tts=ttsOK();
+  let h=`<div class="qinfo"><div class="qi-t">10 questions per round</div>
+    <div class="qi-r"><span class="ms">image</span>Sign → meaning</div>
+    <div class="qi-r"><span class="ms">translate</span>Meaning → word</div>
+    <div class="qi-r ${tts?'':'off'}"><span class="ms">hearing</span>Listen → word${tts?'':' <em>· needs Korean voice</em>'}</div></div>
+    <h2 class="sec">Choose a deck</h2>`;
+  ['all',...CATS.filter(c=>deckIds(c.id).length).map(c=>c.id),'saved'].forEach(id=>{
+    const n=deckIds(id).length, b=DB.best[id];
+    let sub=b?`Best ${b.pct}% · ${fmtDate(b.date)}`:'Not taken yet';
+    if(id==='saved')sub=n?`${n} sign${n>1?'s':''}${b?` · Best ${b.pct}%`:''}`:'Save some signs first.';
+    const act=n?`data-act="startQuiz" data-deck="${id}"`:'';
+    h+=`<div class="qitem ${n?'':'dis'}" ${act}>
+      <div class="meta"><span class="name">${id==='saved'?'<span class="ms f">star</span>':''}${esc(deckTitle(id))}</span><span class="sub">${sub}</span></div>
+      <button class="btn tonal sm" ${n?act:'disabled'} aria-label="Start ${esc(deckTitle(id))} quiz">Start</button></div>`;
+  });
+  return h;
+}
+function savedBody(){
+  const ids=deckIds('saved');
+  if(!ids.length)return `<div class="empty"><span class="ms">star</span><h2>No saved signs yet</h2><p>Tap ☆ on any card to save it here.</p><button class="btn tonal" data-act="tab" data-tab="learn">Browse decks</button></div>`;
+  return `<div class="sacts"><button class="btn tonal" data-act="openDeck" data-deck="saved"><span class="ms">play_arrow</span>Study</button><button class="btn tonal" data-act="startQuiz" data-deck="saved"><span class="ms">quiz</span>Quiz</button></div>
+    <div class="sgrid">${ids.map(id=>{const s=byId[id];return `<div class="tile" data-act="openSaved" data-id="${id}" role="button" aria-label="${esc(s.korean)}, ${esc(s.meaning)}">
+      <div class="tb">${signHTML(s)}</div>
+      <div class="tr"><span class="tk">${esc(s.korean)}</span>${starBtn(id)}</div>
+      <div class="tm">${esc(s.meaning)}</div></div>`}).join('')}</div>`;
+}
+
+/* ---- SCR-11 / SCR-12 Card viewer ---- */
+let VW=null;
+function openDeck(deckId,startId){
+  let ids=deckIds(deckId);
+  if(!ids.length)return;
+  if(DB.shuffle[deckId])ids=shuffleArr(ids);
+  const sid=startId||DB.lastPos[deckId];
+  VW={deckId,ids,index:Math.max(0,ids.indexOf(sid))};
+  DB.lastDeck=deckId;DB.lastPos[deckId]=ids[VW.index];save();
+  push('viewer');
+}
+function scrViewer(){
+  const v=VW, n=v.ids.length, sh=!!DB.shuffle[v.deckId];
+  const pages=v.ids.map(id=>{const s=byId[id];return `<div class="page"><div class="flip" data-id="${id}">
+      <div class="flip-in">
+        <div class="face front" aria-label="Sign: ${esc(s.korean)}. Double-tap to reveal meaning.">${starBtn(id)}<div class="bdw">${signHTML(s)}</div></div>
+        <div class="face back" aria-hidden="true">${starBtn(id)}${backHTML(s)}</div>
+      </div></div></div>`}).join('');
+  const done=`<div class="page"><div class="done">
+      <span class="ms big">celebration</span>
+      <h2>You've seen all ${n} sign${n>1?'s':''}!</h2>
+      <p>Ready to test yourself?</p>
+      <button class="btn filled lg" data-act="startQuiz" data-deck="${v.deckId}">Take quiz</button>
+      <button class="btn outline lg" data-act="startOver">Start over</button>
+      <button class="btn text" data-act="back">Back to decks</button>
+    </div></div>`;
+  return `<div class="scr full viewer">
+    <header class="appbar sub"><button class="ib" data-act="back" aria-label="Back"><span class="ms">arrow_back</span></button>
+      <div class="t">${esc(deckTitle(v.deckId))}</div>
+      <button class="ib ${sh?'on':''}" data-act="shuffle" aria-label="Shuffle, ${sh?'on':'off'}" aria-pressed="${sh}"><span class="ms">${sh?'shuffle_on':'shuffle'}</span></button></header>
+    <div class="pager" id="pager" aria-roledescription="carousel"><div class="track" id="track">${pages}${done}</div></div>
+    <div class="hint" id="hint">Tap to flip · Swipe for next</div>
+    <div class="controls">
+      <button class="ib circ" data-act="prev" id="prevBtn" aria-label="Previous sign"><span class="ms">chevron_left</span></button>
+      <div class="pos" id="pos" aria-live="polite"></div>
+      <button class="ib circ" data-act="next" id="nextBtn" aria-label="Next sign"><span class="ms">chevron_right</span></button>
+    </div>
+    <div class="vprog"><div class="bar"><i id="vbar"></i></div></div>
+  </div>`;
+}
+AFTER.viewer=()=>{
+  attachSwipe($('#pager'),$('#track'),{
+    count:()=>VW.ids.length+1,index:()=>VW.index,
+    go:(i,swiped)=>viewerGo(i,swiped),
+    onTap:e=>{if(e.target.closest('.flip'))flipCurrent()}
+  });
+  viewerChrome(true);
+};
+function viewerGo(i,swiped){
+  const n=VW.ids.length;
+  i=Math.max(0,Math.min(n,i));
+  if(i!==VW.index){
+    const cur=document.querySelectorAll('#track .page')[VW.index];
+    const f=cur&&cur.querySelector('.flip.on');
+    if(f)setTimeout(()=>{f.classList.remove('on');setFaces(f,false)},300);
+    VW.index=i;stopSpeech();
+    if(swiped)DB.hintSwiped=true;
+    if(i<n){DB.lastPos[VW.deckId]=VW.ids[i];DB.lastDeck=VW.deckId}
+    save();
+  }
+  viewerChrome();
+}
+function viewerChrome(instant){
+  const n=VW.ids.length,i=VW.index;
+  positionTrack($('#track'),$('#pager'),i,instant);
+  $('#pos').textContent=i<n?`${i+1} / ${n}`:'Done';
+  $('#pos').setAttribute('aria-label',i<n?`Sign ${i+1} of ${n}`:'Deck complete');
+  $('#prevBtn').disabled=i===0;
+  $('#nextBtn').disabled=i>=n;
+  $('#vbar').style.width=(i<n?(i+1)/n*100:100)+'%';
+  $('#hint').classList.toggle('hide',(DB.hintFlipped&&DB.hintSwiped)||i>=n);
+}
+function setFaces(f,on){
+  f.querySelector('.front').setAttribute('aria-hidden',on);
+  f.querySelector('.back').setAttribute('aria-hidden',!on);
+}
+function flipCurrent(){
+  if(VW.index>=VW.ids.length)return;
+  const f=document.querySelectorAll('#track .page')[VW.index].querySelector('.flip');
+  const on=!f.classList.contains('on');
+  f.classList.toggle('on',on);setFaces(f,on);
+  if(!on)stopSpeech();
+  if(!DB.hintFlipped){DB.hintFlipped=true;save();viewerChrome()}
+}
+
+/* ---- Swipe controller (FR-2, FR-3, FR-4, FR-8) ---- */
+let SCALE=1;
+function positionTrack(track,pager,i,instant){
+  if(!track||!pager)return;
+  track.classList.toggle('nt',!!instant);
+  track.style.transform=`translateX(${-i*pager.clientWidth}px)`;
+  if(instant){void track.offsetWidth;track.classList.remove('nt')}
+}
+function attachSwipe(pager,track,ctl){
+  let st=null;
+  pager.addEventListener('pointerdown',e=>{
+    if(e.button!==0||e.target.closest('button,a,input')){st=null;return}
+    st={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId,drag:false,dx:0};
+  });
+  pager.addEventListener('pointermove',e=>{
+    if(!st||e.pointerId!==st.id)return;
+    const dx=(e.clientX-st.x)/SCALE, dy=(e.clientY-st.y)/SCALE;
+    if(!st.drag){
+      if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){st.drag=true;try{pager.setPointerCapture(e.pointerId)}catch(_){}track.classList.add('nt')}
+      else if(Math.abs(dy)>8){st=null;return}
+      else return;
+    }
+    const w=pager.clientWidth,i=ctl.index(),last=ctl.count()-1;
+    let d=dx;
+    if((i===0&&dx>0)||(i===last&&dx<0))d=dx*.3; // edge rubber-band (FR-4)
+    st.dx=dx;
+    track.style.transform=`translateX(${-i*w+d}px)`;
+  });
+  const end=e=>{
+    if(!st||e.pointerId!==st.id)return;
+    const s=st;st=null;
+    if(!s.drag){
+      const dx=(e.clientX-s.x)/SCALE,dy=(e.clientY-s.y)/SCALE;
+      if(e.type==='pointerup'&&Math.abs(dx)<8&&Math.abs(dy)<8&&performance.now()-s.t<500&&ctl.onTap)ctl.onTap(e);
+      return;
+    }
+    track.classList.remove('nt');
+    const w=pager.clientWidth,v=s.dx/Math.max(1,performance.now()-s.t);
+    let i=ctl.index();
+    if(e.type==='pointerup'){
+      if((s.dx<-.3*w||v<-.5)&&i<ctl.count()-1)i++;        // finger ← : next
+      else if((s.dx>.3*w||v>.5)&&i>0)i--;                // finger → : previous
+    }
+    const changed=i!==ctl.index();
+    ctl.go(i,changed);
+    if(!changed)track.style.transform=`translateX(${-i*w}px)`;
+  };
+  pager.addEventListener('pointerup',end);
+  pager.addEventListener('pointercancel',end);
+}
+
+/* ---- SCR-21 Quiz (FR-70..83) ---- */
+let Q=null, R=null;
+function makeQuiz(pool,count=10){
+  const picks=shuffleArr(pool).slice(0,Math.min(count,pool.length));
+  const kinds=ttsOK()?['A','B','C']:['A','B'];
+  let typeSeq=[];while(typeSeq.length<picks.length)typeSeq=typeSeq.concat(shuffleArr(kinds));
+  return picks.map((id,i)=>{
+    const s=byId[id], type=typeSeq[i], key=type==='A'?'meaning':'korean';
+    const same=shuffleArr(SIGNS.filter(x=>x.id!==id&&x.category===s.category));
+    const other=shuffleArr(SIGNS.filter(x=>x.id!==id&&x.category!==s.category));
+    const seen=new Set([s[key]]),dis=[];
+    for(const c of same.concat(other)){if(dis.length===3)break;if(seen.has(c[key]))continue;seen.add(c[key]);dis.push(c)}
+    return {id,type,choices:shuffleArr([s,...dis]).map(c=>({id:c.id,text:c[key]}))};
+  });
+}
+function startQuiz(deckId,ids){
+  const pool=ids||deckIds(deckId);
+  if(!pool.length)return;
+  Q={deckId,qs:makeQuiz(pool),qi:0,ans:null,correct:0,missed:[]};
+  if(cur().name==='result')replace('quiz');else push('quiz');
+}
+function scrQuiz(){
+  const q=Q.qs[Q.qi], s=byId[q.id], total=Q.qs.length, answered=Q.ans!==null;
+  let prompt,qt;
+  if(q.type==='A'){prompt=`<div class="prompt a"><div class="bdw">${signHTML(s)}</div></div>`;qt='What does this sign mean?'}
+  else if(q.type==='B'){prompt=`<div class="prompt b">${esc(s.meaning)}</div>`;qt='Which word means this?'}
+  else{prompt=`<div class="prompt c"><button class="bigsay" data-act="say" data-say="${esc(s.korean)}" aria-label="Play the word"><span class="ms">volume_up</span></button><span class="cap">Tap to listen again</span></div>`;qt='Which word did you hear?'}
+  const choices=q.choices.map((c,i)=>{
+    let cls='',icon='',lab=c.text;
+    if(answered){
+      const right=c.id===q.id, mine=i===Q.ans;
+      if(right){cls='ok';icon='check_circle';lab+=mine?', correct':', correct answer'}
+      else if(mine){cls='bad';icon='cancel';lab+=', your answer, incorrect'}
+      else cls='dim';
+    }
+    return `<button class="choice ${q.type==='A'?'':'koc'} ${cls}" data-act="answer" data-i="${i}" ${answered?'disabled':''} aria-label="Option ${i+1}: ${esc(lab)}">${esc(c.text)}${icon?`<span class="ms f">${icon}</span>`:''}</button>`;
+  }).join('');
+  const ok=answered&&q.choices[Q.ans].id===q.id;
+  const last=Q.qi===total-1;
+  return `<div class="scr full quiz">
+    <header class="appbar sub"><button class="ib" data-act="quitQuiz" aria-label="Quit quiz"><span class="ms">close</span></button>
+      <div class="t">${esc(deckTitle(Q.deckId))}</div><span class="qcount" aria-label="Question ${Q.qi+1} of ${total}">${Q.qi+1}/${total}</span></header>
+    <div class="bar" style="border-radius:0"><i style="width:${(Q.qi+(answered?1:0))/total*100}%"></i></div>
+    <main class="qbody ${answered?'pad':''}">${prompt}<div class="qtext">${qt}</div><div role="group" aria-label="Choices">${choices}</div></main>
+    <div class="fb" id="fb">${answered?`
+      <div class="fb-t ${ok?'ok':'bad'}"><span class="ms f">${ok?'check_circle':'cancel'}</span>${ok?'Correct!':'Not quite'}</div>
+      <div class="fb-i"><span><b>${esc(s.korean)}</b> · ${pronLine(s)?pronLine(s)+' · ':''}${esc(s.meaning)}</span>${sayBtn(s.korean)}</div>
+      <button class="btn filled lg" data-act="nextQ" id="nextQ">${last?'See results':'Next'} <span class="ms">arrow_forward</span></button>`:''}</div>
+  </div>`;
+}
+AFTER.quiz=()=>{
+  const q=Q.qs[Q.qi];
+  if(Q.ans!==null){requestAnimationFrame(()=>requestAnimationFrame(()=>$('#fb').classList.add('show')));setTimeout(()=>{const b=$('#nextQ');b&&b.focus({preventScroll:true})},220)}
+  else if(q.type==='C'&&!Q.played){Q.played=true;setTimeout(()=>{if(cur().name==='quiz'&&Q&&Q.qs[Q.qi]===q)speak(byId[q.id].korean)},300)}
+};
+function answer(i){
+  if(Q.ans!==null)return;
+  const q=Q.qs[Q.qi];
+  Q.ans=i;
+  if(q.choices[i].id===q.id){Q.correct++;buzz(20)}else{Q.missed.push(q.id);buzz([20,60,20])}
+  render(false);
+}
+function nextQ(){
+  stopSpeech();
+  if(Q.qi<Q.qs.length-1){Q.qi++;Q.ans=null;Q.played=false;render(false);return}
+  const total=Q.qs.length,pct=Math.round(Q.correct/total*100),prev=DB.best[Q.deckId];
+  const newBest=!!prev&&pct>prev.pct;
+  if(!prev||pct>prev.pct){DB.best[Q.deckId]={pct,date:Date.now()};save()}
+  R={deckId:Q.deckId,total,correct:Q.correct,missed:Q.missed.slice(),newBest};
+  Q=null;
+  replace('result');
+}
+
+/* ---- SCR-22 Result ---- */
+function scrResult(){
+  const r=R,pct=Math.round(r.correct/r.total*100),C=2*Math.PI*68;
+  const msg=pct===100?'Perfect!':pct>=80?'Great job!':pct>=50?'Nice work — keep going!':"Keep practicing. You've got this!";
+  const allSaved=r.missed.every(isSaved);
+  const missed=pct===100?`<div class="perfect"><span class="ms">celebration</span><div>You got every sign right.</div></div>`:
+    `<div class="secrow"><h2>Missed (${r.missed.length})</h2><button class="btn text" data-act="saveAll" ${allSaved?'disabled':''}>Save all</button></div>
+     ${r.missed.map(id=>{const s=byId[id];return `<div class="mitem" data-act="peek" data-id="${id}" role="button" aria-label="${esc(s.korean)}, ${esc(s.meaning)}"><div class="thumb">${signHTML(s)}</div><div class="meta"><div class="name">${esc(s.korean)}</div><div class="sub">${esc(s.meaning)}</div></div>${starBtn(id)}</div>`}).join('')}`;
+  return `<div class="scr full res">
+    <header class="appbar sub"><span style="flex:1"></span><button class="btn text" data-act="resDone">Done</button></header>
+    <main class="content res-body">
+      <div class="ring" role="img" aria-label="Score ${r.correct} out of ${r.total}, ${pct} percent">
+        <svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="68" class="trk"/><circle cx="80" cy="80" r="68" class="val" id="ringv" style="stroke-dasharray:${C};stroke-dashoffset:${C}" data-to="${C*(1-pct/100)}"/></svg>
+        <div class="ring-c"><b id="scoreN">0/${r.total}</b><span>${pct}%</span></div></div>
+      <div class="res-msg">${msg}</div>
+      ${r.newBest?'<div class="badge"><span class="ms f">star</span>New best!</div>':''}
+      ${missed}
+      <div class="resbtns">
+        ${r.missed.length?'<button class="btn filled lg" data-act="retry">Retry mistakes</button>':''}
+        <button class="btn outline lg" data-act="newQuiz">New quiz</button>
+      </div>
+    </main></div>`;
+}
+AFTER.result=()=>{
+  const c=$('#ringv'),b=$('#scoreN');
+  if(!c||c.dataset.done)return;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=c.dataset.to}));
+  const t0=performance.now(),dur=$('#phone').classList.contains('rm')?1:800;
+  (function tick(t){const k=Math.min(1,(t-t0)/dur);b.textContent=`${Math.round(R.correct*k)}/${R.total}`;if(k<1)requestAnimationFrame(tick)})(t0);
+};
+
+/* ---- SCR-40 Settings ---- */
+function scrSettings(){
+  const vs=!voicesChecked?'Checking…':ttsOK()?'Ready':'Not installed';
+  return `<div class="scr full">
+    <header class="appbar sub"><button class="ib" data-act="back" aria-label="Back"><span class="ms">arrow_back</span></button><div class="t">Settings</div></header>
+    <main class="content" style="padding:0">
+      <div class="sgroup">Learning</div>
+      <button class="srow" data-act="toggleRoman" role="switch" aria-checked="${DB.showRoman}"><div class="st"><b>Show romanization</b><span>e.g. yakguk</span></div><span class="sw ${DB.showRoman?'on':''}"></span></button>
+      <button class="srow" data-act="voice"><div class="st"><b>Korean voice</b><span>${vs}</span></div><span class="ms">chevron_right</span></button>
+      <div class="sgroup">Help</div>
+      <button class="srow" data-act="replayIntro"><div class="st"><b>Replay intro</b></div><span class="ms">chevron_right</span></button>
+      <div class="sgroup">Data</div>
+      <button class="srow danger" data-act="reset"><div class="st"><b>Reset progress</b><span>Saved signs, positions and quiz scores</span></div></button>
+      <div class="sgroup">About</div>
+      <div class="srow"><div class="st"><b>Version</b></div><span class="val">1.0.0 (prototype)</span></div>
+      <button class="srow" data-act="licenses"><div class="st"><b>Open-source licenses</b></div><span class="ms">chevron_right</span></button>
+    </main></div>`;
+}
+
+/* ---- SCR-90 Data error ---- */
+function scrError(){
+  return `<div class="scr full"><div class="empty"><span class="ms">error</span><h2>Couldn't load signs</h2><p>Please reinstall the app if this keeps happening.</p><button class="btn tonal" data-act="back">Try again</button></div></div>`;
+}
+
+/* ===== Actions (event delegation) ===== */
+const ACT={
+  back:()=>back(),
+  tab:el=>setTab(el.dataset.tab),
+  settings:()=>push('settings'),
+  openDeck:el=>openDeck(el.dataset.deck),
+  continue:()=>openDeck(DB.lastDeck),
+  openSaved:(el,e)=>{if(e.target.closest('[data-act=star]'))return;openDeck('saved',el.dataset.id)},
+  star:(el,e)=>{e.stopPropagation();toggleSave(el.dataset.id,el)},
+  say:el=>speak(el.dataset.say),
+  prev:()=>viewerGo(VW.index-1),
+  next:()=>viewerGo(VW.index+1),
+  shuffle:()=>{
+    const on=!DB.shuffle[VW.deckId];DB.shuffle[VW.deckId]=on;save();
+    VW.ids=on?shuffleArr(deckIds(VW.deckId)):deckIds(VW.deckId);VW.index=0;
+    DB.lastPos[VW.deckId]=VW.ids[0];save();
+    render(false);snack(on?'Shuffled':'Original order');
+  },
+  startOver:()=>viewerGo(0),
+  startQuiz:(el,e)=>{e.stopPropagation();startQuiz(el.dataset.deck)},
+  answer:el=>answer(+el.dataset.i),
+  nextQ:()=>nextQ(),
+  quitQuiz:()=>dlgQuit(),
+  resDone:()=>popToTabs(),
+  retry:()=>startQuiz(R.deckId,R.missed),
+  newQuiz:()=>startQuiz(R.deckId),
+  saveAll:()=>{const add=R.missed.filter(id=>!isSaved(id));add.forEach((id,i)=>DB.saved[id]=Date.now()+i);save();render(false);snack(`${add.length} sign${add.length>1?'s':''} saved`)},
+  peek:(el,e)=>{if(e.target.closest('[data-act=star]'))return;const s=byId[el.dataset.id];sheet(`<div style="position:relative">${starBtn(s.id)}${backHTML(s)}</div>`)},
+  toggleRoman:()=>{DB.showRoman=!DB.showRoman;save();render(false)},
+  voice:()=>{if(ttsOK())snack('Prototype: would open system TTS settings');else dlgVoice()},
+  replayIntro:()=>push('onboarding',{first:false}),
+  reset:()=>dlgReset(),
+  licenses:()=>snack('Prototype: would open the licenses screen'),
+  onbNext:()=>{if(onbIdx<ONB.length-1){onbIdx++;onbUpdate()}else onbFinish()},
+  onbDone:()=>onbFinish()
+};
+function onAct(e){
+  const el=e.target.closest('[data-act]');
+  if(!el||el.disabled)return;
+  const f=ACT[el.dataset.act];
+  if(f)f(el,e);
+}
+$('#host').addEventListener('click',onAct);
+$('#sheet').addEventListener('click',onAct);
+
+document.addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('input'))return;
+  if(e.key==='Escape'){e.preventDefault();back();return}
+  const n=cur().name;
+  if($('#dlg').classList.contains('show'))return;
+  if(n==='viewer'){
+    if(e.key==='ArrowRight'){e.preventDefault();viewerGo(VW.index+1)}
+    else if(e.key==='ArrowLeft'){e.preventDefault();viewerGo(VW.index-1)}
+    else if((e.key===' '||e.key==='Enter')&&!(document.activeElement&&document.activeElement.closest('button'))){e.preventDefault();flipCurrent()}
+  }else if(n==='onboarding'){
+    if(e.key==='ArrowRight'&&onbIdx<ONB.length-1){onbIdx++;onbUpdate()}
+    else if(e.key==='ArrowLeft'&&onbIdx>0){onbIdx--;onbUpdate()}
+  }else if(n==='quiz'&&Q){
+    if(Q.ans===null&&/^[1-4]$/.test(e.key))answer(+e.key-1);
+  }
+});
+
+/* ===== Prototype panel ===== */
+const JUMPS=[
+  ['Splash',()=>{stack=[{name:'splash',p:{}}];render()}],
+  ['Onboarding',()=>{stack=[{name:'tabs',p:{tab:'learn'}},{name:'onboarding',p:{first:false}}];anim='fade';render()}],
+  ['Learn tab',()=>setTab('learn')],
+  ['Card viewer',()=>{setTab('learn');openDeck('food')}],
+  ['Deck complete',()=>{setTab('learn');openDeck('facility');viewerGo(VW.ids.length)}],
+  ['Quiz tab',()=>setTab('quiz')],
+  ['Quiz question',()=>{setTab('quiz');startQuiz('all')}],
+  ['Quiz result',()=>{setTab('quiz');R={deckId:'health',total:10,correct:8,missed:['yakguk','bisanggu'],newBest:true};push('result')}],
+  ['Saved tab',()=>setTab('saved')],
+  ['Settings',()=>{setTab('learn');push('settings')}],
+  ['Error screen',()=>{setTab('learn');push('error')}],
+  ['Dialog: quit',()=>dlgQuit()],
+  ['Dialog: reset',()=>dlgReset()],
+  ['Dialog: voice',()=>dlgVoice()]
+];
+$('#jump').innerHTML=JUMPS.map((j,i)=>`<button class="pb" data-j="${i}">${j[0]}</button>`).join('');
+$('#jump').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)return;closeDialog();closeSheet();hideSnack();stopSpeech();Q=null;JUMPS[b.dataset.j][1]()});
+$('#themeSeg').addEventListener('click',e=>{const b=e.target.closest('[data-theme]');if(!b)return;PREF.theme=b.dataset.theme;savePref();applyTheme()});
+$('#simNoVoice').addEventListener('change',e=>{PREF.noVoice=e.target.checked;savePref();render(false)});
+$('#simRm').addEventListener('change',e=>{PREF.rm=e.target.checked;savePref();applyTheme()});
+$('#sysBack').addEventListener('click',back);
+$('#resetAll').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(_){}DB=fresh();closeDialog();closeSheet();hideSnack();stack=[{name:'splash',p:{}}];render()});
+function updatePanel(){
+  const t=cur(),vs=$('#voiceStatus');
+  vs.textContent='Korean voice: '+(!synth?'not supported in this browser':!voicesChecked?'checking…':koVoice?`${koVoice.name}`:'not found')+(PREF.noVoice?' (simulated off)':'');
+  document.querySelectorAll('#themeSeg .pb').forEach(b=>b.classList.toggle('on',b.dataset.theme===PREF.theme));
+  $('#simNoVoice').checked=PREF.noVoice;$('#simRm').checked=PREF.rm;
+}
+const mqDark=matchMedia('(prefers-color-scheme: dark)'),mqRm=matchMedia('(prefers-reduced-motion: reduce)');
+function applyTheme(){
+  const dark=PREF.theme==='dark'||(PREF.theme==='system'&&mqDark.matches);
+  const ph=$('#phone');ph.dataset.theme=dark?'dark':'light';
+  ph.classList.toggle('rm',PREF.rm||mqRm.matches);
+  updatePanel();
+}
+mqDark.addEventListener&&mqDark.addEventListener('change',applyTheme);
+
+/* ===== Fit the phone to the window on desktop ===== */
+function fit(){
+  const ph=$('#phone'),wrap=$('#wrap');
+  if(innerWidth<=760){SCALE=1;ph.style.transform='';wrap.style.height='';}
+  else{SCALE=Math.min(1,(innerHeight-48)/820);ph.style.transform=`scale(${SCALE})`;wrap.style.height=(820*SCALE)+'px';wrap.style.width=(380*SCALE)+'px'}
+  const t=cur();
+  if(t.name==='viewer')positionTrack($('#track'),$('#pager'),VW.index,true);
+  if(t.name==='onboarding')positionTrack($('#track'),$('#pager'),onbIdx,true);
+}
+addEventListener('resize',fit);
+
+applyTheme();fit();render();initVoices();
+</script>
+</body>
+</html>
