@@ -1,0 +1,13 @@
+# AI photo pipeline: raw generated scenes (regenerate with tools/ai-photos/gen.js)
+tools/ai-photos/raw/
+
+# Android / Gradle
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/

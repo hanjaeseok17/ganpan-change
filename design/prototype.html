@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -369,42 +369,46 @@ button.srow:hover{background:color-mix(in srgb,var(--textPrimary) 5%,transparent
   <aside class="panel" aria-label="Prototype controls">
     <div>
       <h1>Ganpan Change</h1>
-      <div class="muted">Interactive prototype · spec v0.3 §4 · 360×800dp</div>
+      <div class="muted">인터랙티브 프로토타입 · 요구사항 문서 §4 · 360×800dp</div>
     </div>
     <div class="box">
-      <h2>Jump to screen</h2>
+      <h2>화면 바로가기</h2>
       <div class="grid" id="jump"></div>
     </div>
     <div class="box">
-      <h2>Theme</h2>
+      <h2>언어 · Language</h2>
+      <div class="seg" id="langSeg"><button class="pb" data-lang="ko">한국어</button><button class="pb" data-lang="en">English</button></div>
+    </div>
+    <div class="box">
+      <h2>테마</h2>
       <div class="seg" id="themeSeg">
-        <button class="pb" data-theme="system">System</button>
-        <button class="pb" data-theme="light">Light</button>
-        <button class="pb" data-theme="dark">Dark</button>
+        <button class="pb" data-theme="system">시스템</button>
+        <button class="pb" data-theme="light">라이트</button>
+        <button class="pb" data-theme="dark">다크</button>
       </div>
     </div>
     <div class="box">
-      <h2>Sign images</h2>
+      <h2>간판 이미지</h2>
       <div class="seg" id="imgSeg">
-        <button class="pb" data-img="photo">Photos</button>
-        <button class="pb" data-img="drawn">Drawn only</button>
+        <button class="pb" data-img="photo">사진</button>
+        <button class="pb" data-img="drawn">그린 간판만</button>
       </div>
-      <div class="muted" id="photoStatus" style="margin-top:6px">Photos: scanning…</div>
-      <div class="muted" style="margin-top:4px">Add files to <kbd>design/photos/</kbd> (real) or <kbd>design/photos/ai/</kbd> (AI) named by card ID, then reload.</div>
+      <div class="muted" id="photoStatus" style="margin-top:6px">사진 확인 중…</div>
+      <div class="muted" style="margin-top:4px"><kbd>design/photos/</kbd>(실제) 또는 <kbd>design/photos/ai/</kbd>(AI)에 카드 ID 이름으로 파일을 넣고 새로 고침하세요.</div>
     </div>
     <div class="box">
-      <h2>Simulate</h2>
-      <label><input type="checkbox" id="simNoVoice"> No Korean voice installed</label>
-      <label><input type="checkbox" id="simRm"> Reduce motion</label>
-      <div class="muted" id="voiceStatus" style="margin-top:6px">Korean voice: checking…</div>
+      <h2>상황 재현</h2>
+      <label><input type="checkbox" id="simNoVoice"> 한국어 음성 없음</label>
+      <label><input type="checkbox" id="simRm"> 애니메이션 줄이기</label>
+      <div class="muted" id="voiceStatus" style="margin-top:6px">한국어 음성: 확인 중…</div>
     </div>
     <div class="box">
-      <h2>Device</h2>
+      <h2>기기</h2>
       <div class="seg">
-        <button class="pb" id="sysBack">◁ Back</button>
-        <button class="pb" id="resetAll">Reset data</button>
+        <button class="pb" id="sysBack">◁ 뒤로</button>
+        <button class="pb" id="resetAll">데이터 초기화</button>
       </div>
-      <div class="muted" style="margin-top:8px">Keys: <kbd>←</kbd> <kbd>→</kbd> prev/next · <kbd>Space</kbd> flip · <kbd>Esc</kbd> back</div>
+      <div class="muted" style="margin-top:8px">키보드: <kbd>←</kbd> <kbd>→</kbd> 이전/다음 · <kbd>Space</kbd> 뒤집기 · <kbd>Esc</kbd> 뒤로</div>
     </div>
   </aside>
   <div class="phone-wrap" id="wrap">
@@ -516,22 +520,145 @@ const DEF={saved:{},lastPos:{},lastDeck:null,shuffle:{},best:{},showRoman:true,o
 function fresh(){return JSON.parse(JSON.stringify(DEF))}
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v?Object.assign(d,v):d}catch(e){return d}}
 let DB=load(KEY,fresh());
-let PREF=load(PKEY,{theme:'system',noVoice:false,rm:false,drawn:false});
+let PREF=load(PKEY,{theme:'system',noVoice:false,rm:false,drawn:false,lang:'ko'});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
 function savePref(){try{localStorage.setItem(PKEY,JSON.stringify(PREF))}catch(e){}}
+
+/* ===== UI language (spec NFR-30): Korean while developing, English for release =====
+   Switch in Settings or the side panel. Every on-screen string lives here. */
+const STR={
+ ko:{appName:'간판체인지',learn:'학습',quiz:'퀴즈',saved:'저장',settings:'설정',decks:'덱',continue:'이어서 보기',
+  signOf:(i,n)=>i+' / '+n+'번째',nSigns:n=>n+'장',allSigns:'전체',savedDeck:'저장한 카드',
+  skip:'건너뛰기',next:'다음',getStarted:'시작하기',
+  onb1t:'주변 간판을 읽어 보세요',onb1d:'한글은 이미 소리 내어 읽을 수 있죠. 이제 간판이 무슨 뜻인지 배워요.',
+  onb2t:'밀어서 다음 간판',onb2d:'왼쪽으로 밀면 다음, 오른쪽으로 밀면 이전 간판이에요. 카드를 탭하면 뜻이 보여요.',
+  onb3t:'퀴즈로 확인해요',onb3d:'짧은 퀴즈를 풀고 틀린 간판은 저장해 두세요.',
+  qPerRound:'한 회 10문제',qtA:'간판 → 뜻',qtB:'뜻 → 단어',qtC:'듣고 → 단어',needsVoice:'한국어 음성 필요',chooseDeck:'덱 선택',
+  best:'최고',notTaken:'아직 안 풀었어요',saveFirst:'먼저 카드를 저장하세요.',start:'시작',
+  noSaved:'저장한 간판이 없어요',noSavedHint:'카드의 ☆을 누르면 여기에 모여요.',browse:'덱 둘러보기',study:'학습',
+  ariaFront:k=>'간판: '+k+'. 두 번 탭하면 뜻이 보여요.',seenAll:n=>n+'장을 모두 봤어요!',readyQuiz:'퀴즈로 확인해 볼까요?',
+  takeQuiz:'퀴즈 풀기',startOver:'처음부터',backDecks:'덱 목록으로',back:'뒤로',shuffle:'섞기',hint:'탭해서 뒤집기 · 밀어서 다음',
+  prevSign:'이전 간판',nextSign:'다음 간판',done:'완료',deckComplete:'덱 완료',
+  qA:'이 간판의 뜻은?',qB:'이 뜻의 단어는?',qC:'들은 단어는?',listenAgain:'탭해서 다시 듣기',playWord:'단어 듣기',
+  correct:'정답!',notQuite:'아쉬워요',seeResults:'결과 보기',
+  perfect:'만점!',great:'잘했어요!',good:'좋아요, 조금만 더!',keep:'조금 더 연습해 봐요!',allRight:'모든 간판을 맞혔어요.',
+  missed:'틀린 문제',saveAll:'모두 저장',newBest:'최고 기록!',retry:'틀린 문제 다시 풀기',newQuiz:'새 퀴즈',
+  sLearning:'학습',showRoman:'로마자 표기 보기',romanEx:'예: yakguk',voice:'한국어 음성',vChecking:'확인 중…',vReady:'사용 가능',vMissing:'설치 안 됨',
+  language:'언어 · Language',langName:'한국어',sHelp:'도움말',replay:'소개 다시 보기',sData:'데이터',reset:'기록 초기화',resetSub:'저장 카드, 진행 위치, 퀴즈 점수',
+  sAbout:'앱 정보',version:'버전',licenses:'오픈소스 라이선스',
+  errT:'간판 데이터를 불러오지 못했어요',errD:'계속되면 앱을 다시 설치해 주세요.',retryLoad:'다시 시도',
+  quitT:'퀴즈를 그만둘까요?',quitD:'이번 회의 답은 저장되지 않아요.',keepGoing:'계속하기',quitB:'그만두기',
+  resetT:'모든 기록을 초기화할까요?',resetD:'저장 카드, 덱 위치, 퀴즈 점수가 삭제되며 되돌릴 수 없어요.',cancel:'취소',resetB:'초기화',
+  voiceT:'한국어 음성이 없어요',voiceD:'발음을 들으려면 기기의 텍스트 음성 변환(TTS) 설정에서 한국어를 추가하세요.',notNow:'나중에',openSettings:'설정 열기',
+  snSaved:'저장했어요',snRemoved:'저장을 해제했어요',undo:'되돌리기',snShuffled:'섞었어요',snOrder:'원래 순서로 돌아왔어요',snSavedN:n=>n+'장을 저장했어요',snReset:'기록을 초기화했어요',
+  protoExit:'프로토타입: 여기서 앱이 종료돼요',protoTts:'프로토타입: 기기의 TTS 설정이 열려요',protoLic:'프로토타입: 라이선스 화면이 열려요',
+  loan:w=>w+'에서 온 말',aiBadge:'AI 이미지',saveSign:'카드 저장',unsaveSign:'저장 해제',playPron:'발음 듣기',playing:'재생 중'},
+ en:{appName:'Ganpan Change',learn:'Learn',quiz:'Quiz',saved:'Saved',settings:'Settings',decks:'Decks',continue:'Continue',
+  signOf:(i,n)=>'Sign '+i+' of '+n,nSigns:n=>n+' sign'+(n>1?'s':''),allSigns:'All Signs',savedDeck:'Saved',
+  skip:'Skip',next:'Next',getStarted:'Get started',
+  onb1t:'Read the signs around you',onb1d:'You can already sound out Hangul. Now learn what the signs actually mean.',
+  onb2t:'Swipe for the next sign',onb2d:'Swipe left for the next sign, right to go back. Tap a card to see its meaning.',
+  onb3t:'Test yourself',onb3d:'Take quick quizzes and save the signs you miss.',
+  qPerRound:'10 questions per round',qtA:'Sign → meaning',qtB:'Meaning → word',qtC:'Listen → word',needsVoice:'needs Korean voice',chooseDeck:'Choose a deck',
+  best:'Best',notTaken:'Not taken yet',saveFirst:'Save some signs first.',start:'Start',
+  noSaved:'No saved signs yet',noSavedHint:'Tap ☆ on any card to save it here.',browse:'Browse decks',study:'Study',
+  ariaFront:k=>'Sign: '+k+'. Double-tap to reveal meaning.',seenAll:n=>"You've seen all "+n+' sign'+(n>1?'s':'')+'!',readyQuiz:'Ready to test yourself?',
+  takeQuiz:'Take quiz',startOver:'Start over',backDecks:'Back to decks',back:'Back',shuffle:'Shuffle',hint:'Tap to flip · Swipe for next',
+  prevSign:'Previous sign',nextSign:'Next sign',done:'Done',deckComplete:'Deck complete',
+  qA:'What does this sign mean?',qB:'Which word means this?',qC:'Which word did you hear?',listenAgain:'Tap to listen again',playWord:'Play the word',
+  correct:'Correct!',notQuite:'Not quite',seeResults:'See results',
+  perfect:'Perfect!',great:'Great job!',good:'Nice work — keep going!',keep:"Keep practicing. You've got this!",allRight:'You got every sign right.',
+  missed:'Missed',saveAll:'Save all',newBest:'New best!',retry:'Retry mistakes',newQuiz:'New quiz',
+  sLearning:'Learning',showRoman:'Show romanization',romanEx:'e.g. yakguk',voice:'Korean voice',vChecking:'Checking…',vReady:'Ready',vMissing:'Not installed',
+  language:'Language · 언어',langName:'English',sHelp:'Help',replay:'Replay intro',sData:'Data',reset:'Reset progress',resetSub:'Saved signs, positions and quiz scores',
+  sAbout:'About',version:'Version',licenses:'Open-source licenses',
+  errT:"Couldn't load signs",errD:'Please reinstall the app if this keeps happening.',retryLoad:'Try again',
+  quitT:'Quit quiz?',quitD:"Your answers in this round won't be saved.",keepGoing:'Keep going',quitB:'Quit',
+  resetT:'Reset all progress?',resetD:"Saved signs, deck positions and quiz scores will be deleted. This can't be undone.",cancel:'Cancel',resetB:'Reset',
+  voiceT:'Korean voice not installed',voiceD:"To hear pronunciations, add Korean in your device's text-to-speech settings.",notNow:'Not now',openSettings:'Open settings',
+  snSaved:'Saved to your list',snRemoved:'Removed from Saved',undo:'Undo',snShuffled:'Shuffled',snOrder:'Original order',snSavedN:n=>n+' sign'+(n>1?'s':'')+' saved',snReset:'Progress reset',
+  protoExit:'Prototype: the app would close here',protoTts:'Prototype: would open system TTS settings',protoLic:'Prototype: would open the licenses screen',
+  loan:w=>'from '+w,aiBadge:'AI image',saveSign:'Save sign',unsaveSign:'Remove from saved',playPron:'Play pronunciation',playing:'Playing'}
+};
+function tr(k,...a){const v=(STR[PREF.lang]||STR.en)[k]??STR.en[k];return typeof v==='function'?v(...a):v}
+const CAT_KO={food:'음식점',shopping:'편의점·쇼핑',hot:'핫플레이스',landmarks:'명소',transport:'교통',essentials:'여행 필수'};
+const NOTE_KO={
+ sikdang:'밥 먹는 곳을 두루 이르는 말. 김밥식당처럼 가게 이름 끝에 자주 붙어요.',
+ matjip:'"음식이 맛있기로 소문난 집". 가게가 간판에 자랑스럽게 써 붙이고, 현지인도 검색할 때 써요.',
+ bunsik:'떡볶이·김밥·라면 같은 싸고 간단한 음식. 빨리 한 끼 먹기 좋아요.',
+ gogitjip:'테이블에서 고기를 직접 구워 먹는 곳. 2인분부터 주문받는 곳이 많아요.',
+ chikin:'한국식 프라이드치킨. 맥주와 함께 먹는 "치맥"이 유명해요.',
+ kape:'소리 내어 읽으면 바로 아는 말! 골목마다 카페가 있어요.',
+ ppangjip:'빵(ppang)은 bread, 집(jip)은 house·가게라는 뜻이에요.',
+ pojangmacha:'주로 밤에 주황색 천막을 치고 안주와 소주를 파는 곳이에요.',
+ gukbap:'뜨거운 국에 밥을 만 음식. 싸고 든든하며 24시간 여는 집이 많아요.',
+ hoetjip:'가게 앞에 수조가 있는 생선회 식당. 바닷가나 수산시장 근처에 많아요.',
+ pyeonuijeom:'거의 어디서나 24시간 영업. 간식, 음료, 교통카드 충전까지 돼요.',
+ myeonsejeom:'여행객을 위한 면세 쇼핑. 여권을 꼭 챙기세요.',
+ hwajangpum:'한국 스킨케어·메이크업 가게. 여행객이 가장 좋아하는 쇼핑 중 하나예요.',
+ jeontongsijang:'길거리 음식과 지역 물건이 가득한 옛 방식의 시장이에요.',
+ yasijang:'저녁에 문을 여는 먹거리 노점과 가게들이에요.',
+ baekhwajeom:'지하층 식품관이 특히 볼거리인 대형 상점이에요.',
+ ginyeompum:'자석, 열쇠고리, 과자 등 집에 가져갈 선물을 파는 가게예요.',
+ angyeongjeom:'안경을 빠르고 싸게 맞출 수 있어, 하루 만에 맞춰 가는 여행객이 많아요.',
+ harin:'30% 할인처럼 숫자와 함께 자주 보여요.',
+ yeongeopjung:'가게가 문을 열었을 때 문에 걸어 두는 표시예요.',
+ noraebang:'시간 단위로 방을 빌려 친구들과 노래하는 곳이에요.',
+ koinnoraebang:'곡당 요금을 내는 작은 부스. 혼자나 둘이 가기 좋아요.',
+ jjimjilbang:'뜨거운 방, 목욕탕, 간식까지. 밤새 여는 곳이 많아요.',
+ bangtalchul:'퍼즐을 풀어 방을 탈출하는 게임. 영어로 할 수 있는 테마도 있어요.',
+ 'selpeu-sajingwan':'소품을 쓰며 친구들과 즉석 사진을 찍는 포토부스예요.',
+ manhwakape:'간식과 음료를 먹으며 만화책을 읽는 곳. 아늑한 칸막이 자리가 많아요.',
+ rupeutap:'도시 전망이 보이는 옥상 바와 카페예요.',
+ jeonmangdae:'N서울타워 꼭대기처럼 높은 곳에서 경치를 보는 곳이에요.',
+ hanongmaeul:'서울 북촌처럼 전통 한옥이 모여 있는 거리예요.',
+ bangmulgwan:'국립 박물관은 대부분 무료로 들어갈 수 있어요.',
+ gyeongbokgung:'조선 시대 가장 큰 궁궐. 궁(gung)은 palace라는 뜻이고, 한복을 입으면 무료 입장이에요.',
+ changdeokgung:'후원(비밀의 정원)으로 유명한 유네스코 세계유산 궁궐이에요.',
+ myeongdong:'화장품, 길거리 음식, 환전소가 모인 서울 대표 쇼핑 거리예요.',
+ insadong:'전통 공예품, 찻집, 갤러리가 모인 곳. 기념품 사기 좋아요.',
+ namsangongwon:'N서울타워가 있는 남산의 공원. 공원(gongwon)은 park라는 뜻이에요.',
+ gwangjangsijang:'빈대떡과 마약김밥으로 유명한 서울의 오래된 시장이에요.',
+ dongdaemun:'DDP 옆, 밤늦게까지 여는 쇼핑 지역. 문(mun)은 gate라는 뜻이에요.',
+ hongdaeipgu:'버스킹, 카페, 밤문화로 활기찬 젊은 동네. 입구(ipgu)는 entrance라는 뜻이에요.',
+ itaewon:'세계 각국 음식점이 모인 국제적인 동네예요.',
+ hanganggongwon:'한강을 따라 있는 공원. 치킨을 배달시켜 소풍을 즐겨요.',
+ jihacheol:'이 표지를 따라가면 역 입구가 나와요.',
+ gonghang:'서울역에서 공항철도 표지를 찾으세요.',
+ 'beoseu-jeongnyujang':'버스는 bus, 정류장은 stop이라는 뜻이에요.',
+ taeksi:'택시 타는 곳. "taxi"와 소리가 거의 같아요.',
+ gichayeok:'기차는 train, 역은 station. KTX가 출발하는 곳이에요.',
+ 'garataneun-got':'지하철역에서 다른 노선으로 갈아탈 때 따라가는 표지예요.',
+ chulgu:'지하철 출구에는 번호가 있어요(예: 3번 출구). "3번 출구에서 만나자"처럼 약속 장소로 써요.',
+ maepyoso:'역, 궁궐, 관광지에서 표를 사는 곳이에요.',
+ gwangwangannaeso:'영어·중국어·일본어로 무료 지도와 안내를 받을 수 있어요.',
+ mulpumbogwanham:'큰 역에 있는 동전·카드식 짐 보관함이에요.',
+ hwajangsil:'지하철역과 공공건물 화장실은 보통 무료이고 깨끗해요.',
+ yakguk:'큰 빨간 "약" 글자를 찾으세요. 대부분 밤 9시쯤 닫아요.',
+ hwanjeon:'명동 환전소는 환율이 좋은 편이에요.',
+ eunhaeng:'평일 오전 9시~오후 4시 영업. 해외 카드가 되는 ATM을 찾으세요.',
+ byeongwon:'큰 병원과 동네 의원 모두에 쓰는 말이에요.',
+ hotel:'외래어라 "hotel"과 소리가 거의 같아요.',
+ 'muryo-waipai':'무료는 free라는 뜻. 카페, 버스, 지하철에서 볼 수 있어요.',
+ heubyeonguyeok:'흡연은 이렇게 표시된 구역에서만 할 수 있어요.',
+ geumyeon:'대부분의 공공장소와 출입구 근처는 금연이에요.',
+ chungjeon:'휴대폰·배터리 충전. 무료로 충전해 주는 카페도 있어요.'
+};
+const noteOf=s=>PREF.lang==='ko'&&NOTE_KO[s.id]?NOTE_KO[s.id]:s.note;
+
 
 /* ===== Helpers ===== */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function shuffleArr(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-const catTitle=id=>(CATS.find(c=>c.id===id)||{}).title||id;
-const deckTitle=id=>id==='all'?'All Signs':id==='saved'?'Saved':catTitle(id);
+const catTitle=id=>PREF.lang==='ko'&&CAT_KO[id]?CAT_KO[id]:((CATS.find(c=>c.id===id)||{}).title||id);
+const deckTitle=id=>id==='all'?tr('allSigns'):id==='saved'?tr('savedDeck'):catTitle(id);
 function deckIds(id){
   if(id==='all')return SIGNS.map(s=>s.id);
   if(id==='saved')return Object.entries(DB.saved).filter(([k])=>byId[k]).sort((a,b)=>b[1]-a[1]).map(([k])=>k);
   return SIGNS.filter(s=>s.category===id).map(s=>s.id);
 }
-const fmtDate=d=>new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const fmtDate=d=>new Date(d).toLocaleDateString(PREF.lang==='ko'?'ko-KR':'en-US',{month:'short',day:'numeric'});
 const isSaved=id=>!!DB.saved[id];
 function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 
@@ -568,7 +695,7 @@ function pickPhoto(s,random){
 const hasPhoto=s=>!!pickPhoto(s);
 function signHTML(s,random){
   const ph=pickPhoto(s,random);
-  if(ph)return `<div class="bd phb" role="img" aria-label="${ph.ai?'AI-generated photo':'Photo'} of a sign: ${esc(s.korean)}"><img src="${esc(ph.src)}" alt="" draggable="false" style="object-position:${s.focus||'50% 50%'}">${ph.ai?'<span class="aib">AI image</span>':''}</div>`;
+  if(ph)return `<div class="bd phb" role="img" aria-label="${ph.ai?'AI-generated photo':'Photo'} of a sign: ${esc(s.korean)}"><img src="${esc(ph.src)}" alt="" draggable="false" style="object-position:${s.focus||'50% 50%'}">${ph.ai?`<span class="aib">${tr('aiBadge')}</span>`:''}</div>`;
   return drawnHTML(s);
 }
 function drawnHTML(s){
@@ -592,19 +719,19 @@ function pronLine(s){
 }
 function sayBtn(text,cls=''){
   const ok=ttsOK();
-  return `<button class="ib say ${ok?'':'off'} ${cls}" data-act="say" data-say="${esc(text)}" aria-label="Play pronunciation"><span class="ms">volume_up</span></button>`;
+  return `<button class="ib say ${ok?'':'off'} ${cls}" data-act="say" data-say="${esc(text)}" aria-label="${tr('playPron')}"><span class="ms">volume_up</span></button>`;
 }
 function starBtn(id,extra=''){
   const on=isSaved(id);
-  return `<button class="ib starb ${on?'on':''} ${extra}" data-act="star" data-id="${id}" aria-label="${on?'Remove from saved':'Save sign'}" aria-pressed="${on}"><span class="ms">star</span></button>`;
+  return `<button class="ib starb ${on?'on':''} ${extra}" data-act="star" data-id="${id}" aria-label="${on?tr('unsaveSign'):tr('saveSign')}" aria-pressed="${on}"><span class="ms">star</span></button>`;
 }
 function backHTML(s){
   return `<div class="bk">
     <div class="kw-row"><span class="kw">${esc(s.korean)}</span>${sayBtn(s.korean)}</div>
     ${pronLine(s)?`<div class="pr">${pronLine(s)}</div>`:''}
     <div class="mn">${esc(s.meaning)}</div>
-    ${s.loan?`<span class="chip loan">from ${esc(s.loan)}</span>`:''}
-    <div class="note">${esc(s.note)}</div>
+    ${s.loan?`<span class="chip loan">${tr('loan',esc(s.loan))}</span>`:''}
+    <div class="note">${esc(noteOf(s))}</div>
     <span class="chip cat">#${esc(catTitle(s.category))}</span>
   </div>`;
 }
@@ -631,7 +758,7 @@ function setPlaying(text,on){
     if(b.dataset.say!==text)return;
     b.classList.toggle('playing',on);
     const i=b.querySelector('.ms'); if(i&&!b.classList.contains('bigsay'))i.textContent=on?'graphic_eq':'volume_up';
-    b.setAttribute('aria-label',on?'Playing':'Play pronunciation');
+    b.setAttribute('aria-label',on?tr('playing'):tr('playPron'));
   });
 }
 function speak(text){
@@ -663,10 +790,10 @@ function back(){
     case 'splash':return;
     case 'quiz':dlgQuit();return;
     case 'tabs':
-      if(t.p.tab!=='learn'){setTab('learn')}else snack('Prototype: the app would close here');
+      if(t.p.tab!=='learn'){setTab('learn')}else snack(tr('protoExit'));
       return;
     case 'onboarding':
-      if(t.p.first){snack('Prototype: the app would close here');return}
+      if(t.p.first){snack(tr('protoExit'));return}
       pop();return;
     case 'result':popToTabs();return;
     default:pop();
@@ -707,9 +834,9 @@ function sheet(html){
   o.querySelector('.scrim').onclick=closeSheet;
 }
 function closeSheet(){const o=$('#sheet');o.classList.remove('show');o.innerHTML='';stopSpeech()}
-function dlgQuit(){dialog({title:'Quit quiz?',body:"Your answers in this round won't be saved.",actions:[{label:'Keep going'},{label:'Quit',fn:()=>{Q=null;pop()}}]})}
-function dlgReset(){dialog({title:'Reset all progress?',body:"Saved signs, deck positions and quiz scores will be deleted. This can't be undone.",actions:[{label:'Cancel'},{label:'Reset',danger:true,fn:()=>{const keep={onboardingDone:DB.onboardingDone,hintFlipped:DB.hintFlipped,hintSwiped:DB.hintSwiped,showRoman:DB.showRoman};DB=Object.assign(fresh(),keep);save();render(false);snack('Progress reset')}}]})}
-function dlgVoice(){dialog({title:'Korean voice not installed',body:"To hear pronunciations, add Korean in your device's text-to-speech settings.",actions:[{label:'Not now'},{label:'Open settings',fn:()=>snack('Prototype: would open system TTS settings')}]})}
+function dlgQuit(){dialog({title:tr('quitT'),body:tr('quitD'),actions:[{label:tr('keepGoing')},{label:tr('quitB'),fn:()=>{Q=null;pop()}}]})}
+function dlgReset(){dialog({title:tr('resetT'),body:tr('resetD'),actions:[{label:tr('cancel')},{label:tr('resetB'),danger:true,fn:()=>{const keep={onboardingDone:DB.onboardingDone,hintFlipped:DB.hintFlipped,hintSwiped:DB.hintSwiped,showRoman:DB.showRoman};DB=Object.assign(fresh(),keep);save();render(false);snack(tr('snReset'))}}]})}
+function dlgVoice(){dialog({title:tr('voiceT'),body:tr('voiceD'),actions:[{label:tr('notNow')},{label:tr('openSettings'),fn:()=>snack(tr('protoTts'))}]})}
 
 /* ===== Saving (FR-50..53) ===== */
 function toggleSave(id,el){
@@ -717,7 +844,7 @@ function toggleSave(id,el){
   if(was){delete DB.saved[id]}else{DB.saved[id]=Date.now()}
   save();
   const undo=()=>{if(was)DB.saved[id]=was;else delete DB.saved[id];save();afterSaveChange(id)};
-  snack(was?'Removed from Saved':'Saved to your list','Undo',undo);
+  snack(was?tr('snRemoved'):tr('snSaved'),tr('undo'),undo);
   afterSaveChange(id,true);
 }
 function afterSaveChange(id,popAnim){
@@ -725,7 +852,7 @@ function afterSaveChange(id,popAnim){
   if(n==='viewer'||n==='quiz'||$('#sheet').classList.contains('show')){
     document.querySelectorAll(`[data-act=star][data-id="${id}"]`).forEach(b=>{
       const on=isSaved(id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
-      b.setAttribute('aria-label',on?'Remove from saved':'Save sign');
+      b.setAttribute('aria-label',on?tr('unsaveSign'):tr('saveSign'));
       if(popAnim){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
     });
     if(n!=='viewer'&&n!=='quiz')render(false);
@@ -753,7 +880,7 @@ function render(withAnim=true){
 const AFTER={};
 
 /* ---- SCR-00 Splash ---- */
-function scrSplash(){return `<div class="scr splash">${appIcon(112)}<div class="nm">Ganpan Change</div></div>`}
+function scrSplash(){return `<div class="scr splash">${appIcon(112)}<div class="nm">${tr('appName')}</div></div>`}
 AFTER.splash=()=>setTimeout(()=>{
   if(cur().name!=='splash')return;
   stack=[{name:'tabs',p:{tab:'learn'}}];
@@ -763,18 +890,18 @@ AFTER.splash=()=>setTimeout(()=>{
 
 /* ---- SCR-01 Onboarding ---- */
 const ONB=[
-  {t:'Read the signs around you',d:'You can already sound out Hangul. Now learn what the signs actually mean.',ill:()=>`<div style="width:100%;height:100%">${drawnHTML(byId.sikdang)}</div>`},
-  {t:'Swipe for the next sign',d:'Swipe left for the next sign, right to go back. Tap a card to see its meaning.',ill:()=>`<div class="ill-card">${drawnHTML(byId.yakguk)}</div><span class="ms ill-hand">swipe_left</span>`},
-  {t:'Test yourself',d:'Take quick quizzes and save the signs you miss.',ill:()=>`<div class="ill-q"><i></i><i class="ok"></i><i></i><i></i></div>`}
+  {t:'onb1t',d:'onb1d',ill:()=>`<div style="width:100%;height:100%">${drawnHTML(byId.sikdang)}</div>`},
+  {t:'onb2t',d:'onb2d',ill:()=>`<div class="ill-card">${drawnHTML(byId.yakguk)}</div><span class="ms ill-hand">swipe_left</span>`},
+  {t:'onb3t',d:'onb3d',ill:()=>`<div class="ill-q"><i></i><i class="ok"></i><i></i><i></i></div>`}
 ];
 let onbIdx=0;
 function scrOnboarding(){
   onbIdx=0;
   return `<div class="scr full onb">
-    <div class="onb-top"><button class="btn text" data-act="onbDone">Skip</button></div>
-    <div class="pager" id="pager"><div class="track" id="track">${ONB.map(o=>`<div class="onb-page"><div class="onb-ill">${o.ill()}</div><h2>${o.t}</h2><p>${o.d}</p></div>`).join('')}</div></div>
+    <div class="onb-top"><button class="btn text" data-act="onbDone">${tr('skip')}</button></div>
+    <div class="pager" id="pager"><div class="track" id="track">${ONB.map(o=>`<div class="onb-page"><div class="onb-ill">${o.ill()}</div><h2>${tr(o.t)}</h2><p>${tr(o.d)}</p></div>`).join('')}</div></div>
     <div class="dots" id="dots">${ONB.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>
-    <div class="onb-cta"><button class="btn filled lg" data-act="onbNext" id="onbBtn">Next</button></div>
+    <div class="onb-cta"><button class="btn filled lg" data-act="onbNext" id="onbBtn">${tr('next')}</button></div>
   </div>`;
 }
 AFTER.onboarding=()=>{
@@ -785,7 +912,7 @@ AFTER.onboarding=()=>{
 function onbUpdate(instant){
   positionTrack($('#track'),$('#pager'),onbIdx,instant);
   document.querySelectorAll('#dots i').forEach((d,i)=>d.classList.toggle('on',i===onbIdx));
-  $('#onbBtn').textContent=onbIdx===ONB.length-1?'Get started':'Next';
+  $('#onbBtn').textContent=onbIdx===ONB.length-1?tr('getStarted'):tr('next');
 }
 function onbFinish(){
   const first=cur().p.first;
@@ -797,14 +924,14 @@ function onbFinish(){
 function scrTabs(p){
   const tab=p.tab||'learn';
   let title,sub='',body;
-  if(tab==='learn'){title='Ganpan Change';body=learnBody()}
-  else if(tab==='quiz'){title='Quiz';body=quizTabBody()}
-  else{const n=deckIds('saved').length;title='Saved';sub=n?`${n} sign${n>1?'s':''}`:'';body=savedBody()}
+  if(tab==='learn'){title=tr('appName');body=learnBody()}
+  else if(tab==='quiz'){title=tr('quiz');body=quizTabBody()}
+  else{const n=deckIds('saved').length;title=tr('saved');sub=n?tr('nSigns',n):'';body=savedBody()}
   return `<div class="scr tabs">
     <header class="appbar"><div class="ttl"><h1>${title}</h1>${sub?`<div class="asub">${sub}</div>`:''}</div>
-      <button class="ib" data-act="settings" aria-label="Settings"><span class="ms">settings</span></button></header>
+      <button class="ib" data-act="settings" aria-label="${tr('settings')}"><span class="ms">settings</span></button></header>
     <main class="content">${body}</main>
-    <nav class="nav" role="tablist">${[['learn','menu_book','Learn'],['quiz','quiz','Quiz'],['saved','star','Saved']].map(([id,ic,l])=>
+    <nav class="nav" role="tablist">${[['learn','menu_book',tr('learn')],['quiz','quiz',tr('quiz')],['saved','star',tr('saved')]].map(([id,ic,l])=>
       `<button role="tab" aria-selected="${tab===id}" data-act="tab" data-tab="${id}"><span class="pill"><span class="ms ${tab===id?'f':''}">${ic}</span></span>${l}</button>`).join('')}</nav>
   </div>`;
 }
@@ -813,18 +940,18 @@ function learnBody(){
   const ld=DB.lastDeck;
   if(ld){
     const ids=deckIds(ld), pid=DB.lastPos[ld], i=ids.indexOf(pid);
-    if(i>0)h+=`<button class="deck cont" data-act="continue" aria-label="Continue ${esc(deckTitle(ld))}, sign ${i+1} of ${ids.length}">
+    if(i>0)h+=`<button class="deck cont" data-act="continue" aria-label="${tr('continue')} ${esc(deckTitle(ld))}, ${tr('signOf',i+1,ids.length)}">
       <div class="thumb">${signHTML(byId[pid])}</div>
-      <div class="meta"><span class="lbl">Continue</span><span class="name">${esc(deckTitle(ld))}</span><span class="sub">Sign ${i+1} of ${ids.length}</span></div>
+      <div class="meta"><span class="lbl">${tr('continue')}</span><span class="name">${esc(deckTitle(ld))}</span><span class="sub">${tr('signOf',i+1,ids.length)}</span></div>
       <span class="ms f">play_arrow</span></button>`;
   }
-  h+=`<h2 class="sec">Decks</h2>`+deckItem('all',true);
+  h+=`<h2 class="sec">${tr('decks')}</h2>`+deckItem('all',true);
   CATS.forEach(c=>{if(deckIds(c.id).length)h+=deckItem(c.id)});
   return h;
 }
 function deckItem(id,hero){
   const ids=deckIds(id), pid=DB.lastPos[id], i=pid?ids.indexOf(pid):-1;
-  const sub=i>=0?`${ids.length} signs · ${i+1}/${ids.length}`:`${ids.length} signs`;
+  const sub=i>=0?`${tr('nSigns',ids.length)} · ${i+1}/${ids.length}`:tr('nSigns',ids.length);
   const pct=i>=0?(i+1)/ids.length*100:0;
   return `<button class="deck ${hero?'hero':''}" data-act="openDeck" data-deck="${id}" aria-label="${esc(deckTitle(id))}, ${sub}">
     <div class="thumb">${signHTML(byId[ids[0]])}</div>
@@ -833,26 +960,26 @@ function deckItem(id,hero){
 }
 function quizTabBody(){
   const tts=ttsOK();
-  let h=`<div class="qinfo"><div class="qi-t">10 questions per round</div>
-    <div class="qi-r"><span class="ms">image</span>Sign → meaning</div>
-    <div class="qi-r"><span class="ms">translate</span>Meaning → word</div>
-    <div class="qi-r ${tts?'':'off'}"><span class="ms">hearing</span>Listen → word${tts?'':' <em>· needs Korean voice</em>'}</div></div>
-    <h2 class="sec">Choose a deck</h2>`;
+  let h=`<div class="qinfo"><div class="qi-t">${tr('qPerRound')}</div>
+    <div class="qi-r"><span class="ms">image</span>${tr('qtA')}</div>
+    <div class="qi-r"><span class="ms">translate</span>${tr('qtB')}</div>
+    <div class="qi-r ${tts?'':'off'}"><span class="ms">hearing</span>${tr('qtC')}${tts?'':` <em>· ${tr('needsVoice')}</em>`}</div></div>
+    <h2 class="sec">${tr('chooseDeck')}</h2>`;
   ['all',...CATS.filter(c=>deckIds(c.id).length).map(c=>c.id),'saved'].forEach(id=>{
     const n=deckIds(id).length, b=DB.best[id];
-    let sub=b?`Best ${b.pct}% · ${fmtDate(b.date)}`:'Not taken yet';
-    if(id==='saved')sub=n?`${n} sign${n>1?'s':''}${b?` · Best ${b.pct}%`:''}`:'Save some signs first.';
+    let sub=b?`${tr('best')} ${b.pct}% · ${fmtDate(b.date)}`:tr('notTaken');
+    if(id==='saved')sub=n?`${tr('nSigns',n)}${b?` · ${tr('best')} ${b.pct}%`:''}`:tr('saveFirst');
     const act=n?`data-act="startQuiz" data-deck="${id}"`:'';
     h+=`<div class="qitem ${n?'':'dis'}" ${act}>
       <div class="meta"><span class="name">${id==='saved'?'<span class="ms f">star</span>':''}${esc(deckTitle(id))}</span><span class="sub">${sub}</span></div>
-      <button class="btn tonal sm" ${n?act:'disabled'} aria-label="Start ${esc(deckTitle(id))} quiz">Start</button></div>`;
+      <button class="btn tonal sm" ${n?act:'disabled'} aria-label="${esc(deckTitle(id))} ${tr('start')}">${tr('start')}</button></div>`;
   });
   return h;
 }
 function savedBody(){
   const ids=deckIds('saved');
-  if(!ids.length)return `<div class="empty"><span class="ms">star</span><h2>No saved signs yet</h2><p>Tap ☆ on any card to save it here.</p><button class="btn tonal" data-act="tab" data-tab="learn">Browse decks</button></div>`;
-  return `<div class="sacts"><button class="btn tonal" data-act="openDeck" data-deck="saved"><span class="ms">play_arrow</span>Study</button><button class="btn tonal" data-act="startQuiz" data-deck="saved"><span class="ms">quiz</span>Quiz</button></div>
+  if(!ids.length)return `<div class="empty"><span class="ms">star</span><h2>${tr('noSaved')}</h2><p>${tr('noSavedHint')}</p><button class="btn tonal" data-act="tab" data-tab="learn">${tr('browse')}</button></div>`;
+  return `<div class="sacts"><button class="btn tonal" data-act="openDeck" data-deck="saved"><span class="ms">play_arrow</span>${tr('study')}</button><button class="btn tonal" data-act="startQuiz" data-deck="saved"><span class="ms">quiz</span>${tr('quiz')}</button></div>
     <div class="sgrid">${ids.map(id=>{const s=byId[id];return `<div class="tile" data-act="openSaved" data-id="${id}" role="button" aria-label="${esc(s.korean)}, ${esc(s.meaning)}">
       <div class="tb">${signHTML(s)}</div>
       <div class="tr"><span class="tk">${esc(s.korean)}</span>${starBtn(id)}</div>
@@ -874,27 +1001,27 @@ function scrViewer(){
   const v=VW, n=v.ids.length, sh=!!DB.shuffle[v.deckId];
   const pages=v.ids.map(id=>{const s=byId[id];return `<div class="page"><div class="flip" data-id="${id}">
       <div class="flip-in">
-        <div class="face front ${hasPhoto(s)?'photo':''}" aria-label="Sign: ${esc(s.korean)}. Double-tap to reveal meaning.">${starBtn(id)}<div class="bdw">${signHTML(s)}</div></div>
+        <div class="face front ${hasPhoto(s)?'photo':''}" aria-label="${tr('ariaFront',esc(s.korean))}">${starBtn(id)}<div class="bdw">${signHTML(s)}</div></div>
         <div class="face back" aria-hidden="true">${starBtn(id)}${backHTML(s)}</div>
       </div></div></div>`}).join('');
   const done=`<div class="page"><div class="done">
       <span class="ms big">celebration</span>
-      <h2>You've seen all ${n} sign${n>1?'s':''}!</h2>
-      <p>Ready to test yourself?</p>
-      <button class="btn filled lg" data-act="startQuiz" data-deck="${v.deckId}">Take quiz</button>
-      <button class="btn outline lg" data-act="startOver">Start over</button>
-      <button class="btn text" data-act="back">Back to decks</button>
+      <h2>${tr('seenAll',n)}</h2>
+      <p>${tr('readyQuiz')}</p>
+      <button class="btn filled lg" data-act="startQuiz" data-deck="${v.deckId}">${tr('takeQuiz')}</button>
+      <button class="btn outline lg" data-act="startOver">${tr('startOver')}</button>
+      <button class="btn text" data-act="back">${tr('backDecks')}</button>
     </div></div>`;
   return `<div class="scr full viewer">
-    <header class="appbar sub"><button class="ib" data-act="back" aria-label="Back"><span class="ms">arrow_back</span></button>
+    <header class="appbar sub"><button class="ib" data-act="back" aria-label="${tr('back')}"><span class="ms">arrow_back</span></button>
       <div class="t">${esc(deckTitle(v.deckId))}</div>
-      <button class="ib ${sh?'on':''}" data-act="shuffle" aria-label="Shuffle, ${sh?'on':'off'}" aria-pressed="${sh}"><span class="ms">${sh?'shuffle_on':'shuffle'}</span></button></header>
+      <button class="ib ${sh?'on':''}" data-act="shuffle" aria-label="${tr('shuffle')}, ${sh?'on':'off'}" aria-pressed="${sh}"><span class="ms">${sh?'shuffle_on':'shuffle'}</span></button></header>
     <div class="pager" id="pager" aria-roledescription="carousel"><div class="track" id="track">${pages}${done}</div></div>
-    <div class="hint" id="hint">Tap to flip · Swipe for next</div>
+    <div class="hint" id="hint">${tr('hint')}</div>
     <div class="controls">
-      <button class="ib circ" data-act="prev" id="prevBtn" aria-label="Previous sign"><span class="ms">chevron_left</span></button>
+      <button class="ib circ" data-act="prev" id="prevBtn" aria-label="${tr('prevSign')}"><span class="ms">chevron_left</span></button>
       <div class="pos" id="pos" aria-live="polite"></div>
-      <button class="ib circ" data-act="next" id="nextBtn" aria-label="Next sign"><span class="ms">chevron_right</span></button>
+      <button class="ib circ" data-act="next" id="nextBtn" aria-label="${tr('nextSign')}"><span class="ms">chevron_right</span></button>
     </div>
     <div class="vprog"><div class="bar"><i id="vbar"></i></div></div>
   </div>`;
@@ -924,8 +1051,8 @@ function viewerGo(i,swiped){
 function viewerChrome(instant){
   const n=VW.ids.length,i=VW.index;
   positionTrack($('#track'),$('#pager'),i,instant);
-  $('#pos').textContent=i<n?`${i+1} / ${n}`:'Done';
-  $('#pos').setAttribute('aria-label',i<n?`Sign ${i+1} of ${n}`:'Deck complete');
+  $('#pos').textContent=i<n?`${i+1} / ${n}`:tr('done');
+  $('#pos').setAttribute('aria-label',i<n?tr('signOf',i+1,n):tr('deckComplete'));
   $('#prevBtn').disabled=i===0;
   $('#nextBtn').disabled=i>=n;
   $('#vbar').style.width=(i<n?(i+1)/n*100:100)+'%';
@@ -1021,10 +1148,10 @@ function scrQuiz(){
   let prompt,qt;
   if(q.type==='A'){
     if(!q.photoHTML)q.photoHTML=signHTML(s,true); // random photo per question (FR-25), stable across re-renders
-    prompt=`<div class="prompt a ${hasPhoto(s)?'photo':''}"><div class="bdw">${q.photoHTML}</div></div>`;qt='What does this sign mean?';
+    prompt=`<div class="prompt a ${hasPhoto(s)?'photo':''}"><div class="bdw">${q.photoHTML}</div></div>`;qt=tr('qA');
   }
-  else if(q.type==='B'){prompt=`<div class="prompt b">${esc(s.meaning)}</div>`;qt='Which word means this?'}
-  else{prompt=`<div class="prompt c"><button class="bigsay" data-act="say" data-say="${esc(s.korean)}" aria-label="Play the word"><span class="ms">volume_up</span></button><span class="cap">Tap to listen again</span></div>`;qt='Which word did you hear?'}
+  else if(q.type==='B'){prompt=`<div class="prompt b">${esc(s.meaning)}</div>`;qt=tr('qB')}
+  else{prompt=`<div class="prompt c"><button class="bigsay" data-act="say" data-say="${esc(s.korean)}" aria-label="${tr('playWord')}"><span class="ms">volume_up</span></button><span class="cap">${tr('listenAgain')}</span></div>`;qt=tr('qC')}
   const choices=q.choices.map((c,i)=>{
     let cls='',icon='',lab=c.text;
     if(answered){
@@ -1043,9 +1170,9 @@ function scrQuiz(){
     <div class="bar" style="border-radius:0"><i style="width:${(Q.qi+(answered?1:0))/total*100}%"></i></div>
     <main class="qbody ${answered?'pad':''}">${prompt}<div class="qtext">${qt}</div><div role="group" aria-label="Choices">${choices}</div></main>
     <div class="fb" id="fb">${answered?`
-      <div class="fb-t ${ok?'ok':'bad'}"><span class="ms f">${ok?'check_circle':'cancel'}</span>${ok?'Correct!':'Not quite'}</div>
+      <div class="fb-t ${ok?'ok':'bad'}"><span class="ms f">${ok?'check_circle':'cancel'}</span>${ok?tr('correct'):tr('notQuite')}</div>
       <div class="fb-i"><span><b>${esc(s.korean)}</b> · ${pronLine(s)?pronLine(s)+' · ':''}${esc(s.meaning)}</span>${sayBtn(s.korean)}</div>
-      <button class="btn filled lg" data-act="nextQ" id="nextQ">${last?'See results':'Next'} <span class="ms">arrow_forward</span></button>`:''}</div>
+      <button class="btn filled lg" data-act="nextQ" id="nextQ">${last?tr('seeResults'):tr('next')} <span class="ms">arrow_forward</span></button>`:''}</div>
   </div>`;
 }
 AFTER.quiz=()=>{
@@ -1074,23 +1201,23 @@ function nextQ(){
 /* ---- SCR-22 Result ---- */
 function scrResult(){
   const r=R,pct=Math.round(r.correct/r.total*100),C=2*Math.PI*68;
-  const msg=pct===100?'Perfect!':pct>=80?'Great job!':pct>=50?'Nice work — keep going!':"Keep practicing. You've got this!";
+  const msg=pct===100?tr('perfect'):pct>=80?tr('great'):pct>=50?tr('good'):tr('keep');
   const allSaved=r.missed.every(isSaved);
-  const missed=pct===100?`<div class="perfect"><span class="ms">celebration</span><div>You got every sign right.</div></div>`:
-    `<div class="secrow"><h2>Missed (${r.missed.length})</h2><button class="btn text" data-act="saveAll" ${allSaved?'disabled':''}>Save all</button></div>
+  const missed=pct===100?`<div class="perfect"><span class="ms">celebration</span><div>${tr('allRight')}</div></div>`:
+    `<div class="secrow"><h2>${tr('missed')} (${r.missed.length})</h2><button class="btn text" data-act="saveAll" ${allSaved?'disabled':''}>${tr('saveAll')}</button></div>
      ${r.missed.map(id=>{const s=byId[id];return `<div class="mitem" data-act="peek" data-id="${id}" role="button" aria-label="${esc(s.korean)}, ${esc(s.meaning)}"><div class="thumb">${signHTML(s)}</div><div class="meta"><div class="name">${esc(s.korean)}</div><div class="sub">${esc(s.meaning)}</div></div>${starBtn(id)}</div>`}).join('')}`;
   return `<div class="scr full res">
-    <header class="appbar sub"><span style="flex:1"></span><button class="btn text" data-act="resDone">Done</button></header>
+    <header class="appbar sub"><span style="flex:1"></span><button class="btn text" data-act="resDone">${tr('done')}</button></header>
     <main class="content res-body">
       <div class="ring" role="img" aria-label="Score ${r.correct} out of ${r.total}, ${pct} percent">
         <svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="68" class="trk"/><circle cx="80" cy="80" r="68" class="val" id="ringv" style="stroke-dasharray:${C};stroke-dashoffset:${C}" data-to="${C*(1-pct/100)}"/></svg>
         <div class="ring-c"><b id="scoreN">0/${r.total}</b><span>${pct}%</span></div></div>
       <div class="res-msg">${msg}</div>
-      ${r.newBest?'<div class="badge"><span class="ms f">star</span>New best!</div>':''}
+      ${r.newBest?`<div class="badge"><span class="ms f">star</span>${tr('newBest')}</div>`:''}
       ${missed}
       <div class="resbtns">
-        ${r.missed.length?'<button class="btn filled lg" data-act="retry">Retry mistakes</button>':''}
-        <button class="btn outline lg" data-act="newQuiz">New quiz</button>
+        ${r.missed.length?`<button class="btn filled lg" data-act="retry">${tr('retry')}</button>`:''}
+        <button class="btn outline lg" data-act="newQuiz">${tr('newQuiz')}</button>
       </div>
     </main></div>`;
 }
@@ -1104,26 +1231,27 @@ AFTER.result=()=>{
 
 /* ---- SCR-40 Settings ---- */
 function scrSettings(){
-  const vs=!voicesChecked?'Checking…':ttsOK()?'Ready':'Not installed';
+  const vs=!voicesChecked?tr('vChecking'):ttsOK()?tr('vReady'):tr('vMissing');
   return `<div class="scr full">
-    <header class="appbar sub"><button class="ib" data-act="back" aria-label="Back"><span class="ms">arrow_back</span></button><div class="t">Settings</div></header>
+    <header class="appbar sub"><button class="ib" data-act="back" aria-label="${tr('back')}"><span class="ms">arrow_back</span></button><div class="t">${tr('settings')}</div></header>
     <main class="content" style="padding:0">
-      <div class="sgroup">Learning</div>
-      <button class="srow" data-act="toggleRoman" role="switch" aria-checked="${DB.showRoman}"><div class="st"><b>Show romanization</b><span>e.g. yakguk</span></div><span class="sw ${DB.showRoman?'on':''}"></span></button>
-      <button class="srow" data-act="voice"><div class="st"><b>Korean voice</b><span>${vs}</span></div><span class="ms">chevron_right</span></button>
-      <div class="sgroup">Help</div>
-      <button class="srow" data-act="replayIntro"><div class="st"><b>Replay intro</b></div><span class="ms">chevron_right</span></button>
-      <div class="sgroup">Data</div>
-      <button class="srow danger" data-act="reset"><div class="st"><b>Reset progress</b><span>Saved signs, positions and quiz scores</span></div></button>
-      <div class="sgroup">About</div>
-      <div class="srow"><div class="st"><b>Version</b></div><span class="val">1.0.0 (prototype)</span></div>
-      <button class="srow" data-act="licenses"><div class="st"><b>Open-source licenses</b></div><span class="ms">chevron_right</span></button>
+      <div class="sgroup">${tr('sLearning')}</div>
+      <button class="srow" data-act="toggleRoman" role="switch" aria-checked="${DB.showRoman}"><div class="st"><b>${tr('showRoman')}</b><span>${tr('romanEx')}</span></div><span class="sw ${DB.showRoman?'on':''}"></span></button>
+      <button class="srow" data-act="voice"><div class="st"><b>${tr('voice')}</b><span>${vs}</span></div><span class="ms">chevron_right</span></button>
+      <button class="srow" data-act="lang"><div class="st"><b>${tr('language')}</b><span>${tr('langName')}</span></div><span class="ms">translate</span></button>
+      <div class="sgroup">${tr('sHelp')}</div>
+      <button class="srow" data-act="replayIntro"><div class="st"><b>${tr('replay')}</b></div><span class="ms">chevron_right</span></button>
+      <div class="sgroup">${tr('sData')}</div>
+      <button class="srow danger" data-act="reset"><div class="st"><b>${tr('reset')}</b><span>${tr('resetSub')}</span></div></button>
+      <div class="sgroup">${tr('sAbout')}</div>
+      <div class="srow"><div class="st"><b>${tr('version')}</b></div><span class="val">1.0.0 (prototype)</span></div>
+      <button class="srow" data-act="licenses"><div class="st"><b>${tr('licenses')}</b></div><span class="ms">chevron_right</span></button>
     </main></div>`;
 }
 
 /* ---- SCR-90 Data error ---- */
 function scrError(){
-  return `<div class="scr full"><div class="empty"><span class="ms">error</span><h2>Couldn't load signs</h2><p>Please reinstall the app if this keeps happening.</p><button class="btn tonal" data-act="back">Try again</button></div></div>`;
+  return `<div class="scr full"><div class="empty"><span class="ms">error</span><h2>${tr('errT')}</h2><p>${tr('errD')}</p><button class="btn tonal" data-act="back">${tr('retryLoad')}</button></div></div>`;
 }
 
 /* ===== Actions (event delegation) ===== */
@@ -1142,7 +1270,7 @@ const ACT={
     const on=!DB.shuffle[VW.deckId];DB.shuffle[VW.deckId]=on;save();
     VW.ids=on?shuffleArr(deckIds(VW.deckId)):deckIds(VW.deckId);VW.index=0;
     DB.lastPos[VW.deckId]=VW.ids[0];save();
-    render(false);snack(on?'Shuffled':'Original order');
+    render(false);snack(on?tr('snShuffled'):tr('snOrder'));
   },
   startOver:()=>viewerGo(0),
   startQuiz:(el,e)=>{e.stopPropagation();startQuiz(el.dataset.deck)},
@@ -1152,13 +1280,14 @@ const ACT={
   resDone:()=>popToTabs(),
   retry:()=>startQuiz(R.deckId,R.missed),
   newQuiz:()=>startQuiz(R.deckId),
-  saveAll:()=>{const add=R.missed.filter(id=>!isSaved(id));add.forEach((id,i)=>DB.saved[id]=Date.now()+i);save();render(false);snack(`${add.length} sign${add.length>1?'s':''} saved`)},
+  saveAll:()=>{const add=R.missed.filter(id=>!isSaved(id));add.forEach((id,i)=>DB.saved[id]=Date.now()+i);save();render(false);snack(tr('snSavedN',add.length))},
   peek:(el,e)=>{if(e.target.closest('[data-act=star]'))return;const s=byId[el.dataset.id];sheet(`<div style="position:relative">${starBtn(s.id)}${backHTML(s)}</div>`)},
   toggleRoman:()=>{DB.showRoman=!DB.showRoman;save();render(false)},
-  voice:()=>{if(ttsOK())snack('Prototype: would open system TTS settings');else dlgVoice()},
+  voice:()=>{if(ttsOK())snack(tr('protoTts'));else dlgVoice()},
+  lang:()=>{setLang(PREF.lang==='ko'?'en':'ko')},
   replayIntro:()=>push('onboarding',{first:false}),
   reset:()=>dlgReset(),
-  licenses:()=>snack('Prototype: would open the licenses screen'),
+  licenses:()=>snack(tr('protoLic')),
   onbNext:()=>{if(onbIdx<ONB.length-1){onbIdx++;onbUpdate()}else onbFinish()},
   onbDone:()=>onbFinish()
 };
@@ -1190,38 +1319,41 @@ document.addEventListener('keydown',e=>{
 
 /* ===== Prototype panel ===== */
 const JUMPS=[
-  ['Splash',()=>{stack=[{name:'splash',p:{}}];render()}],
-  ['Onboarding',()=>{stack=[{name:'tabs',p:{tab:'learn'}},{name:'onboarding',p:{first:false}}];anim='fade';render()}],
-  ['Learn tab',()=>setTab('learn')],
-  ['Card viewer',()=>{setTab('learn');openDeck('food')}],
-  ['Deck complete',()=>{setTab('learn');openDeck('essentials');viewerGo(VW.ids.length)}],
-  ['Quiz tab',()=>setTab('quiz')],
-  ['Quiz question',()=>{setTab('quiz');startQuiz('all')}],
-  ['Quiz result',()=>{setTab('quiz');R={deckId:'essentials',total:10,correct:8,missed:['yakguk','chulgu'],newBest:true};push('result')}],
-  ['Saved tab',()=>setTab('saved')],
-  ['Settings',()=>{setTab('learn');push('settings')}],
-  ['Error screen',()=>{setTab('learn');push('error')}],
-  ['Dialog: quit',()=>dlgQuit()],
-  ['Dialog: reset',()=>dlgReset()],
-  ['Dialog: voice',()=>dlgVoice()]
+  ['시작 화면',()=>{stack=[{name:'splash',p:{}}];render()}],
+  ['온보딩',()=>{stack=[{name:'tabs',p:{tab:'learn'}},{name:'onboarding',p:{first:false}}];anim='fade';render()}],
+  ['학습 탭',()=>setTab('learn')],
+  ['카드 보기',()=>{setTab('learn');openDeck('food')}],
+  ['덱 완료',()=>{setTab('learn');openDeck('essentials');viewerGo(VW.ids.length)}],
+  ['퀴즈 탭',()=>setTab('quiz')],
+  ['퀴즈 문제',()=>{setTab('quiz');startQuiz('all')}],
+  ['퀴즈 결과',()=>{setTab('quiz');R={deckId:'essentials',total:10,correct:8,missed:['yakguk','chulgu'],newBest:true};push('result')}],
+  ['저장 탭',()=>setTab('saved')],
+  ['설정',()=>{setTab('learn');push('settings')}],
+  ['오류 화면',()=>{setTab('learn');push('error')}],
+  ['대화상자: 그만두기',()=>dlgQuit()],
+  ['대화상자: 초기화',()=>dlgReset()],
+  ['대화상자: 음성',()=>dlgVoice()]
 ];
 $('#jump').innerHTML=JUMPS.map((j,i)=>`<button class="pb" data-j="${i}">${j[0]}</button>`).join('');
 $('#jump').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)return;closeDialog();closeSheet();hideSnack();stopSpeech();Q=null;JUMPS[b.dataset.j][1]()});
 $('#themeSeg').addEventListener('click',e=>{const b=e.target.closest('[data-theme]');if(!b)return;PREF.theme=b.dataset.theme;savePref();applyTheme()});
+$('#langSeg').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)setLang(b.dataset.lang)});
 $('#imgSeg').addEventListener('click',e=>{const b=e.target.closest('[data-img]');if(!b)return;PREF.drawn=b.dataset.img==='drawn';savePref();render(false)});
 $('#simNoVoice').addEventListener('change',e=>{PREF.noVoice=e.target.checked;savePref();render(false)});
 $('#simRm').addEventListener('change',e=>{PREF.rm=e.target.checked;savePref();applyTheme()});
 $('#sysBack').addEventListener('click',back);
 $('#resetAll').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(_){}DB=fresh();closeDialog();closeSheet();hideSnack();stack=[{name:'splash',p:{}}];render()});
+function setLang(l){PREF.lang=l;savePref();document.documentElement.lang=l;render(false)}
 function updatePanel(){
   const t=cur(),vs=$('#voiceStatus');
-  vs.textContent='Korean voice: '+(!synth?'not supported in this browser':!voicesChecked?'checking…':koVoice?`${koVoice.name}`:'not found')+(PREF.noVoice?' (simulated off)':'');
+  vs.textContent='한국어 음성: '+(!synth?'이 브라우저는 지원 안 함':!voicesChecked?'확인 중…':koVoice?`${koVoice.name}`:'없음')+(PREF.noVoice?' (없음으로 재현 중)':'');
+  document.querySelectorAll('#langSeg .pb').forEach(b=>b.classList.toggle('on',b.dataset.lang===PREF.lang));
   document.querySelectorAll('#themeSeg .pb').forEach(b=>b.classList.toggle('on',b.dataset.theme===PREF.theme));
   document.querySelectorAll('#imgSeg .pb').forEach(b=>b.classList.toggle('on',(b.dataset.img==='drawn')===!!PREF.drawn));
   if(photoScan==='done'){
     let real=0,realCards=0,ai=0;
     SIGNS.forEach(s=>{const l=PHOTOS[s.id]||[];if(l.length&&!l[0].ai){real+=l.length;realCards++}else if(l.length)ai++});
-    $('#photoStatus').textContent=`Photos: ${real} real (${realCards} cards) · ${ai} AI · ${SIGNS.length-realCards-ai} drawn`;
+    $('#photoStatus').textContent=`사진: 실제 ${real}장(${realCards}개 카드) · AI ${ai}장 · 그린 간판 ${SIGNS.length-realCards-ai}개`;
   }
   $('#simNoVoice').checked=PREF.noVoice;$('#simRm').checked=PREF.rm;
 }
@@ -1245,7 +1377,7 @@ function fit(){
 }
 addEventListener('resize',fit);
 
-applyTheme();fit();render();initVoices();scanPhotos();
+document.documentElement.lang=PREF.lang;applyTheme();fit();render();initVoices();scanPhotos();
 </script>
 </body>
 </html>
