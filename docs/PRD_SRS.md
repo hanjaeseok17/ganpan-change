@@ -3,7 +3,7 @@
 | 항목 | 내용 |
 |---|---|
 | 앱 이름 | **Ganpan Change** (한국어 표기: 간판체인지) |
-| 문서 버전 | v0.3 (초안) — 화면 설계 명세 추가 |
+| 문서 버전 | v0.4 (초안) — 간판 사진(AI 임시 → 실제 사진), 관광객 중심 카드 50장 |
 | 작성일 | 2026-10-07 |
 | 작성자 | 한재석 |
 | 플랫폼 | Android (Kotlin + Jetpack Compose) |
@@ -36,7 +36,7 @@
 - 회원가입·로그인·서버 동기화
 - 간격 반복(SRS) 학습 알고리즘 (퀴즈는 포함, §3.8)
 - 앱 업데이트 없이 서버에서 카드를 내려받는 기능 (카드 추가는 앱 내장 데이터 파일 수정으로 한다, §6.5)
-- 실제 간판 사진 (2차 버전에서 교체 가능하도록 구조만 준비, §6.4)
+- 앱 안에서 AI로 사진을 생성하는 기능 (AI 사진은 개발 단계에서 미리 만들어 넣는다, §6.4.3)
 - 영어 외 UI 언어 (구조는 다국어 대응 가능하게 설계, §7.4)
 - iOS 버전
 
@@ -60,7 +60,7 @@
 2. 화면에 빨간 바탕에 흰 글씨로 **「분식」**이라고 쓰인 간판이 보인다. 소리 내어 "분식"이라고 읽어 본다.
 3. 카드를 **탭**하면 뒷면으로 뒤집히며 `bunsik` · **Korean snack food** · "떡볶이, 김밥 등을 파는 가게"라는 설명이 나온다.
 4. 🔊 버튼을 눌러 발음을 듣는다.
-5. 손가락을 **왼쪽으로 밀어** 다음 간판 **「포장」**으로 넘어간다. 앞 카드가 다시 보고 싶으면 **오른쪽으로 밀어** 돌아간다.
+5. 손가락을 **왼쪽으로 밀어** 다음 간판 **「맛집」**으로 넘어간다. 앞 카드가 다시 보고 싶으면 **오른쪽으로 밀어** 돌아간다.
 6. 헷갈리는 카드는 ☆을 눌러 저장하고, 나중에 **Saved** 탭에서 모아 본다.
 7. 덱을 끝까지 본 뒤 **[Take Quiz]**를 눌러 10문제 퀴즈를 푼다. 「약국」 간판을 보고 보기 4개 중 **Pharmacy**를 고른다.
 8. 결과 화면에서 틀린 문제만 모아 **[Retry mistakes]**로 다시 풀거나, ☆로 한 번에 저장한다.
@@ -99,14 +99,19 @@
 | FR-13 | 외래어는 원어를 표시한다(예: 카페 ← café, 세일 ← sale). 한글을 읽을 줄 아는 사용자에게 "읽어 보니 아는 단어"라는 성취감을 준다. | P1 |
 | FR-14 | 뒷면에 🔊 버튼을 두고, 누르면 한국어 음성으로 단어를 읽어준다(§3.4). | P0 |
 
-### 3.3 간판 그리기
+### 3.3 간판 이미지 (사진 + 그린 간판)
 
 | ID | 요구사항 | 우선순위 |
 |---|---|---|
-| FR-20 | 간판은 사진이 아니라 **앱이 코드로 그린다**: 배경색, 글자색, 테두리, 글꼴 굵기, 방향(가로/세로)을 데이터로 지정한다. | P0 |
-| FR-21 | 최소 **4가지 간판 스타일**을 지원한다: ① 가로형 상점 간판 ② 세로형 돌출 간판(약국·병원 등) ③ 안내 표지판(출구·화장실 — 공공시설 스타일) ④ 유리문·창문 스티커형(영업중·금연·당김). | P0 |
-| FR-22 | 간판에는 실제처럼 보조 장식(전화번호 줄, 작은 아이콘 등)을 넣을 수 있으나, **학습 대상 단어가 가장 크고 눈에 띄어야 한다.** | P1 |
-| FR-23 | 실존하는 상호·브랜드 로고는 사용하지 않는다(예: 특정 편의점 체인의 색 조합·로고 X). | P0 |
+| FR-20 | 카드 앞면은 **간판 사진**을 보여준다. 우선순위: ① 실제 촬영 사진 ② AI 생성 사진(1차 버전 임시) ③ 코드로 그린 간판(§6.4). | P0 |
+| FR-21 | 사진이 없는 카드는 **앱이 코드로 그린 간판**을 보여준다. 최소 4가지 스타일: ① 가로형 상점 간판 ② 세로형 돌출 간판(약국·호텔 등) ③ 안내 표지판(지하철·화장실 — 공공시설 스타일) ④ 유리문·창문 스티커형(영업중·할인·금연). 사진이 하나도 없어도 앱은 완전히 동작해야 한다. | P0 |
+| FR-22 | 그린 간판에는 보조 장식(전화번호 줄, 작은 아이콘 등)을 넣을 수 있으나, **학습 대상 단어가 가장 크고 눈에 띄어야 한다.** | P1 |
+| FR-23 | 그린 간판에는 실존 상호·브랜드 로고를 쓰지 않는다. 사진도 체인점 로고가 주인공이 되지 않게 고른다(§6.4.2). | P0 |
+| FR-24 | **AI 생성 사진**에는 왼쪽 아래에 "AI image" 표시를 붙여 실제 사진으로 오해하지 않게 한다. 실제 사진에는 붙이지 않는다. | P0 |
+| FR-25 | 한 카드에 실제 사진을 **여러 장** 넣을 수 있다. 카드 뷰어는 대표 사진(첫 번째), 퀴즈는 그중 **무작위** 한 장을 보여준다 — 다양한 간판 디자인에서 같은 단어를 알아보는 연습. | P1 |
+| FR-26 | 사진은 카드 영역에 꽉 차게 잘라(cover) 보여주며, 자르는 기준점(`focus`)을 지정해 학습 단어가 잘리지 않게 한다. | P1 |
+| FR-27 | 사진 파일을 이름 규칙(§6.4.1)대로 폴더에 넣기만 하면 **코드·JSON 수정 없이** 자동 반영된다. 실제 사진 100장 이상을 순차적으로 추가할 수 있어야 한다. | P0 |
+| FR-28 | AI 사진의 간판 글자는 카드 단어와 **정확히 같아야** 한다. 검수(§6.4.3)를 통과한 사진만 넣는다. | P0 |
 
 ### 3.4 발음 듣기
 
@@ -121,7 +126,7 @@
 
 | ID | 요구사항 | 우선순위 |
 |---|---|---|
-| FR-40 | 앱은 **하단 탭 3개(Learn · Quiz · Saved)**로 구성한다. Learn 탭에서 덱을 고른다. 1차 버전 덱: **All Signs**, **Food & Drink**, **Shopping & Services**, **Getting Around**, **Health & Safety**, **Facilities**. 저장 카드 덱(**Saved**)은 Saved 탭에서 연다(§4.13). | P0 |
+| FR-40 | 앱은 **하단 탭 3개(Learn · Quiz · Saved)**로 구성한다. Learn 탭에서 덱을 고른다. 1차 버전 덱: **All Signs**, **Food & Drink**, **Convenience & Shopping**, **Hot Places**, **Getting Around**, **Travel Essentials**. 저장 카드 덱(**Saved**)은 Saved 탭에서 연다(§4.13). | P0 |
 | FR-44 | Learn 탭 맨 위에 **이어서 보기(Continue)** 배너로 마지막으로 보던 덱·카드로 바로 돌아갈 수 있게 한다(§4.7). | P1 |
 | FR-41 | 각 덱 항목에 카드 수와 진행 상황(마지막으로 본 위치)을 표시한다. | P1 |
 | FR-42 | 덱을 다시 열면 **마지막으로 보던 카드부터** 이어서 보여준다. | P1 |
@@ -350,13 +355,27 @@ SCR-00 Splash ─(첫 실행)─▶ SCR-01 Onboarding ─Get started─┐
 | `storefront` 가로 상점 간판 | 식당, 편의점, 노래방 | 건물 벽 `#E4DED5`→`#D6CFC4` 세로 그라데이션 | 직사각형 **가로:세로 = 2.6:1**, 배경막 폭의 88%, 모서리 4dp. `border` 색 테두리 6dp를 안쪽 6dp 띄워 이중선 | 한 줄, Bold, 자간 +8%. 자동 크기: 최대 72sp ~ 최소 28sp. 간판 높이의 55% 이내 |
 | `vertical` 세로 돌출 간판 | 약국, 병원 | 건물 벽(위와 동일) | 직사각형 **1:3.2**, 배경막 높이의 85%, 가로 가운데. 모서리 6dp, 테두리 4dp | 한 글자씩 세로 배열, Bold, 글자 크기 = 간판 폭의 60% |
 | `public` 공공 안내 표지판 | 출구, 화장실, 지하철 | 콘크리트 `#CFD5DC` 단색 | 직사각형 **2:1**, 모서리 8dp, 테두리 없음. 왼쪽 1/3에 픽토그램(`style.icon`, 간판 높이의 50%) | Bold, 최대 56sp. 픽토그램 오른쪽 가운데 정렬 |
-| `sticker` 유리문 스티커 | 영업중, 당기세요, 금연 | 유리 `#CFE3EE`→`#A9C6D6` 대각선 그라데이션 + 흰색 반사 사선 2줄(투명도 30%) | `style.shape`: `circle`(지름 = 배경막 짧은 변의 70%) 또는 `rect`(2:1, 모서리 16dp) | Bold, 최대 56sp. 원형이면 최대 2줄 |
+| `sticker` 유리문 스티커 | 영업중, 할인, 무료 와이파이 | 유리 `#CFE3EE`→`#A9C6D6` 대각선 그라데이션 + 흰색 반사 사선 2줄(투명도 30%) | `style.shape`: `circle`(지름 = 배경막 짧은 변의 70%) 또는 `rect`(2:1, 모서리 16dp) | Bold, 최대 56sp. 원형이면 최대 2줄 |
 
 공통 규칙
 - **간판에는 영어를 쓰지 않는다.** 실제 공공 표지판에는 영어가 함께 있지만, 앱에서는 앞면에서 뜻을 떠올리게 하기 위해 한국어만 표시한다.
 - `style.subText`(전화번호, "24시" 등)는 `caption` 크기로 간판 아래쪽 오른쪽에 둔다. 학습 단어보다 커질 수 없다(FR-22).
 - 글자와 간판 배경의 대비가 3:1 미만인 데이터는 데이터 검증 테스트에서 경고한다.
-- 실제 사진(`image`)이 있으면 배경막·간판 대신 사진을 꽉 채워(`Crop`) 보여준다(§6.4).
+- 여러 단어(예: 버스 정류장, 무료 와이파이)는 `public`·`sticker` 스타일에서 띄어쓰기 기준으로 두 줄로 나눈다.
+
+### 4.5.1 사진 표시 규격 (CMP-03의 사진 모드)
+사진이 있으면 CMP-03은 배경막·그린 간판 대신 사진을 보여준다(§6.4).
+
+| 위치 | 규격 |
+|---|---|
+| 카드 뷰어 앞면 (SCR-11) | 카드 안 여백 없이 **꽉 채움**(카드 모서리 20dp를 따라 잘림). `object-fit: cover`, 기준점 = `focus`(기본 가운데). ☆ 버튼은 반투명 `surface` 원 배경 위에 |
+| 퀴즈 유형 A (SCR-21) | 문제 영역(220dp)에 꽉 채움. 사진이 여러 장이면 무작위 1장(FR-25) |
+| 썸네일 (CMP-04: 덱 목록, Continue, Saved 타일, 결과 오답 목록) | 같은 사진을 꽉 채워 축소 |
+| 온보딩 일러스트 | 그린 간판 사용(사진 유무와 무관하게 일정한 화면 유지) |
+| **AI 배지** (FR-24) | AI 사진에만. 왼쪽 아래 8dp, 높이 20dp, 모서리 6dp, 배경 검정 60%, 흰 글자 `caption` Medium "AI image". 썸네일(폭 120dp 이하)에서는 숨김 |
+| 로딩 | 사진을 읽는 동안 그린 간판을 먼저 보여주고, 읽히면 교체(깜빡임 없이 150ms 페이드) |
+| 접근성 | "Photo of a sign: 식당" / AI 사진은 "AI-generated photo of a sign: 식당" |
+| 사진 원본 | 사진 위에 글자를 덧쓰지 않는다. 사진 속 간판 글자 그대로 학습한다 |
 
 ### 4.6 SCR-01 온보딩
 
@@ -485,7 +504,7 @@ SCR-00 Splash ─(첫 실행)─▶ SCR-01 Onboarding ─Get started─┐
   │ sign. Most open until  │
   │ 9 pm.                  │
   │                        │
-  │ #Health & Safety       │   CMP-14, 카드 아래쪽 왼쪽 24dp
+  │ #Travel Essentials     │   CMP-14, 카드 아래쪽 왼쪽 24dp
   └────────────────────────┘
 ```
 - 카드 안 여백 24dp, 정렬 왼쪽.
@@ -565,19 +584,19 @@ SCR-00 Splash ─(첫 실행)─▶ SCR-01 Onboarding ─Get started─┐
 │                              │
 │  ┌────────────────────────┐  │ 108     [A] 문제 영역: 높이 220dp, 좌우 24dp
 │  │   ┌──────────────┐     │  │         유형 A: 학습 카드 모양 + CMP-03
-│  │   │   포  장      │     │  │
+│  │   │   맛  집      │     │  │
 │  │   └──────────────┘     │  │
 │  └────────────────────────┘  │ 328
 │  What does this sign mean?   │ 344     [B] 질문 body textSecondary, 가운데
 │                              │
 │  ┌────────────────────────┐  │ 384     [C] 보기 4개: 높이 56dp(최소), 간격 12dp, 좌우 24dp
-│  │ Takeout                │  │
+│  │ Must-try restaurant    │  │
 │  └────────────────────────┘  │
 │  ┌────────────────────────┐  │
 │  │ Restaurant             │  │
 │  └────────────────────────┘  │
 │  ┌────────────────────────┐  │
-│  │ Delivery               │  │
+│  │ Bakery                 │  │
 │  └────────────────────────┘  │
 │  ┌────────────────────────┐  │
 │  │ Café                   │  │
@@ -612,7 +631,7 @@ SCR-00 Splash ─(첫 실행)─▶ SCR-01 Onboarding ─Get started─┐
 ```
 ├──────────────────────────────┤ 640   surface, 위쪽 모서리 20dp, 그림자 3dp, 여백 16dp
 │ ✔ Correct!                   │       title, success (오답: "✘ Not quite", error)
-│ 포장 · pojang · Takeout  (🔊)│       body: 한국어 Bold + 발음/로마자 + 뜻, CMP-12
+│ 맛집 · [맏찝] · Must-try (🔊)│       body: 한국어 Bold + 발음/로마자 + 뜻, CMP-12
 │ ┌──────────────────────────┐ │
 │ │         Next  →          │ │       CMP-06 56dp. 마지막 문제: "See results"
 │ └──────────────────────────┘ │
@@ -752,35 +771,79 @@ CMP-15: 아이콘 `star`(외곽선) · 제목 "No saved signs yet" · 설명 "Ta
 ## 5. 콘텐츠
 
 ### 5.1 콘텐츠 범위
-- 1차 버전: **카드 50장**, 5개 카테고리에 고르게 분배(카테고리당 8~12장). 이후 데이터 파일 수정만으로 계속 추가한다(§3.9, §6.5).
-- 선정 기준: ① 여행자가 실제로 자주 마주친다 ② 몰라서 곤란한 상황이 생길 수 있다(화장실, 출구, 약국, 당김/밂) ③ 한국 고유 업종이라 번역만으로 이해가 어렵다(분식, 노래방, PC방, 찜질방).
+- 1차 버전: **카드 50장**, 관광객 동선 기준 5개 카테고리 × 10장. 이후 데이터 파일 수정만으로 계속 추가한다(§3.9, §6.5).
+- **선정 기준 — 관광객이 실제로 가거나 관심 있어 하는 곳의 간판만** 넣는다.
+  1. 관광객이 찾아가는 장소: 음식점, 편의점, 쇼핑, 핫플레이스(노래방·찜질방·방탈출·셀프 사진관 등)
+  2. 여행 동선에서 반드시 마주치는 곳: 지하철·공항·관광안내소·물품보관함
+  3. 여행 중 급하게 찾게 되는 곳: 화장실·약국·환전·와이파이·충전
+- **제외**: 관광객이 거의 가지 않는 생활 시설(세탁소·미용실·경찰서 등), 장소가 아닌 안전 표지(소화기·위험 등), 문 손잡이 스티커(당기세요·미세요), 영어 알파벳이 섞여 뜻이 드러나는 간판(PC방, ATM), 고유 상호(브랜드명).
 
-### 5.2 샘플 카드 (일부)
+| ID | 카테고리 | 설명 |
+|---|---|---|
+| `food` | Food & Drink | 식당 종류와 먹거리 |
+| `shopping` | Convenience & Shopping | 편의점, 면세점, 시장, 기념품 등 |
+| `hot` | Hot Places | 관광객이 즐기러 가는 곳 |
+| `transport` | Getting Around | 이동하며 찾는 곳 |
+| `essentials` | Travel Essentials | 여행 중 급하게 찾는 곳 |
 
-| 한국어 | 표준 발음 | 로마자 | 영어 뜻 | 카테고리 | 간판 스타일 |
-|---|---|---|---|---|---|
-| 화장실 | – | hwajangsil | Restroom | Facilities | 안내 표지판 |
-| 출구 | – | chulgu | Exit | Facilities | 안내 표지판 |
-| 입구 | [입꾸] | ipgu | Entrance | Facilities | 안내 표지판 |
-| 당기세요 | – | danggiseyo | Pull | Facilities | 유리문 스티커 |
-| 미세요 | – | miseyo | Push | Facilities | 유리문 스티커 |
-| 약국 | [약꾹] | yakguk | Pharmacy | Health & Safety | 세로 돌출 간판 |
-| 병원 | – | byeongwon | Hospital / Clinic | Health & Safety | 가로 상점 간판 |
-| 금연 | [그면] | geumyeon | No smoking | Health & Safety | 유리문 스티커 |
-| 식당 | [식땅] | sikdang | Restaurant | Food & Drink | 가로 상점 간판 |
-| 분식 | – | bunsik | Korean snack food | Food & Drink | 가로 상점 간판 |
-| 포장 | – | pojang | Takeout | Food & Drink | 유리문 스티커 |
-| 영업중 | [영업쭝] | yeongeopjung | Open (now) | Shopping & Services | 유리문 스티커 |
-| 준비중 | – | junbijung | Closed (preparing) | Shopping & Services | 유리문 스티커 |
-| 편의점 | [펴니점] | pyeonuijeom | Convenience store | Shopping & Services | 가로 상점 간판 |
-| 환전 | – | hwanjeon | Currency exchange | Shopping & Services | 가로 상점 간판 |
-| 노래방 | – | noraebang | Karaoke room | Shopping & Services | 가로 상점 간판 |
-| 지하철 | – | jihacheol | Subway | Getting Around | 안내 표지판 |
-| 버스 정류장 | [버스 정뉴장] | beoseu jeongnyujang | Bus stop | Getting Around | 안내 표지판 |
-| 주차장 | – | juchajang | Parking lot | Getting Around | 안내 표지판 |
-| 카페 | – | kape | Café (← café) | Food & Drink | 가로 상점 간판 |
+### 5.2 1차 카드 목록 (50장)
 
-> 표준 발음은 국립국어원 『표준국어대사전』, 로마자는 「국어의 로마자 표기법」을 따른다. 콘텐츠 확정 전 전 항목을 사전과 대조해 검수한다.
+ID는 사진 파일 이름에도 쓰인다(§6.4.1). 표준 발음은 표기와 다를 때만 적는다.
+
+| ID | 한국어 | 표준 발음 | 로마자 | 영어 뜻 | 카테고리 | 그린 간판 스타일 |
+|---|---|---|---|---|---|---|
+| `sikdang` | 식당 | [식땅] | sikdang | Restaurant | food | 가로 간판 |
+| `matjip` | 맛집 | [맏찝] | matjip | Must-try restaurant | food | 가로 간판 |
+| `bunsik` | 분식 | – | bunsik | Korean snack food | food | 가로 간판 |
+| `gogitjip` | 고깃집 | [고기찝] | gogitjip | Korean BBQ restaurant | food | 가로 간판 |
+| `chikin` | 치킨 | – | chikin | Fried chicken (← chicken) | food | 가로 간판 |
+| `kape` | 카페 | – | kape | Café (← café) | food | 가로 간판 |
+| `ppangjip` | 빵집 | [빵찝] | ppangjip | Bakery | food | 가로 간판 |
+| `pojangmacha` | 포장마차 | – | pojangmacha | Street food tent | food | 가로 간판 |
+| `gukbap` | 국밥 | [국빱] | gukbap | Rice soup | food | 가로 간판 |
+| `hoetjip` | 횟집 | [회찝] | hoetjip | Raw fish restaurant | food | 가로 간판 |
+| `pyeonuijeom` | 편의점 | [펴니점] | pyeonuijeom | Convenience store | shopping | 가로 간판 |
+| `myeonsejeom` | 면세점 | – | myeonsejeom | Duty-free shop | shopping | 가로 간판 |
+| `hwajangpum` | 화장품 | – | hwajangpum | Cosmetics | shopping | 가로 간판 |
+| `jeontongsijang` | 전통시장 | – | jeontongsijang | Traditional market | shopping | 가로 간판 |
+| `yasijang` | 야시장 | – | yasijang | Night market | shopping | 가로 간판 |
+| `baekhwajeom` | 백화점 | [배콰점] | baekhwajeom | Department store | shopping | 가로 간판 |
+| `ginyeompum` | 기념품 | – | ginyeompum | Souvenirs | shopping | 가로 간판 |
+| `angyeongjeom` | 안경점 | – | angyeongjeom | Glasses shop | shopping | 가로 간판 |
+| `harin` | 할인 | [하린] | harin | Discount | shopping | 스티커 |
+| `yeongeopjung` | 영업중 | [영업쭝] | yeongeopjung | Open (now) | shopping | 스티커(원) |
+| `noraebang` | 노래방 | – | noraebang | Karaoke room | hot | 가로 간판 |
+| `koinnoraebang` | 코인노래방 | – | koinnoraebang | Coin karaoke (← coin) | hot | 가로 간판 |
+| `jjimjilbang` | 찜질방 | – | jjimjilbang | Korean sauna & spa | hot | 가로 간판 |
+| `bangtalchul` | 방탈출 | – | bangtalchul | Escape room | hot | 가로 간판 |
+| `selpeu-sajingwan` | 셀프 사진관 | – | selpeu sajingwan | Self photo studio (← self) | hot | 가로 간판 |
+| `manhwakape` | 만화카페 | – | manhwakape | Comic book café | hot | 가로 간판 |
+| `rupeutap` | 루프탑 | – | rupeutap | Rooftop (← rooftop) | hot | 가로 간판 |
+| `jeonmangdae` | 전망대 | – | jeonmangdae | Observatory | hot | 안내 표지판 |
+| `hanongmaeul` | 한옥마을 | [하농마을] | hanongmaeul | Hanok village | hot | 안내 표지판 |
+| `bangmulgwan` | 박물관 | [방물관] | bangmulgwan | Museum | hot | 안내 표지판 |
+| `jihacheol` | 지하철 | – | jihacheol | Subway | transport | 안내 표지판 |
+| `gonghang` | 공항 | – | gonghang | Airport | transport | 안내 표지판 |
+| `beoseu-jeongnyujang` | 버스 정류장 | [버스 정뉴장] | beoseu jeongnyujang | Bus stop | transport | 안내 표지판 |
+| `taeksi` | 택시 | – | taeksi | Taxi (← taxi) | transport | 안내 표지판 |
+| `gichayeok` | 기차역 | – | gichayeok | Train station | transport | 안내 표지판 |
+| `garataneun-got` | 갈아타는 곳 | [가라타는 곧] | garataneun got | Transfer | transport | 안내 표지판 |
+| `chulgu` | 출구 | – | chulgu | Exit | transport | 안내 표지판 |
+| `maepyoso` | 매표소 | – | maepyoso | Ticket office | transport | 안내 표지판 |
+| `gwangwangannaeso` | 관광안내소 | – | gwangwangannaeso | Tourist information | transport | 안내 표지판 |
+| `mulpumbogwanham` | 물품보관함 | – | mulpumbogwanham | Lockers | transport | 안내 표지판 |
+| `hwajangsil` | 화장실 | – | hwajangsil | Restroom | essentials | 안내 표지판 |
+| `yakguk` | 약국 | [약꾹] | yakguk | Pharmacy | essentials | 세로 간판 |
+| `hwanjeon` | 환전 | – | hwanjeon | Currency exchange | essentials | 가로 간판 |
+| `eunhaeng` | 은행 | – | eunhaeng | Bank | essentials | 가로 간판 |
+| `byeongwon` | 병원 | – | byeongwon | Hospital / Clinic | essentials | 가로 간판 |
+| `hotel` | 호텔 | – | hotel | Hotel (← hotel) | essentials | 세로 간판 |
+| `muryo-waipai` | 무료 와이파이 | – | muryo waipai | Free Wi-Fi (← Wi-Fi) | essentials | 스티커 |
+| `heubyeonguyeok` | 흡연구역 | [흐변구역] | heubyeonguyeok | Smoking area | essentials | 안내 표지판 |
+| `geumyeon` | 금연 | [그면] | geumyeon | No smoking | essentials | 스티커(원) |
+| `chungjeon` | 충전 | – | chungjeon | Charging | essentials | 안내 표지판 |
+
+> 표준 발음은 국립국어원 『표준국어대사전』, 로마자는 「국어의 로마자 표기법」을 따른다. 출시 전 전 항목을 사전과 대조해 검수한다. 영어 설명(note)과 그린 간판 색상은 `design/prototype.html`의 데이터를 그대로 `signs.json`으로 옮긴다.
 
 ---
 
@@ -807,11 +870,11 @@ CMP-15: 아이콘 `star`(외곽선) · 제목 "No saved signs yet" · 설명 "Ta
 {
   "version": 1,
   "categories": [
-    { "id": "food",      "title": { "en": "Food & Drink" },        "order": 1 },
-    { "id": "shopping",  "title": { "en": "Shopping & Services" }, "order": 2 },
-    { "id": "transport", "title": { "en": "Getting Around" },      "order": 3 },
-    { "id": "health",    "title": { "en": "Health & Safety" },     "order": 4 },
-    { "id": "facility",  "title": { "en": "Facilities" },          "order": 5 }
+    { "id": "food",       "title": { "en": "Food & Drink" },           "order": 1 },
+    { "id": "shopping",   "title": { "en": "Convenience & Shopping" }, "order": 2 },
+    { "id": "hot",        "title": { "en": "Hot Places" },             "order": 3 },
+    { "id": "transport",  "title": { "en": "Getting Around" },         "order": 4 },
+    { "id": "essentials", "title": { "en": "Travel Essentials" },      "order": 5 }
   ],
   "signs": [
     {
@@ -831,11 +894,14 @@ CMP-15: 아이콘 `star`(외곽선) · 제목 "No saved signs yet" · 설명 "Ta
         "orientation": "horizontal",
         "subText": "☎ 02-123-4567"
       },
-      "image": null
+      "photos": [
+        { "file": "sikdang-2.jpg", "focus": "50% 35%", "credit": "한재석" }
+      ]
     }
   ]
 }
 ```
+> `categories`의 1차 값은 §5.1의 5개(`food` · `shopping` · `hot` · `transport` · `essentials`)이다. 위 예시는 일부만 보여준다.
 
 | 필드 | 필수 | 설명 |
 |---|---|---|
@@ -853,14 +919,55 @@ CMP-15: 아이콘 `star`(외곽선) · 제목 "No saved signs yet" · 설명 "Ta
 | `style.icon` | | `public` 스타일의 픽토그램(Material Symbols 이름, 예: `wc`, `logout`, `subway`) |
 | `style.shape` | | `sticker` 스타일의 모양: `circle` · `rect`(기본) |
 | `style.subText` | | 간판 보조 문구(전화번호, "24시" 등) |
-| `image` | | 실제 사진 파일명. 값이 있으면 그림 대신 사진 표시(2차 버전) |
+| `style.*` 전체 | ✔ | 사진이 없을 때 쓰는 **그린 간판** 규격. 사진이 있어도 반드시 둔다(대체 이미지) |
+| `photos` | | 사진 **추가 정보**(선택). 파일은 이름 규칙(§6.4.1)만 지키면 이 필드 없이도 자동 인식된다. `focus`(잘라낼 때 기준점, CSS `object-position` 형식, 기본 `50% 50%`), `credit`(촬영자) 지정용 |
 
 ### 6.3 데이터 검증
 - 앱 시작 시 JSON을 파싱하고, 필수 필드가 없거나 `id`가 중복되거나 정의되지 않은 `category`를 쓴 카드는 **건너뛰고 로그를 남긴다**(앱이 죽지 않음).
 - 단위 테스트로 `signs.json` 전체가 규칙을 지키는지 검사한다(§9). 카드를 추가한 뒤 이 테스트만 돌리면 데이터 오류를 바로 찾을 수 있다.
 
-### 6.4 실제 사진으로 확장
-`image` 필드에 `assets/signs/<id>.webp`가 지정되면 코드로 그린 간판 대신 사진을 보여준다. 사진은 **직접 촬영한 것만** 사용한다(저작권).
+### 6.4 간판 사진
+
+카드 앞면에는 **사진 → AI 사진 → 그린 간판** 순서로, 있는 것 중 가장 앞의 것을 보여준다.
+
+| 단계 | 종류 | 시기 | 표시 |
+|---|---|---|---|
+| 1 | **실제 촬영 사진** | 개발자가 직접 촬영해 순차 추가 (목표 100장 이상) | 그대로 표시 |
+| 2 | **AI 생성 사진** | 1차 버전의 임시 사진. 카드당 1장 | 왼쪽 아래 "AI image" 표시 (FR-24) |
+| 3 | 그린 간판 | 사진이 하나도 없을 때 | §4.5 |
+
+#### 6.4.1 파일 위치와 이름 규칙 — 이름만 맞추면 자동 반영
+| 종류 | 앱 경로 | 프로토타입 경로 | 이름 |
+|---|---|---|---|
+| 실제 사진 | `app/src/main/assets/photos/` | `design/photos/` | `<id>.jpg`, 두 번째부터 `<id>-2.jpg`, `<id>-3.jpg` … |
+| AI 사진 | `app/src/main/assets/photos/ai/` | `design/photos/ai/` | `<id>.png` |
+
+- `<id>`는 카드 ID(§5.2 표의 ID 열). 예: 식당 → `sikdang.jpg`, 버스 정류장 → `beoseu-jeongnyujang.jpg`
+- 확장자는 `jpg` · `jpeg` · `png` · `webp` 모두 허용. 앱 빌드 시 `webp`로 변환(품질 80)을 권장한다.
+- 앱은 시작할 때 `AssetManager.list("photos")`로 파일 목록을 읽어 카드 `id`와 짝을 짓는다. **JSON 수정이나 코드 수정이 필요 없다.**
+- 같은 카드에 실제 사진이 1장이라도 있으면 AI 사진은 쓰지 않는다. 실제 사진을 다 모으면 `photos/ai/` 폴더를 지워도 된다.
+- 번호가 이어지지 않으면(`-2` 없이 `-3`) `-3`부터는 무시한다.
+
+#### 6.4.2 사진 규격 · 촬영 가이드
+| 항목 | 기준 |
+|---|---|
+| 비율 · 크기 | 세로 **3:4**, 1080 × 1440px 이상 (앱에는 1080 × 1440 webp, 장당 300KB 이하로 넣는다) |
+| 구도 | 학습 단어가 **화면에서 가장 크고 선명한 글자**여야 한다. 간판이 사진 높이의 30~60%를 차지하도록 |
+| 영어 | 간판에 영어 번역이 함께 있으면 잘라내거나 다른 간판을 찍는다(앞면에서 정답이 보이면 안 됨) |
+| 개인정보 | 사람 얼굴, 차량 번호판은 흐리게 처리하거나 피한다 |
+| 상표 | 체인점 로고가 주인공이 되는 사진은 피한다(편의점은 상호보다 "편의점" 글자가 보이는 간판으로) |
+| 다양성 | 같은 단어도 디자인이 다른 간판을 여러 장 찍으면 퀴즈에서 무작위로 나와 학습 효과가 커진다(FR-25) |
+
+#### 6.4.3 AI 사진 생성 · 검수 (1차 버전 임시)
+- 생성 도구: 한글 표현이 비교적 정확한 **ChatGPT(이미지 생성)** 또는 **Gemini**. 카드별 프롬프트는 `design/photos/PROMPTS.md`에 있다.
+- **검수 필수 (FR-28)**: AI는 한글을 틀리게 그리는 경우가 많다. 간판 글자가 카드 단어와 **한 글자도 다르지 않은지** 확인하고, 틀리면 다시 생성한다. 검수를 통과한 사진만 넣는다.
+- 검수 체크리스트: ① 글자 정확 ② 영어 없음 ③ 사람 얼굴·번호판 없음 ④ 실존 브랜드 로고 없음 ⑤ 세로 3:4
+- AI 사진은 실제 장소가 아니므로 앱 안에서 "AI image"로 표시한다(FR-24).
+
+#### 6.4.4 사진 추가 절차
+1. 파일 이름을 규칙대로 바꿔 `photos/`(실제) 또는 `photos/ai/`(AI)에 넣는다.
+2. 필요하면 `signs.json`의 `photos`에 `focus`·`credit`을 적는다(선택).
+3. 앱을 빌드하면 끝. 새 카드의 사진이면 §6.5대로 카드도 함께 추가한다.
 
 ### 6.5 카드 추가 방법
 1. `signs.json`의 `signs` 배열 끝에 새 항목을 추가한다(§6.2 필드 규칙).
@@ -882,7 +989,7 @@ CMP-15: 아이콘 `star`(외곽선) · 제목 "No saved signs yet" · 설명 "Ta
 |---|---|
 | NFR-1 | 스와이프·뒤집기 애니메이션은 중급 기기에서 끊김 없이(60fps, 프레임 드롭 5% 이하) 동작한다. |
 | NFR-2 | 앱 콜드 스타트부터 Learn 탭 표시까지 2초 이내(중급 기기 기준). |
-| NFR-3 | 설치 용량 15MB 이하(사진 미포함 기준). |
+| NFR-3 | 설치 용량: 사진 제외 15MB 이하. 사진은 장당 300KB 이하 webp로 넣어 실제 사진 100장 기준 전체 50MB 이하. 150장을 넘으면 Play Asset Delivery(install-time pack)로 분리를 검토한다. |
 
 ### 7.2 오프라인 · 개인정보
 | ID | 요구사항 |
@@ -938,6 +1045,7 @@ app/src/main/java/.../ganpan/
 ├── data/
 │   ├── Sign.kt               # 데이터 모델
 │   ├── SignRepository.kt     # assets/signs.json 로드·검증
+│   ├── PhotoRepository.kt    # assets/photos 목록 → 카드 id별 사진 목록 (§6.4.1)
 │   └── UserPrefsRepository.kt# DataStore: 저장 카드, 진행 위치, 퀴즈 기록, 설정
 ├── quiz/
 │   ├── QuizGenerator.kt      # 카드 목록 → 문제 생성 (유형 선택, 오답 보기 선정)
@@ -990,7 +1098,7 @@ app/src/main/java/.../ganpan/
 |---|---|---|
 | M1 | 프로젝트 생성, 데이터 모델, `signs.json` 샘플 10장 | JSON 로드 단위 테스트 통과 |
 | M2 | 카드 뷰어: 좌우 스와이프, ◀ ▶ 버튼, 위치 표시 | FR-1~FR-8 UI 테스트 통과 |
-| M3 | 간판 그리기 4종 + 카드 뒤집기 + 뒷면 | FR-10~FR-23 |
+| M3 | 간판 사진 표시(실제 → AI → 그린 간판) + 간판 그리기 4종 + 카드 뒤집기 + 뒷면 | FR-10~FR-28 |
 | M4 | TTS, 하단 탭(Learn·Saved), 저장·진행 위치, 온보딩 | FR-30~FR-53, FR-100~FR-102 |
 | M5 | 퀴즈: 문제 생성, 퀴즈 화면, 결과 화면, 최고 점수 | FR-70~FR-83, 퀴즈 단위 테스트 통과 |
 | M6 | 콘텐츠 50장 완성, 확장성 확인, 접근성·다크 모드, 실기기 테스트 | 전 P0/P1 요구사항 충족 |
@@ -1003,7 +1111,10 @@ app/src/main/java/.../ganpan/
 | 항목 | 결정 | 근거 |
 |---|---|---|
 | 스와이프 방향 | ← 왼쪽으로 밀면 다음, → 오른쪽으로 밀면 이전 | 사진·단어장 앱의 표준 동작 |
-| 간판 이미지 | 앱이 코드로 그린 간판 | 저작권 문제 없음, 사진 수집 없이 바로 개발 가능 |
+| 간판 이미지 | **사진 우선**: 실제 촬영 사진 → AI 사진(임시) → 그린 간판(대체) | 사용자 결정. AI 사진으로 먼저 채우고, 직접 촬영한 사진 100장 이상으로 순차 교체 |
+| 카드 선정 | 관광객이 가거나 관심 있어 하는 곳(음식점·편의점·쇼핑·핫플레이스·교통·여행 필수)만 | 사용자 결정 |
+| AI 사진 표시 | "AI image" 배지 | 실제 장소 사진으로 오해하지 않도록 |
+| AI 사진 한글 | 사람이 검수해 정확한 것만 사용, 사진 위 글자 덧쓰기 없음 | AI가 한글을 자주 틀리게 그림 |
 | 개발 방식 | Kotlin + Jetpack Compose | Google 권장 방식, Android Studio 기본 템플릿 |
 | UI 언어 | 영어 | 대상 사용자의 공통 언어. 다국어는 구조만 준비 |
 | 학습 방식 | 앞면(간판) → 탭 → 뒷면(뜻) | 스스로 떠올린 뒤 확인하는 것이 기억에 효과적 |

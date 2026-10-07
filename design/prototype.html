@@ -201,6 +201,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .face{position:absolute;inset:0;border-radius:20px;background:var(--surface);box-shadow:var(--sh2);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
 .face.front{padding:16px}
 .face.front .bdw{width:100%;height:100%;border-radius:12px;overflow:hidden}
+.face.front.photo{padding:0}
+.face.front.photo .bdw{border-radius:20px}
+/* Photo mode of CMP-03 (spec §4.5.1) */
+.phb{background:#2A2F3A}
+.phb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none;animation:fadeIn .15s}
+.aib{position:absolute;left:8px;bottom:8px;height:20px;padding:0 8px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;font:500 12px/20px Roboto;letter-spacing:.02em;pointer-events:none}
+@container (max-width:120px){.aib{display:none}}
 .face.back{transform:rotateY(180deg);display:flex;flex-direction:column}
 .phone.rm .flip-in{transform:none!important;transition:none}
 .phone.rm .face{transition:opacity .1s}
@@ -258,6 +265,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .qbody.pad{padding-bottom:200px}
 .prompt{height:220px;border-radius:20px;background:var(--surface);box-shadow:var(--sh2);overflow:hidden}
 .prompt.a{padding:12px}.prompt.a .bdw{width:100%;height:100%;border-radius:12px;overflow:hidden}
+.prompt.a.photo{padding:0}.prompt.a.photo .bdw{border-radius:20px}
 .prompt.b{display:grid;place-items:center;font:600 28px/36px Roboto;text-align:center;padding:24px;color:var(--primary)}
 .prompt.c{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
 .bigsay{width:96px;height:96px;border-radius:50%;background:var(--primary);color:var(--onPrimary);border:0;display:grid;place-items:center}
@@ -376,6 +384,15 @@ button.srow:hover{background:color-mix(in srgb,var(--textPrimary) 5%,transparent
       </div>
     </div>
     <div class="box">
+      <h2>Sign images</h2>
+      <div class="seg" id="imgSeg">
+        <button class="pb" data-img="photo">Photos</button>
+        <button class="pb" data-img="drawn">Drawn only</button>
+      </div>
+      <div class="muted" id="photoStatus" style="margin-top:6px">Photos: scanning…</div>
+      <div class="muted" style="margin-top:4px">Add files to <kbd>design/photos/</kbd> (real) or <kbd>design/photos/ai/</kbd> (AI) named by card ID, then reload.</div>
+    </div>
+    <div class="box">
       <h2>Simulate</h2>
       <label><input type="checkbox" id="simNoVoice"> No Korean voice installed</label>
       <label><input type="checkbox" id="simRm"> Reduce motion</label>
@@ -409,10 +426,10 @@ button.srow:hover{background:color-mix(in srgb,var(--textPrimary) 5%,transparent
    ========================================================= */
 const CATS=[
   {id:'food',title:'Food & Drink'},
-  {id:'shopping',title:'Shopping & Services'},
+  {id:'shopping',title:'Convenience & Shopping'},
+  {id:'hot',title:'Hot Places'},
   {id:'transport',title:'Getting Around'},
-  {id:'health',title:'Health & Safety'},
-  {id:'facility',title:'Facilities'}
+  {id:'essentials',title:'Travel Essentials'}
 ];
 const SIGNS=[];
 function S(cat,ko,pron,roman,meaning,note,style,loan){
@@ -425,59 +442,59 @@ const K=(bg,fg,shape,bd)=>({t:'sticker',bg,fg,shape,bd});
 
 // Food & Drink
 S('food','식당','식땅','sikdang','Restaurant','General word for a place to eat. Often the last part of a name, e.g. 김밥식당 (gimbap restaurant).',H('#B71C1C','#FFFFFF','#FFD54F','☎ 02-123-4567'));
-S('food','분식',null,'bunsik','Korean snack food','Cheap, casual eats like tteokbokki, gimbap and ramyeon. Great for a quick meal.',H('#F9A825','#3E2723','#3E2723'));
-S('food','포장',null,'pojang','Takeout','To go. Say “포장이요” (pojang-iyo) when you want to take your food away.',K('#FFFFFF','#D32F2F','rect'));
-S('food','배달',null,'baedal','Delivery','A sticker on the door means the shop delivers, usually through an app.',K('#1565C0','#FFFFFF','rect'));
-S('food','카페',null,'kape','Café','Sound it out and you already know it — a loanword from French.',H('#3E2723','#FFF3E0','#A1887F'),'café');
-S('food','치킨',null,'chikin','Fried chicken','Korean fried chicken shop. Often paired with beer: 치맥 (chimaek).',H('#FFC107','#B71C1C','#B71C1C'),'chicken');
+S('food','맛집','맏찝','matjip','Must-try restaurant','“A place known for great food.” Shops proudly put it on their signs, and locals search it online.',H('#E65100','#FFFFFF','#FFFFFF'));
+S('food','분식',null,'bunsik','Korean snack food','Cheap, casual eats like tteokbokki, gimbap and ramyeon — great for a quick meal.',H('#F9A825','#3E2723','#3E2723'));
+S('food','고깃집','고기찝','gogitjip','Korean BBQ restaurant','Grill meat at your table. Many places need at least 2 servings per order.',H('#4E342E','#FFCC80','#FFCC80'));
+S('food','치킨',null,'chikin','Fried chicken','Korean fried chicken, often paired with beer: 치맥 (chimaek).',H('#FFC107','#B71C1C','#B71C1C'),'chicken');
+S('food','카페',null,'kape','Café','Sound it out and you already know it! There are cafés on almost every corner.',H('#3E2723','#FFF3E0','#A1887F'),'café');
 S('food','빵집','빵찝','ppangjip','Bakery','빵 (ppang) means bread, 집 (jip) means house or shop.',H('#FFF8E1','#6D4C41','#A1887F'));
-S('food','술집','술찝','suljip','Bar / pub','술 (sul) means alcohol. Usually opens in the evening.',H('#1A237E','#FFEB3B','#FFEB3B'));
-S('food','맛집','맏찝','matjip','Popular eatery','A place famous for tasty food. Shops proudly put it on their signs.',H('#E65100','#FFFFFF','#FFFFFF'));
-S('food','메뉴',null,'menyu','Menu','Look for this on boards outside restaurants.',K('#FFFFFF','#212121','rect'),'menu');
-// Shopping & Services
-S('shopping','편의점','펴니점','pyeonuijeom','Convenience store','Open 24 hours in most places — snacks, drinks and transit card top-ups.',H('#37474F','#FFFFFF','#80CBC4','24'));
-S('shopping','영업중','영업쭝','yeongeopjung','Open (now)','Hung on the door while the shop is open for business.',K('#2E7D32','#FFFFFF','circle'));
-S('shopping','준비중',null,'junbijung','Closed (preparing)','Not open yet or on a break. Come back later.',K('#C62828','#FFFFFF','circle'));
-S('shopping','환전',null,'hwanjeon','Currency exchange','Common near tourist areas like Myeongdong.',H('#0D47A1','#FFD54F','#FFD54F'));
-S('shopping','은행',null,'eunhaeng','Bank','Most banks are open on weekdays from 9 am to 4 pm.',H('#1565C0','#FFFFFF',null));
-S('shopping','노래방',null,'noraebang','Karaoke room','Rent a private room by the hour and sing with friends.',H('#6A1B9A','#FFEB3B','#F06292'));
-S('shopping','미용실',null,'miyongsil','Hair salon','Where you get a haircut or a perm.',H('#F8BBD0','#880E4F','#880E4F'));
+S('food','포장마차',null,'pojangmacha','Street food tent','Orange tents serving snacks and soju, mostly at night.',H('#FF6F00','#FFFFFF','#FFFFFF'));
+S('food','국밥','국빱','gukbap','Rice soup','Hot soup with rice — cheap and filling. Many shops are open 24 hours.',H('#FFFFFF','#212121','#B71C1C'));
+S('food','횟집','회찝','hoetjip','Raw fish restaurant','Seafood restaurant with fish tanks out front. Common near the sea and fish markets.',H('#0277BD','#FFFFFF','#FFFFFF'));
+// Convenience & Shopping
+S('shopping','편의점','펴니점','pyeonuijeom','Convenience store','Open 24/7 almost everywhere — snacks, drinks, transit card top-ups and more.',H('#37474F','#FFFFFF','#80CBC4','24'));
+S('shopping','면세점',null,'myeonsejeom','Duty-free shop','Tax-free shopping for travelers. Bring your passport.',H('#212121','#FFD54F','#FFD54F'));
+S('shopping','화장품',null,'hwajangpum','Cosmetics','Korean skincare and makeup shops — a favorite for visitors.',H('#FCE4EC','#AD1457','#AD1457'));
+S('shopping','전통시장',null,'jeontongsijang','Traditional market','Old-style markets full of street food and local goods.',H('#5D4037','#FFF8E1','#FFD54F'));
+S('shopping','야시장',null,'yasijang','Night market','Food stalls and shops that open in the evening.',H('#1A237E','#FFEB3B','#FF4081'));
+S('shopping','백화점','배콰점','baekhwajeom','Department store','Big stores with a food hall on the basement floor — worth a visit.',H('#263238','#FFFFFF','#B0BEC5'));
+S('shopping','기념품',null,'ginyeompum','Souvenirs','Gift shops for magnets, keychains and snacks to take home.',H('#00695C','#FFFFFF','#FFD54F'));
+S('shopping','안경점',null,'angyeongjeom','Glasses shop','Glasses are quick and affordable here — many visitors get a pair made in a day.',H('#FFFFFF','#0D47A1','#0D47A1'));
 S('shopping','할인','하린','harin','Discount','Often shown with a percentage, e.g. 30% 할인.',K('#FFEB3B','#D50000','rect'));
-S('shopping','세일',null,'seil','Sale','A loanword from English with the same meaning.',K('#D50000','#FFFFFF','rect'),'sale');
-S('shopping','찜질방',null,'jjimjilbang','Korean sauna & spa','Heated rooms, baths and snacks. Many are open all night.',H('#BF360C','#FFFFFF','#FFCC80'));
+S('shopping','영업중','영업쭝','yeongeopjung','Open (now)','Hung on the door while the shop is open for business.',K('#2E7D32','#FFFFFF','circle'));
+// Hot Places
+S('hot','노래방',null,'noraebang','Karaoke room','Rent a private room by the hour and sing with friends.',H('#6A1B9A','#FFEB3B','#F06292'));
+S('hot','코인노래방',null,'koinnoraebang','Coin karaoke','Pay per song in a small booth — perfect for one or two people.',H('#311B92','#18FFFF','#FF4081'),'coin');
+S('hot','찜질방',null,'jjimjilbang','Korean sauna & spa','Heated rooms, baths and snacks. Many are open all night.',H('#BF360C','#FFFFFF','#FFCC80'));
+S('hot','방탈출',null,'bangtalchul','Escape room','Solve puzzles to escape the room. Some games are available in English.',H('#212121','#FF1744','#FF1744'));
+S('hot','셀프 사진관',null,'selpeu sajingwan','Self photo studio','Photo booths with props — take strip photos with friends.',H('#FFFFFF','#212121','#212121'),'self');
+S('hot','만화카페',null,'manhwakape','Comic book café','Read comics with snacks and drinks, often in cozy cabins.',H('#FFEB3B','#212121','#212121'));
+S('hot','루프탑',null,'rupeutap','Rooftop','Rooftop bars and cafés with city views.',H('#004D40','#FFFFFF','#A5D6A7'),'rooftop');
+S('hot','전망대',null,'jeonmangdae','Observatory','A viewpoint high up, like the top of N Seoul Tower.',P('#1565C0','#FFFFFF','landscape'));
+S('hot','한옥마을','하농마을','hanongmaeul','Hanok village','Streets of traditional Korean houses, like Bukchon in Seoul.',P('#5D4037','#FFFFFF','cottage'));
+S('hot','박물관','방물관','bangmulgwan','Museum','Many national museums are free to enter.',P('#37474F','#FFFFFF','museum'));
 // Getting Around
 S('transport','지하철',null,'jihacheol','Subway','Follow this sign to find the station entrance.',P('#263238','#FFFFFF','subway'));
-S('transport','버스 정류장','버스 정뉴장','beoseu jeongnyujang','Bus stop','버스 is “bus”, 정류장 is “stop”.',P('#1565C0','#FFFFFF','directions_bus'));
-S('transport','택시',null,'taeksi','Taxi','A loanword — it sounds just like “taxi”.',P('#F9A825','#212121','local_taxi'),'taxi');
-S('transport','주차장',null,'juchajang','Parking lot','Where cars park. Often shown with a big P.',P('#1565C0','#FFFFFF','local_parking'));
-S('transport','매표소',null,'maepyoso','Ticket office','Where you buy tickets at stations and attractions.',P('#37474F','#FFFFFF','confirmation_number'));
-S('transport','갈아타는 곳','가라타는 곧','garataneun got','Transfer','In subway stations, follow this to change lines.',P('#2E7D32','#FFFFFF','transfer_within_a_station'));
 S('transport','공항',null,'gonghang','Airport','Look for 공항철도 (airport railroad) at Seoul Station.',P('#0277BD','#FFFFFF','flight'));
-S('transport','기차역',null,'gichayeok','Train station','기차 means train, 역 means station.',P('#455A64','#FFFFFF','train'));
-S('transport','횡단보도',null,'hoengdanbodo','Crosswalk','Painted on roads and shown on signs near crossings.',P('#FFFFFF','#212121','directions_walk'));
-S('transport','타는 곳','타는 곧','taneun got','Boarding area','Literally “the place where you get on” — platforms and taxi stands.',P('#263238','#FFEB3B','departure_board'));
-// Health & Safety
-S('health','약국','약꾹','yakguk','Pharmacy','Look for the big red 약 (medicine) sign. Most close around 9 pm.',V('#FFFFFF','#D32F2F','#D32F2F'));
-S('health','병원',null,'byeongwon','Hospital / Clinic','Used for big hospitals and small neighborhood clinics.',H('#FFFFFF','#00695C','#00897B'));
-S('health','응급실','응급씰','eunggeupsil','Emergency room','For emergencies, call 119 for an ambulance.',P('#C62828','#FFFFFF','emergency'));
-S('health','금연','그면','geumyeon','No smoking','Smoking is banned in most public places and near entrances.',K('#FFFFFF','#C62828','circle','#C62828'));
-S('health','치과','치꽈','chigwa','Dentist','Dental clinic.',V('#0277BD','#FFFFFF','#FFFFFF'));
-S('health','한의원','하니원','hanuiwon','Korean medicine clinic','Traditional treatments like acupuncture and herbal medicine.',V('#5D4037','#FFE0B2','#FFE0B2'));
-S('health','위험',null,'wiheom','Danger','Stay away from the marked area.',P('#FFD600','#212121','warning'));
-S('health','비상구',null,'bisanggu','Emergency exit','Usually a green sign above doors.',P('#2E7D32','#FFFFFF','directions_run'));
-S('health','소화기',null,'sohwagi','Fire extinguisher','Found in hallways, stations and on buses.',P('#C62828','#FFFFFF','fire_extinguisher'));
-S('health','경찰서','경찰써','gyeongchalseo','Police station','Smaller police boxes are called 파출소 or 지구대.',H('#0D47A1','#FFFFFF','#FFFFFF'));
-// Facilities
-S('facility','화장실',null,'hwajangsil','Restroom','Usually free in subway stations and public buildings.',P('#37474F','#FFFFFF','wc'));
-S('facility','출구',null,'chulgu','Exit','Subway exits are numbered, e.g. 3번 출구 (Exit 3).',P('#FFD600','#212121','logout'));
-S('facility','입구','입꾸','ipgu','Entrance','The way in. Often paired with 출구 (exit).',P('#2E7D32','#FFFFFF','login'));
-S('facility','당기세요',null,'danggiseyo','Pull','Seen on doors — the polite form of 당기다 (to pull).',K('#FFFFFF','#1565C0','rect'));
-S('facility','미세요',null,'miseyo','Push','Seen on doors — the polite form of 밀다 (to push).',K('#FFFFFF','#C62828','rect'));
-S('facility','엘리베이터',null,'ellibeiteo','Elevator','A loanword from English.',P('#455A64','#FFFFFF','elevator'),'elevator');
-S('facility','계단',null,'gyedan','Stairs','Look for it when the elevator line is long.',P('#455A64','#FFFFFF','stairs'));
-S('facility','안내',null,'annae','Information','Help desks in stations and malls.',P('#1565C0','#FFFFFF','info'));
-S('facility','남자',null,'namja','Men','Seen on restroom doors.',P('#1565C0','#FFFFFF','man'));
-S('facility','여자',null,'yeoja','Women','Seen on restroom doors.',P('#C62828','#FFFFFF','woman'));
+S('transport','버스 정류장','버스 정뉴장','beoseu jeongnyujang','Bus stop','버스 is “bus”, 정류장 is “stop”.',P('#1565C0','#FFFFFF','directions_bus'));
+S('transport','택시',null,'taeksi','Taxi','Taxi stand. It sounds just like “taxi”.',P('#F9A825','#212121','local_taxi'),'taxi');
+S('transport','기차역',null,'gichayeok','Train station','기차 means train, 역 means station — KTX trains leave from here.',P('#455A64','#FFFFFF','train'));
+S('transport','갈아타는 곳','가라타는 곧','garataneun got','Transfer','In subway stations, follow this to change lines.',P('#2E7D32','#FFFFFF','transfer_within_a_station'));
+S('transport','출구',null,'chulgu','Exit','Subway exits are numbered, e.g. 3번 출구 (Exit 3). Friends often meet “at Exit 3”.',P('#FFD600','#212121','logout'));
+S('transport','매표소',null,'maepyoso','Ticket office','Where you buy tickets at stations, palaces and attractions.',P('#37474F','#FFFFFF','confirmation_number'));
+S('transport','관광안내소',null,'gwangwangannaeso','Tourist information','Free maps and help in English, Chinese and Japanese.',P('#E65100','#FFFFFF','info'));
+S('transport','물품보관함',null,'mulpumbogwanham','Lockers','Coin or card lockers for your bags, found in big stations.',P('#455A64','#FFFFFF','luggage'));
+// Travel Essentials
+S('essentials','화장실',null,'hwajangsil','Restroom','Usually free and clean in subway stations and public buildings.',P('#37474F','#FFFFFF','wc'));
+S('essentials','약국','약꾹','yakguk','Pharmacy','Look for the big red 약 (medicine) sign. Most close around 9 pm.',V('#FFFFFF','#D32F2F','#D32F2F'));
+S('essentials','환전',null,'hwanjeon','Currency exchange','Exchange booths in Myeongdong often have good rates.',H('#0D47A1','#FFD54F','#FFD54F'));
+S('essentials','은행',null,'eunhaeng','Bank','Banks open on weekdays from 9 am to 4 pm. Look for global ATMs.',H('#1565C0','#FFFFFF',null));
+S('essentials','병원',null,'byeongwon','Hospital / Clinic','Used for big hospitals and small neighborhood clinics.',H('#FFFFFF','#00695C','#00897B'));
+S('essentials','호텔',null,'hotel','Hotel','A loanword — it sounds just like “hotel”.',V('#212121','#FFD54F','#FFD54F'),'hotel');
+S('essentials','무료 와이파이',null,'muryo waipai','Free Wi-Fi','무료 means free. You will see it in cafés, buses and subways.',K('#FFFFFF','#1565C0','rect'),'Wi-Fi');
+S('essentials','흡연구역','흐변구역','heubyeonguyeok','Smoking area','Smoking is only allowed in marked areas like this one.',P('#455A64','#FFFFFF','smoking_rooms'));
+S('essentials','금연','그면','geumyeon','No smoking','Smoking is banned in most public places and near entrances.',K('#FFFFFF','#C62828','circle','#C62828'));
+S('essentials','충전',null,'chungjeon','Charging','Phone or battery charging. Some cafés offer it for free.',P('#2E7D32','#FFFFFF','battery_charging_full'));
 
 const byId=Object.fromEntries(SIGNS.map(s=>[s.id,s]));
 
@@ -487,7 +504,7 @@ const DEF={saved:{},lastPos:{},lastDeck:null,shuffle:{},best:{},showRoman:true,o
 function fresh(){return JSON.parse(JSON.stringify(DEF))}
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v?Object.assign(d,v):d}catch(e){return d}}
 let DB=load(KEY,fresh());
-let PREF=load(PKEY,{theme:'system',noVoice:false,rm:false});
+let PREF=load(PKEY,{theme:'system',noVoice:false,rm:false,drawn:false});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
 function savePref(){try{localStorage.setItem(PKEY,JSON.stringify(PREF))}catch(e){}}
 
@@ -506,7 +523,43 @@ const fmtDate=d=>new Date(d).toLocaleDateString('en-US',{month:'short',day:'nume
 const isSaved=id=>!!DB.saved[id];
 function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 
-function signHTML(s){
+/* ===== Photos (spec §6.4): real photo → AI photo → drawn sign =====
+   Drop files next to this page — no code change needed:
+     photos/<id>.jpg, photos/<id>-2.jpg, …   real photos (any of jpg/jpeg/png/webp)
+     photos/ai/<id>.png                      AI placeholder (used only if no real photo) */
+const EXT=['jpg','jpeg','png','webp'];
+const PHOTOS={};               // id -> [{src, ai}]
+let photoScan='pending';       // pending | done
+function probe(url){return new Promise(r=>{const i=new Image();i.onload=()=>r(true);i.onerror=()=>r(false);i.src=url})}
+async function findFile(base){for(const e of EXT){const u=`${base}.${e}`;if(await probe(u))return u}return null}
+async function scanPhotos(){
+  await Promise.all(SIGNS.map(async s=>{
+    const list=[], first=await findFile(`photos/${s.id}`);
+    if(first){
+      list.push({src:first,ai:false});
+      for(let k=2;k<=30;k++){const u=await findFile(`photos/${s.id}-${k}`);if(!u)break;list.push({src:u,ai:false})}
+    }else{
+      const a=await findFile(`photos/ai/${s.id}`);
+      if(a)list.push({src:a,ai:true});
+    }
+    PHOTOS[s.id]=list;
+  }));
+  photoScan='done';
+  render(false);
+}
+function pickPhoto(s,random){
+  if(PREF.drawn)return null;
+  const l=PHOTOS[s.id];
+  if(!l||!l.length)return null;
+  return random?l[Math.floor(Math.random()*l.length)]:l[0];
+}
+const hasPhoto=s=>!!pickPhoto(s);
+function signHTML(s,random){
+  const ph=pickPhoto(s,random);
+  if(ph)return `<div class="bd phb" role="img" aria-label="${ph.ai?'AI-generated photo':'Photo'} of a sign: ${esc(s.korean)}"><img src="${esc(ph.src)}" alt="" draggable="false" style="object-position:${s.focus||'50% 50%'}">${ph.ai?'<span class="aib">AI image</span>':''}</div>`;
+  return drawnHTML(s);
+}
+function drawnHTML(s){
   const st=s.style, txt=s.korean;
   const vars=`--bg:${st.bg};--fg:${st.fg};--bd:${st.bd||'transparent'};--n:${[...txt].length}`;
   const aria=`role="img" aria-label="Sign: ${esc(txt)}"`;
@@ -698,8 +751,8 @@ AFTER.splash=()=>setTimeout(()=>{
 
 /* ---- SCR-01 Onboarding ---- */
 const ONB=[
-  {t:'Read the signs around you',d:'You can already sound out Hangul. Now learn what the signs actually mean.',ill:()=>`<div style="width:100%;height:100%">${signHTML(byId.sikdang)}</div>`},
-  {t:'Swipe for the next sign',d:'Swipe left for the next sign, right to go back. Tap a card to see its meaning.',ill:()=>`<div class="ill-card">${signHTML(byId.yakguk)}</div><span class="ms ill-hand">swipe_left</span>`},
+  {t:'Read the signs around you',d:'You can already sound out Hangul. Now learn what the signs actually mean.',ill:()=>`<div style="width:100%;height:100%">${drawnHTML(byId.sikdang)}</div>`},
+  {t:'Swipe for the next sign',d:'Swipe left for the next sign, right to go back. Tap a card to see its meaning.',ill:()=>`<div class="ill-card">${drawnHTML(byId.yakguk)}</div><span class="ms ill-hand">swipe_left</span>`},
   {t:'Test yourself',d:'Take quick quizzes and save the signs you miss.',ill:()=>`<div class="ill-q"><i></i><i class="ok"></i><i></i><i></i></div>`}
 ];
 let onbIdx=0;
@@ -809,7 +862,7 @@ function scrViewer(){
   const v=VW, n=v.ids.length, sh=!!DB.shuffle[v.deckId];
   const pages=v.ids.map(id=>{const s=byId[id];return `<div class="page"><div class="flip" data-id="${id}">
       <div class="flip-in">
-        <div class="face front" aria-label="Sign: ${esc(s.korean)}. Double-tap to reveal meaning.">${starBtn(id)}<div class="bdw">${signHTML(s)}</div></div>
+        <div class="face front ${hasPhoto(s)?'photo':''}" aria-label="Sign: ${esc(s.korean)}. Double-tap to reveal meaning.">${starBtn(id)}<div class="bdw">${signHTML(s)}</div></div>
         <div class="face back" aria-hidden="true">${starBtn(id)}${backHTML(s)}</div>
       </div></div></div>`}).join('');
   const done=`<div class="page"><div class="done">
@@ -954,7 +1007,10 @@ function startQuiz(deckId,ids){
 function scrQuiz(){
   const q=Q.qs[Q.qi], s=byId[q.id], total=Q.qs.length, answered=Q.ans!==null;
   let prompt,qt;
-  if(q.type==='A'){prompt=`<div class="prompt a"><div class="bdw">${signHTML(s)}</div></div>`;qt='What does this sign mean?'}
+  if(q.type==='A'){
+    if(!q.photoHTML)q.photoHTML=signHTML(s,true); // random photo per question (FR-25), stable across re-renders
+    prompt=`<div class="prompt a ${hasPhoto(s)?'photo':''}"><div class="bdw">${q.photoHTML}</div></div>`;qt='What does this sign mean?';
+  }
   else if(q.type==='B'){prompt=`<div class="prompt b">${esc(s.meaning)}</div>`;qt='Which word means this?'}
   else{prompt=`<div class="prompt c"><button class="bigsay" data-act="say" data-say="${esc(s.korean)}" aria-label="Play the word"><span class="ms">volume_up</span></button><span class="cap">Tap to listen again</span></div>`;qt='Which word did you hear?'}
   const choices=q.choices.map((c,i)=>{
@@ -1126,10 +1182,10 @@ const JUMPS=[
   ['Onboarding',()=>{stack=[{name:'tabs',p:{tab:'learn'}},{name:'onboarding',p:{first:false}}];anim='fade';render()}],
   ['Learn tab',()=>setTab('learn')],
   ['Card viewer',()=>{setTab('learn');openDeck('food')}],
-  ['Deck complete',()=>{setTab('learn');openDeck('facility');viewerGo(VW.ids.length)}],
+  ['Deck complete',()=>{setTab('learn');openDeck('essentials');viewerGo(VW.ids.length)}],
   ['Quiz tab',()=>setTab('quiz')],
   ['Quiz question',()=>{setTab('quiz');startQuiz('all')}],
-  ['Quiz result',()=>{setTab('quiz');R={deckId:'health',total:10,correct:8,missed:['yakguk','bisanggu'],newBest:true};push('result')}],
+  ['Quiz result',()=>{setTab('quiz');R={deckId:'essentials',total:10,correct:8,missed:['yakguk','chulgu'],newBest:true};push('result')}],
   ['Saved tab',()=>setTab('saved')],
   ['Settings',()=>{setTab('learn');push('settings')}],
   ['Error screen',()=>{setTab('learn');push('error')}],
@@ -1140,6 +1196,7 @@ const JUMPS=[
 $('#jump').innerHTML=JUMPS.map((j,i)=>`<button class="pb" data-j="${i}">${j[0]}</button>`).join('');
 $('#jump').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)return;closeDialog();closeSheet();hideSnack();stopSpeech();Q=null;JUMPS[b.dataset.j][1]()});
 $('#themeSeg').addEventListener('click',e=>{const b=e.target.closest('[data-theme]');if(!b)return;PREF.theme=b.dataset.theme;savePref();applyTheme()});
+$('#imgSeg').addEventListener('click',e=>{const b=e.target.closest('[data-img]');if(!b)return;PREF.drawn=b.dataset.img==='drawn';savePref();render(false)});
 $('#simNoVoice').addEventListener('change',e=>{PREF.noVoice=e.target.checked;savePref();render(false)});
 $('#simRm').addEventListener('change',e=>{PREF.rm=e.target.checked;savePref();applyTheme()});
 $('#sysBack').addEventListener('click',back);
@@ -1148,6 +1205,12 @@ function updatePanel(){
   const t=cur(),vs=$('#voiceStatus');
   vs.textContent='Korean voice: '+(!synth?'not supported in this browser':!voicesChecked?'checking…':koVoice?`${koVoice.name}`:'not found')+(PREF.noVoice?' (simulated off)':'');
   document.querySelectorAll('#themeSeg .pb').forEach(b=>b.classList.toggle('on',b.dataset.theme===PREF.theme));
+  document.querySelectorAll('#imgSeg .pb').forEach(b=>b.classList.toggle('on',(b.dataset.img==='drawn')===!!PREF.drawn));
+  if(photoScan==='done'){
+    let real=0,realCards=0,ai=0;
+    SIGNS.forEach(s=>{const l=PHOTOS[s.id]||[];if(l.length&&!l[0].ai){real+=l.length;realCards++}else if(l.length)ai++});
+    $('#photoStatus').textContent=`Photos: ${real} real (${realCards} cards) · ${ai} AI · ${SIGNS.length-realCards-ai} drawn`;
+  }
   $('#simNoVoice').checked=PREF.noVoice;$('#simRm').checked=PREF.rm;
 }
 const mqDark=matchMedia('(prefers-color-scheme: dark)'),mqRm=matchMedia('(prefers-reduced-motion: reduce)');
@@ -1170,7 +1233,7 @@ function fit(){
 }
 addEventListener('resize',fit);
 
-applyTheme();fit();render();initVoices();
+applyTheme();fit();render();initVoices();scanPhotos();
 </script>
 </body>
 </html>
