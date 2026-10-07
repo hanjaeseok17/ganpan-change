@@ -117,7 +117,8 @@
 
 | ID | 요구사항 | 우선순위 |
 |---|---|---|
-| FR-30 | Android 기본 TTS(TextToSpeech, `ko-KR`)로 단어를 읽는다. 오프라인에서도 동작해야 한다. | P0 |
+| FR-30 | 발음은 **Typecast AI 음성 "은경"**(`ssfm-v30`, voice_id `tc_6a7446c19f2d7dfed990a900`)으로 **미리 만든 음성 파일**을 재생한다. 파일은 앱에 내장(`assets/audio/<카드 ID>.mp3`)해 오프라인으로 재생하며, 앱은 Typecast API를 직접 호출하지 않는다(API 키를 앱에 넣지 않음). 생성 도구: `tools/tts/typecast.js`. | P0 |
+| FR-30a | 음성 파일이 없는 카드는 Android 기본 TTS(TextToSpeech, `ko-KR`)로 대신 읽는다. | P0 |
 | FR-31 | 기기에 한국어 음성 데이터가 없으면 🔊 버튼을 비활성화하고, 탭 시 "Korean voice not installed — open settings?" 안내와 함께 TTS 설정 화면으로 이동할 수 있게 한다. | P0 |
 | FR-32 | 재생 중 다시 누르면 처음부터 다시 읽는다. 카드를 넘기면 재생을 멈춘다. | P1 |
 | FR-33 | 0.75배속 "천천히 듣기" 옵션 | P2 |
@@ -1049,7 +1050,7 @@ ID는 사진 파일 이름에도 쓰인다(§6.4.1). 표준 발음은 표기와 
 | 상태 관리 | ViewModel + `StateFlow` (단방향 데이터 흐름) |
 | JSON | kotlinx.serialization |
 | 로컬 저장 | Jetpack DataStore (Preferences) |
-| 음성 | Android `TextToSpeech` |
+| 음성 | 내장 mp3(Typecast "은경", `MediaPlayer`/`ExoPlayer`) → 없으면 Android `TextToSpeech` |
 | 테스트 | JUnit, Compose UI Test |
 
 ### 8.2 구조
@@ -1129,6 +1130,7 @@ app/src/main/java/.../ganpan/
 | 카드 선정 | 관광객이 가거나 관심 있어 하는 곳(음식점·편의점·쇼핑·핫플레이스·교통·여행 필수)만 | 사용자 결정 |
 | AI 사진 표시 | "AI image" 배지 | 실제 장소 사진으로 오해하지 않도록 |
 | AI 사진 한글 | 사람이 검수해 정확한 것만 사용, 사진 위 글자 덧쓰기 없음 | AI가 한글을 자주 틀리게 그림 |
+| 발음 음성 | Typecast "은경" 음성 파일을 미리 생성해 앱에 내장, 없으면 기기 TTS | 사용자 결정(목소리). 오프라인 요구사항(NFR-10)과 API 키 보호 때문에 실시간 호출 대신 사전 생성 |
 | 개발 방식 | Kotlin + Jetpack Compose | Google 권장 방식, Android Studio 기본 템플릿 |
 | UI 언어 | 영어 | 대상 사용자의 공통 언어. 다국어는 구조만 준비 |
 | 학습 방식 | 앞면(간판) → 탭 → 뒷면(뜻) | 스스로 떠올린 뒤 확인하는 것이 기억에 효과적 |

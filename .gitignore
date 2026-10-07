@@ -1,3 +1,6 @@
+# Secrets (Typecast API key etc.) — never commit
+.env
+
 # AI photo pipeline: raw generated scenes (regenerate with tools/ai-photos/gen.js)
 tools/ai-photos/raw/
 
