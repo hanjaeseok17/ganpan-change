@@ -3,7 +3,7 @@
 | 항목 | 내용 |
 |---|---|
 | 앱 이름 | **Ganpan Change** (한국어 표기: 간판체인지) |
-| 문서 버전 | v0.4 (초안) — 간판 사진(AI 임시 → 실제 사진), 관광객 중심 카드 50장 |
+| 문서 버전 | v0.4 (초안) — 간판 사진(AI 임시 → 실제 사진), 관광객 중심 카드 60장(명소 포함) |
 | 작성일 | 2026-10-07 |
 | 작성자 | 한재석 |
 | 플랫폼 | Android (Kotlin + Jetpack Compose) |
@@ -24,7 +24,7 @@
 ### 1.3 목표
 | ID | 목표 | 측정 기준 |
 |---|---|---|
-| G-1 | 여행에 필요한 간판 어휘를 빠르게 익힌다 | 기본 덱 50개 카드를 10분 안에 한 바퀴 볼 수 있다 |
+| G-1 | 여행에 필요한 간판 어휘를 빠르게 익힌다 | 기본 덱 60개 카드를 12분 안에 한 바퀴 볼 수 있다 |
 | G-2 | 간판을 "보는 순간" 뜻을 떠올리게 한다 | 카드 앞면은 간판 모양만, 뒷면에 뜻 — 스스로 떠올린 뒤 확인하는 구조 |
 | G-3 | 표기와 다른 실제 발음을 알려준다 | 발음 변화가 있는 단어는 100% 표준 발음 표기 + 음성 제공 |
 | G-4 | 여행 중 인터넷 없이도 쓴다 | 모든 기능 오프라인 동작 |
@@ -178,7 +178,7 @@
 
 | ID | 요구사항 | 우선순위 |
 |---|---|---|
-| FR-90 | 1차 버전은 **카드 50장**을 제공한다. | P0 |
+| FR-90 | 1차 버전은 **카드 60장**(6개 카테고리 × 10장)을 제공한다. | P0 |
 | FR-91 | 새 카드는 `signs.json`에 항목을 추가하는 것만으로 반영된다. **Kotlin 코드 수정 없이** 덱 목록, 카드 수, 카드 뷰어, 퀴즈 출제·오답 보기에 자동 포함된다. | P0 |
 | FR-92 | 덱 카드 수·완료 문구·퀴즈 문제 수 등 카드 수와 관련된 모든 표시는 **하드코딩하지 않고** 실제 데이터에서 계산한다. | P0 |
 | FR-93 | 새 카테고리를 추가할 때는 `categories` 목록(§6.2)에 항목 하나만 추가하면 Learn·Quiz 탭에 새 덱이 생긴다. | P1 |
@@ -427,7 +427,7 @@ SCR-00 Splash ─(첫 실행)─▶ SCR-01 Onboarding ─Get started─┐
 │ Decks                        │ 208     섹션 제목 title, 아래 8dp
 │ ┌──────────────────────────┐ │ 240     [B] All Signs (강조형)
 │ │ ┌────┐ All Signs        › │ │         높이 88dp, primary 배경, onPrimary 글자
-│ │ │분식│ 50 signs           │ │
+│ │ │분식│ 60 signs           │ │
 │ │ └────┘ ━━━━━░░░░░░░░░░░░ │ │
 │ └──────────────────────────┘ │ 328
 │ ┌──────────────────────────┐ │ 340     [C] 카테고리 덱 (반복, 간격 12dp)
@@ -444,7 +444,7 @@ SCR-00 Splash ─(첫 실행)─▶ SCR-01 Onboarding ─Get started─┐
 | 구성요소 | 내용 · 규격 | 동작 |
 |---|---|---|
 | [A] Continue 배너 | 마지막으로 본 덱이 있고, 그 덱의 마지막 위치가 1번째 카드가 아닐 때만 표시. 썸네일(CMP-04, 마지막 카드) · "Continue" `label` `textSecondary` · 덱 이름 `title` · "Sign 5 of 12" `label` · 오른쪽 ▶ 아이콘 | 탭 → SCR-11(해당 덱, 해당 카드) |
-| [B] All Signs | 모든 카드. 썸네일 = 전체 1번째 카드. "50 signs"(실제 수). 진행 막대 = 마지막 위치 ÷ 카드 수 | 탭 → SCR-11 |
+| [B] All Signs | 모든 카드. 썸네일 = 전체 1번째 카드. "60 signs"(실제 수). 진행 막대 = 마지막 위치 ÷ 카드 수 | 탭 → SCR-11 |
 | [C] 카테고리 덱 | `categories.order` 순서. 제목 = `title.en`. 부제: 처음이면 "12 signs", 본 적 있으면 "12 signs · 5/12" | 탭 → SCR-11 |
 | ⚙ | 설정 아이콘 | 탭 → SCR-40 |
 
@@ -771,11 +771,12 @@ CMP-15: 아이콘 `star`(외곽선) · 제목 "No saved signs yet" · 설명 "Ta
 ## 5. 콘텐츠
 
 ### 5.1 콘텐츠 범위
-- 1차 버전: **카드 50장**, 관광객 동선 기준 5개 카테고리 × 10장. 이후 데이터 파일 수정만으로 계속 추가한다(§3.9, §6.5).
+- 1차 버전: **카드 60장**, 관광객 동선 기준 6개 카테고리 × 10장. 이후 데이터 파일 수정만으로 계속 추가한다(§3.9, §6.5).
 - **선정 기준 — 관광객이 실제로 가거나 관심 있어 하는 곳의 간판만** 넣는다.
   1. 관광객이 찾아가는 장소: 음식점, 편의점, 쇼핑, 핫플레이스(노래방·찜질방·방탈출·셀프 사진관 등)
   2. 여행 동선에서 반드시 마주치는 곳: 지하철·공항·관광안내소·물품보관함
   3. 여행 중 급하게 찾게 되는 곳: 화장실·약국·환전·와이파이·충전
+  4. 대표 명소의 이름: 경복궁·명동·광장시장 등 — 지하철역과 관광 표지판에서 가장 많이 읽게 되는 고유명사
 - **제외**: 관광객이 거의 가지 않는 생활 시설(세탁소·미용실·경찰서 등), 장소가 아닌 안전 표지(소화기·위험 등), 문 손잡이 스티커(당기세요·미세요), 영어 알파벳이 섞여 뜻이 드러나는 간판(PC방, ATM), 고유 상호(브랜드명).
 
 | ID | 카테고리 | 설명 |
@@ -783,10 +784,11 @@ CMP-15: 아이콘 `star`(외곽선) · 제목 "No saved signs yet" · 설명 "Ta
 | `food` | Food & Drink | 식당 종류와 먹거리 |
 | `shopping` | Convenience & Shopping | 편의점, 면세점, 시장, 기념품 등 |
 | `hot` | Hot Places | 관광객이 즐기러 가는 곳 |
+| `landmarks` | Landmarks | 명소 이름. 지하철역·관광 표지판에서 명소 이름을 읽는 연습 |
 | `transport` | Getting Around | 이동하며 찾는 곳 |
 | `essentials` | Travel Essentials | 여행 중 급하게 찾는 곳 |
 
-### 5.2 1차 카드 목록 (50장)
+### 5.2 1차 카드 목록 (60장)
 
 ID는 사진 파일 이름에도 쓰인다(§6.4.1). 표준 발음은 표기와 다를 때만 적는다.
 
@@ -822,6 +824,16 @@ ID는 사진 파일 이름에도 쓰인다(§6.4.1). 표준 발음은 표기와 
 | `jeonmangdae` | 전망대 | – | jeonmangdae | Observatory | hot | 안내 표지판 |
 | `hanongmaeul` | 한옥마을 | [하농마을] | hanongmaeul | Hanok village | hot | 안내 표지판 |
 | `bangmulgwan` | 박물관 | [방물관] | bangmulgwan | Museum | hot | 안내 표지판 |
+| `gyeongbokgung` | 경복궁 | [경복꿍] | gyeongbokgung | Gyeongbokgung Palace | landmarks | 안내 표지판(관광 갈색) |
+| `changdeokgung` | 창덕궁 | [창덕꿍] | changdeokgung | Changdeokgung Palace | landmarks | 안내 표지판(관광 갈색) |
+| `myeongdong` | 명동 | – | myeongdong | Myeongdong | landmarks | 안내 표지판(관광 갈색) |
+| `insadong` | 인사동 | – | insadong | Insadong | landmarks | 안내 표지판(관광 갈색) |
+| `namsangongwon` | 남산공원 | – | namsangongwon | Namsan Park | landmarks | 안내 표지판(관광 갈색) |
+| `gwangjangsijang` | 광장시장 | – | gwangjangsijang | Gwangjang Market | landmarks | 안내 표지판(관광 갈색) |
+| `dongdaemun` | 동대문 | – | dongdaemun | Dongdaemun | landmarks | 안내 표지판(관광 갈색) |
+| `hongdaeipgu` | 홍대입구 | [홍대입꾸] | hongdaeipgu | Hongdae (Hongik Univ.) | landmarks | 안내 표지판(관광 갈색) |
+| `itaewon` | 이태원 | – | itaewon | Itaewon | landmarks | 안내 표지판(관광 갈색) |
+| `hanganggongwon` | 한강공원 | – | hanganggongwon | Han River Park | landmarks | 안내 표지판(관광 갈색) |
 | `jihacheol` | 지하철 | – | jihacheol | Subway | transport | 안내 표지판 |
 | `gonghang` | 공항 | – | gonghang | Airport | transport | 안내 표지판 |
 | `beoseu-jeongnyujang` | 버스 정류장 | [버스 정뉴장] | beoseu jeongnyujang | Bus stop | transport | 안내 표지판 |
@@ -874,7 +886,8 @@ ID는 사진 파일 이름에도 쓰인다(§6.4.1). 표준 발음은 표기와 
     { "id": "shopping",   "title": { "en": "Convenience & Shopping" }, "order": 2 },
     { "id": "hot",        "title": { "en": "Hot Places" },             "order": 3 },
     { "id": "transport",  "title": { "en": "Getting Around" },         "order": 4 },
-    { "id": "essentials", "title": { "en": "Travel Essentials" },      "order": 5 }
+    { "id": "landmarks",  "title": { "en": "Landmarks" },              "order": 4 },
+    { "id": "essentials", "title": { "en": "Travel Essentials" },      "order": 6 }
   ],
   "signs": [
     {
@@ -901,7 +914,7 @@ ID는 사진 파일 이름에도 쓰인다(§6.4.1). 표준 발음은 표기와 
   ]
 }
 ```
-> `categories`의 1차 값은 §5.1의 5개(`food` · `shopping` · `hot` · `transport` · `essentials`)이다. 위 예시는 일부만 보여준다.
+> `categories`의 1차 값은 §5.1의 6개(`food` · `shopping` · `hot` · `landmarks` · `transport` · `essentials`)이다. 위 예시는 일부만 보여준다.
 
 | 필드 | 필수 | 설명 |
 |---|---|---|
@@ -1101,7 +1114,7 @@ app/src/main/java/.../ganpan/
 | M3 | 간판 사진 표시(실제 → AI → 그린 간판) + 간판 그리기 4종 + 카드 뒤집기 + 뒷면 | FR-10~FR-28 |
 | M4 | TTS, 하단 탭(Learn·Saved), 저장·진행 위치, 온보딩 | FR-30~FR-53, FR-100~FR-102 |
 | M5 | 퀴즈: 문제 생성, 퀴즈 화면, 결과 화면, 최고 점수 | FR-70~FR-83, 퀴즈 단위 테스트 통과 |
-| M6 | 콘텐츠 50장 완성, 확장성 확인, 접근성·다크 모드, 실기기 테스트 | 전 P0/P1 요구사항 충족 |
+| M6 | 콘텐츠 60장 완성, 확장성 확인, 접근성·다크 모드, 실기기 테스트 | 전 P0/P1 요구사항 충족 |
 
 ---
 
@@ -1121,7 +1134,8 @@ app/src/main/java/.../ganpan/
 | 로마자 | 기본 표시, 설정에서 끌 수 있음 | 한글을 "대략" 읽는 사용자의 확인용 |
 | 순환 | 마지막 카드에서 처음으로 넘어가지 않음 | 덱을 다 봤다는 완료감 제공 |
 | 앱 이름 | **Ganpan Change** (간판체인지) | 사용자 결정 |
-| 카드 수 | 1차 50장, 데이터 파일로 계속 추가 | 사용자 결정 |
+| 카드 수 | 1차 60장(명소 10장 포함), 데이터 파일로 계속 추가 | 사용자 결정 |
+| 명소 카드 | 경복궁·명동 등 명소 이름 10장 추가. AI 사진은 그 명소를 배경으로 한 사실적 사진 | 사용자 결정 |
 | 퀴즈 | 1차 버전에 포함, 4지선다 3유형(간판→뜻, 뜻→간판, 듣고 고르기), 회당 10문제 | 사용자 결정(포함 여부) / 형식은 학습 효과·구현 난이도 고려 |
 | 퀴즈 중 스와이프 | 사용하지 않음, [Next] 버튼으로만 이동 | 실수로 문제를 건너뛰는 것 방지 |
 | 화면 구조 | 하단 탭 3개 (Learn · Quiz · Saved), 설정은 상단 ⚙ | 사용자 결정 |
