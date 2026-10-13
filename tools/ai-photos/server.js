@@ -19,8 +19,35 @@ const CORS = {
   'Access-Control-Allow-Private-Network': 'true'
 };
 
-http.createServer((req, res) => {
+// Pages whose CSP blocks fetch() to localhost (e.g. gemini.google.com) can still load scripts,
+// so they hand over a PNG as base64url pieces through <script src> GETs:
+//   GET /api/chunk?id=<card id>&i=<n>&n=<total>&d=<base64url>  ->  design/photos/ai/<id>.png when complete
+// The response is a script that calls window.__ganpanAck(id, i, saved) in the page.
+const pending = new Map();
+function handleChunk(url, res) {
+  const id = url.searchParams.get('id') || '';
+  const i = +url.searchParams.get('i'), n = +url.searchParams.get('n');
+  const ack = (saved, err) => {
+    res.writeHead(200, { 'Content-Type': 'text/javascript', 'Cache-Control': 'no-store' });
+    res.end(`window.__ganpanAck&&window.__ganpanAck(${JSON.stringify(id)},${i},${JSON.stringify(saved || '')},${JSON.stringify(err || '')});`);
+  };
+  if (!/^[a-z0-9-]+$/.test(id) || !(n > 0) || !(i >= 0 && i < n)) return ack('', 'bad request');
+  const parts = pending.get(id) || Array(n).fill(null);
+  parts[i] = url.searchParams.get('d') || '';
+  pending.set(id, parts);
+  if (parts.some(p => p === null)) return ack('');
+  pending.delete(id);
+  const body = Buffer.from(parts.join(''), 'base64url');
+  if (body.length < 8 || body.readUInt32BE(0) !== 0x89504e47) return ack('', 'not a PNG');
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(path.join(outDir, id + '.png'), body);
+  console.log(`saved ${id} (${body.length} bytes)`);
+  ack(`design/photos/ai/${id}.png`);
+}
+
+http.createServer({ maxHeaderSize: 4 * 1024 * 1024 }, (req, res) => {
   const url = new URL(req.url, 'http://localhost');
+  if (req.method === 'GET' && url.pathname === '/api/chunk') return handleChunk(url, res);
   if (url.pathname === '/api/save' && req.method === 'OPTIONS') { res.writeHead(204, CORS); return res.end(); }
   if (req.method === 'POST' && url.pathname === '/api/save') {
     const id = url.searchParams.get('id') || '';
