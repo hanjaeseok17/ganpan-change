@@ -6,13 +6,13 @@
 <title>Ganpan Change Prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0" rel="stylesheet">
 <style>
 /* ===== Page chrome (outside the phone) ===== */
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{font-family:'Plus Jakarta Sans','Noto Sans KR',system-ui,sans-serif;background:#E6E8EC;color:#1A1C20;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font-family:Roboto,'Noto Sans KR',system-ui,sans-serif;background:#E6E8EC;color:#1A1C20;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 @media (prefers-color-scheme:dark){body{background:#0B0D12;color:#E7E9EE}}
 button{font:inherit;color:inherit;cursor:pointer}
 .stage{min-height:100%;display:flex;align-items:flex-start;justify-content:center;gap:40px;padding:24px}
@@ -37,33 +37,29 @@ button{font:inherit;color:inherit;cursor:pointer}
   .phone{width:100vw!important;height:100dvh!important;border-radius:0!important;box-shadow:none!important;transform:none!important;margin:0!important}
 }
 
-/* ===== Design tokens: dark photo look (redesign) ===== */
+/* ===== Design tokens (spec §4.2.1) ===== */
 .phone{
-  --cta:#2A62E8;--onCta:#FFFFFF;
-  --primary:#1F4FD1;--onPrimary:#FFFFFF;--primaryContainer:#E4ECFF;--onPrimaryContainer:#1B3F9E;
-  --accent:#2A62E8;--onAccent:#FFFFFF;--background:#F4F5F7;--surface:#FFFFFF;--surfaceVariant:#ECEEF2;
-  --glass:rgba(16,20,30,.05);--glassLine:rgba(16,20,30,.10);
-  --textPrimary:#111318;--textSecondary:#5B6170;--textDisabled:#A0A6B1;--outline:#DADDE3;
-  --success:#1E8E57;--successContainer:#E3F6EC;--error:#D23C3C;--errorContainer:#FDECEC;--star:#E09B00;
-  --scrim:rgba(0,0,0,.45);--sh1:0 1px 3px rgba(16,24,40,.08);--sh2:0 10px 30px rgba(16,24,40,.14);
-  --inv:#1C1F26;--onInv:#F5F6F8;--invAct:#8FB0FF;--navBg:rgba(255,255,255,.84);
+  --primary:#1F2A44;--onPrimary:#FFFFFF;--primaryContainer:#E3E8F2;--onPrimaryContainer:#1F2A44;
+  --accent:#F57C00;--onAccent:#1F2A44;--background:#F5F6F8;--surface:#FFFFFF;--surfaceVariant:#ECEEF2;
+  --textPrimary:#1A1C20;--textSecondary:#5B6270;--textDisabled:#A0A6B1;--outline:#D5D9E0;
+  --success:#2E7D32;--successContainer:#E8F5E9;--error:#C62828;--errorContainer:#FDECEA;--star:#FFB300;
+  --scrim:rgba(0,0,0,.4);--sh1:0 1px 3px rgba(16,24,40,.10);--sh2:0 2px 8px rgba(16,24,40,.14);
+  --inv:#2E3138;--onInv:#EFF0F4;--invAct:#FFB870;
 }
 .phone[data-theme=dark]{
-  --cta:#2A62E8;--onCta:#FFFFFF;
-  --primary:#7FA3FF;--onPrimary:#08090C;--primaryContainer:rgba(42,98,232,.22);--onPrimaryContainer:#C9D7FF;
-  --accent:#5B8CFF;--onAccent:#08090C;--background:#08090C;--surface:#14161C;--surfaceVariant:rgba(255,255,255,.07);
-  --glass:rgba(255,255,255,.07);--glassLine:rgba(255,255,255,.10);
-  --textPrimary:#F5F6F8;--textSecondary:#A3A7B0;--textDisabled:#5C616B;--outline:rgba(255,255,255,.12);
-  --success:#3DD68C;--successContainer:rgba(61,214,140,.12);--error:#FF6B6B;--errorContainer:rgba(255,107,107,.12);--star:#FFC14D;
-  --scrim:rgba(0,0,0,.6);--sh1:none;--sh2:0 20px 40px rgba(0,0,0,.45);
-  --inv:#E7E9EE;--onInv:#111318;--invAct:#1F4FD1;--navBg:rgba(12,13,17,.8);
+  --primary:#AFC3E8;--onPrimary:#11151C;--primaryContainer:#2B3650;--onPrimaryContainer:#DCE5F7;
+  --accent:#FF9A3D;--onAccent:#11151C;--background:#11151C;--surface:#1A202B;--surfaceVariant:#242B38;
+  --textPrimary:#E7E9EE;--textSecondary:#A5ADBB;--textDisabled:#5F6775;--outline:#343C4A;
+  --success:#81C784;--successContainer:#1E3323;--error:#EF9A9A;--errorContainer:#3A1F22;--star:#FFC94D;
+  --scrim:rgba(0,0,0,.6);--sh1:none;--sh2:none;
+  --inv:#E7E9EE;--onInv:#1A1C20;--invAct:#B4531A;
 }
 
 /* ===== Phone frame ===== */
-.phone{width:360px;height:800px;position:relative;overflow:hidden;border-radius:44px;margin:10px;
+.phone{width:360px;height:800px;position:relative;overflow:hidden;border-radius:36px;margin:10px;
   background:var(--background);color:var(--textPrimary);transform-origin:top left;
   box-shadow:0 0 0 10px #0E1117,0 0 0 11px #2A2F3A,0 30px 60px rgba(0,0,0,.35)}
-.statusbar{position:absolute;top:0;left:0;right:0;height:24px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;font:500 13px/1 'Plus Jakarta Sans',sans-serif;z-index:50;pointer-events:none;color:var(--textPrimary)}
+.statusbar{position:absolute;top:0;left:0;right:0;height:24px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;font:500 13px/1 Roboto;z-index:50;pointer-events:none;color:var(--textPrimary)}
 .statusbar .ms{font-size:16px}
 .phone.sb-light .statusbar{color:#fff}
 .gesture{position:absolute;bottom:0;left:0;right:0;height:16px;display:grid;place-items:center;z-index:50;pointer-events:none}
@@ -84,31 +80,28 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes slideIn{from{transform:translateX(100%)}to{transform:none}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .phone.rm .scr.enter,.phone.rm .scr.fade{animation:fadeIn .1s}
-.appbar{height:64px;z-index:3;flex:none;display:flex;align-items:center;gap:4px;padding:0 4px 0 16px;background:var(--background);transition:background .15s;border-bottom:1px solid transparent}
+.appbar{height:64px;flex:none;display:flex;align-items:center;gap:4px;padding:0 4px 0 16px;background:var(--background);transition:background .15s;border-bottom:1px solid transparent}
 .appbar.scrolled{background:var(--surface);border-bottom-color:var(--outline)}
 .appbar.sub{padding:0 4px}
 .appbar .ttl{flex:1;min-width:0}
-.appbar h1{font:800 30px/36px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;letter-spacing:-.02em}
-.appbar .asub{font:500 14px/20px 'Plus Jakarta Sans',sans-serif;color:var(--textSecondary)}
-.appbar .t{flex:1;min-width:0;font:700 16px/22px 'Plus Jakarta Sans',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appbar h1{font:600 24px/32px Roboto,'Noto Sans KR',sans-serif}
+.appbar .asub{font:500 14px/20px Roboto;color:var(--textSecondary)}
+.appbar .t{flex:1;min-width:0;font:600 18px/24px Roboto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ib{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;border:0;background:transparent;color:var(--textPrimary);position:relative}
 .ib:hover{background:color-mix(in srgb,var(--textPrimary) 8%,transparent)}
 .ib:disabled{opacity:.38;cursor:default;background:transparent}
 .ib.on{color:var(--primary)}
 .ib.on::before{content:'';position:absolute;inset:6px;border-radius:50%;background:var(--primaryContainer);z-index:-1}
-.content{flex:1;overflow-y:auto;padding:8px 20px 16px;overscroll-behavior:contain}
-.tabs .content{padding-bottom:100px}
-.ib.gl{width:44px;height:44px;background:var(--glass);border:1px solid var(--glassLine)}
-.ib.gl:hover{background:var(--glassLine)}
-.sec{font:700 20px/26px 'Plus Jakarta Sans',sans-serif;letter-spacing:-.01em;margin:16px 0 8px}
+.content{flex:1;overflow-y:auto;padding:8px 16px 16px;overscroll-behavior:contain}
+.sec{font:600 18px/24px Roboto;margin:16px 0 8px}
 
 /* Buttons (CMP-06..09) */
-.btn{height:48px;border-radius:16px;border:0;padding:0 20px;font:700 16px/20px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn{height:48px;border-radius:12px;border:0;padding:0 20px;font:500 16px/20px Roboto;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
 .btn.lg{height:56px;width:100%}
 .btn.sm{height:40px;padding:0 16px;font-size:14px}
-.btn.filled{background:var(--cta);color:var(--onCta);box-shadow:0 10px 30px rgba(42,98,232,.3)}
-.btn.tonal{background:var(--glass);color:var(--textPrimary);border:1px solid var(--glassLine)}
-.btn.outline{background:var(--glass);border:1px solid var(--glassLine);color:var(--textPrimary)}
+.btn.filled{background:var(--primary);color:var(--onPrimary)}
+.btn.tonal{background:var(--primaryContainer);color:var(--onPrimaryContainer)}
+.btn.outline{background:transparent;border:1px solid var(--outline);color:var(--primary)}
 .btn.text{background:transparent;color:var(--primary);padding:0 12px}
 .btn.text.danger{color:var(--error)}
 .btn:not(:disabled):hover{filter:brightness(1.06)}
@@ -118,17 +111,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* Progress (CMP-10) */
 .bar{height:4px;border-radius:2px;background:var(--surfaceVariant);overflow:hidden}
-.bar>i{display:block;height:100%;background:var(--cta);border-radius:2px;transition:width .25s}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:2px;transition:width .25s}
 
 /* Bottom nav (CMP-02) */
-.nav{position:absolute;left:0;right:0;bottom:0;z-index:4;height:84px;padding-bottom:20px;background:var(--navBg);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);display:flex;border-top:1px solid var(--outline)}
-.nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:none;color:var(--textSecondary);font:600 11px/14px 'Plus Jakarta Sans','Noto Sans KR',sans-serif}
-.nav .pill{width:48px;height:28px;display:grid;place-items:center}
+.nav{flex:none;height:96px;padding-bottom:16px;background:var(--surface);display:flex;box-shadow:0 -1px 0 var(--outline)}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;background:none;color:var(--textSecondary);font:500 12px/16px Roboto}
+.nav .pill{width:64px;height:32px;border-radius:16px;display:grid;place-items:center;transition:background .15s}
 .nav button[aria-selected=true]{color:var(--textPrimary);font-weight:700}
-.nav button[aria-selected=true] .pill{color:var(--accent)}
+.nav button[aria-selected=true] .pill{background:var(--primaryContainer);color:var(--primary)}
 
 /* Chips (CMP-14) */
-.chip{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:15px;background:var(--glass);border:1px solid var(--glassLine);font:600 12px/16px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;color:var(--textSecondary);align-self:flex-start}
+.chip{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:8px;background:var(--surfaceVariant);font:500 12px/16px Roboto;color:var(--textSecondary);align-self:flex-start}
 
 /* ===== Sign rendering (CMP-03, spec §4.5) ===== */
 .bd{width:100%;height:100%;display:grid;place-items:center;container-type:size;position:relative;overflow:hidden}
@@ -140,7 +133,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sg-h{width:min(88cqw,206cqh);aspect-ratio:2.6/1;border-radius:4px}
 .sg-h::before{content:'';position:absolute;inset:7cqh 2.6cqw;border:max(1px,4.5cqh) solid var(--bd);border-radius:2px}
 .sg-h .tx{font-size:min(55cqh,calc(78cqw / var(--n) / 1.12));letter-spacing:.08em;margin-right:-.08em}
-.sg-h .subt{position:absolute;right:6cqw;bottom:15cqh;font-size:9cqh;font-weight:500;opacity:.9;font-family:'Plus Jakarta Sans',sans-serif}
+.sg-h .subt{position:absolute;right:6cqw;bottom:15cqh;font-size:9cqh;font-weight:500;opacity:.9;font-family:Roboto,sans-serif}
 .sg-v{height:min(85cqh,280cqw);aspect-ratio:1/3.2;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqh}
 .sg-v::before{content:'';position:absolute;inset:5cqw;border:max(1px,3.5cqw) solid var(--bd);border-radius:4px}
 .sg-v span{position:relative;font-size:min(60cqw,calc(78cqh / var(--n) / 1.25))}
@@ -152,21 +145,21 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sg-s .tx{text-align:center;line-height:1.1;font-size:min(calc(76cqh / (var(--l) + .5)),calc(76cqw / var(--n) / 1.1))}
 .sg-s.circle .tx{font-size:min(calc(60cqh / (var(--l) + .5)),calc(72cqw / var(--n) / 1.1))}
 @container (max-width:140px){.sg-h .subt{display:none}}
-.thumb{width:56px;height:56px;border-radius:14px;overflow:hidden;flex:none;position:relative}
+.thumb{width:56px;height:56px;border-radius:12px;overflow:hidden;flex:none}
 
 /* ===== App icon / splash (§4.17) ===== */
-.appicon{width:var(--sz,96px);height:var(--sz,96px);border-radius:calc(var(--sz,96px)*.25);background:#2A62E8;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.appicon b{width:72%;aspect-ratio:2.2;background:#fff;color:#2A62E8;border-radius:calc(var(--sz,96px)*.06);display:grid;place-items:center;font:900 calc(var(--sz,96px)*.3)/1 'Noto Sans KR',sans-serif}
-.splash{background:#08090C;align-items:center;justify-content:center;gap:20px}
-.splash .nm{color:#fff;font:600 20px/28px 'Plus Jakarta Sans',sans-serif;opacity:.9}
+.appicon{width:var(--sz,96px);height:var(--sz,96px);border-radius:calc(var(--sz,96px)*.25);background:#1F2A44;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.appicon b{width:72%;aspect-ratio:2.2;background:#F57C00;color:#fff;border-radius:calc(var(--sz,96px)*.06);display:grid;place-items:center;font:900 calc(var(--sz,96px)*.3)/1 'Noto Sans KR',sans-serif}
+.splash{background:#1F2A44;align-items:center;justify-content:center;gap:20px}
+.splash .nm{color:#fff;font:600 20px/28px Roboto;opacity:.9}
 
 /* ===== Onboarding (SCR-01) ===== */
 .onb-top{height:64px;flex:none;display:flex;justify-content:flex-end;align-items:center;padding:0 4px}
 .onb .pager{flex:1}
 .onb-page{flex:0 0 100%;display:flex;flex-direction:column;align-items:center;padding:24px 32px 0;text-align:center}
 .onb-ill{width:240px;height:240px;border-radius:28px;overflow:hidden;background:var(--surface);box-shadow:var(--sh2);display:grid;place-items:center;position:relative;flex:none}
-.onb-page h2{font:600 24px/32px 'Plus Jakarta Sans',sans-serif;margin-top:32px}
-.onb-page p{font:400 16px/24px 'Plus Jakarta Sans',sans-serif;color:var(--textSecondary);margin-top:12px}
+.onb-page h2{font:600 24px/32px Roboto;margin-top:32px}
+.onb-page p{font:400 16px/24px Roboto;color:var(--textSecondary);margin-top:12px}
 .dots{display:flex;gap:8px;justify-content:center;padding:16px 0}
 .dots i{width:8px;height:8px;border-radius:50%;background:var(--outline);transition:background .2s}
 .dots i.on{background:var(--primary)}
@@ -184,9 +177,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .deck{display:flex;gap:16px;align-items:center;padding:16px;min-height:88px;width:100%;border-radius:16px;background:var(--surface);box-shadow:var(--sh1);margin-bottom:12px;border:0;text-align:left;color:var(--textPrimary)}
 .deck:hover{filter:brightness(.98)}
 .deck .meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.deck .lbl{font:500 14px/20px 'Plus Jakarta Sans',sans-serif;color:var(--textSecondary)}
-.deck .name{font:600 18px/24px 'Plus Jakarta Sans',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.deck .sub{font:500 14px/20px 'Plus Jakarta Sans',sans-serif;color:var(--textSecondary)}
+.deck .lbl{font:500 14px/20px Roboto;color:var(--textSecondary)}
+.deck .name{font:600 18px/24px Roboto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deck .sub{font:500 14px/20px Roboto;color:var(--textSecondary)}
 .deck .bar{margin-top:6px}
 .deck .chev{color:var(--textSecondary)}
 .deck.hero{background:var(--primary);color:var(--onPrimary)}
@@ -213,7 +206,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* Photo mode of CMP-03 (spec §4.5.1) */
 .phb{background:#2A2F3A}
 .phb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none;animation:fadeIn .15s}
-.aib{position:absolute;left:8px;bottom:8px;height:20px;padding:0 8px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;font:500 12px/20px 'Plus Jakarta Sans',sans-serif;letter-spacing:.02em;pointer-events:none}
+.aib{position:absolute;left:8px;bottom:8px;height:20px;padding:0 8px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;font:500 12px/20px Roboto;letter-spacing:.02em;pointer-events:none}
 @container (max-width:120px){.aib{display:none}}
 .face.back{transform:rotateY(180deg);display:flex;flex-direction:column}
 .phone.rm .flip-in{transform:none!important;transition:none}
@@ -230,57 +223,57 @@ button{font:inherit;color:inherit;cursor:pointer}
 .bk{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column}
 .bk .kw-row{display:flex;align-items:center;gap:8px;padding-right:36px}
 .bk .kw{font:700 36px/44px 'Noto Sans KR',sans-serif}
-.bk .pr{font:400 16px/24px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;color:var(--textSecondary);margin-top:2px}
-.bk .mn{font:600 28px/36px 'Plus Jakarta Sans',sans-serif;color:var(--primary);margin-top:24px}
+.bk .pr{font:400 16px/24px Roboto,'Noto Sans KR';color:var(--textSecondary);margin-top:2px}
+.bk .mn{font:600 28px/36px Roboto;color:var(--primary);margin-top:24px}
 .bk .loan{margin-top:8px}
-.bk .note{font:400 16px/24px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;margin-top:16px;word-break:keep-all}
+.bk .note{font:400 16px/24px Roboto,'Noto Sans KR';margin-top:16px;word-break:keep-all}
 .bk .cat{margin-top:auto;padding-top:16px}
 .say{color:var(--primary)}
 .say.off{color:var(--textDisabled)}
 .say.playing .ms{animation:pulse .8s infinite}
 @keyframes pulse{50%{opacity:.4}}
-.hint{height:24px;flex:none;text-align:center;font:400 12px/16px 'Plus Jakarta Sans',sans-serif;color:var(--textSecondary);transition:opacity .2s}
+.hint{height:24px;flex:none;text-align:center;font:400 12px/16px Roboto;color:var(--textSecondary);transition:opacity .2s}
 .hint.hide{opacity:0}
 .controls{height:64px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
 .circ{border:1px solid var(--outline);background:var(--surface)}
-.pos{font:500 16px/20px 'Plus Jakarta Sans',sans-serif}
+.pos{font:500 16px/20px Roboto}
 .vprog{flex:none;padding:4px 24px 12px}
 .done{width:100%;height:100%;max-height:520px;border-radius:20px;background:var(--surface);box-shadow:var(--sh2);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;gap:12px}
 .done .big{font-size:72px;color:var(--accent)}
-.done h2{font:600 24px/32px 'Plus Jakarta Sans',sans-serif}
-.done p{font:400 16px/24px 'Plus Jakarta Sans',sans-serif;color:var(--textSecondary);margin-bottom:12px}
+.done h2{font:600 24px/32px Roboto}
+.done p{font:400 16px/24px Roboto;color:var(--textSecondary);margin-bottom:12px}
 .done .btn.lg{height:48px}
 
 /* ===== Quiz tab (SCR-20) ===== */
 .qinfo{background:var(--surfaceVariant);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
-.qinfo .qi-t{font:600 18px/24px 'Plus Jakarta Sans',sans-serif;margin-bottom:4px}
-.qinfo .qi-r{display:flex;gap:10px;align-items:center;font:500 14px/20px 'Plus Jakarta Sans',sans-serif}
+.qinfo .qi-t{font:600 18px/24px Roboto;margin-bottom:4px}
+.qinfo .qi-r{display:flex;gap:10px;align-items:center;font:500 14px/20px Roboto}
 .qinfo .qi-r .ms{font-size:20px;color:var(--primary)}
 .qinfo .qi-r.off{color:var(--textDisabled)}.qinfo .qi-r.off .ms{color:var(--textDisabled)}
 .qinfo em{font-style:normal;font-weight:400}
 .qitem{display:flex;align-items:center;gap:12px;min-height:72px;padding:12px 12px 12px 16px;border-radius:16px;background:var(--surface);box-shadow:var(--sh1);margin-bottom:12px;cursor:pointer}
 .qitem.dis{cursor:default}
 .qitem .meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.qitem .name{font:600 18px/24px 'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;gap:6px}
+.qitem .name{font:600 18px/24px Roboto;display:flex;align-items:center;gap:6px}
 .qitem .name .ms{font-size:20px;color:var(--star)}
-.qitem .sub{font:400 12px/16px 'Plus Jakarta Sans',sans-serif;color:var(--textSecondary)}
+.qitem .sub{font:400 12px/16px Roboto;color:var(--textSecondary)}
 .qitem .btn{width:88px}
 
 /* ===== Quiz run (SCR-21) ===== */
-.qcount{font:500 14px/20px 'Plus Jakarta Sans',sans-serif;color:var(--textSecondary);padding-right:12px}
+.qcount{font:500 14px/20px Roboto;color:var(--textSecondary);padding-right:12px}
 .qbody{flex:1;overflow-y:auto;padding:20px 24px 24px;transition:padding .2s}
 .qbody.pad{padding-bottom:200px}
 .prompt{height:220px;border-radius:20px;background:var(--surface);box-shadow:var(--sh2);overflow:hidden}
 .prompt.a{padding:12px}.prompt.a .bdw{width:100%;height:100%;border-radius:12px;overflow:hidden}
 .prompt.a.photo{padding:0}.prompt.a.photo .bdw{border-radius:20px}
-.prompt.b{display:grid;place-items:center;font:600 28px/36px 'Plus Jakarta Sans',sans-serif;text-align:center;padding:24px;color:var(--primary)}
+.prompt.b{display:grid;place-items:center;font:600 28px/36px Roboto;text-align:center;padding:24px;color:var(--primary)}
 .prompt.c{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
 .bigsay{width:96px;height:96px;border-radius:50%;background:var(--primary);color:var(--onPrimary);border:0;display:grid;place-items:center}
 .bigsay .ms{font-size:40px}
 .bigsay.playing .ms{animation:pulse .8s infinite}
-.prompt.c .cap{font:400 12px/16px 'Plus Jakarta Sans',sans-serif;color:var(--textSecondary)}
-.qtext{text-align:center;color:var(--textSecondary);margin:16px 0 20px;font:400 16px/24px 'Plus Jakarta Sans',sans-serif}
-.choice{width:100%;min-height:56px;border-radius:12px;border:1px solid var(--outline);background:var(--surface);color:var(--textPrimary);display:flex;align-items:center;padding:12px 16px;margin-bottom:12px;font:400 18px/24px 'Plus Jakarta Sans',sans-serif;text-align:left;gap:12px;transition:background .15s,border-color .15s,color .15s}
+.prompt.c .cap{font:400 12px/16px Roboto;color:var(--textSecondary)}
+.qtext{text-align:center;color:var(--textSecondary);margin:16px 0 20px;font:400 16px/24px Roboto}
+.choice{width:100%;min-height:56px;border-radius:12px;border:1px solid var(--outline);background:var(--surface);color:var(--textPrimary);display:flex;align-items:center;padding:12px 16px;margin-bottom:12px;font:400 18px/24px Roboto;text-align:left;gap:12px;transition:background .15s,border-color .15s,color .15s}
 .choice.koc{font:500 22px/28px 'Noto Sans KR',sans-serif}
 .choice .ms{margin-left:auto}
 .choice:not(:disabled):hover{border-color:var(--primary)}
@@ -294,9 +287,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .fb{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:20px 20px 0 0;box-shadow:0 -4px 16px rgba(0,0,0,.14);padding:16px 16px 32px;transform:translateY(105%);transition:transform .2s ease-out;z-index:5}
 .phone[data-theme=dark] .fb{box-shadow:0 -1px 0 var(--outline)}
 .fb.show{transform:none}
-.fb .fb-t{font:600 18px/24px 'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;gap:6px}
+.fb .fb-t{font:600 18px/24px Roboto;display:flex;align-items:center;gap:6px}
 .fb .fb-t.ok{color:var(--success)}.fb .fb-t.bad{color:var(--error)}
-.fb .fb-i{display:flex;align-items:center;gap:4px;margin:4px 0 12px;font:400 16px/24px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;color:var(--textSecondary)}
+.fb .fb-i{display:flex;align-items:center;gap:4px;margin:4px 0 12px;font:400 16px/24px Roboto,'Noto Sans KR';color:var(--textSecondary)}
 .fb .fb-i b{font-family:'Noto Sans KR';color:var(--textPrimary)}
 
 /* ===== Result (SCR-22) ===== */
@@ -307,17 +300,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ring .trk{stroke:var(--surfaceVariant)}
 .ring .val{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
 .ring-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.ring-c b{font:700 40px/48px 'Plus Jakarta Sans',sans-serif}
-.ring-c span{font:500 14px/20px 'Plus Jakarta Sans',sans-serif;color:var(--textSecondary)}
-.res-msg{font:600 22px/28px 'Plus Jakarta Sans',sans-serif;margin-top:16px;text-align:center}
-.badge{display:inline-flex;gap:4px;align-items:center;margin-top:8px;padding:4px 12px;border-radius:8px;background:var(--accent);color:var(--onAccent);font:600 14px/20px 'Plus Jakarta Sans',sans-serif}
+.ring-c b{font:700 40px/48px Roboto}
+.ring-c span{font:500 14px/20px Roboto;color:var(--textSecondary)}
+.res-msg{font:600 22px/28px Roboto;margin-top:16px;text-align:center}
+.badge{display:inline-flex;gap:4px;align-items:center;margin-top:8px;padding:4px 12px;border-radius:8px;background:var(--accent);color:var(--onAccent);font:600 14px/20px Roboto}
 .badge .ms{font-size:18px}
 .secrow{align-self:stretch;display:flex;align-items:center;justify-content:space-between;margin:24px 0 8px}
-.secrow h2{font:600 18px/24px 'Plus Jakarta Sans',sans-serif}
+.secrow h2{font:600 18px/24px Roboto}
 .mitem{align-self:stretch;display:flex;align-items:center;gap:16px;min-height:72px;padding:8px 4px 8px 8px;border-radius:16px;background:var(--surface);box-shadow:var(--sh1);margin-bottom:12px;cursor:pointer}
 .mitem .meta{flex:1;min-width:0}
 .mitem .name{font:600 18px/24px 'Noto Sans KR',sans-serif}
-.mitem .sub{font:500 14px/20px 'Plus Jakarta Sans',sans-serif;color:var(--textSecondary)}
+.mitem .sub{font:500 14px/20px Roboto;color:var(--textSecondary)}
 .perfect{display:flex;flex-direction:column;align-items:center;gap:8px;margin:24px 0;color:var(--textSecondary);text-align:center}
 .perfect .ms{font-size:64px;color:var(--accent)}
 .resbtns{align-self:stretch;display:flex;flex-direction:column;gap:12px;margin-top:12px}
@@ -331,21 +324,21 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tile .tr{display:flex;align-items:center;margin-top:4px;height:32px}
 .tile .tk{flex:1;font:600 18px/24px 'Noto Sans KR',sans-serif;padding-left:4px}
 .tile .tr .ib{width:40px;height:40px;margin-right:-4px}
-.tile .tm{font:500 14px/20px 'Plus Jakarta Sans',sans-serif;color:var(--textSecondary);padding-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .tm{font:500 14px/20px Roboto;color:var(--textSecondary);padding-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .empty{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:24px}
 .empty .ms{font-size:96px;color:var(--textDisabled)}
-.empty h2{font:600 18px/24px 'Plus Jakarta Sans',sans-serif}
-.empty p{font:400 16px/24px 'Plus Jakarta Sans',sans-serif;color:var(--textSecondary);margin-bottom:12px}
+.empty h2{font:600 18px/24px Roboto}
+.empty p{font:400 16px/24px Roboto;color:var(--textSecondary);margin-bottom:12px}
 
 /* ===== Settings (SCR-40) ===== */
-.sgroup{font:500 14px/20px 'Plus Jakarta Sans',sans-serif;color:var(--primary);padding:16px 16px 4px}
+.sgroup{font:500 14px/20px Roboto;color:var(--primary);padding:16px 16px 4px}
 .srow{display:flex;align-items:center;gap:16px;min-height:56px;padding:8px 16px;width:100%;border:0;background:none;text-align:left;color:var(--textPrimary)}
 button.srow:hover{background:color-mix(in srgb,var(--textPrimary) 5%,transparent)}
 .srow .st{flex:1;display:flex;flex-direction:column}
-.srow .st b{font:400 16px/24px 'Plus Jakarta Sans',sans-serif}
-.srow .st span{font:400 14px/20px 'Plus Jakarta Sans',sans-serif;color:var(--textSecondary)}
+.srow .st b{font:400 16px/24px Roboto}
+.srow .st span{font:400 14px/20px Roboto;color:var(--textSecondary)}
 .srow.danger .st b{color:var(--error)}
-.srow .val{color:var(--textSecondary);font:400 14px/20px 'Plus Jakarta Sans',sans-serif}
+.srow .val{color:var(--textSecondary);font:400 14px/20px Roboto}
 .srow>.ms{color:var(--textSecondary)}
 .sw{width:52px;height:32px;border-radius:16px;background:var(--surfaceVariant);border:2px solid var(--outline);position:relative;flex:none;transition:background .15s}
 .sw::after{content:'';position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:50%;background:var(--textSecondary);transition:transform .15s,background .15s}
@@ -353,7 +346,7 @@ button.srow:hover{background:color-mix(in srgb,var(--textPrimary) 5%,transparent
 .sw.on::after{transform:translateX(20px);background:var(--onPrimary)}
 
 /* ===== Overlays: snackbar, dialog, sheet ===== */
-#snack{position:absolute;left:16px;right:16px;bottom:112px;min-height:48px;border-radius:8px;background:var(--inv);color:var(--onInv);display:flex;align-items:center;gap:8px;padding:4px 4px 4px 16px;font:400 14px/20px 'Plus Jakarta Sans',sans-serif;z-index:60;opacity:0;transform:translateY(8px);transition:opacity .15s,transform .15s;pointer-events:none}
+#snack{position:absolute;left:16px;right:16px;bottom:112px;min-height:48px;border-radius:8px;background:var(--inv);color:var(--onInv);display:flex;align-items:center;gap:8px;padding:4px 4px 4px 16px;font:400 14px/20px Roboto;z-index:60;opacity:0;transform:translateY(8px);transition:opacity .15s,transform .15s;pointer-events:none}
 #snack.show{opacity:1;transform:none;pointer-events:auto}
 #snack span{flex:1}
 #snack .btn{color:var(--invAct);height:40px}
@@ -361,161 +354,14 @@ button.srow:hover{background:color-mix(in srgb,var(--textPrimary) 5%,transparent
 #dlg.show,#sheet.show{display:block}
 .scrim{position:absolute;inset:0;background:var(--scrim);animation:fadeIn .15s}
 .dlg{position:absolute;left:24px;right:24px;top:50%;transform:translateY(-50%);background:var(--surface);border-radius:28px;padding:24px 24px 16px;animation:fadeIn .15s}
-.dlg h2{font:400 24px/32px 'Plus Jakarta Sans',sans-serif}
-.dlg p{font:400 14px/20px 'Plus Jakarta Sans',sans-serif;color:var(--textSecondary);margin-top:16px}
+.dlg h2{font:400 24px/32px Roboto}
+.dlg p{font:400 14px/20px Roboto;color:var(--textSecondary);margin-top:16px}
 .dlg-acts{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}
 .sheet{position:absolute;left:0;right:0;bottom:0;max-height:60%;background:var(--surface);border-radius:28px 28px 0 0;display:flex;flex-direction:column;animation:sheetIn .2s ease-out;padding-bottom:16px}
 @keyframes sheetIn{from{transform:translateY(100%)}to{transform:none}}
 .sheet .grab{width:32px;height:4px;border-radius:2px;background:var(--outline);margin:12px auto 0;flex:none}
 .sheet .bk{padding-top:12px}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-
-/* =========================================================
-   Redesign: dark, photo-first screens
-   (later rules here override the originals above)
-   ========================================================= */
-.eyebrow{font:700 11px/16px 'Plus Jakarta Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
-.bar.lt{background:rgba(255,255,255,.22)}
-.bar.lt>i{background:#F5F6F8}
-.hc-ph{position:absolute;inset:0}
-.hc-sc{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,12,0) 38%,rgba(8,9,12,.9) 100%);pointer-events:none}
-.hc-ph .aib,.dtile .aib,.tile .aib{top:8px;bottom:auto}
-
-/* ---- Onboarding: full-bleed photos that crossfade ---- */
-.scr.onbx{padding:0;background:#08090C;color:#F5F6F8}
-.onb-bg{position:absolute;inset:0;overflow:hidden;background:#08090C}
-.onb-ph{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
-.onb-ph.on{opacity:1}
-.onb-ph>.bd{animation:kb 9s ease-out infinite alternate}
-.onb-ph .aib{display:none}
-@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
-.phone.rm .onb-ph>.bd{animation:none}
-.phone.rm .onb-ph{transition:opacity .1s}
-.onb-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,9,12,.45) 0,rgba(8,9,12,0) 16%,rgba(8,9,12,0) 40%,rgba(8,9,12,.82) 64%,#08090C 88%)}
-.onbx .onb-top{position:absolute;top:28px;right:8px;z-index:3;height:48px;padding:0}
-.onbx .onb-skip{color:#F5F6F8;opacity:.85}
-.onbx .pager{flex:1;z-index:2}
-.onbx .onb-page{flex:0 0 100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;padding:0 24px}
-.onbx .onb-eyebrow{font:700 11px/16px 'Plus Jakarta Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(245,246,248,.74)}
-.onbx .onb-page h2{font:800 32px/37px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;letter-spacing:-.02em;margin-top:10px;color:#F5F6F8;word-break:keep-all;text-wrap:balance}
-.onbx .onb-page p{font:400 15px/22px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;color:rgba(245,246,248,.76);margin-top:12px;word-break:keep-all}
-.onb-foot{position:relative;z-index:2;padding:24px 24px 34px;display:flex;flex-direction:column;gap:20px}
-.dots2{display:flex;gap:6px}
-.dots2 i{width:6px;height:6px;border-radius:3px;background:rgba(245,246,248,.35);transition:width .25s,background .25s}
-.dots2 i.on{width:22px;background:#F5F6F8}
-.onb-foot .btn.lg{height:56px}
-
-/* ---- Learn tab ---- */
-.hero-card{position:relative;display:block;width:100%;height:208px;border-radius:24px;overflow:hidden;border:0;padding:0;margin:4px 0 4px;text-align:left;color:#F5F6F8;background:#14161C}
-.hc-body{position:absolute;left:18px;right:18px;bottom:16px;display:flex;align-items:flex-end;gap:14px}
-.hc-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-.hc-t{font:800 22px/28px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;letter-spacing:-.01em}
-.hc-s{font:500 13px/18px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;opacity:.8}
-.hc-meta .bar{margin-top:8px}
-.hc-play{width:52px;height:52px;border-radius:26px;background:var(--cta);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 8px 24px rgba(42,98,232,.45)}
-.sec-row{display:flex;align-items:baseline;justify-content:space-between;margin:24px 0 12px}
-.sec-row .sec{margin:0}
-.sec-c{font:500 13px/18px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;color:var(--textSecondary)}
-.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.dtile{position:relative;height:168px;border-radius:20px;overflow:hidden;border:0;padding:0;text-align:left;color:#F5F6F8;background:#14161C}
-.dtile.wide{grid-column:1/-1;height:140px}
-.dt-body{position:absolute;left:14px;right:14px;bottom:12px;display:flex;flex-direction:column;gap:1px}
-.dt-n{font:700 16px/22px 'Plus Jakarta Sans','Noto Sans KR',sans-serif}
-.dt-s{font:500 12px/16px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dtile .bar{height:3px;margin-top:6px}
-.hero-card:hover,.dtile:hover{filter:brightness(1.06)}
-
-/* ---- Quiz tab ---- */
-.qinfo{background:var(--glass);border:1px solid var(--glassLine)}
-.qinfo .qi-r .ms{color:var(--accent)}
-.qitem{background:var(--glass);border:1px solid var(--glassLine);box-shadow:none;border-radius:18px;gap:14px;padding:10px 10px 10px 10px}
-.qitem .name{font:700 17px/22px 'Plus Jakarta Sans','Noto Sans KR',sans-serif}
-.qitem .sub{font-size:13px;line-height:18px}
-
-/* ---- Saved tab ---- */
-.tile{position:relative;height:196px;border-radius:20px;overflow:hidden;padding:0;background:#14161C;box-shadow:none;display:block;color:#F5F6F8}
-.tile .tk{font:900 22px/28px 'Noto Sans KR',sans-serif;padding:0;color:#F5F6F8}
-.tile .tstar{position:absolute;top:6px;right:6px;z-index:2}
-.tile .dt-body{bottom:14px}
-
-/* ---- Star buttons over photos ---- */
-.tile .starb,.face .starb,.sheet .starb{width:44px;height:44px;background:rgba(12,13,17,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14)}
-.face .starb .ms,.tile .starb .ms,.sheet .starb .ms{color:#F5F6F8}
-.face .starb.on .ms,.tile .starb.on .ms,.sheet .starb.on .ms,.starb.on .ms{color:var(--star);font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
-.face .starb,.sheet .starb{top:12px;right:12px}
-
-/* ---- Card viewer ---- */
-.viewer .appbar .t{text-align:center}
-.page{padding:12px 16px}
-.flip{max-height:560px}
-.face{border-radius:28px;background:var(--surface);box-shadow:var(--sh2)}
-.face.front,.face.front.photo{padding:0}
-.face.front .bdw,.face.front.photo .bdw{border-radius:28px}
-.tapchip{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:2;height:40px;padding:0 16px;border-radius:20px;background:rgba(12,13,17,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;gap:8px;color:#F5F6F8;font:600 13px/1 'Plus Jakarta Sans','Noto Sans KR',sans-serif;white-space:nowrap;pointer-events:none}
-.tapchip .ms{font-size:18px}
-.face.front .aib{left:12px;top:12px;bottom:auto}
-.bk-ph{height:38%;flex:none;position:relative;overflow:hidden}
-.bk-ph::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,var(--surface));pointer-events:none}
-.bk-ph .aib{display:none}
-.bk{padding:20px 24px 24px}
-.bk .kw-row{padding-right:0;justify-content:space-between}
-.bk .kw{font:900 44px/52px 'Noto Sans KR',sans-serif;letter-spacing:.02em}
-.bk .say:not(.off),.bk .say.playing{background:var(--cta);color:#fff}
-.bk .say:not(.off):hover{background:var(--cta);filter:brightness(1.08)}
-.bk .pr{font:500 15px/22px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;margin-top:4px}
-.bk .mn{font:800 28px/34px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;color:var(--textPrimary);margin-top:16px;letter-spacing:-.01em;padding-top:16px;border-top:1px solid var(--outline)}
-.bk .note{font:400 15px/23px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;color:var(--textSecondary);margin-top:10px}
-.hint{color:var(--textSecondary)}
-.controls{padding:0 24px;height:72px}
-.circ{width:56px;height:56px;border:1px solid var(--glassLine);background:var(--glass)}
-.pos{font:700 15px/20px 'Plus Jakarta Sans',sans-serif}
-.vprog{padding:4px 24px 14px}
-.done{border-radius:28px;background:var(--surface)}
-.done .big{color:var(--accent)}
-.done h2{font:800 24px/30px 'Plus Jakarta Sans','Noto Sans KR',sans-serif}
-
-/* ---- Quiz run ---- */
-.qbody{padding:16px 20px 24px}
-.prompt{height:240px;border-radius:24px;background:var(--glass);box-shadow:none}
-.prompt.a,.prompt.a.photo{padding:0}
-.prompt.a .bdw,.prompt.a.photo .bdw{border-radius:24px}
-.prompt.b{font:800 28px/34px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;color:var(--textPrimary);border:1px solid var(--glassLine)}
-.bigsay{background:var(--cta);color:#fff}
-.qtext{text-align:left;color:var(--textPrimary);font:800 22px/28px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;letter-spacing:-.01em;margin:20px 0 14px}
-.choice{min-height:56px;border-radius:16px;border:1px solid var(--glassLine);background:var(--glass);font:600 17px/22px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;gap:14px;padding:12px 16px;margin-bottom:10px}
-.choice.koc{font:700 20px/26px 'Noto Sans KR',sans-serif}
-.choice .num{width:28px;height:28px;border-radius:9px;background:var(--glass);display:grid;place-items:center;font:700 13px/1 'Plus Jakarta Sans',sans-serif;color:var(--textSecondary);flex:none}
-.choice .ct{flex:1}
-.choice .ms{margin-left:0}
-.choice:not(:disabled):hover{border-color:var(--accent)}
-.choice:not(:disabled):active{background:var(--primaryContainer);border-color:var(--accent)}
-.choice.ok{padding:11px 15px}
-.choice.ok .num{background:var(--successContainer);color:var(--success)}
-.choice.bad{padding:11px 15px}
-.choice.bad .num{background:var(--errorContainer);color:var(--error)}
-.choice.dim{opacity:.45}
-.fb{background:var(--surface);border-radius:28px 28px 0 0;padding:20px 20px 34px}
-.phone[data-theme=dark] .fb{box-shadow:0 -20px 40px rgba(0,0,0,.5);border-top:1px solid var(--outline)}
-.fb .fb-t{font:800 18px/24px 'Plus Jakarta Sans','Noto Sans KR',sans-serif}
-.fb .fb-i b{font-weight:900;font-size:18px}
-
-/* ---- Result ---- */
-.ring .val{stroke:var(--cta)}
-.ring-c b{font:800 40px/48px 'Plus Jakarta Sans',sans-serif}
-.res-msg{font:800 28px/34px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;letter-spacing:-.02em}
-.badge{background:rgba(255,193,77,.14);color:var(--star);border-radius:15px;font:700 13px/20px 'Plus Jakarta Sans','Noto Sans KR',sans-serif}
-.secrow h2{font:700 18px/24px 'Plus Jakarta Sans','Noto Sans KR',sans-serif}
-.mitem{background:var(--glass);border:1px solid var(--glassLine);box-shadow:none;border-radius:18px;padding:10px 4px 10px 10px;gap:14px}
-.mitem .name{font:900 20px/26px 'Noto Sans KR',sans-serif}
-.mitem .sub{font-size:13px}
-.perfect .ms{color:var(--accent)}
-
-/* ---- Settings / overlays ---- */
-.sw.on{background:var(--cta);border-color:var(--cta)}
-.sw.on::after{background:#fff}
-.dlg{border:1px solid var(--outline)}
-.dlg h2{font:800 22px/28px 'Plus Jakarta Sans','Noto Sans KR',sans-serif}
-.sheet{background:var(--surface)}
 </style>
 </head>
 <body>
@@ -674,7 +520,7 @@ const DEF={saved:{},lastPos:{},lastDeck:null,shuffle:{},best:{},showRoman:true,o
 function fresh(){return JSON.parse(JSON.stringify(DEF))}
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v?Object.assign(d,v):d}catch(e){return d}}
 let DB=load(KEY,fresh());
-let PREF=load(PKEY,{theme:'dark',noVoice:false,rm:false,drawn:false,lang:'ko'});
+let PREF=load(PKEY,{theme:'system',noVoice:false,rm:false,drawn:false,lang:'ko'});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
 function savePref(){try{localStorage.setItem(PKEY,JSON.stringify(PREF))}catch(e){}}
 
@@ -684,7 +530,7 @@ const STR={
  ko:{appName:'간판체인지',learn:'학습',quiz:'퀴즈',saved:'저장',settings:'설정',decks:'덱',continue:'이어서 보기',
   signOf:(i,n)=>i+' / '+n+'번째',nSigns:n=>n+'장',allSigns:'전체',savedDeck:'저장한 카드',
   skip:'건너뛰기',next:'다음',getStarted:'시작하기',
-  onb1t:'진짜 한국 간판을 읽어 보세요',onb1d:n=>'서울 거리의 간판 '+n+'장을 넘겨 보세요. 한 번에 5분이면 충분해요.',
+  onb1t:'주변 간판을 읽어 보세요',onb1d:'한글은 이미 소리 내어 읽을 수 있죠. 이제 간판이 무슨 뜻인지 배워요.',
   onb2t:'밀어서 다음 간판',onb2d:'왼쪽으로 밀면 다음, 오른쪽으로 밀면 이전 간판이에요. 카드를 탭하면 뜻이 보여요.',
   onb3t:'퀴즈로 확인해요',onb3d:'짧은 퀴즈를 풀고 틀린 간판은 저장해 두세요.',
   qPerRound:'한 회 10문제',qtA:'간판 → 뜻',qtB:'뜻 → 단어',qtC:'듣고 → 단어',needsVoice:'한국어 음성 필요',chooseDeck:'덱 선택',
@@ -706,11 +552,11 @@ const STR={
   voiceT:'한국어 음성이 없어요',voiceD:'발음을 들으려면 기기의 텍스트 음성 변환(TTS) 설정에서 한국어를 추가하세요.',notNow:'나중에',openSettings:'설정 열기',
   snSaved:'저장했어요',snRemoved:'저장을 해제했어요',undo:'되돌리기',snShuffled:'섞었어요',snOrder:'원래 순서로 돌아왔어요',snSavedN:n=>n+'장을 저장했어요',snReset:'기록을 초기화했어요',
   protoExit:'프로토타입: 여기서 앱이 종료돼요',protoTts:'프로토타입: 기기의 TTS 설정이 열려요',protoLic:'프로토타입: 라이선스 화면이 열려요',
-  loan:w=>w+'에서 온 말',tapReveal:'탭해서 뜻 보기',aiBadge:'AI 이미지',saveSign:'카드 저장',unsaveSign:'저장 해제',playPron:'발음 듣기',playing:'재생 중'},
+  loan:w=>w+'에서 온 말',aiBadge:'AI 이미지',saveSign:'카드 저장',unsaveSign:'저장 해제',playPron:'발음 듣기',playing:'재생 중'},
  en:{appName:'Ganpan Change',learn:'Learn',quiz:'Quiz',saved:'Saved',settings:'Settings',decks:'Decks',continue:'Continue',
   signOf:(i,n)=>'Sign '+i+' of '+n,nSigns:n=>n+' sign'+(n>1?'s':''),allSigns:'All Signs',savedDeck:'Saved',
   skip:'Skip',next:'Next',getStarted:'Get started',
-  onb1t:'Read real Korean street signs',onb1d:n=>'Swipe through '+n+' signs from the streets of Seoul. About 5 minutes a session.',
+  onb1t:'Read the signs around you',onb1d:'You can already sound out Hangul. Now learn what the signs actually mean.',
   onb2t:'Swipe for the next sign',onb2d:'Swipe left for the next sign, right to go back. Tap a card to see its meaning.',
   onb3t:'Test yourself',onb3d:'Take quick quizzes and save the signs you miss.',
   qPerRound:'10 questions per round',qtA:'Sign → meaning',qtB:'Meaning → word',qtC:'Listen → word',needsVoice:'needs Korean voice',chooseDeck:'Choose a deck',
@@ -732,7 +578,7 @@ const STR={
   voiceT:'Korean voice not installed',voiceD:"To hear pronunciations, add Korean in your device's text-to-speech settings.",notNow:'Not now',openSettings:'Open settings',
   snSaved:'Saved to your list',snRemoved:'Removed from Saved',undo:'Undo',snShuffled:'Shuffled',snOrder:'Original order',snSavedN:n=>n+' sign'+(n>1?'s':'')+' saved',snReset:'Progress reset',
   protoExit:'Prototype: the app would close here',protoTts:'Prototype: would open system TTS settings',protoLic:'Prototype: would open the licenses screen',
-  loan:w=>'from '+w,tapReveal:'Tap to reveal the meaning',aiBadge:'AI image',saveSign:'Save sign',unsaveSign:'Remove from saved',playPron:'Play pronunciation',playing:'Playing'}
+  loan:w=>'from '+w,aiBadge:'AI image',saveSign:'Save sign',unsaveSign:'Remove from saved',playPron:'Play pronunciation',playing:'Playing'}
 };
 function tr(k,...a){const v=(STR[PREF.lang]||STR.en)[k]??STR.en[k];return typeof v==='function'?v(...a):v}
 const CAT_KO={food:'음식점',shopping:'편의점·쇼핑',hot:'핫플레이스',landmarks:'명소',transport:'교통',essentials:'여행 필수'};
@@ -879,8 +725,8 @@ function starBtn(id,extra=''){
   const on=isSaved(id);
   return `<button class="ib starb ${on?'on':''} ${extra}" data-act="star" data-id="${id}" aria-label="${on?tr('unsaveSign'):tr('saveSign')}" aria-pressed="${on}"><span class="ms">star</span></button>`;
 }
-function backHTML(s,withPhoto){
-  return `${withPhoto?`<div class="bk-ph">${signHTML(s)}</div>`:''}<div class="bk">
+function backHTML(s){
+  return `<div class="bk">
     <div class="kw-row"><span class="kw">${esc(s.korean)}</span>${sayBtn(s.korean)}</div>
     ${pronLine(s)?`<div class="pr">${pronLine(s)}</div>`:''}
     <div class="mn">${esc(s.meaning)}</div>
@@ -1038,17 +884,13 @@ function afterSaveChange(id,popAnim){
    ========================================================= */
 const SCREENS={splash:scrSplash,onboarding:scrOnboarding,tabs:scrTabs,viewer:scrViewer,quiz:scrQuiz,result:scrResult,settings:scrSettings,error:scrError};
 
-let lastScr=null;
 function render(withAnim=true){
   const host=$('#host'), t=cur();
-  if(t.name==='onboarding'&&lastScr!=='onboarding'){onbIdx=0;onbPh=0}
-  if(t.name!=='onboarding')clearInterval(onbTimer);
-  lastScr=t.name;
   host.innerHTML=SCREENS[t.name](t.p);
   const scr=host.firstElementChild;
   if(withAnim&&anim&&scr)scr.classList.add(anim);
   anim='';
-  $('#phone').classList.toggle('sb-light',t.name==='splash'||t.name==='onboarding');
+  $('#phone').classList.toggle('sb-light',t.name==='splash');
   const after=AFTER[t.name];after&&after(t.p);
   const content=host.querySelector('.content');
   const bar=host.querySelector('.appbar');
@@ -1067,41 +909,25 @@ AFTER.splash=()=>setTimeout(()=>{
 },900);
 
 /* ---- SCR-01 Onboarding ---- */
-const ONB=[{t:'onb1t',d:'onb1d'},{t:'onb2t',d:'onb2d'},{t:'onb3t',d:'onb3d'}];
-let onbIdx=0, onbPh=0, onbTimer=null;
-/* Background photos: signs that have a photo in photos/ (preferred ones first), up to 4.
-   Falls back to drawn signs when no photo is available yet. */
-const ONB_PREF=['sikdang','yakguk','pyeonuijeom','noraebang','chulgu','gukbap','hwajangsil','jihacheol'];
-function onbSigns(){
-  const pool=[...new Set([...ONB_PREF,...SIGNS.map(s=>s.id)])].filter(id=>byId[id]);
-  const withPh=pool.filter(id=>hasPhoto(byId[id]));
-  return (withPh.length?withPh:['sikdang','yakguk','pyeonuijeom']).slice(0,4);
-}
+const ONB=[
+  {t:'onb1t',d:'onb1d',ill:()=>`<div style="width:100%;height:100%">${drawnHTML(byId.sikdang)}</div>`},
+  {t:'onb2t',d:'onb2d',ill:()=>`<div class="ill-card">${drawnHTML(byId.yakguk)}</div><span class="ms ill-hand">swipe_left</span>`},
+  {t:'onb3t',d:'onb3d',ill:()=>`<div class="ill-q"><i></i><i class="ok"></i><i></i><i></i></div>`}
+];
+let onbIdx=0;
 function scrOnboarding(){
-  const ids=onbSigns();
-  if(onbPh>=ids.length)onbPh=0;
-  return `<div class="scr onbx">
-    <div class="onb-bg" aria-hidden="true">${ids.map((id,i)=>`<div class="onb-ph ${i===onbPh?'on':''}">${signHTML(byId[id])}</div>`).join('')}</div>
-    <div class="onb-scrim"></div>
-    <div class="onb-top"><button class="btn text onb-skip" data-act="onbDone">${tr('skip')}</button></div>
-    <div class="pager" id="pager"><div class="track" id="track">${ONB.map(o=>`<div class="onb-page"><div class="onb-eyebrow">${esc(tr('appName'))}</div><h2>${tr(o.t)}</h2><p>${tr(o.d,SIGNS.length)}</p></div>`).join('')}</div></div>
-    <div class="onb-foot">
-      <div class="dots2" id="dots" aria-hidden="true">${ONB.map((_,i)=>`<i class="${i===onbIdx?'on':''}"></i>`).join('')}</div>
-      <button class="btn filled lg" data-act="onbNext" id="onbBtn">${tr('next')}</button>
-    </div>
+  onbIdx=0;
+  return `<div class="scr full onb">
+    <div class="onb-top"><button class="btn text" data-act="onbDone">${tr('skip')}</button></div>
+    <div class="pager" id="pager"><div class="track" id="track">${ONB.map(o=>`<div class="onb-page"><div class="onb-ill">${o.ill()}</div><h2>${tr(o.t)}</h2><p>${tr(o.d)}</p></div>`).join('')}</div></div>
+    <div class="dots" id="dots">${ONB.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>
+    <div class="onb-cta"><button class="btn filled lg" data-act="onbNext" id="onbBtn">${tr('next')}</button></div>
   </div>`;
 }
 AFTER.onboarding=()=>{
   const ctl={count:()=>ONB.length,index:()=>onbIdx,go:i=>{onbIdx=i;onbUpdate()}};
   attachSwipe($('#pager'),$('#track'),ctl);
   onbUpdate(true);
-  clearInterval(onbTimer);
-  if(document.querySelectorAll('.onb-ph').length>1)onbTimer=setInterval(()=>{
-    const l=document.querySelectorAll('.onb-ph');
-    if(!l.length||cur().name!=='onboarding'){clearInterval(onbTimer);return}
-    onbPh=(onbPh+1)%l.length;
-    l.forEach((e,i)=>e.classList.toggle('on',i===onbPh));
-  },4000);
 };
 function onbUpdate(instant){
   positionTrack($('#track'),$('#pager'),onbIdx,instant);
@@ -1123,34 +949,34 @@ function scrTabs(p){
   else{const n=deckIds('saved').length;title=tr('saved');sub=n?tr('nSigns',n):'';body=savedBody()}
   return `<div class="scr tabs">
     <header class="appbar"><div class="ttl"><h1>${title}</h1>${sub?`<div class="asub">${sub}</div>`:''}</div>
-      <button class="ib gl" data-act="settings" aria-label="${tr('settings')}"><span class="ms">settings</span></button></header>
+      <button class="ib" data-act="settings" aria-label="${tr('settings')}"><span class="ms">settings</span></button></header>
     <main class="content">${body}</main>
     <nav class="nav" role="tablist">${[['learn','menu_book',tr('learn')],['quiz','quiz',tr('quiz')],['saved','star',tr('saved')]].map(([id,ic,l])=>
       `<button role="tab" aria-selected="${tab===id}" data-act="tab" data-tab="${id}"><span class="pill"><span class="ms ${tab===id?'f':''}">${ic}</span></span>${l}</button>`).join('')}</nav>
   </div>`;
 }
-function coverId(deckId){const ids=deckIds(deckId);return ids.find(id=>hasPhoto(byId[id]))||ids[0]}
 function learnBody(){
   let h='';
   const ld=DB.lastDeck;
   if(ld){
     const ids=deckIds(ld), pid=DB.lastPos[ld], i=ids.indexOf(pid);
-    if(i>0)h+=`<button class="hero-card" data-act="continue" aria-label="${tr('continue')} ${esc(deckTitle(ld))}, ${tr('signOf',i+1,ids.length)}">
-      <div class="hc-ph">${signHTML(byId[pid])}</div><div class="hc-sc"></div>
-      <div class="hc-body"><div class="hc-meta"><span class="eyebrow">${tr('continue')}</span><span class="hc-t">${esc(deckTitle(ld))}</span><span class="hc-s">${tr('signOf',i+1,ids.length)}</span><div class="bar lt"><i style="width:${(i+1)/ids.length*100}%"></i></div></div>
-      <span class="hc-play"><span class="ms f">play_arrow</span></span></div></button>`;
+    if(i>0)h+=`<button class="deck cont" data-act="continue" aria-label="${tr('continue')} ${esc(deckTitle(ld))}, ${tr('signOf',i+1,ids.length)}">
+      <div class="thumb">${signHTML(byId[pid])}</div>
+      <div class="meta"><span class="lbl">${tr('continue')}</span><span class="name">${esc(deckTitle(ld))}</span><span class="sub">${tr('signOf',i+1,ids.length)}</span></div>
+      <span class="ms f">play_arrow</span></button>`;
   }
-  h+=`<div class="sec-row"><h2 class="sec">${tr('decks')}</h2><span class="sec-c">${tr('nSigns',SIGNS.length)}</span></div><div class="dgrid">`+deckItem('all',true);
+  h+=`<h2 class="sec">${tr('decks')}</h2>`+deckItem('all',true);
   CATS.forEach(c=>{if(deckIds(c.id).length)h+=deckItem(c.id)});
-  return h+'</div>';
+  return h;
 }
-function deckItem(id,wide){
+function deckItem(id,hero){
   const ids=deckIds(id), pid=DB.lastPos[id], i=pid?ids.indexOf(pid):-1;
   const sub=i>=0?`${tr('nSigns',ids.length)} · ${i+1}/${ids.length}`:tr('nSigns',ids.length);
   const pct=i>=0?(i+1)/ids.length*100:0;
-  return `<button class="dtile ${wide?'wide':''}" data-act="openDeck" data-deck="${id}" aria-label="${esc(deckTitle(id))}, ${sub}">
-    <div class="hc-ph">${signHTML(byId[coverId(id)])}</div><div class="hc-sc"></div>
-    <div class="dt-body"><span class="dt-n">${esc(deckTitle(id))}</span><span class="dt-s">${sub}</span>${pct?`<div class="bar lt"><i style="width:${pct}%"></i></div>`:''}</div></button>`;
+  return `<button class="deck ${hero?'hero':''}" data-act="openDeck" data-deck="${id}" aria-label="${esc(deckTitle(id))}, ${sub}">
+    <div class="thumb">${signHTML(byId[ids[0]])}</div>
+    <div class="meta"><span class="name">${esc(deckTitle(id))}</span><span class="sub">${sub}</span><div class="bar"><i style="width:${pct}%"></i></div></div>
+    <span class="ms chev">chevron_right</span></button>`;
 }
 function quizTabBody(){
   const tts=ttsOK();
@@ -1165,7 +991,7 @@ function quizTabBody(){
     if(id==='saved')sub=n?`${tr('nSigns',n)}${b?` · ${tr('best')} ${b.pct}%`:''}`:tr('saveFirst');
     const act=n?`data-act="startQuiz" data-deck="${id}"`:'';
     h+=`<div class="qitem ${n?'':'dis'}" ${act}>
-      ${n?`<div class="thumb">${signHTML(byId[coverId(id)])}</div>`:''}<div class="meta"><span class="name">${id==='saved'?'<span class="ms f">star</span>':''}${esc(deckTitle(id))}</span><span class="sub">${sub}</span></div>
+      <div class="meta"><span class="name">${id==='saved'?'<span class="ms f">star</span>':''}${esc(deckTitle(id))}</span><span class="sub">${sub}</span></div>
       <button class="btn tonal sm" ${n?act:'disabled'} aria-label="${esc(deckTitle(id))} ${tr('start')}">${tr('start')}</button></div>`;
   });
   return h;
@@ -1173,10 +999,11 @@ function quizTabBody(){
 function savedBody(){
   const ids=deckIds('saved');
   if(!ids.length)return `<div class="empty"><span class="ms">star</span><h2>${tr('noSaved')}</h2><p>${tr('noSavedHint')}</p><button class="btn tonal" data-act="tab" data-tab="learn">${tr('browse')}</button></div>`;
-  return `<div class="sacts"><button class="btn filled" data-act="openDeck" data-deck="saved"><span class="ms">play_arrow</span>${tr('study')}</button><button class="btn tonal" data-act="startQuiz" data-deck="saved"><span class="ms">quiz</span>${tr('quiz')}</button></div>
+  return `<div class="sacts"><button class="btn tonal" data-act="openDeck" data-deck="saved"><span class="ms">play_arrow</span>${tr('study')}</button><button class="btn tonal" data-act="startQuiz" data-deck="saved"><span class="ms">quiz</span>${tr('quiz')}</button></div>
     <div class="sgrid">${ids.map(id=>{const s=byId[id];return `<div class="tile" data-act="openSaved" data-id="${id}" role="button" aria-label="${esc(s.korean)}, ${esc(s.meaning)}">
-      <div class="hc-ph">${signHTML(s)}</div><div class="hc-sc"></div>${starBtn(id,'tstar')}
-      <div class="dt-body"><span class="tk">${esc(s.korean)}</span><span class="dt-s">${esc(s.meaning)}</span></div></div>`}).join('')}</div>`;
+      <div class="tb">${signHTML(s)}</div>
+      <div class="tr"><span class="tk">${esc(s.korean)}</span>${starBtn(id)}</div>
+      <div class="tm">${esc(s.meaning)}</div></div>`}).join('')}</div>`;
 }
 
 /* ---- SCR-11 / SCR-12 Card viewer ---- */
@@ -1194,8 +1021,8 @@ function scrViewer(){
   const v=VW, n=v.ids.length, sh=!!DB.shuffle[v.deckId];
   const pages=v.ids.map(id=>{const s=byId[id];return `<div class="page"><div class="flip" data-id="${id}">
       <div class="flip-in">
-        <div class="face front ${hasPhoto(s)?'photo':''}" aria-label="${tr('ariaFront',esc(s.korean))}">${starBtn(id)}<div class="bdw">${signHTML(s)}</div><span class="tapchip" aria-hidden="true"><span class="ms">touch_app</span>${tr('tapReveal')}</span></div>
-        <div class="face back" aria-hidden="true">${starBtn(id)}${backHTML(s,true)}</div>
+        <div class="face front ${hasPhoto(s)?'photo':''}" aria-label="${tr('ariaFront',esc(s.korean))}">${starBtn(id)}<div class="bdw">${signHTML(s)}</div></div>
+        <div class="face back" aria-hidden="true">${starBtn(id)}${backHTML(s)}</div>
       </div></div></div>`}).join('');
   const done=`<div class="page"><div class="done">
       <span class="ms big">celebration</span>
@@ -1206,9 +1033,9 @@ function scrViewer(){
       <button class="btn text" data-act="back">${tr('backDecks')}</button>
     </div></div>`;
   return `<div class="scr full viewer">
-    <header class="appbar sub"><button class="ib gl" data-act="back" aria-label="${tr('back')}"><span class="ms">close</span></button>
+    <header class="appbar sub"><button class="ib" data-act="back" aria-label="${tr('back')}"><span class="ms">arrow_back</span></button>
       <div class="t">${esc(deckTitle(v.deckId))}</div>
-      <button class="ib gl ${sh?'on':''}" data-act="shuffle" aria-label="${tr('shuffle')}, ${sh?'on':'off'}" aria-pressed="${sh}"><span class="ms">${sh?'shuffle_on':'shuffle'}</span></button></header>
+      <button class="ib ${sh?'on':''}" data-act="shuffle" aria-label="${tr('shuffle')}, ${sh?'on':'off'}" aria-pressed="${sh}"><span class="ms">${sh?'shuffle_on':'shuffle'}</span></button></header>
     <div class="pager" id="pager" aria-roledescription="carousel"><div class="track" id="track">${pages}${done}</div></div>
     <div class="hint" id="hint">${tr('hint')}</div>
     <div class="controls">
@@ -1353,12 +1180,12 @@ function scrQuiz(){
       else if(mine){cls='bad';icon='cancel';lab+=', your answer, incorrect'}
       else cls='dim';
     }
-    return `<button class="choice ${q.type==='A'?'':'koc'} ${cls}" data-act="answer" data-i="${i}" ${answered?'disabled':''} aria-label="Option ${i+1}: ${esc(lab)}"><span class="num" aria-hidden="true">${i+1}</span><span class="ct">${esc(c.text)}</span>${icon?`<span class="ms f">${icon}</span>`:''}</button>`;
+    return `<button class="choice ${q.type==='A'?'':'koc'} ${cls}" data-act="answer" data-i="${i}" ${answered?'disabled':''} aria-label="Option ${i+1}: ${esc(lab)}">${esc(c.text)}${icon?`<span class="ms f">${icon}</span>`:''}</button>`;
   }).join('');
   const ok=answered&&q.choices[Q.ans].id===q.id;
   const last=Q.qi===total-1;
   return `<div class="scr full quiz">
-    <header class="appbar sub"><button class="ib gl" data-act="quitQuiz" aria-label="Quit quiz"><span class="ms">close</span></button>
+    <header class="appbar sub"><button class="ib" data-act="quitQuiz" aria-label="Quit quiz"><span class="ms">close</span></button>
       <div class="t">${esc(deckTitle(Q.deckId))}</div><span class="qcount" aria-label="Question ${Q.qi+1} of ${total}">${Q.qi+1}/${total}</span></header>
     <div class="bar" style="border-radius:0"><i style="width:${(Q.qi+(answered?1:0))/total*100}%"></i></div>
     <main class="qbody ${answered?'pad':''}">${prompt}<div class="qtext">${qt}</div><div role="group" aria-label="Choices">${choices}</div></main>
@@ -1426,7 +1253,7 @@ AFTER.result=()=>{
 function scrSettings(){
   const vs=!voicesChecked?tr('vChecking'):ttsOK()?tr('vReady'):tr('vMissing');
   return `<div class="scr full">
-    <header class="appbar sub"><button class="ib gl" data-act="back" aria-label="${tr('back')}"><span class="ms">arrow_back</span></button><div class="t">${tr('settings')}</div></header>
+    <header class="appbar sub"><button class="ib" data-act="back" aria-label="${tr('back')}"><span class="ms">arrow_back</span></button><div class="t">${tr('settings')}</div></header>
     <main class="content" style="padding:0">
       <div class="sgroup">${tr('sLearning')}</div>
       <button class="srow" data-act="toggleRoman" role="switch" aria-checked="${DB.showRoman}"><div class="st"><b>${tr('showRoman')}</b><span>${tr('romanEx')}</span></div><span class="sw ${DB.showRoman?'on':''}"></span></button>
