@@ -216,7 +216,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* Whole photo, never cropped: photo frames take the photo's own 3:4 shape */
 .phb.full{background:transparent}
 .phb .phfg{object-fit:contain}
-.flip.ph34{height:100%;width:auto;max-width:100%;aspect-ratio:3/4}
+.page{container-type:size}
+/* largest exact 3:4 box that fits the page, whatever its width or height */
+.flip.ph34{width:min(100cqw,75cqh,420px);height:min(100cqh,133.333cqw,560px);max-height:none}
+.page,.onb-page{min-width:0;overflow:hidden}
 .prompt.a.photo{height:300px;width:auto;aspect-ratio:3/4;margin:0 auto;background:transparent;box-shadow:none;border:0}
 .aib{position:absolute;left:8px;bottom:8px;height:20px;padding:0 8px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;font:500 12px/20px 'Plus Jakarta Sans',sans-serif;letter-spacing:.02em;pointer-events:none}
 @container (max-width:120px){.aib{display:none}}
@@ -1278,7 +1281,8 @@ let SCALE=1;
 function positionTrack(track,pager,i,instant){
   if(!track||!pager)return;
   track.classList.toggle('nt',!!instant);
-  track.style.transform=`translateX(${-i*pager.clientWidth}px)`;
+  const el=track.children[i];
+  track.style.transform=`translateX(${-(el?el.offsetLeft:i*pager.clientWidth)}px)`;
   if(instant){void track.offsetWidth;track.classList.remove('nt')}
 }
 function attachSwipe(pager,track,ctl){
@@ -1299,7 +1303,8 @@ function attachSwipe(pager,track,ctl){
     let d=dx;
     if((i===0&&dx>0)||(i===last&&dx<0))d=dx*.3; // edge rubber-band (FR-4)
     st.dx=dx;
-    track.style.transform=`translateX(${-i*w+d}px)`;
+    const el=track.children[i];
+    track.style.transform=`translateX(${-(el?el.offsetLeft:i*w)+d}px)`;
   });
   const end=e=>{
     if(!st||e.pointerId!==st.id)return;
@@ -1318,7 +1323,7 @@ function attachSwipe(pager,track,ctl){
     }
     const changed=i!==ctl.index();
     ctl.go(i,changed);
-    if(!changed)track.style.transform=`translateX(${-i*w}px)`;
+    if(!changed){const el=track.children[i];track.style.transform=`translateX(${-(el?el.offsetLeft:i*w)}px)`}
   };
   pager.addEventListener('pointerup',end);
   pager.addEventListener('pointercancel',end);
