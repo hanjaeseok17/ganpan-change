@@ -213,6 +213,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* Photo mode of CMP-03 (spec §4.5.1) */
 .phb{background:#2A2F3A}
 .phb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none;animation:fadeIn .15s}
+.phb .phbg{filter:blur(18px) brightness(.72);transform:scale(1.15)}
+.phb .phfg{object-fit:contain}
 .aib{position:absolute;left:8px;bottom:8px;height:20px;padding:0 8px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;font:500 12px/20px 'Plus Jakarta Sans',sans-serif;letter-spacing:.02em;pointer-events:none}
 @container (max-width:120px){.aib{display:none}}
 .face.back{transform:rotateY(180deg);display:flex;flex-direction:column}
@@ -476,7 +478,7 @@ button.srow:hover{background:color-mix(in srgb,var(--textPrimary) 5%,transparent
 
 /* ---- Quiz run ---- */
 .qbody{padding:16px 20px 24px}
-.prompt{height:240px;border-radius:24px;background:var(--glass);box-shadow:none}
+.prompt{height:300px;border-radius:24px;background:var(--glass);box-shadow:none}
 .prompt.a,.prompt.a.photo{padding:0}
 .prompt.a .bdw,.prompt.a.photo .bdw{border-radius:24px}
 .prompt.b{font:800 28px/34px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;color:var(--textPrimary);border:1px solid var(--glassLine)}
@@ -847,9 +849,9 @@ function pickPhoto(s,random){
   return random?l[Math.floor(Math.random()*l.length)]:l[0];
 }
 const hasPhoto=s=>!!pickPhoto(s);
-function signHTML(s,random){
+function signHTML(s,random,full){
   const ph=pickPhoto(s,random);
-  if(ph)return `<div class="bd phb" role="img" aria-label="${ph.ai?'AI-generated photo':'Photo'} of a sign: ${esc(s.korean)}"><img src="${esc(ph.src)}" alt="" draggable="false" style="object-position:${s.focus||'50% 50%'}">${ph.ai?`<span class="aib">${tr('aiBadge')}</span>`:''}</div>`;
+  if(ph)return `<div class="bd phb" role="img" aria-label="${ph.ai?'AI-generated photo':'Photo'} of a sign: ${esc(s.korean)}">${full?`<img class="phbg" src="${esc(ph.src)}" alt="" draggable="false">`:''}<img class="${full?'phfg':''}" src="${esc(ph.src)}" alt="" draggable="false" style="object-position:${s.focus||'50% 50%'}">${ph.ai?`<span class="aib">${tr('aiBadge')}</span>`:''}</div>`;
   return drawnHTML(s);
 }
 function drawnHTML(s){
@@ -880,7 +882,7 @@ function starBtn(id,extra=''){
   return `<button class="ib starb ${on?'on':''} ${extra}" data-act="star" data-id="${id}" aria-label="${on?tr('unsaveSign'):tr('saveSign')}" aria-pressed="${on}"><span class="ms">star</span></button>`;
 }
 function backHTML(s,withPhoto){
-  return `${withPhoto?`<div class="bk-ph">${signHTML(s)}</div>`:''}<div class="bk">
+  return `${withPhoto?`<div class="bk-ph">${signHTML(s,false,true)}</div>`:''}<div class="bk">
     <div class="kw-row"><span class="kw">${esc(s.korean)}</span>${sayBtn(s.korean)}</div>
     ${pronLine(s)?`<div class="pr">${pronLine(s)}</div>`:''}
     <div class="mn">${esc(s.meaning)}</div>
@@ -1081,7 +1083,7 @@ function scrOnboarding(){
   const ids=onbSigns();
   if(onbPh>=ids.length)onbPh=0;
   return `<div class="scr onbx">
-    <div class="onb-bg" aria-hidden="true">${ids.map((id,i)=>`<div class="onb-ph ${i===onbPh?'on':''}">${signHTML(byId[id])}</div>`).join('')}</div>
+    <div class="onb-bg" aria-hidden="true">${ids.map((id,i)=>`<div class="onb-ph ${i===onbPh?'on':''}">${signHTML(byId[id],false,true)}</div>`).join('')}</div>
     <div class="onb-scrim"></div>
     <div class="onb-top"><button class="btn text onb-skip" data-act="onbDone">${tr('skip')}</button></div>
     <div class="pager" id="pager"><div class="track" id="track">${ONB.map(o=>`<div class="onb-page"><div class="onb-eyebrow">${esc(tr('appName'))}</div><h2>${tr(o.t)}</h2><p>${tr(o.d,SIGNS.length)}</p></div>`).join('')}</div></div>
@@ -1136,7 +1138,7 @@ function learnBody(){
   if(ld){
     const ids=deckIds(ld), pid=DB.lastPos[ld], i=ids.indexOf(pid);
     if(i>0)h+=`<button class="hero-card" data-act="continue" aria-label="${tr('continue')} ${esc(deckTitle(ld))}, ${tr('signOf',i+1,ids.length)}">
-      <div class="hc-ph">${signHTML(byId[pid])}</div><div class="hc-sc"></div>
+      <div class="hc-ph">${signHTML(byId[pid],false,true)}</div><div class="hc-sc"></div>
       <div class="hc-body"><div class="hc-meta"><span class="eyebrow">${tr('continue')}</span><span class="hc-t">${esc(deckTitle(ld))}</span><span class="hc-s">${tr('signOf',i+1,ids.length)}</span><div class="bar lt"><i style="width:${(i+1)/ids.length*100}%"></i></div></div>
       <span class="hc-play"><span class="ms f">play_arrow</span></span></div></button>`;
   }
@@ -1194,7 +1196,7 @@ function scrViewer(){
   const v=VW, n=v.ids.length, sh=!!DB.shuffle[v.deckId];
   const pages=v.ids.map(id=>{const s=byId[id];return `<div class="page"><div class="flip" data-id="${id}">
       <div class="flip-in">
-        <div class="face front ${hasPhoto(s)?'photo':''}" aria-label="${tr('ariaFront',esc(s.korean))}">${starBtn(id)}<div class="bdw">${signHTML(s)}</div><span class="tapchip" aria-hidden="true"><span class="ms">touch_app</span>${tr('tapReveal')}</span></div>
+        <div class="face front ${hasPhoto(s)?'photo':''}" aria-label="${tr('ariaFront',esc(s.korean))}">${starBtn(id)}<div class="bdw">${signHTML(s,false,true)}</div><span class="tapchip" aria-hidden="true"><span class="ms">touch_app</span>${tr('tapReveal')}</span></div>
         <div class="face back" aria-hidden="true">${starBtn(id)}${backHTML(s,true)}</div>
       </div></div></div>`}).join('');
   const done=`<div class="page"><div class="done">
@@ -1340,7 +1342,7 @@ function scrQuiz(){
   const q=Q.qs[Q.qi], s=byId[q.id], total=Q.qs.length, answered=Q.ans!==null;
   let prompt,qt;
   if(q.type==='A'){
-    if(!q.photoHTML)q.photoHTML=signHTML(s,true); // random photo per question (FR-25), stable across re-renders
+    if(!q.photoHTML)q.photoHTML=signHTML(s,true,true); // random photo per question (FR-25), stable across re-renders
     prompt=`<div class="prompt a ${hasPhoto(s)?'photo':''}"><div class="bdw">${q.photoHTML}</div></div>`;qt=tr('qA');
   }
   else if(q.type==='B'){prompt=`<div class="prompt b">${esc(s.meaning)}</div>`;qt=tr('qB')}

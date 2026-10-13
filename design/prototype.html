@@ -206,6 +206,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* Photo mode of CMP-03 (spec §4.5.1) */
 .phb{background:#2A2F3A}
 .phb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none;animation:fadeIn .15s}
+.phb .phbg{filter:blur(18px) brightness(.72);transform:scale(1.15)}
+.phb .phfg{object-fit:contain}
 .aib{position:absolute;left:8px;bottom:8px;height:20px;padding:0 8px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;font:500 12px/20px Roboto;letter-spacing:.02em;pointer-events:none}
 @container (max-width:120px){.aib{display:none}}
 .face.back{transform:rotateY(180deg);display:flex;flex-direction:column}
@@ -263,7 +265,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .qcount{font:500 14px/20px Roboto;color:var(--textSecondary);padding-right:12px}
 .qbody{flex:1;overflow-y:auto;padding:20px 24px 24px;transition:padding .2s}
 .qbody.pad{padding-bottom:200px}
-.prompt{height:220px;border-radius:20px;background:var(--surface);box-shadow:var(--sh2);overflow:hidden}
+.prompt{height:300px;border-radius:20px;background:var(--surface);box-shadow:var(--sh2);overflow:hidden}
 .prompt.a{padding:12px}.prompt.a .bdw{width:100%;height:100%;border-radius:12px;overflow:hidden}
 .prompt.a.photo{padding:0}.prompt.a.photo .bdw{border-radius:20px}
 .prompt.b{display:grid;place-items:center;font:600 28px/36px Roboto;text-align:center;padding:24px;color:var(--primary)}
@@ -693,9 +695,9 @@ function pickPhoto(s,random){
   return random?l[Math.floor(Math.random()*l.length)]:l[0];
 }
 const hasPhoto=s=>!!pickPhoto(s);
-function signHTML(s,random){
+function signHTML(s,random,full){
   const ph=pickPhoto(s,random);
-  if(ph)return `<div class="bd phb" role="img" aria-label="${ph.ai?'AI-generated photo':'Photo'} of a sign: ${esc(s.korean)}"><img src="${esc(ph.src)}" alt="" draggable="false" style="object-position:${s.focus||'50% 50%'}">${ph.ai?`<span class="aib">${tr('aiBadge')}</span>`:''}</div>`;
+  if(ph)return `<div class="bd phb" role="img" aria-label="${ph.ai?'AI-generated photo':'Photo'} of a sign: ${esc(s.korean)}">${full?`<img class="phbg" src="${esc(ph.src)}" alt="" draggable="false">`:''}<img class="${full?'phfg':''}" src="${esc(ph.src)}" alt="" draggable="false" style="object-position:${s.focus||'50% 50%'}">${ph.ai?`<span class="aib">${tr('aiBadge')}</span>`:''}</div>`;
   return drawnHTML(s);
 }
 function drawnHTML(s){
@@ -1021,7 +1023,7 @@ function scrViewer(){
   const v=VW, n=v.ids.length, sh=!!DB.shuffle[v.deckId];
   const pages=v.ids.map(id=>{const s=byId[id];return `<div class="page"><div class="flip" data-id="${id}">
       <div class="flip-in">
-        <div class="face front ${hasPhoto(s)?'photo':''}" aria-label="${tr('ariaFront',esc(s.korean))}">${starBtn(id)}<div class="bdw">${signHTML(s)}</div></div>
+        <div class="face front ${hasPhoto(s)?'photo':''}" aria-label="${tr('ariaFront',esc(s.korean))}">${starBtn(id)}<div class="bdw">${signHTML(s,false,true)}</div></div>
         <div class="face back" aria-hidden="true">${starBtn(id)}${backHTML(s)}</div>
       </div></div></div>`}).join('');
   const done=`<div class="page"><div class="done">
@@ -1167,7 +1169,7 @@ function scrQuiz(){
   const q=Q.qs[Q.qi], s=byId[q.id], total=Q.qs.length, answered=Q.ans!==null;
   let prompt,qt;
   if(q.type==='A'){
-    if(!q.photoHTML)q.photoHTML=signHTML(s,true); // random photo per question (FR-25), stable across re-renders
+    if(!q.photoHTML)q.photoHTML=signHTML(s,true,true); // random photo per question (FR-25), stable across re-renders
     prompt=`<div class="prompt a ${hasPhoto(s)?'photo':''}"><div class="bdw">${q.photoHTML}</div></div>`;qt=tr('qA');
   }
   else if(q.type==='B'){prompt=`<div class="prompt b">${esc(s.meaning)}</div>`;qt=tr('qB')}
