@@ -206,8 +206,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* Photo mode of CMP-03 (spec §4.5.1) */
 .phb{background:#2A2F3A}
 .phb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none;animation:fadeIn .15s}
-.phb .phbg{filter:blur(18px) brightness(.72);transform:scale(1.15)}
+/* Whole photo, never cropped: photo frames take the photo's own 3:4 shape */
+.phb.full{background:transparent}
 .phb .phfg{object-fit:contain}
+.flip.ph34{height:100%;width:auto;max-width:100%;aspect-ratio:3/4}
+.prompt.a.photo{height:300px;width:auto;aspect-ratio:3/4;margin:0 auto;background:transparent;box-shadow:none;border:0}
 .aib{position:absolute;left:8px;bottom:8px;height:20px;padding:0 8px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;font:500 12px/20px Roboto;letter-spacing:.02em;pointer-events:none}
 @container (max-width:120px){.aib{display:none}}
 .face.back{transform:rotateY(180deg);display:flex;flex-direction:column}
@@ -697,7 +700,7 @@ function pickPhoto(s,random){
 const hasPhoto=s=>!!pickPhoto(s);
 function signHTML(s,random,full){
   const ph=pickPhoto(s,random);
-  if(ph)return `<div class="bd phb" role="img" aria-label="${ph.ai?'AI-generated photo':'Photo'} of a sign: ${esc(s.korean)}">${full?`<img class="phbg" src="${esc(ph.src)}" alt="" draggable="false">`:''}<img class="${full?'phfg':''}" src="${esc(ph.src)}" alt="" draggable="false" style="object-position:${s.focus||'50% 50%'}">${ph.ai?`<span class="aib">${tr('aiBadge')}</span>`:''}</div>`;
+  if(ph)return `<div class="bd phb${full?' full':''}" role="img" aria-label="${ph.ai?'AI-generated photo':'Photo'} of a sign: ${esc(s.korean)}"><img class="${full?'phfg':''}" src="${esc(ph.src)}" alt="" draggable="false" style="object-position:${s.focus||'50% 50%'}"></div>`;
   return drawnHTML(s);
 }
 function drawnHTML(s){
@@ -1021,7 +1024,7 @@ function openDeck(deckId,startId){
 }
 function scrViewer(){
   const v=VW, n=v.ids.length, sh=!!DB.shuffle[v.deckId];
-  const pages=v.ids.map(id=>{const s=byId[id];return `<div class="page"><div class="flip" data-id="${id}">
+  const pages=v.ids.map(id=>{const s=byId[id];return `<div class="page"><div class="flip ${hasPhoto(s)?'ph34':''}" data-id="${id}">
       <div class="flip-in">
         <div class="face front ${hasPhoto(s)?'photo':''}" aria-label="${tr('ariaFront',esc(s.korean))}">${starBtn(id)}<div class="bdw">${signHTML(s,false,true)}</div></div>
         <div class="face back" aria-hidden="true">${starBtn(id)}${backHTML(s)}</div>
