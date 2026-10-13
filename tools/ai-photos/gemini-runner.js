@@ -57,7 +57,9 @@ window.__runGanpan = function (list) {
         const seen = new Set(blobImgs().map(i => i.src));
         const ed = document.querySelector('rich-textarea .ql-editor');
         if (!ed) throw new Error('no editor');
-        ed.focus(); ed.textContent = '이미지를 생성해 줘: ' + p + SUF;
+        // In one long chat Gemini tends to edit the previous image (same scene, only the sign changes),
+        // so every request explicitly asks for a brand-new, unrelated photo.
+        ed.focus(); ed.textContent = '이미지를 생성해 줘. 이 대화의 이전 이미지들과 전혀 관련 없는 완전히 새로운 사진을 처음부터 만들어 줘. 이전 사진을 수정하거나 재사용하지 말고, 장소·건물·구도·카메라 각도·조명·시간대를 모두 다르게 해 줘: ' + p + SUF;
         ed.dispatchEvent(new InputEvent('input', { bubbles: true }));
         await sleep(1200);
         const send = sendBtn();
