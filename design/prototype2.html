@@ -392,7 +392,7 @@ button.srow:hover{background:color-mix(in srgb,var(--textPrimary) 5%,transparent
 /* ---- Onboarding: full-bleed photos that crossfade ---- */
 .scr.onbx{padding:0;background:#08090C;color:#F5F6F8}
 .onb-bg{position:absolute;inset:0;overflow:hidden;background:#08090C}
-.onb-ph{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.onb-ph{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
 .onb-ph.on{opacity:1}
 .onb-ph>.bd{animation:kb 9s ease-out infinite alternate}
 .onb-ph .aib{display:none}
@@ -1113,7 +1113,7 @@ AFTER.onboarding=()=>{
     if(!l.length||cur().name!=='onboarding'){clearInterval(onbTimer);return}
     onbPh=(onbPh+1)%l.length;
     l.forEach((e,i)=>e.classList.toggle('on',i===onbPh));
-  },4000);
+  },2500);
 };
 function onbUpdate(instant){
   positionTrack($('#track'),$('#pager'),onbIdx,instant);
