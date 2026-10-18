@@ -550,6 +550,45 @@ button.srow:hover{background:color-mix(in srgb,var(--textPrimary) 5%,transparent
 .dlg{border:1px solid var(--outline)}
 .dlg h2{font:800 22px/28px 'Plus Jakarta Sans','Noto Sans KR',sans-serif}
 .sheet{background:var(--surface)}
+
+/* ---- SCR-50 Photo translate (FR-110~) ---- */
+.scan-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 12px}
+.scan-btn{height:64px;border-radius:18px;border:1px solid var(--glassLine);background:var(--glass);color:var(--textPrimary);display:flex;align-items:center;gap:10px;padding:0 12px;font:700 14px/18px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;text-align:left;cursor:pointer}
+.scan-btn .ms{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--cta);color:#fff;font-size:20px;flex:none}
+.scan .appbar .t{flex:1;text-align:center;font:700 17px/22px 'Plus Jakarta Sans','Noto Sans KR',sans-serif}
+.scan .stage{flex:1;position:relative;overflow:hidden;background:#000;margin:0 12px;border-radius:24px}
+.scan video,.scan .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scan .stage img.fit{object-fit:contain}
+.scan .guide{position:absolute;left:10%;right:10%;top:32%;bottom:32%;border:2px solid rgba(255,255,255,.9);border-radius:16px;box-shadow:0 0 0 999px rgba(0,0,0,.28)}
+.scan .gtext{position:absolute;left:0;right:0;top:calc(32% - 36px);text-align:center;color:#fff;font:600 14px/20px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;z-index:1}
+.scan .pickbox{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#C9CDD6;text-align:center;padding:24px;font:500 14px/21px 'Plus Jakarta Sans','Noto Sans KR',sans-serif}
+.scan .pickbox .ms{font-size:64px;color:#8A90A0}
+.scan .busy{position:absolute;left:0;right:0;bottom:18px;margin:0 auto;width:max-content;max-width:88%;min-height:40px;padding:8px 16px;border-radius:20px;background:rgba(12,13,17,.8);color:#F5F6F8;display:flex;align-items:center;gap:10px;font:600 14px/20px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;z-index:2}
+.spin{width:16px;height:16px;flex:none;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scan .shoot{height:108px;flex:none;display:flex;align-items:center;justify-content:space-around;padding:0 24px}
+.shutter{width:76px;height:76px;border-radius:50%;border:4px solid var(--textPrimary);background:transparent;padding:5px;cursor:pointer}
+.shutter i{display:block;width:100%;height:100%;border-radius:50%;background:var(--textPrimary)}
+.scan .res{flex:1;overflow-y:auto;padding:4px 16px 12px}
+.scan .res-ph{border-radius:20px;overflow:hidden;background:#000;display:flex;justify-content:center}
+.scan .res-ph img{display:block;max-width:100%;max-height:300px;object-fit:contain}
+.scan .res h3{font:700 13px/18px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;color:var(--textSecondary);margin:18px 0 0}
+.scan .res .tip{font:400 12px/17px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;color:var(--textSecondary);margin-top:8px}
+.scan .res-none{text-align:center;padding:24px 8px;font:400 14px/21px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;color:var(--textSecondary)}
+.scan .res-none b{display:block;font:700 17px/24px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;color:var(--textPrimary);margin-bottom:4px}
+.hit{display:flex;gap:12px;align-items:center;padding:10px;border-radius:18px;background:var(--glass);border:1px solid var(--glassLine);margin-top:10px;cursor:pointer}
+.hit.o{cursor:default}
+.hit .thumb{width:64px;height:64px}
+.hit .meta{flex:1;min-width:0}
+.hit .k{font:900 22px/28px 'Noto Sans KR',sans-serif}
+.hit .r{font:500 12px/16px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;color:var(--textSecondary)}
+.hit .m{font:700 15px/20px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;margin-top:2px}
+.hit .n{font:400 12px/17px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;color:var(--textSecondary);margin-top:2px}
+.hit .ha{display:flex;flex-direction:column;gap:4px}
+.hit .say{width:40px;height:40px}
+.hit .starb{width:40px;height:40px}
+.scan .acts{display:flex;gap:10px;padding:8px 16px 0;flex:none}
+.scan .acts .btn{flex:1;padding:0 12px}
 </style>
 </head>
 <body>
@@ -740,7 +779,13 @@ const STR={
   voiceT:'한국어 음성이 없어요',voiceD:'발음을 들으려면 기기의 텍스트 음성 변환(TTS) 설정에서 한국어를 추가하세요.',notNow:'나중에',openSettings:'설정 열기',
   snSaved:'저장했어요',snRemoved:'저장을 해제했어요',undo:'되돌리기',snShuffled:'섞었어요',snOrder:'원래 순서로 돌아왔어요',snSavedN:n=>n+'장을 저장했어요',snReset:'기록을 초기화했어요',
   protoExit:'프로토타입: 여기서 앱이 종료돼요',protoTts:'프로토타입: 기기의 TTS 설정이 열려요',protoLic:'프로토타입: 라이선스 화면이 열려요',
-  loan:w=>w+'에서 온 말',tapReveal:'탭해서 뜻 보기',aiBadge:'AI 이미지',saveSign:'카드 저장',unsaveSign:'저장 해제',playPron:'발음 듣기',playing:'재생 중'},
+  loan:w=>w+'에서 온 말',tapReveal:'탭해서 뜻 보기',aiBadge:'AI 이미지',saveSign:'카드 저장',unsaveSign:'저장 해제',playPron:'발음 듣기',playing:'재생 중',
+  scanCam:'촬영해서 번역',scanPick:'사진 올려서 번역',scanTitle:'사진 번역',scanGuide:'간판을 네모 안에 맞춰 찍어 주세요',scanShoot:'촬영',scanGallery:'사진 올리기',
+  scanPickD:'간판이 찍힌 사진을 골라 주세요.',scanSample:'예시 사진으로 해 보기',scanLoading:'글자 인식 준비 중…',scanReading:p=>'글자를 읽는 중… '+p+'%',
+  scanFound:'앱에 있는 간판',scanMaybe:'혹시 이 간판인가요?',scanReadingW:'글자를 읽는 중…',scanOther:'그 밖에 읽은 글자',scanNone:'글자를 찾지 못했어요',scanNoneD:'간판이 크고 또렷하게 나오도록 다시 찍어 보세요.',
+  scanAgain:'다시 찍기',scanAnother:'다른 사진',scanNoCam:'카메라를 열 수 없어요. 사진 올리기를 써 보세요.',
+  scanNoTr:'카드에 없는 글자는 발음만 보여 줘요. 실제 앱에서는 기기 번역(ML Kit)으로 뜻도 보여 줘요.',
+  scanFail:'글자 인식 모듈을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.',scanSampleFail:'예시 사진은 로컬 서버(localhost)로 열었을 때만 돼요.'},
  en:{appName:'Ganpan Change',learn:'Learn',quiz:'Quiz',saved:'Saved',settings:'Settings',decks:'Decks',continue:'Continue',
   signOf:(i,n)=>'Sign '+i+' of '+n,nSigns:n=>n+' sign'+(n>1?'s':''),allSigns:'All Signs',savedDeck:'Saved',
   skip:'Skip',next:'Next',getStarted:'Get started',
@@ -766,7 +811,13 @@ const STR={
   voiceT:'Korean voice not installed',voiceD:"To hear pronunciations, add Korean in your device's text-to-speech settings.",notNow:'Not now',openSettings:'Open settings',
   snSaved:'Saved to your list',snRemoved:'Removed from Saved',undo:'Undo',snShuffled:'Shuffled',snOrder:'Original order',snSavedN:n=>n+' sign'+(n>1?'s':'')+' saved',snReset:'Progress reset',
   protoExit:'Prototype: the app would close here',protoTts:'Prototype: would open system TTS settings',protoLic:'Prototype: would open the licenses screen',
-  loan:w=>'from '+w,tapReveal:'Tap to reveal the meaning',aiBadge:'AI image',saveSign:'Save sign',unsaveSign:'Remove from saved',playPron:'Play pronunciation',playing:'Playing'}
+  loan:w=>'from '+w,tapReveal:'Tap to reveal the meaning',aiBadge:'AI image',saveSign:'Save sign',unsaveSign:'Remove from saved',playPron:'Play pronunciation',playing:'Playing',
+  scanCam:'Snap & translate',scanPick:'Translate a photo',scanTitle:'Photo translate',scanGuide:'Fit the sign inside the frame',scanShoot:'Take photo',scanGallery:'Upload photo',
+  scanPickD:'Choose a photo with a sign in it.',scanSample:'Try a sample photo',scanLoading:'Getting text reader ready…',scanReading:p=>'Reading the text… '+p+'%',
+  scanFound:'Signs in this app',scanMaybe:'Is it this sign?',scanReadingW:'Reading the text…',scanOther:'Other text found',scanNone:'No text found',scanNoneD:'Try again with the sign large and in focus.',
+  scanAgain:'Retake',scanAnother:'Another photo',scanNoCam:"Can't open the camera. Try uploading a photo.",
+  scanNoTr:'Text that is not a card shows its pronunciation. The real app also translates it on the device (ML Kit).',
+  scanFail:"Couldn't load the text reader. Check your internet connection.",scanSampleFail:'Sample photos only work when the prototype is opened from localhost.'}
 };
 function tr(k,...a){const v=(STR[PREF.lang]||STR.en)[k]??STR.en[k];return typeof v==='function'?v(...a):v}
 const CAT_KO={food:'음식점',shopping:'편의점·쇼핑',hot:'핫플레이스',landmarks:'명소',transport:'교통',essentials:'여행 필수'};
@@ -1070,13 +1121,14 @@ function afterSaveChange(id,popAnim){
 /* =========================================================
    Screens
    ========================================================= */
-const SCREENS={splash:scrSplash,onboarding:scrOnboarding,tabs:scrTabs,viewer:scrViewer,quiz:scrQuiz,result:scrResult,settings:scrSettings,error:scrError};
+const SCREENS={splash:scrSplash,onboarding:scrOnboarding,tabs:scrTabs,viewer:scrViewer,quiz:scrQuiz,result:scrResult,settings:scrSettings,error:scrError,scan:scrScan};
 
 let lastScr=null;
 function render(withAnim=true){
   const host=$('#host'), t=cur();
   if(t.name==='onboarding'&&lastScr!=='onboarding'){onbIdx=0;onbPh=0}
   if(t.name!=='onboarding')clearInterval(onbTimer);
+  if(t.name!=='scan')scanStop();
   lastScr=t.name;
   host.innerHTML=SCREENS[t.name](t.p);
   const scr=host.firstElementChild;
@@ -1165,7 +1217,7 @@ function scrTabs(p){
 }
 function coverId(deckId){const ids=deckIds(deckId);return ids.find(id=>hasPhoto(byId[id]))||ids[0]}
 function learnBody(){
-  let h='';
+  let h=`<div class="scan-row"><button class="scan-btn" data-act="scanCam"><span class="ms">photo_camera</span>${tr('scanCam')}</button><button class="scan-btn" data-act="scanPickOpen"><span class="ms">add_photo_alternate</span>${tr('scanPick')}</button></div>`;
   const ld=DB.lastDeck;
   if(ld){
     const ids=deckIds(ld), pid=DB.lastPos[ld], i=ids.indexOf(pid);
@@ -1493,6 +1545,198 @@ function scrSettings(){
 }
 
 /* ---- SCR-90 Data error ---- */
+/* ---- SCR-50 Photo translate (FR-110~117) ----
+   Snap a sign (live camera) or upload a photo -> read the Korean text -> show the matching cards
+   (meaning, pronunciation, save, open) plus any other text with its romanization.
+   Prototype: OCR is Tesseract.js (Korean, loaded on first use); the Android app uses ML Kit
+   text recognition + on-device translation instead. */
+let SCAN={stage:'camera'},scanStream=null,ocrWorker=null;
+function openScan(mode,replaceTop){
+  if(SCAN.url)URL.revokeObjectURL(SCAN.url);
+  SCAN={stage:mode==='pick'?'pick':'camera',hits:[],other:[]};
+  if(replaceTop&&cur().name==='scan')render(false);else push('scan');
+}
+function scrScan(){
+  const s=SCAN;
+  const head=`<header class="appbar sub"><button class="ib gl" data-act="back" aria-label="${tr('back')}"><span class="ms">close</span></button><div class="t">${tr('scanTitle')}</div><span style="width:44px"></span></header>`;
+  const file=`<input type="file" id="scanFile" accept="image/*" hidden>`;
+  if(s.stage==='camera'||s.stage==='pick')return `<div class="scr full scan">${head}
+    <div class="stage">${s.stage==='camera'
+      ?`<video id="scanVid" playsinline muted autoplay></video><div class="guide"></div><div class="gtext">${tr('scanGuide')}</div>`
+      :`<div class="pickbox"><span class="ms">add_photo_alternate</span>${tr('scanPickD')}</div>`}
+      ${s.err?`<div class="busy">${esc(s.err)}</div>`:''}</div>
+    <div class="shoot">
+      <button class="ib gl" data-act="scanPick" aria-label="${tr('scanGallery')}"><span class="ms">photo_library</span></button>
+      ${s.stage==='camera'?`<button class="shutter" data-act="scanShoot" aria-label="${tr('scanShoot')}"><i></i></button>`
+        :`<button class="btn filled" data-act="scanPick"><span class="ms">upload</span>${tr('scanGallery')}</button>`}
+      <button class="ib gl" data-act="scanSample" aria-label="${tr('scanSample')}" title="${tr('scanSample')}"><span class="ms">auto_awesome</span></button>
+    </div>${file}</div>`;
+  if(s.stage==='working')return `<div class="scr full scan">${head}
+    <div class="stage"><img class="fit" src="${s.url}" alt=""><div class="busy"><span class="spin"></span><span id="scanMsg">${esc(s.msg)}</span></div></div>
+    <div class="shoot"></div>${file}</div>`;
+  const card=id=>{const c=byId[id];return `<div class="hit" data-act="scanCard" data-id="${id}" role="button" aria-label="${esc(c.korean)}, ${esc(c.meaning)}">
+      <div class="thumb">${signHTML(c)}</div>
+      <div class="meta"><div class="k">${esc(c.korean)}</div><div class="r">${c.pron?`[${esc(c.pron)}] · `:''}${esc(c.roman)}</div><div class="m">${esc(c.meaning)}</div><div class="n">${esc(noteOf(c))}</div></div>
+      <div class="ha">${sayBtn(c.korean)}${starBtn(id)}</div></div>`};
+  const hits=s.hits.map(card).join(''), maybe=(s.maybe||[]).map(card).join('');
+  const other=s.other.map(o=>`<div class="hit o"><div class="meta"><div class="k">${esc(o.text)}</div><div class="r">${esc(o.roman)}</div>${o.tr?`<div class="m">${esc(o.tr)}</div>`:''}</div><div class="ha">${sayBtn(o.text)}</div></div>`).join('');
+  return `<div class="scr full scan">${head}
+    <div class="res">
+      <div class="res-ph"><img src="${s.url}" alt=""></div>
+      ${s.err?`<div class="res-none"><b>${esc(s.err)}</b></div>`:''}
+      ${hits?`<h3>${tr('scanFound')}</h3>${hits}`:''}
+      ${maybe?`<h3>${tr('scanMaybe')}</h3>${maybe}`:''}
+      ${other?`<h3>${tr('scanOther')}</h3>${other}${s.other.some(o=>!o.tr)?`<p class="tip">${tr('scanNoTr')}</p>`:''}`:''}
+      ${!s.err&&!hits&&!maybe&&!other?`<div class="res-none"><b>${tr('scanNone')}</b>${tr('scanNoneD')}</div>`:''}
+    </div>
+    <div class="acts"><button class="btn tonal" data-act="scanAgain"><span class="ms">photo_camera</span>${tr('scanAgain')}</button><button class="btn tonal" data-act="scanPick"><span class="ms">photo_library</span>${tr('scanAnother')}</button></div>
+    ${file}</div>`;
+}
+AFTER.scan=()=>{
+  $('#scanFile').addEventListener('change',e=>{const f=e.target.files[0];if(f)scanRun(f)});
+  if(SCAN.stage==='camera')scanStart();
+};
+function scanPickFile(){const f=$('#scanFile');if(f){f.value='';f.click()}}
+async function scanStart(){
+  const v=$('#scanVid');if(!v)return;
+  try{
+    if(!scanStream)scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});
+    if(cur().name!=='scan'||SCAN.stage!=='camera'){scanStop();return}
+    v.srcObject=scanStream;await v.play().catch(()=>{});
+  }catch(e){scanStop();SCAN.stage='pick';SCAN.err=tr('scanNoCam');if(cur().name==='scan')render(false)}
+}
+function scanStop(){if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null}}
+function scanShoot(){
+  const v=$('#scanVid');if(!v||!v.videoWidth)return;
+  const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;
+  c.getContext('2d').drawImage(v,0,0);
+  c.toBlob(b=>b&&scanRun(b),'image/jpeg',.92);
+}
+function scanSample(){
+  const s=shuffleArr(SIGNS.filter(x=>hasPhoto(x)))[0];
+  fetch(pickPhoto(s).src).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(scanRun)
+    .catch(()=>{SCAN.err=tr('scanSampleFail');render(false)});
+}
+function loadScript(src){return new Promise((res,rej)=>{const el=document.createElement('script');el.src=src;el.onload=res;el.onerror=rej;document.head.appendChild(el)})}
+function scanMsg(t){SCAN.msg=t;const el=$('#scanMsg');if(el)el.textContent=t}
+async function ocrReady(){
+  if(ocrWorker)return ocrWorker;
+  if(!window.Tesseract)await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
+  ocrWorker=await Tesseract.createWorker('kor',1,{logger:m=>{
+    if(m.status==='recognizing text')scanMsg(tr('scanReading',Math.round(m.progress*100)));
+  }});
+  return ocrWorker;
+}
+// Text reading, best engine first:
+//  1. Windows' own OCR through the local design server (tools/ai-photos/server.js -> POST /api/ocr);
+//     reads street signs far better than Tesseract, but only on a Windows PC running that server.
+//  2. Tesseract.js in the page (whole photo as scattered text + the middle band as one line).
+const OCR_URL=(location.protocol.startsWith('http')?'':'http://localhost:5173')+'/api/ocr';
+async function ocrWindows(blob){
+  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),35000);
+  try{
+    const r=await fetch(OCR_URL,{method:'POST',body:blob,headers:{'Content-Type':blob.type||'image/jpeg'},signal:ac.signal});
+    if(!r.ok)return null;
+    const j=await r.json();return Array.isArray(j.lines)?j.lines:null;
+  }catch(e){return null}finally{clearTimeout(tm)}
+}
+async function ocrTesseract(c){
+  const w=await ocrReady(), band=document.createElement('canvas');
+  band.width=c.width;band.height=Math.round(c.height*.5);
+  band.getContext('2d').drawImage(c,0,c.height*.25,c.width,band.height,0,0,band.width,band.height);
+  const out=[];
+  for(const [psm,img] of [['11',c],['7',band]]){
+    await w.setParameters({tessedit_pageseg_mode:psm});
+    const {data}=await w.recognize(img);
+    out.push(...(data.lines&&data.lines.length?data.lines.filter(l=>l.confidence>=40).map(l=>l.text):String(data.text||'').split('\n')));
+  }
+  return out;
+}
+async function scanRun(blob){
+  scanStop();
+  if(SCAN.url)URL.revokeObjectURL(SCAN.url);
+  SCAN={stage:'working',url:URL.createObjectURL(blob),msg:tr('scanReadingW'),hits:[],maybe:[],other:[]};
+  render(false);
+  const live=()=>cur().name==='scan'&&SCAN.stage==='working';
+  try{
+    const bm=await createImageBitmap(blob), k=Math.min(1,1600/Math.max(bm.width,bm.height));
+    const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);
+    c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+    const jpg=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));
+    let lines=await ocrWindows(jpg);
+    if(!live())return;
+    if(!lines||!scanMatch(lines).hits.length){
+      scanMsg(tr('scanLoading'));
+      try{lines=[...(lines||[]),...await ocrTesseract(c)]}catch(e){if(!lines)throw e}
+    }
+    if(!live())return;
+    scanResult(lines);
+  }catch(e){
+    if(cur().name!=='scan')return;
+    SCAN.stage='result';SCAN.err=tr('scanFail');render(false);
+  }
+}
+// Match the text against the cards: exact (spaces ignored) -> found;
+// one wrong syllable in a 4+ syllable word (e.g. 칼아타는 곳) -> "is it this sign?".
+function scanMatch(lines){
+  const clean=lines.map(t=>String(t).replace(/[^가-힣0-9A-Za-z ]+/g,' ').replace(/\s+/g,' ').trim()).filter(t=>/[가-힣]/.test(t));
+  const all=clean.join(' '), flat=all.replace(/ /g,''), key=s=>s.korean.replace(/ /g,'');
+  const near=(k,t)=>{for(let i=0;i+k.length<=t.length;i++){let d=0;for(let j=0;j<k.length&&d<2;j++)if(k[j]!==t[i+j])d++;if(d<2)return true}return false};
+  const longest=l=>l.filter(h=>!l.some(o=>o!==h&&key(o).includes(key(h))));   // 코인노래방 wins over 노래방
+  const hits=longest(SIGNS.filter(s=>flat.includes(key(s))));
+  const maybe=longest(SIGNS.filter(s=>!hits.includes(s)&&key(s).length>=4&&near(key(s),flat)))
+    .filter(s=>!hits.some(h=>key(h).includes(key(s))||(key(h).length===key(s).length&&near(key(s),key(h)))));
+  // Other text is mostly OCR noise when a card was found, so it is only offered when nothing matched,
+  // and only words made of the 2,350 everyday syllables (KS X 1001) — noise is full of rare ones.
+  const words=hits.length||maybe.length?[]:[...new Set(all.split(' ').filter(w=>/^[가-힣]{2,8}$/.test(w)&&[...w].every(ch=>commonSyl().has(ch))))].slice(0,3);
+  return {hits,maybe,words};
+}
+let COMMON=null;
+function commonSyl(){
+  if(COMMON)return COMMON;
+  COMMON=new Set();
+  try{const d=new TextDecoder('euc-kr');for(let a=0xB0;a<=0xC8;a++)for(let b=0xA1;b<=0xFE;b++)COMMON.add(d.decode(new Uint8Array([a,b])))}catch(e){}
+  return COMMON;
+}
+function scanResult(lines){
+  const m=scanMatch(lines);
+  SCAN={...SCAN,stage:'result',hits:m.hits.map(s=>s.id),maybe:m.maybe.map(s=>s.id),other:m.words.map(w=>({text:w,roman:romanize(w),tr:null}))};
+  render(false);
+  scanTranslate();
+}
+// Chrome's on-device Translator API when the browser has it; otherwise only the romanization is shown.
+async function scanTranslate(){
+  if(!SCAN.other.length||!('Translator' in self))return;
+  try{
+    if(await Translator.availability({sourceLanguage:'ko',targetLanguage:'en'})==='unavailable')return;
+    const t=await Translator.create({sourceLanguage:'ko',targetLanguage:'en'});
+    for(const o of SCAN.other)o.tr=await t.translate(o.text);
+    if(cur().name==='scan'&&SCAN.stage==='result')render(false);
+  }catch(e){}
+}
+// Revised Romanization, syllable by syllable, with the most common sound rules
+// (a final consonant moves onto a following ㅇ; ㄹ+ㄹ / ㄹ+ㄴ is "ll"; ㅁ·ㅇ+ㄹ is "n").
+function romanize(str){
+  const I=['g','kk','n','d','tt','r','m','b','pp','s','ss','','j','jj','ch','k','t','p','h'];
+  const V=['a','ae','ya','yae','eo','e','yeo','ye','o','wa','wae','oe','yo','u','wo','we','wi','yu','eu','ui','i'];
+  const F=['','k','k','k','n','n','n','t','l','k','m','l','l','l','p','l','m','p','p','t','t','ng','t','t','k','t','p','t'];
+  const MOVE={1:'g',2:'kk',4:'n',7:'d',8:'r',16:'m',17:'b',19:'s',20:'ss',22:'j',23:'ch',24:'k',25:'t',26:'p',27:''};
+  const syl=[...str].map(ch=>{const c=ch.charCodeAt(0)-0xAC00;return c>=0&&c<11172?{i:Math.floor(c/588),v:Math.floor(c%588/28),f:c%28}:{raw:ch}});
+  let out='';
+  syl.forEach((s,n)=>{
+    if(s.raw!==undefined){out+=s.raw;return}
+    const p=syl[n-1], nx=syl[n+1];
+    let ini=I[s.i];
+    if(p&&p.raw===undefined){
+      if(s.i===11&&MOVE[p.f]!==undefined)ini=MOVE[p.f];
+      else if((s.i===5||s.i===2)&&p.f===8)ini='l';
+      else if(s.i===5&&(p.f===16||p.f===21))ini='n';
+    }
+    const fin=nx&&nx.raw===undefined&&nx.i===11&&MOVE[s.f]!==undefined?'':F[s.f];
+    out+=ini+V[s.v]+fin;
+  });
+  return out;
+}
 function scrError(){
   return `<div class="scr full"><div class="empty"><span class="ms">error</span><h2>${tr('errT')}</h2><p>${tr('errD')}</p><button class="btn tonal" data-act="back">${tr('retryLoad')}</button></div></div>`;
 }
@@ -1532,7 +1776,14 @@ const ACT={
   reset:()=>dlgReset(),
   licenses:()=>snack(tr('protoLic')),
   onbNext:()=>{if(onbIdx<ONB.length-1){onbIdx++;onbUpdate()}else onbFinish()},
-  onbDone:()=>onbFinish()
+  onbDone:()=>onbFinish(),
+  scanCam:()=>openScan('camera'),
+  scanPickOpen:()=>{openScan('pick');scanPickFile()},
+  scanPick:()=>scanPickFile(),
+  scanShoot:()=>scanShoot(),
+  scanSample:()=>scanSample(),
+  scanAgain:()=>openScan('camera',true),
+  scanCard:el=>openDeck('all',el.dataset.id)
 };
 function onAct(e){
   const el=e.target.closest('[data-act]');
@@ -1565,6 +1816,7 @@ const JUMPS=[
   ['시작 화면',()=>{stack=[{name:'splash',p:{}}];render()}],
   ['온보딩',()=>{stack=[{name:'tabs',p:{tab:'learn'}},{name:'onboarding',p:{first:false}}];anim='fade';render()}],
   ['학습 탭',()=>setTab('learn')],
+  ['사진 번역',()=>{setTab('learn');openScan('camera')}],
   ['카드 보기',()=>{setTab('learn');openDeck('food')}],
   ['덱 완료',()=>{setTab('learn');openDeck('essentials');viewerGo(VW.ids.length)}],
   ['퀴즈 탭',()=>setTab('quiz')],

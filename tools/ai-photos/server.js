@@ -2,9 +2,13 @@
 //   node tools/ai-photos/server.js [port]
 // Serves the repo root as static files and accepts composed photos from compose.html:
 //   POST /api/save?id=<card id>   body = PNG bytes  ->  design/photos/ai/<id>.png
+// and reads sign text for the prototype's photo-translate screen with the Windows OCR engine:
+//   POST /api/ocr                 body = PNG/JPEG bytes  ->  {"lines":["..."]}  (tools/ocr/win-ocr.ps1)
 const http = require('http');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
+const { execFile } = require('child_process');
 
 const root = path.resolve(__dirname, '..', '..');
 const outDir = path.join(root, 'design', 'photos', 'ai');
@@ -45,10 +49,30 @@ function handleChunk(url, res) {
   ack(`design/photos/ai/${id}.png`);
 }
 
+function handleOcr(req, res) {
+  const chunks = []; let size = 0;
+  const reply = (code, obj) => { res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', ...CORS }); res.end(JSON.stringify(obj)); };
+  req.on('data', c => { size += c.length; if (size <= 20e6) chunks.push(c); });
+  req.on('end', () => {
+    const body = Buffer.concat(chunks);
+    const png = body.length > 8 && body.readUInt32BE(0) === 0x89504e47, jpg = body.length > 3 && body[0] === 0xff && body[1] === 0xd8;
+    if (size > 20e6 || (!png && !jpg)) return reply(400, { error: 'send a PNG or JPEG under 20 MB' });
+    const tmp = path.join(os.tmpdir(), `ganpan-ocr-in-${Date.now()}-${Math.random().toString(36).slice(2)}.${png ? 'png' : 'jpg'}`);
+    fs.writeFileSync(tmp, body);
+    execFile('powershell', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(root, 'tools', 'ocr', 'win-ocr.ps1'), tmp],
+      { timeout: 30000, windowsHide: true, maxBuffer: 1 << 20 }, (err, stdout) => {
+        fs.unlink(tmp, () => {});
+        if (err) return reply(500, { error: String(err.message).slice(0, 300) });
+        try { reply(200, JSON.parse(stdout)); } catch { reply(500, { error: 'bad OCR output' }); }
+      });
+  });
+}
+
 http.createServer({ maxHeaderSize: 4 * 1024 * 1024 }, (req, res) => {
   const url = new URL(req.url, 'http://localhost');
   if (req.method === 'GET' && url.pathname === '/api/chunk') return handleChunk(url, res);
-  if (url.pathname === '/api/save' && req.method === 'OPTIONS') { res.writeHead(204, CORS); return res.end(); }
+  if ((url.pathname === '/api/save' || url.pathname === '/api/ocr') && req.method === 'OPTIONS') { res.writeHead(204, CORS); return res.end(); }
+  if (req.method === 'POST' && url.pathname === '/api/ocr') return handleOcr(req, res);
   if (req.method === 'POST' && url.pathname === '/api/save') {
     const id = url.searchParams.get('id') || '';
     if (!/^[a-z0-9-]+$/.test(id)) { res.writeHead(400, CORS); return res.end('bad id'); }
