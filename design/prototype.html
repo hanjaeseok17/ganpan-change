@@ -526,7 +526,7 @@ const byId=Object.fromEntries(SIGNS.map(s=>[s.id,s]));
 
 /* ===== Persistence (prototype stand-in for DataStore, §6.1) ===== */
 const KEY='ganpan-proto-v1', PKEY='ganpan-proto-prefs';
-const DEF={saved:{},lastPos:{},lastDeck:null,shuffle:{},best:{},showRoman:true,onboardingDone:false,hintFlipped:false,hintSwiped:false};
+const DEF={saved:{},lastPos:{},lastDeck:null,shuffle:{},order:{},finished:{},best:{},showRoman:true,onboardingDone:false,hintFlipped:false,hintSwiped:false};
 function fresh(){return JSON.parse(JSON.stringify(DEF))}
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v?Object.assign(d,v):d}catch(e){return d}}
 let DB=load(KEY,fresh());
@@ -969,8 +969,8 @@ function learnBody(){
   let h='';
   const ld=DB.lastDeck;
   if(ld){
-    const ids=deckIds(ld), pid=DB.lastPos[ld], i=ids.indexOf(pid);
-    if(i>0)h+=`<button class="deck cont" data-act="continue" aria-label="${tr('continue')} ${esc(deckTitle(ld))}, ${tr('signOf',i+1,ids.length)}">
+    const ids=deckOrder(ld), pid=DB.lastPos[ld], i=ids.indexOf(pid);
+    if(i>0&&!DB.finished[ld])h+=`<button class="deck cont" data-act="continue" aria-label="${tr('continue')} ${esc(deckTitle(ld))}, ${tr('signOf',i+1,ids.length)}">
       <div class="thumb">${signHTML(byId[pid])}</div>
       <div class="meta"><span class="lbl">${tr('continue')}</span><span class="name">${esc(deckTitle(ld))}</span><span class="sub">${tr('signOf',i+1,ids.length)}</span></div>
       <span class="ms f">play_arrow</span></button>`;
@@ -980,7 +980,7 @@ function learnBody(){
   return h;
 }
 function deckItem(id,hero){
-  const ids=deckIds(id), pid=DB.lastPos[id], i=pid?ids.indexOf(pid):-1;
+  const ids=deckOrder(id), pid=DB.lastPos[id], i=pid?ids.indexOf(pid):-1;
   const sub=i>=0?`${tr('nSigns',ids.length)} · ${i+1}/${ids.length}`:tr('nSigns',ids.length);
   const pct=i>=0?(i+1)/ids.length*100:0;
   return `<button class="deck ${hero?'hero':''}" data-act="openDeck" data-deck="${id}" aria-label="${esc(deckTitle(id))}, ${sub}">
@@ -1018,10 +1018,21 @@ function savedBody(){
 
 /* ---- SCR-11 / SCR-12 Card viewer ---- */
 let VW=null;
+// A deck keeps its card order between visits, so "continue" lands on the card where you stopped.
+// Once the whole deck has been seen (FR-46), the next visit starts a new round in a random order.
+function deckOrder(deckId){
+  const base=deckIds(deckId), o=DB.order[deckId];
+  if(!o)return base;
+  const has=new Set(base), kept=o.filter(id=>has.has(id)), inKept=new Set(kept);
+  return kept.concat(base.filter(id=>!inKept.has(id)));          // new cards go to the end (FR-94)
+}
 function openDeck(deckId,startId){
-  let ids=deckIds(deckId);
+  let ids=deckOrder(deckId);
   if(!ids.length)return;
-  if(DB.shuffle[deckId])ids=shuffleArr(ids);
+  if(!startId&&DB.finished[deckId]){
+    ids=shuffleArr(ids);DB.order[deckId]=ids;DB.shuffle[deckId]=true;
+    DB.finished[deckId]=false;DB.lastPos[deckId]=ids[0];
+  }
   const sid=startId||DB.lastPos[deckId];
   VW={deckId,ids,index:Math.max(0,ids.indexOf(sid))};
   DB.lastDeck=deckId;DB.lastPos[deckId]=ids[VW.index];save();
@@ -1074,6 +1085,7 @@ function viewerGo(i,swiped){
     VW.index=i;stopSpeech();
     if(swiped)DB.hintSwiped=true;
     if(i<n){DB.lastPos[VW.deckId]=VW.ids[i];DB.lastDeck=VW.deckId}
+    if(i>=n-1)DB.finished[VW.deckId]=true;
     save();
   }
   viewerChrome();
@@ -1315,6 +1327,7 @@ const ACT={
   shuffle:()=>{
     const on=!DB.shuffle[VW.deckId];DB.shuffle[VW.deckId]=on;save();
     VW.ids=on?shuffleArr(deckIds(VW.deckId)):deckIds(VW.deckId);VW.index=0;
+    if(on)DB.order[VW.deckId]=VW.ids;else delete DB.order[VW.deckId];DB.finished[VW.deckId]=false;
     DB.lastPos[VW.deckId]=VW.ids[0];save();
     render(false);snack(on?tr('snShuffled'):tr('snOrder'));
   },
