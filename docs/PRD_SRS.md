@@ -171,6 +171,8 @@
 | FR-81 | [Retry mistakes]는 이번 회에 틀린 카드만으로 새 퀴즈를 시작한다. | P1 |
 | FR-82 | 덱별 **최고 점수(%)와 마지막 응시일**을 저장하고 Quiz 탭 목록에 표시한다(§4.10). | P1 |
 | FR-83 | 오답 보기는 전체 카드에서 채울 수 있으므로(FR-76), 덱에 카드가 **1장 이상**이면 퀴즈를 시작할 수 있다. 카드가 0장인 덱(예: 비어 있는 Saved)은 퀴즈 버튼을 비활성화하고 "Save some signs first." 안내를 보인다. | P0 |
+| FR-84 | 퀴즈 진행 상황(문제 목록·보기 순서·현재 문제·답·맞힌 수·틀린 문제)을 **답할 때마다 덱별로 자동 저장**한다. 퀴즈를 그만두거나 앱을 닫아도 남는다. 끝까지 풀면 지운다. Retry mistakes 회차는 저장하지 않는다. | P1 |
+| FR-85 | 저장된 퀴즈가 있는 덱의 퀴즈를 다시 시작하면 **DLG-04**로 "이어서 풀기 / 처음부터"를 묻는다. 이어서 풀면 멈춘 문제부터(답한 상태였으면 피드백 화면부터), 처음부터면 저장을 지우고 새 문제를 만든다. Quiz 탭 목록에는 "4/10에서 멈춤"처럼 표시한다. | P1 |
 
 **수용 기준 (퀴즈)**
 - Given 카드 12장인 덱, When 퀴즈를 시작하면, Then 서로 다른 카드 10개로 10문제가 나온다.
@@ -310,6 +312,7 @@ UI는 절제하고 **간판 그림이 가장 눈에 띄도록** 한다. 간판 �
 | SCR-50 | 사진 번역 (촬영 / 사진 고르기 / 읽는 중 / 결과) | SCR-10 [촬영해서 번역] · [사진 올려서 번역] | – (전체 화면) |
 | SCR-90 | 데이터 오류 | 카드 데이터 로드 실패 | – |
 | DLG-01 | 퀴즈 그만두기 확인 | SCR-21 ✕ 또는 뒤로가기 | |
+| DLG-04 | 저장된 퀴즈 이어서 풀기 확인 | 저장된 퀴즈가 있는 덱의 퀴즈 시작 (FR-85) | |
 | DLG-02 | 기록 초기화 확인 | SCR-40 | |
 | DLG-03 | 한국어 음성 없음 안내 | 비활성 🔊 탭 | |
 
@@ -749,7 +752,8 @@ CMP-15: 아이콘 `star`(외곽선) · 제목 "No saved signs yet" · 설명 "Ta
 
 | ID | 제목 | 내용 | 버튼 (왼쪽 → 오른쪽) |
 |---|---|---|---|
-| DLG-01 | Quit quiz? | Your answers in this round won't be saved. | Keep going · **Quit** |
+| DLG-01 | Quit quiz? | Your progress is saved — you can pick up where you left off. (Retry mistakes 회차: Your answers in this round won't be saved.) | Keep going · **Quit** |
+| DLG-04 | Continue your quiz? | Last time you answered 4 of 10 (1 correct). Continue, or start a new quiz? | Start over · **Continue** |
 | DLG-02 | Reset all progress? | Saved signs, deck positions and quiz scores will be deleted. This can't be undone. | Cancel · **Reset** (`error`) |
 | DLG-03 | Korean voice not installed | To hear pronunciations, add Korean in your device's text-to-speech settings. | Not now · **Open settings** |
 

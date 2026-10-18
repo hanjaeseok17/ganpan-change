@@ -526,7 +526,7 @@ const byId=Object.fromEntries(SIGNS.map(s=>[s.id,s]));
 
 /* ===== Persistence (prototype stand-in for DataStore, §6.1) ===== */
 const KEY='ganpan-proto-v1', PKEY='ganpan-proto-prefs';
-const DEF={saved:{},lastPos:{},lastDeck:null,shuffle:{},order:{},finished:{},best:{},showRoman:true,onboardingDone:false,hintFlipped:false,hintSwiped:false};
+const DEF={saved:{},lastPos:{},lastDeck:null,shuffle:{},order:{},finished:{},quiz:{},best:{},showRoman:true,onboardingDone:false,hintFlipped:false,hintSwiped:false};
 function fresh(){return JSON.parse(JSON.stringify(DEF))}
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v?Object.assign(d,v):d}catch(e){return d}}
 let DB=load(KEY,fresh());
@@ -557,7 +557,8 @@ const STR={
   language:'언어 · Language',langName:'한국어',sHelp:'도움말',replay:'소개 다시 보기',sData:'데이터',reset:'기록 초기화',resetSub:'저장 카드, 진행 위치, 퀴즈 점수',
   sAbout:'앱 정보',version:'버전',licenses:'오픈소스 라이선스',
   errT:'간판 데이터를 불러오지 못했어요',errD:'계속되면 앱을 다시 설치해 주세요.',retryLoad:'다시 시도',
-  quitT:'퀴즈를 그만둘까요?',quitD:'이번 회의 답은 저장되지 않아요.',keepGoing:'계속하기',quitB:'그만두기',
+  quitT:'퀴즈를 그만둘까요?',quitD:'지금까지 푼 곳까지 저장돼요. 다음에 이어서 풀 수 있어요.',quitDNoSave:'이번 회의 답은 저장되지 않아요.',keepGoing:'계속하기',quitB:'그만두기',
+  resumeT:'이어서 풀까요?',resumeD:(d,t,c)=>'지난번에 '+t+'문제 중 '+d+'문제까지 풀었어요(맞힘 '+c+'개). 이어서 풀까요, 처음부터 새로 풀까요?',resumeB:'이어서 풀기',restartB:'처음부터',qPaused:(d,t)=>d+'/'+t+'에서 멈춤',snQuizSaved:'퀴즈 진행 상황을 저장했어요',
   resetT:'모든 기록을 초기화할까요?',resetD:'저장 카드, 덱 위치, 퀴즈 점수가 삭제되며 되돌릴 수 없어요.',cancel:'취소',resetB:'초기화',
   voiceT:'한국어 음성이 없어요',voiceD:'발음을 들으려면 기기의 텍스트 음성 변환(TTS) 설정에서 한국어를 추가하세요.',notNow:'나중에',openSettings:'설정 열기',
   snSaved:'저장했어요',snRemoved:'저장을 해제했어요',undo:'되돌리기',snShuffled:'섞었어요',snOrder:'원래 순서로 돌아왔어요',snSavedN:n=>n+'장을 저장했어요',snReset:'기록을 초기화했어요',
@@ -583,7 +584,8 @@ const STR={
   language:'Language · 언어',langName:'English',sHelp:'Help',replay:'Replay intro',sData:'Data',reset:'Reset progress',resetSub:'Saved signs, positions and quiz scores',
   sAbout:'About',version:'Version',licenses:'Open-source licenses',
   errT:"Couldn't load signs",errD:'Please reinstall the app if this keeps happening.',retryLoad:'Try again',
-  quitT:'Quit quiz?',quitD:"Your answers in this round won't be saved.",keepGoing:'Keep going',quitB:'Quit',
+  quitT:'Quit quiz?',quitD:"Your progress is saved — you can pick up where you left off.",quitDNoSave:"Your answers in this round won't be saved.",keepGoing:'Keep going',quitB:'Quit',
+  resumeT:'Continue your quiz?',resumeD:(d,t,c)=>'Last time you answered '+d+' of '+t+' ('+c+' correct). Continue, or start a new quiz?',resumeB:'Continue',restartB:'Start over',qPaused:(d,t)=>'Paused at '+d+'/'+t,snQuizSaved:'Quiz progress saved',
   resetT:'Reset all progress?',resetD:"Saved signs, deck positions and quiz scores will be deleted. This can't be undone.",cancel:'Cancel',resetB:'Reset',
   voiceT:'Korean voice not installed',voiceD:"To hear pronunciations, add Korean in your device's text-to-speech settings.",notNow:'Not now',openSettings:'Open settings',
   snSaved:'Saved to your list',snRemoved:'Removed from Saved',undo:'Undo',snShuffled:'Shuffled',snOrder:'Original order',snSavedN:n=>n+' sign'+(n>1?'s':'')+' saved',snReset:'Progress reset',
@@ -864,7 +866,10 @@ function sheet(html){
   o.querySelector('.scrim').onclick=closeSheet;
 }
 function closeSheet(){const o=$('#sheet');o.classList.remove('show');o.innerHTML='';stopSpeech()}
-function dlgQuit(){dialog({title:tr('quitT'),body:tr('quitD'),actions:[{label:tr('keepGoing')},{label:tr('quitB'),fn:()=>{Q=null;pop()}}]})}
+function dlgQuit(){
+  const keep=!Q.retry&&(Q.qi>0||Q.ans!==null);   // retry rounds and untouched quizzes are not kept
+  dialog({title:tr('quitT'),body:tr(keep?'quitD':'quitDNoSave'),actions:[{label:tr('keepGoing')},{label:tr('quitB'),fn:()=>{quizSave();Q=null;pop();if(keep)snack(tr('snQuizSaved'))}}]});
+}
 function dlgReset(){dialog({title:tr('resetT'),body:tr('resetD'),actions:[{label:tr('cancel')},{label:tr('resetB'),danger:true,fn:()=>{const keep={onboardingDone:DB.onboardingDone,hintFlipped:DB.hintFlipped,hintSwiped:DB.hintSwiped,showRoman:DB.showRoman};DB=Object.assign(fresh(),keep);save();render(false);snack(tr('snReset'))}}]})}
 function dlgVoice(){dialog({title:tr('voiceT'),body:tr('voiceD'),actions:[{label:tr('notNow')},{label:tr('openSettings'),fn:()=>snack(tr('protoTts'))}]})}
 
@@ -999,6 +1004,7 @@ function quizTabBody(){
     const n=deckIds(id).length, b=DB.best[id];
     let sub=b?`${tr('best')} ${b.pct}% · ${fmtDate(b.date)}`:tr('notTaken');
     if(id==='saved')sub=n?`${tr('nSigns',n)}${b?` · ${tr('best')} ${b.pct}%`:''}`:tr('saveFirst');
+    const sv=quizSaved(id);if(sv)sub=tr('qPaused',sv.qi+(sv.ans!==null?1:0),sv.qs.length)+' · '+sub;
     const act=n?`data-act="startQuiz" data-deck="${id}"`:'';
     h+=`<div class="qitem ${n?'':'dis'}" ${act}>
       <div class="meta"><span class="name">${id==='saved'?'<span class="ms f">star</span>':''}${esc(deckTitle(id))}</span><span class="sub">${sub}</span></div>
@@ -1202,11 +1208,30 @@ function makeQuiz(pool,count=10){
     return {id,type,choices:shuffleArr([s,...dis]).map(c=>({id:c.id,text:c[key]}))};
   });
 }
+// A quiz in progress is saved per deck after every answer (FR-84), so leaving it — or closing the
+// app — loses nothing. Starting that deck's quiz again asks: continue, or start over?
 function startQuiz(deckId,ids){
   const pool=ids||deckIds(deckId);
   if(!pool.length)return;
-  Q={deckId,qs:makeQuiz(pool),qi:0,ans:null,correct:0,missed:[]};
-  if(cur().name==='result')replace('quiz');else push('quiz');
+  const go=()=>{if(cur().name==='result')replace('quiz');else push('quiz')};
+  const fresh=()=>{if(!ids){delete DB.quiz[deckId];save()}Q={deckId,qs:makeQuiz(pool),qi:0,ans:null,correct:0,missed:[],retry:!!ids};go()};
+  const sv=!ids&&quizSaved(deckId);
+  if(!sv)return fresh();
+  const done=sv.qi+(sv.ans!==null?1:0);
+  dialog({title:tr('resumeT'),body:tr('resumeD',done,sv.qs.length,sv.correct),actions:[
+    {label:tr('restartB'),fn:fresh},
+    {label:tr('resumeB'),fn:()=>{Q={deckId,qs:sv.qs.map(q=>({...q})),qi:sv.qi,ans:sv.ans,correct:sv.correct,missed:sv.missed.slice(),retry:false};go()}}]});
+}
+function quizSave(){
+  if(!Q||Q.retry)return;
+  if(Q.qi===0&&Q.ans===null)delete DB.quiz[Q.deckId];
+  else DB.quiz[Q.deckId]={qs:Q.qs.map(q=>({id:q.id,type:q.type,choices:q.choices})),qi:Q.qi,ans:Q.ans,correct:Q.correct,missed:Q.missed.slice(),at:Date.now()};
+  save();
+}
+function quizSaved(deckId){
+  const v=DB.quiz[deckId];
+  if(!v||!Array.isArray(v.qs)||!v.qs.length||v.qs.some(q=>!byId[q.id]||q.choices.some(c=>!byId[c.id])))return null;   // cards removed since
+  return v;
 }
 function scrQuiz(){
   const q=Q.qs[Q.qi], s=byId[q.id], total=Q.qs.length, answered=Q.ans!==null;
@@ -1250,15 +1275,16 @@ function answer(i){
   const q=Q.qs[Q.qi];
   Q.ans=i;
   if(q.choices[i].id===q.id){Q.correct++;buzz(20)}else{Q.missed.push(q.id);buzz([20,60,20])}
-  render(false);
+  quizSave();render(false);
 }
 function nextQ(){
   stopSpeech();
-  if(Q.qi<Q.qs.length-1){Q.qi++;Q.ans=null;Q.played=false;render(false);return}
+  if(Q.qi<Q.qs.length-1){Q.qi++;Q.ans=null;Q.played=false;quizSave();render(false);return}
   const total=Q.qs.length,pct=Math.round(Q.correct/total*100),prev=DB.best[Q.deckId];
   const newBest=!!prev&&pct>prev.pct;
   if(!prev||pct>prev.pct){DB.best[Q.deckId]={pct,date:Date.now()};save()}
   R={deckId:Q.deckId,total,correct:Q.correct,missed:Q.missed.slice(),newBest};
+  if(!Q.retry){delete DB.quiz[Q.deckId];save()}
   Q=null;
   replace('result');
 }
