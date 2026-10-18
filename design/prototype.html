@@ -457,7 +457,7 @@ const K=(bg,fg,shape,bd)=>({t:'sticker',bg,fg,shape,bd});
 
 // Food & Drink
 S('food','식당','식땅','sikdang','Restaurant','General word for a place to eat. Often the last part of a name, e.g. 김밥식당 (gimbap restaurant).',H('#B71C1C','#FFFFFF','#FFD54F','☎ 02-123-4567'));
-S('food','맛집','맏찝','matjip','Must-try restaurant','“A place known for great food.” Shops proudly put it on their signs, and locals search it online.',H('#E65100','#FFFFFF','#FFFFFF'));
+S('food','전주비빔밥','전주비빔빱','jeonju bibimbap','Jeonju bibimbap','Bibimbap from Jeonju, the city most famous for it: rice topped with seasoned vegetables, beef, egg and gochujang. “전주” on a sign promises that style.',H('#4E342E','#FFF8E1','#D7CCC8'));
 S('food','분식',null,'bunsik','Korean snack food','Cheap, casual eats like tteokbokki, gimbap and ramyeon — great for a quick meal.',H('#F9A825','#3E2723','#3E2723'));
 S('food','고깃집','고기찝','gogitjip','Korean BBQ restaurant','Grill meat at your table. Many places need at least 2 servings per order.',H('#4E342E','#FFCC80','#FFCC80'));
 S('food','치킨',null,'chikin','Fried chicken','Korean fried chicken, often paired with beer: 치맥 (chimaek).',H('#FFC107','#B71C1C','#B71C1C'),'chicken');
@@ -594,7 +594,7 @@ function tr(k,...a){const v=(STR[PREF.lang]||STR.en)[k]??STR.en[k];return typeof
 const CAT_KO={food:'음식점',shopping:'편의점·쇼핑',hot:'핫플레이스',landmarks:'명소',transport:'교통',essentials:'여행 필수'};
 const NOTE_KO={
  sikdang:'밥 먹는 곳을 두루 이르는 말. 김밥식당처럼 가게 이름 끝에 자주 붙어요.',
- matjip:'"음식이 맛있기로 소문난 집". 가게가 간판에 자랑스럽게 써 붙이고, 현지인도 검색할 때 써요.',
+ 'jeonju-bibimbap':'비빔밥으로 가장 유명한 도시가 전주예요. 간판에 "전주"가 붙으면 나물·소고기·달걀·고추장을 올린 전주식 비빔밥을 판다는 뜻이에요.',
  bunsik:'떡볶이·김밥·라면 같은 싸고 간단한 음식. 빨리 한 끼 먹기 좋아요.',
  gogitjip:'테이블에서 고기를 직접 구워 먹는 곳. 2인분부터 주문받는 곳이 많아요.',
  chikin:'한국식 프라이드치킨. 맥주와 함께 먹는 "치맥"이 유명해요.',

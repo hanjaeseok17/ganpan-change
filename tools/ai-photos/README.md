@@ -15,7 +15,7 @@ node tools/ai-photos/server.js
 node tools/ai-photos/gen.js
 ```
 
-합성: 서버를 켠 상태에서 브라우저로 `http://localhost:5173/tools/ai-photos/compose.html?save=1` (일부만: `?id=sikdang,matjip&save=1`)
+합성: 서버를 켠 상태에서 브라우저로 `http://localhost:5173/tools/ai-photos/compose.html?save=1` (일부만: `?id=sikdang,gukbap&save=1`)
 
 ## 무료 사용 한도
 

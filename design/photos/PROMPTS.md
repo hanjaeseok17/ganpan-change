@@ -39,9 +39,9 @@
 Photorealistic smartphone photo of a small Korean restaurant storefront on a Seoul side street in the evening, warm light from inside. The main signboard above the door reads exactly "식당" in large, bold, correctly spelled Korean Hangul. No other words on the sign and no English anywhere. No people anywhere in the scene, no license plates, no real brand logos. Wide, straight-on street-level shot like a real smartphone photo; the sign is mounted on the actual building or structure. Real photograph with natural lighting and real textures — not an illustration, painting, cartoon or 3D render. Vertical 3:4.
 ```
 
-**맛집** → `matjip.png`
+**전주비빔밥** → `jeonju-bibimbap.png`
 ```
-Photorealistic smartphone photo of a busy-looking Korean restaurant entrance in Seoul with a bright banner sign that reads exactly "맛집" in large, bold, correctly spelled Hangul. Evening, street lights, a few empty stools outside. No other words on the sign and no English. No people anywhere in the scene, no license plates, no brand logos. Wide, straight-on street-level shot like a real smartphone photo; the sign is mounted on the actual building or structure. Real photograph with natural lighting and real textures — not an illustration, painting, cartoon or 3D render. Vertical 3:4.
+Photorealistic smartphone photo: a bibimbap restaurant in a beautifully kept hanok-style building on a clean street in Korea — dark curved roof tiles, warm wooden beams and pillars, paper-lattice windows glowing softly, a low stone wall and a neat wooden entrance. A large dark wooden signboard above the entrance reads exactly "전주비빔밥" in large, correctly spelled Hangul (nothing else on the sign). Through the window, a brass bowl of colorful bibimbap on a low wooden table. Traditional but well maintained and recently restored, not run-down. No English, no people anywhere in the scene, no license plates, no brand logos. Warm late-afternoon light, candid phone snapshot — not an illustration or 3D render. Vertical 3:4.
 ```
 
 **분식** → `bunsik.png`

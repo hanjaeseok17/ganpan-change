@@ -61,7 +61,7 @@
 2. 화면에 빨간 바탕에 흰 글씨로 **「분식」**이라고 쓰인 간판이 보인다. 소리 내어 "분식"이라고 읽어 본다.
 3. 카드를 **탭**하면 뒷면으로 뒤집히며 `bunsik` · **Korean snack food** · "떡볶이, 김밥 등을 파는 가게"라는 설명이 나온다.
 4. 🔊 버튼을 눌러 발음을 듣는다.
-5. 손가락을 **왼쪽으로 밀어** 다음 간판 **「맛집」**으로 넘어간다. 앞 카드가 다시 보고 싶으면 **오른쪽으로 밀어** 돌아간다.
+5. 손가락을 **왼쪽으로 밀어** 다음 간판 **「전주비빔밥」**으로 넘어간다. 앞 카드가 다시 보고 싶으면 **오른쪽으로 밀어** 돌아간다.
 6. 헷갈리는 카드는 ☆을 눌러 저장하고, 나중에 **Saved** 탭에서 모아 본다.
 7. 덱을 끝까지 본 뒤 **[Take Quiz]**를 눌러 10문제 퀴즈를 푼다. 「약국」 간판을 보고 보기 4개 중 **Pharmacy**를 고른다.
 8. 결과 화면에서 틀린 문제만 모아 **[Retry mistakes]**로 다시 풀거나, ☆로 한 번에 저장한다.
@@ -653,7 +653,7 @@ SCR-00 Splash ─(첫 실행)─▶ SCR-01 Onboarding ─Get started─┐
 ```
 ├──────────────────────────────┤ 640   surface, 위쪽 모서리 20dp, 그림자 3dp, 여백 16dp
 │ ✔ Correct!                   │       title, success (오답: "✘ Not quite", error)
-│ 맛집 · [맏찝] · Must-try (🔊)│       body: 한국어 Bold + 발음/로마자 + 뜻, CMP-12
+│ 비빔밥 · [비빔빱] · Bibimbap │       body: 한국어 Bold + 발음/로마자 + 뜻, CMP-12
 │ ┌──────────────────────────┐ │
 │ │         Next  →          │ │       CMP-06 56dp. 마지막 문제: "See results"
 │ └──────────────────────────┘ │
@@ -842,7 +842,7 @@ ID는 사진 파일 이름에도 쓰인다(§6.4.1). 표준 발음은 표기와 
 | ID | 한국어 | 표준 발음 | 로마자 | 영어 뜻 | 카테고리 | 그린 간판 스타일 |
 |---|---|---|---|---|---|---|
 | `sikdang` | 식당 | [식땅] | sikdang | Restaurant | food | 가로 간판 |
-| `matjip` | 맛집 | [맏찝] | matjip | Must-try restaurant | food | 가로 간판 |
+| `jeonju-bibimbap` | 전주비빔밥 | [전주비빔빱] | jeonju bibimbap | Jeonju bibimbap | food | 가로 간판 (한옥풍 나무 현판) |
 | `bunsik` | 분식 | – | bunsik | Korean snack food | food | 가로 간판 |
 | `gogitjip` | 고깃집 | [고기찝] | gogitjip | Korean BBQ restaurant | food | 가로 간판 |
 | `chikin` | 치킨 | – | chikin | Fried chicken (← chicken) | food | 가로 간판 |
