@@ -782,7 +782,7 @@ const STR={
   loan:w=>w+'에서 온 말',tapReveal:'탭해서 뜻 보기',aiBadge:'AI 이미지',saveSign:'카드 저장',unsaveSign:'저장 해제',playPron:'발음 듣기',playing:'재생 중',
   scanCam:'촬영해서 번역',scanPick:'사진 올려서 번역',scanTitle:'사진 번역',scanGuide:'간판을 네모 안에 맞춰 찍어 주세요',scanShoot:'촬영',scanGallery:'사진 올리기',
   scanPickD:'간판이 찍힌 사진을 골라 주세요.',scanSample:'예시 사진으로 해 보기',scanLoading:'글자 인식 준비 중…',scanReading:p=>'글자를 읽는 중… '+p+'%',
-  scanFound:'앱에 있는 간판',scanMaybe:'혹시 이 간판인가요?',scanReadingW:'글자를 읽는 중…',scanOther:'그 밖에 읽은 글자',scanNone:'글자를 찾지 못했어요',scanNoneD:'간판이 크고 또렷하게 나오도록 다시 찍어 보세요.',
+  scanFound:'앱에 있는 간판',scanMaybe:'혹시 이 간판인가요?',scanReadingW:'글자를 읽는 중…',scanOther:'그 밖에 읽은 글자',scanPart:(k,e)=>`'${k}' = ${e}`,scanNone:'글자를 찾지 못했어요',scanNoneD:'간판이 크고 또렷하게 나오도록 다시 찍어 보세요.',
   scanAgain:'다시 찍기',scanAnother:'다른 사진',scanNoCam:'카메라를 열 수 없어요. 사진 올리기를 써 보세요.',
   scanNoTr:'카드에 없는 글자는 발음만 보여 줘요. 실제 앱에서는 기기 번역(ML Kit)으로 뜻도 보여 줘요.',
   scanFail:'글자 인식 모듈을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.',scanSampleFail:'예시 사진은 로컬 서버(localhost)로 열었을 때만 돼요.'},
@@ -814,7 +814,7 @@ const STR={
   loan:w=>'from '+w,tapReveal:'Tap to reveal the meaning',aiBadge:'AI image',saveSign:'Save sign',unsaveSign:'Remove from saved',playPron:'Play pronunciation',playing:'Playing',
   scanCam:'Snap & translate',scanPick:'Translate a photo',scanTitle:'Photo translate',scanGuide:'Fit the sign inside the frame',scanShoot:'Take photo',scanGallery:'Upload photo',
   scanPickD:'Choose a photo with a sign in it.',scanSample:'Try a sample photo',scanLoading:'Getting text reader ready…',scanReading:p=>'Reading the text… '+p+'%',
-  scanFound:'Signs in this app',scanMaybe:'Is it this sign?',scanReadingW:'Reading the text…',scanOther:'Other text found',scanNone:'No text found',scanNoneD:'Try again with the sign large and in focus.',
+  scanFound:'Signs in this app',scanMaybe:'Is it this sign?',scanReadingW:'Reading the text…',scanOther:'Other text found',scanPart:(k,e)=>`'${k}' means ${e}`,scanNone:'No text found',scanNoneD:'Try again with the sign large and in focus.',
   scanAgain:'Retake',scanAnother:'Another photo',scanNoCam:"Can't open the camera. Try uploading a photo.",
   scanNoTr:'Text that is not a card shows its pronunciation. The real app also translates it on the device (ML Kit).',
   scanFail:"Couldn't load the text reader. Check your internet connection.",scanSampleFail:'Sample photos only work when the prototype is opened from localhost.'}
@@ -1579,7 +1579,7 @@ function scrScan(){
       <div class="meta"><div class="k">${esc(c.korean)}</div><div class="r">${c.pron?`[${esc(c.pron)}] · `:''}${esc(c.roman)}</div><div class="m">${esc(c.meaning)}</div><div class="n">${esc(noteOf(c))}</div></div>
       <div class="ha">${sayBtn(c.korean)}${starBtn(id)}</div></div>`};
   const hits=s.hits.map(card).join(''), maybe=(s.maybe||[]).map(card).join('');
-  const other=s.other.map(o=>`<div class="hit o"><div class="meta"><div class="k">${esc(o.text)}</div><div class="r">${esc(o.roman)}</div>${o.tr?`<div class="m">${esc(o.tr)}</div>`:''}</div><div class="ha">${sayBtn(o.text)}</div></div>`).join('');
+  const other=s.other.map(o=>`<div class="hit o"><div class="meta"><div class="k">${esc(o.text)}</div><div class="r">${esc(o.roman)}</div>${o.tr?`<div class="m">${esc(o.tr)}</div>`:''}${o.part?`<div class="n">${tr('scanPart',esc(o.part),esc(GLOSS[o.part]))}</div>`:''}</div><div class="ha">${sayBtn(o.text)}</div></div>`).join('');
   return `<div class="scr full scan">${head}
     <div class="res">
       <div class="res-ph"><img src="${s.url}" alt=""></div>
@@ -1684,12 +1684,50 @@ function scanMatch(lines){
   const near=(k,t)=>{for(let i=0;i+k.length<=t.length;i++){let d=0;for(let j=0;j<k.length&&d<2;j++)if(k[j]!==t[i+j])d++;if(d<2)return true}return false};
   const longest=l=>l.filter(h=>!l.some(o=>o!==h&&key(o).includes(key(h))));   // 코인노래방 wins over 노래방
   const hits=longest(SIGNS.filter(s=>flat.includes(key(s))));
-  const maybe=longest(SIGNS.filter(s=>!hits.includes(s)&&key(s).length>=4&&near(key(s),flat)))
+  // Landmark names are proper nouns: only an exact read counts (광양시장 is not 광장시장).
+  const maybe=longest(SIGNS.filter(s=>!hits.includes(s)&&s.category!=='landmarks'&&key(s).length>=4&&near(key(s),flat)))
     .filter(s=>!hits.some(h=>key(h).includes(key(s))||(key(h).length===key(s).length&&near(key(s),key(h)))));
+  // Words ending in a common sign word are translated from the glossary: 시장 -> Market,
+  // 광양시장 / 광양 시장 -> Gwangyang Market. A name split from its sign word is joined back.
+  const known=w=>hits.some(h=>key(h)===w);
+  const glossed=[];
+  clean.forEach(line=>{
+    const tk=line.split(' ').filter(w=>/^[가-힣]+$/.test(w));
+    tk.forEach((w,i)=>{
+      const g=glossOf(w);
+      if(!g||known(w))return;
+      if(!g.name&&i>0&&!glossOf(tk[i-1])&&tk[i-1].length<=4){const j=glossOf(tk[i-1]+w);if(j)return glossed.push({text:tk[i-1]+' '+w,...j})}
+      glossed.push({text:w,...g});
+    });
+  });
   // Other text is mostly OCR noise when a card was found, so it is only offered when nothing matched,
   // and only words made of the 2,350 everyday syllables (KS X 1001) — noise is full of rare ones.
-  const words=hits.length||maybe.length?[]:[...new Set(all.split(' ').filter(w=>/^[가-힣]{2,8}$/.test(w)&&[...w].every(ch=>commonSyl().has(ch))))].slice(0,3);
-  return {hits,maybe,words};
+  const words=hits.length||maybe.length?[]:[...new Set(all.split(' ').filter(w=>/^[가-힣]{2,8}$/.test(w)&&[...w].every(ch=>commonSyl().has(ch))))]
+    .filter(w=>!glossed.some(g=>g.text.replace(/ /g,'').includes(w))).slice(0,3);
+  const seen=new Set();
+  return {hits,maybe,words,glossed:glossed.filter(g=>!seen.has(g.text)&&seen.add(g.text)).slice(0,4)};
+}
+// Common words on Korean signs (end of a word) -> English. Used for text that is not a card.
+const GLOSS={시장:'Market',마트:'Mart',슈퍼:'Supermarket',상가:'Shopping arcade',쇼핑몰:'Shopping mall',아울렛:'Outlet',
+  공원:'Park',역:'Station',지하철역:'Subway station',터미널:'Terminal',정류장:'Stop',공항:'Airport',항구:'Port',
+  궁:'Palace',사찰:'Temple',성당:'Cathedral',교회:'Church',박물관:'Museum',미술관:'Art museum',도서관:'Library',
+  대학교:'University',학교:'School',병원:'Hospital',의원:'Clinic',치과:'Dental clinic',한의원:'Korean medicine clinic',
+  약국:'Pharmacy',은행:'Bank',우체국:'Post office',경찰서:'Police station',파출소:'Police box',소방서:'Fire station',
+  시청:'City hall',구청:'District office',주민센터:'Community center',호텔:'Hotel',모텔:'Motel',게스트하우스:'Guesthouse',
+  식당:'Restaurant',카페:'Café',빵집:'Bakery',베이커리:'Bakery',분식:'Snack bar',치킨:'Fried chicken',주점:'Pub',호프:'Beer pub',
+  횟집:'Raw fish restaurant',고깃집:'Korean BBQ',국밥:'Rice soup',냉면:'Cold noodles',칼국수:'Knife-cut noodles',김밥:'Gimbap',
+  미용실:'Hair salon',노래방:'Karaoke',찜질방:'Korean sauna',목욕탕:'Bathhouse',세탁소:'Laundry',편의점:'Convenience store',
+  주차장:'Parking lot',화장실:'Restroom',출구:'Exit',입구:'Entrance',매표소:'Ticket office',안내소:'Information center',
+  거리:'Street',마을:'Village',해수욕장:'Beach',타워:'Tower',빌딩:'Building',센터:'Center',대교:'Bridge'};
+function glossOf(w){
+  let best=null;
+  for(const k in GLOSS)if(w.endsWith(k)&&(!best||k.length>best.length))best=k;
+  if(!best)return null;
+  const name=w.slice(0,-best.length);
+  if(name.length>4||(best.length===1&&name.length<2))return null;   // 역/궁 need a real name (서울역), not noise
+  if(name&&![...name].every(ch=>commonSyl().has(ch)))return null;
+  const nm=name?romanize(name):'';
+  return {name,part:best,tr:(nm?nm[0].toUpperCase()+nm.slice(1)+' ':'')+GLOSS[best],roman:romanize(w)};
 }
 let COMMON=null;
 function commonSyl(){
@@ -1700,17 +1738,18 @@ function commonSyl(){
 }
 function scanResult(lines){
   const m=scanMatch(lines);
-  SCAN={...SCAN,stage:'result',hits:m.hits.map(s=>s.id),maybe:m.maybe.map(s=>s.id),other:m.words.map(w=>({text:w,roman:romanize(w),tr:null}))};
+  SCAN={...SCAN,stage:'result',hits:m.hits.map(s=>s.id),maybe:m.maybe.map(s=>s.id),
+    other:[...m.glossed.map(g=>({text:g.text,roman:romanize(g.text),tr:g.tr,part:g.part})),...m.words.map(w=>({text:w,roman:romanize(w),tr:null}))]};
   render(false);
   scanTranslate();
 }
 // Chrome's on-device Translator API when the browser has it; otherwise only the romanization is shown.
 async function scanTranslate(){
-  if(!SCAN.other.length||!('Translator' in self))return;
+  if(!SCAN.other.some(o=>!o.tr)||!('Translator' in self))return;
   try{
     if(await Translator.availability({sourceLanguage:'ko',targetLanguage:'en'})==='unavailable')return;
     const t=await Translator.create({sourceLanguage:'ko',targetLanguage:'en'});
-    for(const o of SCAN.other)o.tr=await t.translate(o.text);
+    for(const o of SCAN.other)if(!o.tr)o.tr=await t.translate(o.text);
     if(cur().name==='scan'&&SCAN.stage==='result')render(false);
   }catch(e){}
 }
