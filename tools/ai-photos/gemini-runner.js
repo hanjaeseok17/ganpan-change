@@ -45,13 +45,22 @@ window.__runGanpan = function (list) {
   const TRAD = new Set(['gyeongbokgung', 'changdeokgung', 'insadong', 'hanongmaeul', 'jeontongsijang', 'gwangjangsijang', 'pojangmacha', 'maepyoso', 'dongdaemun']);
   const SUF_MODERN = ' Candid eye-level snapshot taken on a phone by a tourist in present-day Seoul: the building is modern, clean and recently built (2020s), well maintained, with new materials such as glass, metal panels, clean stone or tiles and bright LED lighting; tidy, contemporary street. Not old, run-down, dirty or weathered. Slightly off-center framing, natural light, realistic colors, like an unedited phone photo. The sign is mounted on the actual building or structure and is the clearest, largest text in the photo; any other text stays small and out of focus. Not an illustration, not a 3D render. Vertical 3:4.';
   const SUF_TRAD = ' Candid eye-level snapshot taken on a phone by a tourist on a real Seoul street: slightly off-center framing, real details, natural light, realistic colors and slight phone-camera grain, like an unedited photo posted online. The sign is mounted on the actual building or structure and is the clearest, largest text in the photo; any other text stays small and out of focus. Not an illustration, not a 3D render, not overly clean or staged. Vertical 3:4.';
+  // Each request also gets its own light/angle so consecutive photos don't look alike.
+  const VARY = [
+    ' Scene: bright sunny late morning, shot from across the street.',
+    ' Scene: soft overcast afternoon, close three-quarter view from the left.',
+    ' Scene: warm golden-hour evening light, low angle looking slightly up.',
+    ' Scene: blue hour just after sunset with the lights on, straight-on view.',
+    ' Scene: clear midday, wider shot that shows the surroundings.',
+    ' Scene: fresh morning after rain, wet reflective pavement, view from the right.',
+  ].map(v => v + ' If the description above already fixes the time of day or puts the scene indoors, keep that and only take the camera angle from here.');
   const G = window.__G = { done: [], fail: [], cur: null, running: true, startedAt: Date.now() };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const blobImgs = () => [...document.querySelectorAll('img')].filter(i => i.src.startsWith('blob:') && i.complete && i.naturalWidth > 300);
   const sendBtn = () => [...document.querySelectorAll('button')].find(b => /^(메시지 보내기|Send message)$/.test(b.getAttribute('aria-label') || ''));
   (async () => {
     let streak = 0;
-    for (const [id, p] of list) {
+    for (const [n, [id, p]] of list.entries()) {
       if (!G.running) break;
       if ((await __idbAll()).some(x => x[0] === id)) continue;
       G.cur = id;
@@ -63,7 +72,7 @@ window.__runGanpan = function (list) {
         if (!ed) throw new Error('no editor');
         // In one long chat Gemini tends to edit the previous image (same scene, only the sign changes),
         // so every request explicitly asks for a brand-new, unrelated photo.
-        ed.focus(); ed.textContent = '이미지를 생성해 줘. 이 대화의 이전 이미지들과 전혀 관련 없는 완전히 새로운 사진을 처음부터 만들어 줘. 이전 사진을 수정하거나 재사용하지 말고, 장소·건물·구도·카메라 각도·조명·시간대를 모두 다르게 해 줘: ' + p + (TRAD.has(id) ? SUF_TRAD : SUF_MODERN);
+        ed.focus(); ed.textContent = '이미지를 생성해 줘. 이 대화의 이전 이미지들과 전혀 관련 없는 완전히 새로운 사진을 처음부터 만들어 줘. 이전 사진을 수정하거나 재사용하지 말고, 장소·건물·구도·카메라 각도·조명·시간대를 모두 다르게 해 줘. 간판 글자만 바꾼 비슷한 사진은 안 돼: ' + p + (TRAD.has(id) ? SUF_TRAD : SUF_MODERN) + VARY[n % VARY.length];
         ed.dispatchEvent(new InputEvent('input', { bubbles: true }));
         await sleep(1200);
         const send = sendBtn();
