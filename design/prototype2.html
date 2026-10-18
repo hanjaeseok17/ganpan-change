@@ -764,7 +764,7 @@ const STR={
   best:'최고',notTaken:'아직 안 풀었어요',saveFirst:'먼저 카드를 저장하세요.',start:'시작',
   noSaved:'저장한 간판이 없어요',noSavedHint:'카드의 ☆을 누르면 여기에 모여요.',browse:'덱 둘러보기',study:'학습',
   ariaFront:k=>'간판: '+k+'. 두 번 탭하면 뜻이 보여요.',seenAll:n=>n+'장을 모두 봤어요!',readyQuiz:'퀴즈로 확인해 볼까요?',
-  takeQuiz:'퀴즈 풀기',startOver:'처음부터',backDecks:'덱 목록으로',back:'뒤로',shuffle:'섞기',hint:'탭해서 뒤집기 · 밀어서 다음',
+  takeQuiz:'퀴즈 풀기',startOver:'섞어서 처음부터',backDecks:'덱 목록으로',back:'뒤로',shuffle:'섞기',hint:'탭해서 뒤집기 · 밀어서 다음',
   prevSign:'이전 간판',nextSign:'다음 간판',done:'완료',deckComplete:'덱 완료',
   qA:'이 간판의 뜻은?',qB:'이 뜻의 단어는?',qC:'들은 단어는?',listenAgain:'탭해서 다시 듣기',playWord:'단어 듣기',
   correct:'정답!',notQuite:'아쉬워요',seeResults:'결과 보기',
@@ -796,7 +796,7 @@ const STR={
   best:'Best',notTaken:'Not taken yet',saveFirst:'Save some signs first.',start:'Start',
   noSaved:'No saved signs yet',noSavedHint:'Tap ☆ on any card to save it here.',browse:'Browse decks',study:'Study',
   ariaFront:k=>'Sign: '+k+'. Double-tap to reveal meaning.',seenAll:n=>"You've seen all "+n+' sign'+(n>1?'s':'')+'!',readyQuiz:'Ready to test yourself?',
-  takeQuiz:'Take quiz',startOver:'Start over',backDecks:'Back to decks',back:'Back',shuffle:'Shuffle',hint:'Tap to flip · Swipe for next',
+  takeQuiz:'Take quiz',startOver:'Shuffle & start over',backDecks:'Back to decks',back:'Back',shuffle:'Shuffle',hint:'Tap to flip · Swipe for next',
   prevSign:'Previous sign',nextSign:'Next sign',done:'Done',deckComplete:'Deck complete',
   qA:'What does this sign mean?',qB:'Which word means this?',qC:'Which word did you hear?',listenAgain:'Tap to listen again',playWord:'Play the word',
   correct:'Correct!',notQuite:'Not quite',seeResults:'See results',
@@ -1274,6 +1274,13 @@ function deckOrder(deckId){
   if(!o)return base;
   const has=new Set(base), kept=o.filter(id=>has.has(id)), inKept=new Set(kept);
   return kept.concat(base.filter(id=>!inKept.has(id)));          // new cards go to the end (FR-94)
+}
+// Deck complete -> [Start over]: a new round right away, in a new random order (FR-46).
+function restartShuffled(){
+  const d=VW.deckId, ids=shuffleArr(deckOrder(d));
+  VW.ids=ids;VW.index=0;
+  DB.order[d]=ids;DB.shuffle[d]=true;DB.finished[d]=false;DB.lastPos[d]=ids[0];DB.lastDeck=d;save();
+  render(false);snack(tr('snShuffled'));
 }
 function openDeck(deckId,startId){
   let ids=deckOrder(deckId);
@@ -1811,7 +1818,7 @@ const ACT={
     DB.lastPos[VW.deckId]=VW.ids[0];save();
     render(false);snack(on?tr('snShuffled'):tr('snOrder'));
   },
-  startOver:()=>viewerGo(0),
+  startOver:()=>restartShuffled(),
   startQuiz:(el,e)=>{e.stopPropagation();startQuiz(el.dataset.deck)},
   answer:el=>answer(+el.dataset.i),
   nextQ:()=>nextQ(),
