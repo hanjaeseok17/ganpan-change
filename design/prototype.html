@@ -192,13 +192,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* ===== Card viewer (SCR-11/12) ===== */
 .pager{flex:1;overflow:hidden;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.track{display:flex;height:100%;transition:transform .3s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.track{display:flex;height:100%;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .track.nt{transition:none}
 .page{flex:0 0 100%;height:100%;padding:16px 24px;display:flex;align-items:center;justify-content:center}
-.flip{width:100%;height:100%;max-height:520px;perspective:1400px;cursor:pointer}
-.flip-in{position:relative;width:100%;height:100%;transition:transform .3s cubic-bezier(.4,0,.2,1);transform-style:preserve-3d}
-.flip.on .flip-in{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;border-radius:20px;background:var(--surface);box-shadow:var(--sh2);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.flip{width:100%;height:100%;max-height:520px;cursor:pointer}
+.flip-in{position:relative;width:100%;height:100%}
+.face{position:absolute;inset:0;border-radius:20px;background:var(--surface);box-shadow:var(--sh2);overflow:hidden}
 .face.front{padding:16px}
 .face.front .bdw{width:100%;height:100%;border-radius:12px;overflow:hidden}
 .face.front.photo{padding:0}
@@ -216,12 +215,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .prompt.a.photo{height:300px;width:auto;aspect-ratio:3/4;margin:0 auto;background:transparent;box-shadow:none;border:0}
 .aib{position:absolute;left:8px;bottom:8px;height:20px;padding:0 8px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;font:500 12px/20px Roboto;letter-spacing:.02em;pointer-events:none}
 @container (max-width:120px){.aib{display:none}}
-.face.back{transform:rotateY(180deg);display:flex;flex-direction:column}
-.phone.rm .flip-in{transform:none!important;transition:none}
-.phone.rm .face{transition:opacity .1s}
-.phone.rm .face.back{transform:none;opacity:0}
-.phone.rm .flip.on .face.back{opacity:1}
-.phone.rm .flip.on .face.front{opacity:0}
+/* The card is 3D only while it turns (.anim, 300 ms). At rest both faces are flat,
+   so photos and text are drawn directly instead of being resampled from a 3D layer (blurry). */
+.face.back{display:flex;flex-direction:column;visibility:hidden}
+.flip.on .face.back{visibility:visible}
+.flip.on .face.front{visibility:hidden}
+.flip.anim{perspective:1400px}
+.flip.anim .flip-in{transform-style:preserve-3d}
+.flip.anim .face.front,.flip.anim .face.back{visibility:visible;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip.anim .face.back{transform:rotateY(180deg)}
 .face .starb,.sheet .starb{position:absolute;top:8px;right:8px;z-index:3}
 .face.front .starb{background:color-mix(in srgb,var(--surface) 88%,transparent)}
 .starb .ms{color:var(--textSecondary)}
@@ -1090,11 +1092,25 @@ function setFaces(f,on){
   f.querySelector('.front').setAttribute('aria-hidden',on);
   f.querySelector('.back').setAttribute('aria-hidden',!on);
 }
+// Turn a card with a 3D animation, then drop back to flat faces (see .flip.anim in the CSS).
+function turnCard(f,on){
+  f.classList.toggle('on',on);
+  if($('#phone').classList.contains('rm')||!f.animate)return;
+  const t=f._turn=(f._turn||0)+1;
+  if(f._anim)f._anim.cancel();
+  f.classList.add('anim');
+  f._anim=f.querySelector('.flip-in').animate(
+    [{transform:`rotateY(${on?0:180}deg)`},{transform:`rotateY(${on?180:0}deg)`}],
+    {duration:300,easing:'cubic-bezier(.4,0,.2,1)'});
+  f._anim.onfinish=f._anim.oncancel=()=>{if(f._turn===t)f.classList.remove('anim')};
+  // the animation clock (and its events) stop in a hidden window, so finish the turn by timer too
+  setTimeout(()=>{if(f._turn===t){f._anim.cancel();f.classList.remove('anim')}},450);
+}
 function flipCurrent(){
   if(VW.index>=VW.ids.length)return;
   const f=document.querySelectorAll('#track .page')[VW.index].querySelector('.flip');
   const on=!f.classList.contains('on');
-  f.classList.toggle('on',on);setFaces(f,on);
+  turnCard(f,on);setFaces(f,on);
   if(!on)stopSpeech();
   if(!DB.hintFlipped){DB.hintFlipped=true;save();viewerChrome()}
 }

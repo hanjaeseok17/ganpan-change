@@ -199,13 +199,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* ===== Card viewer (SCR-11/12) ===== */
 .pager{flex:1;overflow:hidden;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.track{display:flex;height:100%;transition:transform .3s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.track{display:flex;height:100%;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .track.nt{transition:none}
 .page{flex:0 0 100%;height:100%;padding:16px 24px;display:flex;align-items:center;justify-content:center}
-.flip{width:100%;height:100%;max-height:520px;perspective:1400px;cursor:pointer}
-.flip-in{position:relative;width:100%;height:100%;transition:transform .3s cubic-bezier(.4,0,.2,1);transform-style:preserve-3d}
-.flip.on .flip-in{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;border-radius:20px;background:var(--surface);box-shadow:var(--sh2);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.flip{width:100%;height:100%;max-height:520px;cursor:pointer}
+.flip-in{position:relative;width:100%;height:100%}
+.face{position:absolute;inset:0;border-radius:20px;background:var(--surface);box-shadow:var(--sh2);overflow:hidden}
 .face.front{padding:16px}
 .face.front .bdw{width:100%;height:100%;border-radius:12px;overflow:hidden}
 .face.front.photo{padding:0}
@@ -223,12 +222,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .prompt.a.photo{height:300px;width:auto;aspect-ratio:3/4;margin:0 auto;background:transparent;box-shadow:none;border:0}
 .aib{position:absolute;left:8px;bottom:8px;height:20px;padding:0 8px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;font:500 12px/20px 'Plus Jakarta Sans',sans-serif;letter-spacing:.02em;pointer-events:none}
 @container (max-width:120px){.aib{display:none}}
-.face.back{transform:rotateY(180deg);display:flex;flex-direction:column}
-.phone.rm .flip-in{transform:none!important;transition:none}
-.phone.rm .face{transition:opacity .1s}
-.phone.rm .face.back{transform:none;opacity:0}
-.phone.rm .flip.on .face.back{opacity:1}
-.phone.rm .flip.on .face.front{opacity:0}
+/* The card is 3D only while it turns (.anim, 300 ms). At rest both faces are flat,
+   so photos and text are drawn directly instead of being resampled from a 3D layer (blurry). */
+.face.back{display:flex;flex-direction:column;visibility:hidden}
+.flip.on .face.back{visibility:visible}
+.flip.on .face.front{visibility:hidden}
+.flip.anim{perspective:1400px}
+.flip.anim .flip-in{transform-style:preserve-3d}
+.flip.anim .face.front,.flip.anim .face.back{visibility:visible;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip.anim .face.back{transform:rotateY(180deg)}
 .face .starb,.sheet .starb{position:absolute;top:8px;right:8px;z-index:3}
 .face.front .starb{background:color-mix(in srgb,var(--surface) 88%,transparent)}
 .starb .ms{color:var(--textSecondary)}
@@ -447,28 +449,38 @@ button.srow:hover{background:color-mix(in srgb,var(--textPrimary) 5%,transparent
 .tile .dt-body{bottom:14px}
 
 /* ---- Star buttons over photos ---- */
-.tile .starb,.face .starb,.sheet .starb{width:44px;height:44px;background:rgba(12,13,17,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14)}
+.tile .starb,.face .starb,.sheet .starb{width:44px;height:44px;background:rgba(12,13,17,.62);border:1px solid rgba(255,255,255,.14)}
 .face .starb .ms,.tile .starb .ms,.sheet .starb .ms{color:#F5F6F8}
 .face .starb.on .ms,.tile .starb.on .ms,.sheet .starb.on .ms,.starb.on .ms{color:var(--star);font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
 .face .starb,.sheet .starb{top:12px;right:12px}
 
 /* ---- Card viewer ---- */
 .viewer .appbar .t{text-align:center}
-.page{padding:12px 16px}
+.page{padding:8px 12px}
 .flip{max-height:560px}
+/* Photo cards use the whole page: the front is the largest 3:4 box centred in it (photo never
+   cropped), the back fills the page so the whole photo fits with the text under it. */
+.flip.ph34{width:100%;height:100%}
+.flip.ph34 .face.front{margin:auto;width:min(100cqw,75cqh);height:min(100cqh,133.333cqw)}
 .face{border-radius:28px;background:var(--surface);box-shadow:var(--sh2)}
 .face.front,.face.front.photo{padding:0}
 .face.front .bdw,.face.front.photo .bdw{border-radius:28px}
-.tapchip{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:2;height:40px;padding:0 16px;border-radius:20px;background:rgba(12,13,17,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;gap:8px;color:#F5F6F8;font:600 13px/1 'Plus Jakarta Sans','Noto Sans KR',sans-serif;white-space:nowrap;pointer-events:none}
+/* No backdrop blur and no opacity/transform here: those put the chip on its own GPU layer,
+   which made its text blurry. It blinks by repainting its colours instead. */
+.tapchip{position:absolute;left:0;right:0;margin:0 auto;width:max-content;bottom:20px;z-index:2;height:40px;padding:0 16px;border-radius:20px;background:rgba(12,13,17,.72);border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;gap:8px;color:#F5F6F8;font:600 14px/1 'Plus Jakarta Sans','Noto Sans KR',sans-serif;white-space:nowrap;pointer-events:none}
 .tapchip .ms{font-size:18px}
 .tapchip{animation:tapblink 1.4s ease-in-out infinite}
-@keyframes tapblink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes tapblink{0%,100%{color:#F5F6F8;background-color:rgba(12,13,17,.72);border-color:rgba(255,255,255,.16)}50%{color:rgba(245,246,248,.3);background-color:rgba(12,13,17,.25);border-color:rgba(255,255,255,.04)}}
 .phone.rm .tapchip{animation:none}
 .onb-ph .phfg{object-position:50% 0}
 .face.front .aib{left:12px;top:12px;bottom:auto}
-.bk-ph{height:42%;flex:none;position:relative;overflow:hidden}
-.bk-ph .phb .phfg{object-fit:cover;object-position:50% 38%!important}
-.bk-ph::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,var(--surface));pointer-events:none}
+/* Card back: the whole photo edge to edge (exact 3:4, nothing cropped), compact text under it;
+   the back scrolls if the text does not fit. */
+.face.back:has(.bk-ph){overflow-y:auto;scrollbar-width:none}
+.face.back:has(.bk-ph)::-webkit-scrollbar{display:none}
+.face.back:has(.bk-ph) .bk{flex:none;overflow:visible}
+.bk-ph{width:100%;aspect-ratio:3/4;flex:none;position:relative;overflow:hidden}
+.bk-ph .phb .phfg{object-fit:cover;object-position:50% 50%!important}
 .bk-ph .aib{display:none}
 .bk{padding:20px 24px 24px}
 .bk .kw-row{padding-right:0;justify-content:space-between}
@@ -478,6 +490,15 @@ button.srow:hover{background:color-mix(in srgb,var(--textPrimary) 5%,transparent
 .bk .pr{font:500 15px/22px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;margin-top:4px}
 .bk .mn{font:800 28px/34px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;color:var(--textPrimary);margin-top:16px;letter-spacing:-.01em;padding-top:16px;border-top:1px solid var(--outline)}
 .bk .note{font:400 15px/23px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;color:var(--textSecondary);margin-top:10px}
+/* smaller text on the card back so the photo gets the room (the Saved sheet keeps the big text) */
+.face .bk{padding:10px 16px 16px}
+.face .bk .kw{font-size:28px;line-height:34px}
+.face .bk .say{width:36px;height:36px}
+.face .bk .say .ms{font-size:20px}
+.face .bk .pr{font-size:13px;line-height:18px;margin-top:0}
+.face .bk .mn{font-size:19px;line-height:24px;margin-top:8px;padding-top:8px}
+.face .bk .note{font-size:13px;line-height:19px;margin-top:6px}
+.face .bk .cat{padding-top:10px}
 .hint{color:var(--textSecondary)}
 .controls{padding:0 24px;height:72px}
 .circ{width:56px;height:56px;border:1px solid var(--glassLine);background:var(--glass)}
@@ -1268,11 +1289,25 @@ function setFaces(f,on){
   f.querySelector('.front').setAttribute('aria-hidden',on);
   f.querySelector('.back').setAttribute('aria-hidden',!on);
 }
+// Turn a card with a 3D animation, then drop back to flat faces (see .flip.anim in the CSS).
+function turnCard(f,on){
+  f.classList.toggle('on',on);
+  if($('#phone').classList.contains('rm')||!f.animate)return;
+  const t=f._turn=(f._turn||0)+1;
+  if(f._anim)f._anim.cancel();
+  f.classList.add('anim');
+  f._anim=f.querySelector('.flip-in').animate(
+    [{transform:`rotateY(${on?0:180}deg)`},{transform:`rotateY(${on?180:0}deg)`}],
+    {duration:300,easing:'cubic-bezier(.4,0,.2,1)'});
+  f._anim.onfinish=f._anim.oncancel=()=>{if(f._turn===t)f.classList.remove('anim')};
+  // the animation clock (and its events) stop in a hidden window, so finish the turn by timer too
+  setTimeout(()=>{if(f._turn===t){f._anim.cancel();f.classList.remove('anim')}},450);
+}
 function flipCurrent(){
   if(VW.index>=VW.ids.length)return;
   const f=document.querySelectorAll('#track .page')[VW.index].querySelector('.flip');
   const on=!f.classList.contains('on');
-  f.classList.toggle('on',on);setFaces(f,on);
+  turnCard(f,on);setFaces(f,on);
   if(!on)stopSpeech();
   if(!DB.hintFlipped){DB.hintFlipped=true;save();viewerChrome()}
 }
