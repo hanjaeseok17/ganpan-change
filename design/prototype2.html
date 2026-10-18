@@ -589,6 +589,18 @@ button.srow:hover{background:color-mix(in srgb,var(--textPrimary) 5%,transparent
 .hit .starb{width:40px;height:40px}
 .scan .acts{display:flex;gap:10px;padding:8px 16px 0;flex:none}
 .scan .acts .btn{flex:1;padding:0 12px}
+/* ---- SCR-02 Language picker ---- */
+.langsel .content{display:flex;flex-direction:column;padding-top:4px}
+.lang-ic{font-size:40px;color:var(--primary);margin:4px 0 8px}
+.lang-h{font-size:26px;line-height:32px;font-weight:800;margin:0}
+.lang-d{font-size:14px;line-height:20px;color:var(--textSecondary);margin:6px 0 18px}
+.lang-list{display:flex;flex-direction:column;gap:10px}
+.lang-row{display:flex;align-items:center;gap:12px;min-height:60px;padding:0 16px;border-radius:16px;border:1px solid var(--outline);background:var(--surface);color:var(--textPrimary);text-align:left;cursor:pointer;font-family:inherit}
+.lang-row.on{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
+.lang-row .ln{font-size:17px;line-height:22px;font-weight:700}
+.lang-row .le{flex:1;font-size:13px;line-height:18px;color:var(--textSecondary)}
+.lang-row .ms{color:var(--primary)}
+.lang-go{padding:8px 20px 0;flex:none}
 </style>
 </head>
 <body>
@@ -604,7 +616,7 @@ button.srow:hover{background:color-mix(in srgb,var(--textPrimary) 5%,transparent
     </div>
     <div class="box">
       <h2>언어 · Language</h2>
-      <div class="seg" id="langSeg"><button class="pb" data-lang="ko">한국어</button><button class="pb" data-lang="en">English</button></div>
+      <div class="seg" id="langSeg"><button class="pb" data-lang="ko">한국어</button><button class="pb" data-lang="en">English</button><button class="pb" data-lang="es">Español</button><button class="pb" data-lang="ja">日本語</button><button class="pb" data-lang="zh">中文</button></div>
     </div>
     <div class="box">
       <h2>테마</h2>
@@ -650,6 +662,7 @@ button.srow:hover{background:color-mix(in srgb,var(--textPrimary) 5%,transparent
   </div>
 </div>
 
+<script src="i18n.js"></script>
 <script>
 /* =========================================================
    Content: 50 signs (spec §5, §6.2). Style types: storefront,
@@ -821,6 +834,10 @@ const STR={
   scanNoTr:'Text that is not a card shows its pronunciation. The real app also translates it on the device (ML Kit).',
   scanFail:"Couldn't load the text reader. Check your internet connection.",scanSampleFail:'Sample photos only work when the prototype is opened from localhost.'}
 };
+// Spanish / Japanese / Chinese and the language-picker text come from i18n.js (shared by both prototypes).
+const L10N=window.GANPAN_I18N||null;
+if(L10N){for(const l in L10N.ui)STR[l]=Object.assign({},L10N.ui[l],STR[l]||{});}
+const LANGS=L10N?L10N.langs:[['ko','한국어','Korean'],['en','English','English']];
 function tr(k,...a){const v=(STR[PREF.lang]||STR.en)[k]??STR.en[k];return typeof v==='function'?v(...a):v}
 const CAT_KO={food:'음식점',shopping:'편의점·쇼핑',hot:'핫플레이스',landmarks:'명소',transport:'교통',essentials:'여행 필수'};
 const NOTE_KO={
@@ -885,21 +902,24 @@ const NOTE_KO={
  geumyeon:'대부분의 공공장소와 출입구 근처는 금연이에요.',
  chungjeon:'휴대폰·배터리 충전. 무료로 충전해 주는 카페도 있어요.'
 };
-const noteOf=s=>PREF.lang==='ko'&&NOTE_KO[s.id]?NOTE_KO[s.id]:s.note;
+// In es/ja/zh the meaning and note are translated (i18n.js); in Korean mode the meaning stays English (NFR-31).
+const cardL=s=>L10N&&L10N.cards[PREF.lang]&&L10N.cards[PREF.lang][s.id];
+const meaningOf=s=>{const c=cardL(s);return c?c[0]:s.meaning};
+const noteOf=s=>{if(PREF.lang==='ko'&&NOTE_KO[s.id])return NOTE_KO[s.id];const c=cardL(s);return c?c[1]:s.note};
 
 
 /* ===== Helpers ===== */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function shuffleArr(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-const catTitle=id=>PREF.lang==='ko'&&CAT_KO[id]?CAT_KO[id]:((CATS.find(c=>c.id===id)||{}).title||id);
+const catTitle=id=>{if(PREF.lang==='ko'&&CAT_KO[id])return CAT_KO[id];const t=L10N&&L10N.cats[PREF.lang];return (t&&t[id])||((CATS.find(c=>c.id===id)||{}).title||id)};
 const deckTitle=id=>id==='all'?tr('allSigns'):id==='saved'?tr('savedDeck'):catTitle(id);
 function deckIds(id){
   if(id==='all')return SIGNS.map(s=>s.id);
   if(id==='saved')return Object.entries(DB.saved).filter(([k])=>byId[k]).sort((a,b)=>b[1]-a[1]).map(([k])=>k);
   return SIGNS.filter(s=>s.category===id).map(s=>s.id);
 }
-const fmtDate=d=>new Date(d).toLocaleDateString(PREF.lang==='ko'?'ko-KR':'en-US',{month:'short',day:'numeric'});
+const fmtDate=d=>new Date(d).toLocaleDateString((L10N&&L10N.locale[PREF.lang])||(PREF.lang==='ko'?'ko-KR':'en-US'),{month:'short',day:'numeric'});
 const isSaved=id=>!!DB.saved[id];
 function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
 
@@ -970,7 +990,7 @@ function backHTML(s,withPhoto){
   return `${withPhoto?`<div class="bk-ph">${signHTML(s,false,true)}</div>`:''}<div class="bk">
     <div class="kw-row"><span class="kw">${esc(s.korean)}</span>${sayBtn(s.korean)}</div>
     ${pronLine(s)?`<div class="pr">${pronLine(s)}</div>`:''}
-    <div class="mn">${esc(s.meaning)}</div>
+    <div class="mn">${esc(meaningOf(s))}</div>
     ${s.loan?`<span class="chip loan">${tr('loan',esc(s.loan))}</span>`:''}
     <div class="note">${esc(noteOf(s))}</div>
     <span class="chip cat">#${esc(catTitle(s.category))}</span>
@@ -1126,7 +1146,7 @@ function afterSaveChange(id,popAnim){
 /* =========================================================
    Screens
    ========================================================= */
-const SCREENS={splash:scrSplash,onboarding:scrOnboarding,tabs:scrTabs,viewer:scrViewer,quiz:scrQuiz,result:scrResult,settings:scrSettings,error:scrError,scan:scrScan};
+const SCREENS={lang:scrLang,splash:scrSplash,onboarding:scrOnboarding,tabs:scrTabs,viewer:scrViewer,quiz:scrQuiz,result:scrResult,settings:scrSettings,error:scrError,scan:scrScan};
 
 let lastScr=null;
 function render(withAnim=true){
@@ -1202,7 +1222,7 @@ function onbUpdate(instant){
 function onbFinish(){
   const first=cur().p.first;
   DB.onboardingDone=true;save();
-  if(first){stack=[{name:'tabs',p:{tab:'learn'}}];anim='fade';render()}else pop();
+  if(first){stack=[{name:'lang',p:{first:true}}];anim='fade';render()}else replace('lang',{first:false});
 }
 
 /* ---- Tabs: SCR-10 / SCR-20 / SCR-30 ---- */
@@ -1266,9 +1286,9 @@ function savedBody(){
   const ids=deckIds('saved');
   if(!ids.length)return `<div class="empty"><span class="ms">star</span><h2>${tr('noSaved')}</h2><p>${tr('noSavedHint')}</p><button class="btn tonal" data-act="tab" data-tab="learn">${tr('browse')}</button></div>`;
   return `<div class="sacts"><button class="btn filled" data-act="openDeck" data-deck="saved"><span class="ms">play_arrow</span>${tr('study')}</button><button class="btn tonal" data-act="startQuiz" data-deck="saved"><span class="ms">quiz</span>${tr('quiz')}</button></div>
-    <div class="sgrid">${ids.map(id=>{const s=byId[id];return `<div class="tile" data-act="openSaved" data-id="${id}" role="button" aria-label="${esc(s.korean)}, ${esc(s.meaning)}">
+    <div class="sgrid">${ids.map(id=>{const s=byId[id];return `<div class="tile" data-act="openSaved" data-id="${id}" role="button" aria-label="${esc(s.korean)}, ${esc(meaningOf(s))}">
       <div class="hc-ph">${signHTML(s)}</div><div class="hc-sc"></div>${starBtn(id,'tstar')}
-      <div class="dt-body"><span class="tk">${esc(s.korean)}</span><span class="dt-s">${esc(s.meaning)}</span></div></div>`}).join('')}</div>`;
+      <div class="dt-body"><span class="tk">${esc(s.korean)}</span><span class="dt-s">${esc(meaningOf(s))}</span></div></div>`}).join('')}</div>`;
 }
 
 /* ---- SCR-11 / SCR-12 Card viewer ---- */
@@ -1444,17 +1464,19 @@ function attachSwipe(pager,track,ctl){
 
 /* ---- SCR-21 Quiz (FR-70..83) ---- */
 let Q=null, R=null;
+const choiceText=(q,c)=>q.type==='A'?meaningOf(byId[c.id]):byId[c.id].korean;
 function makeQuiz(pool,count=10){
   const picks=shuffleArr(pool).slice(0,Math.min(count,pool.length));
   const kinds=(ttsOK()||AUDIO.size)?['A','B','C']:['A','B'];
   let typeSeq=[];while(typeSeq.length<picks.length)typeSeq=typeSeq.concat(shuffleArr(kinds));
   return picks.map((id,i)=>{
     const s=byId[id], type=typeSeq[i]==='C'&&!canSay(s.korean)?'B':typeSeq[i], key=type==='A'?'meaning':'korean'; // listening needs audio for this card
+    const val=c=>key==='meaning'?meaningOf(c):c.korean;
     const same=shuffleArr(SIGNS.filter(x=>x.id!==id&&x.category===s.category));
     const other=shuffleArr(SIGNS.filter(x=>x.id!==id&&x.category!==s.category));
-    const seen=new Set([s[key]]),dis=[];
-    for(const c of same.concat(other)){if(dis.length===3)break;if(seen.has(c[key]))continue;seen.add(c[key]);dis.push(c)}
-    return {id,type,choices:shuffleArr([s,...dis]).map(c=>({id:c.id,text:c[key]}))};
+    const seen=new Set([val(s)]),dis=[];
+    for(const c of same.concat(other)){if(dis.length===3)break;if(seen.has(val(c)))continue;seen.add(val(c));dis.push(c)}
+    return {id,type,choices:shuffleArr([s,...dis]).map(c=>({id:c.id,text:val(c)}))};
   });
 }
 // A quiz in progress is saved per deck after every answer (FR-84), so leaving it — or closing the
@@ -1489,17 +1511,17 @@ function scrQuiz(){
     if(!q.photoHTML)q.photoHTML=signHTML(s,true,true); // random photo per question (FR-25), stable across re-renders
     prompt=`<div class="prompt a ${hasPhoto(s)?'photo':''}"><div class="bdw">${q.photoHTML}</div></div>`;qt=tr('qA');
   }
-  else if(q.type==='B'){prompt=`<div class="prompt b">${esc(s.meaning)}</div>`;qt=tr('qB')}
+  else if(q.type==='B'){prompt=`<div class="prompt b">${esc(meaningOf(s))}</div>`;qt=tr('qB')}
   else{prompt=`<div class="prompt c"><button class="bigsay" data-act="say" data-say="${esc(s.korean)}" aria-label="${tr('playWord')}"><span class="ms">volume_up</span></button><span class="cap">${tr('listenAgain')}</span></div>`;qt=tr('qC')}
   const choices=q.choices.map((c,i)=>{
-    let cls='',icon='',lab=c.text;
+    let cls='',icon='',lab=choiceText(q,c);
     if(answered){
       const right=c.id===q.id, mine=i===Q.ans;
       if(right){cls='ok';icon='check_circle';lab+=mine?', correct':', correct answer'}
       else if(mine){cls='bad';icon='cancel';lab+=', your answer, incorrect'}
       else cls='dim';
     }
-    return `<button class="choice ${q.type==='A'?'':'koc'} ${cls}" data-act="answer" data-i="${i}" ${answered?'disabled':''} aria-label="Option ${i+1}: ${esc(lab)}"><span class="num" aria-hidden="true">${i+1}</span><span class="ct">${esc(c.text)}</span>${icon?`<span class="ms f">${icon}</span>`:''}</button>`;
+    return `<button class="choice ${q.type==='A'?'':'koc'} ${cls}" data-act="answer" data-i="${i}" ${answered?'disabled':''} aria-label="Option ${i+1}: ${esc(lab)}"><span class="num" aria-hidden="true">${i+1}</span><span class="ct">${esc(choiceText(q,c))}</span>${icon?`<span class="ms f">${icon}</span>`:''}</button>`;
   }).join('');
   const ok=answered&&q.choices[Q.ans].id===q.id;
   const last=Q.qi===total-1;
@@ -1510,7 +1532,7 @@ function scrQuiz(){
     <main class="qbody ${answered?'pad':''}">${prompt}<div class="qtext">${qt}</div><div role="group" aria-label="Choices">${choices}</div></main>
     <div class="fb" id="fb">${answered?`
       <div class="fb-t ${ok?'ok':'bad'}"><span class="ms f">${ok?'check_circle':'cancel'}</span>${ok?tr('correct'):tr('notQuite')}</div>
-      <div class="fb-i"><span><b>${esc(s.korean)}</b> · ${pronLine(s)?pronLine(s)+' · ':''}${esc(s.meaning)}</span>${sayBtn(s.korean)}</div>
+      <div class="fb-i"><span><b>${esc(s.korean)}</b> · ${pronLine(s)?pronLine(s)+' · ':''}${esc(meaningOf(s))}</span>${sayBtn(s.korean)}</div>
       <button class="btn filled lg" data-act="nextQ" id="nextQ">${last?tr('seeResults'):tr('next')} <span class="ms">arrow_forward</span></button>`:''}</div>
   </div>`;
 }
@@ -1545,7 +1567,7 @@ function scrResult(){
   const allSaved=r.missed.every(isSaved);
   const missed=pct===100?`<div class="perfect"><span class="ms">celebration</span><div>${tr('allRight')}</div></div>`:
     `<div class="secrow"><h2>${tr('missed')} (${r.missed.length})</h2><button class="btn text" data-act="saveAll" ${allSaved?'disabled':''}>${tr('saveAll')}</button></div>
-     ${r.missed.map(id=>{const s=byId[id];return `<div class="mitem" data-act="peek" data-id="${id}" role="button" aria-label="${esc(s.korean)}, ${esc(s.meaning)}"><div class="thumb">${signHTML(s)}</div><div class="meta"><div class="name">${esc(s.korean)}</div><div class="sub">${esc(s.meaning)}</div></div>${starBtn(id)}</div>`}).join('')}`;
+     ${r.missed.map(id=>{const s=byId[id];return `<div class="mitem" data-act="peek" data-id="${id}" role="button" aria-label="${esc(s.korean)}, ${esc(meaningOf(s))}"><div class="thumb">${signHTML(s)}</div><div class="meta"><div class="name">${esc(s.korean)}</div><div class="sub">${esc(meaningOf(s))}</div></div>${starBtn(id)}</div>`}).join('')}`;
   return `<div class="scr full res">
     <header class="appbar sub"><span style="flex:1"></span><button class="btn text" data-act="resDone">${tr('done')}</button></header>
     <main class="content res-body">
@@ -1619,12 +1641,12 @@ function scrScan(){
   if(s.stage==='working')return `<div class="scr full scan">${head}
     <div class="stage"><img class="fit" src="${s.url}" alt=""><div class="busy"><span class="spin"></span><span id="scanMsg">${esc(s.msg)}</span></div></div>
     <div class="shoot"></div>${file}</div>`;
-  const card=id=>{const c=byId[id];return `<div class="hit" data-act="scanCard" data-id="${id}" role="button" aria-label="${esc(c.korean)}, ${esc(c.meaning)}">
+  const card=id=>{const c=byId[id];return `<div class="hit" data-act="scanCard" data-id="${id}" role="button" aria-label="${esc(c.korean)}, ${esc(meaningOf(c))}">
       <div class="thumb">${signHTML(c)}</div>
-      <div class="meta"><div class="k">${esc(c.korean)}</div><div class="r">${c.pron?`[${esc(c.pron)}] · `:''}${esc(c.roman)}</div><div class="m">${esc(c.meaning)}</div><div class="n">${esc(noteOf(c))}</div></div>
+      <div class="meta"><div class="k">${esc(c.korean)}</div><div class="r">${c.pron?`[${esc(c.pron)}] · `:''}${esc(c.roman)}</div><div class="m">${esc(meaningOf(c))}</div><div class="n">${esc(noteOf(c))}</div></div>
       <div class="ha">${sayBtn(c.korean)}${starBtn(id)}</div></div>`};
   const hits=s.hits.map(card).join(''), maybe=(s.maybe||[]).map(card).join('');
-  const other=s.other.map(o=>`<div class="hit o"><div class="meta"><div class="k">${esc(o.text)}</div><div class="r">${esc(o.roman)}</div>${o.tr?`<div class="m">${esc(o.tr)}</div>`:''}${o.part?`<div class="n">${tr('scanPart',esc(o.part),esc(GLOSS[o.part]))}</div>`:''}</div><div class="ha">${sayBtn(o.text)}</div></div>`).join('');
+  const other=s.other.map(o=>`<div class="hit o"><div class="meta"><div class="k">${esc(o.text)}</div><div class="r">${esc(o.roman)}</div>${o.tr?`<div class="m">${esc(o.tr)}</div>`:''}${o.part?`<div class="n">${tr('scanPart',esc(o.part),esc(glossWord(o.part)))}</div>`:''}</div><div class="ha">${sayBtn(o.text)}</div></div>`).join('');
   return `<div class="scr full scan">${head}
     <div class="res">
       <div class="res-ph"><img src="${s.url}" alt=""></div>
@@ -1764,6 +1786,9 @@ const GLOSS={시장:'Market',마트:'Mart',슈퍼:'Supermarket',상가:'Shopping
   미용실:'Hair salon',노래방:'Karaoke',찜질방:'Korean sauna',목욕탕:'Bathhouse',세탁소:'Laundry',편의점:'Convenience store',
   주차장:'Parking lot',화장실:'Restroom',출구:'Exit',입구:'Entrance',매표소:'Ticket office',안내소:'Information center',
   거리:'Street',마을:'Village',해수욕장:'Beach',타워:'Tower',빌딩:'Building',센터:'Center',대교:'Bridge'};
+// glossary word in the UI language (es/ja/zh from i18n.js, otherwise English): Gwangyang Market / Mercado Gwangyang / Gwangyang 市場
+function glossWord(k){const i={es:0,ja:1,zh:2}[PREF.lang],g=L10N&&L10N.gloss[k];return i!==undefined&&g?g[i]:GLOSS[k]}
+function glossName(k,nm){const w=glossWord(k);return !nm?w:PREF.lang==='es'?w+' '+nm:nm+' '+w}
 function glossOf(w){
   let best=null;
   for(const k in GLOSS)if(w.endsWith(k)&&(!best||k.length>best.length))best=k;
@@ -1772,7 +1797,7 @@ function glossOf(w){
   if(name.length>4||(best.length===1&&name.length<2))return null;   // 역/궁 need a real name (서울역), not noise
   if(name&&![...name].every(ch=>commonSyl().has(ch)))return null;
   const nm=name?romanize(name):'';
-  return {name,part:best,tr:(nm?nm[0].toUpperCase()+nm.slice(1)+' ':'')+GLOSS[best],roman:romanize(w)};
+  return {name,part:best,tr:glossName(best,nm?nm[0].toUpperCase()+nm.slice(1):''),roman:romanize(w)};
 }
 let COMMON=null;
 function commonSyl(){
@@ -1792,8 +1817,9 @@ function scanResult(lines){
 async function scanTranslate(){
   if(!SCAN.other.some(o=>!o.tr)||!('Translator' in self))return;
   try{
-    if(await Translator.availability({sourceLanguage:'ko',targetLanguage:'en'})==='unavailable')return;
-    const t=await Translator.create({sourceLanguage:'ko',targetLanguage:'en'});
+    const to=['es','ja','zh'].includes(PREF.lang)?PREF.lang:'en';
+    if(await Translator.availability({sourceLanguage:'ko',targetLanguage:to})==='unavailable')return;
+    const t=await Translator.create({sourceLanguage:'ko',targetLanguage:to});
     for(const o of SCAN.other)if(!o.tr)o.tr=await t.translate(o.text);
     if(cur().name==='scan'&&SCAN.stage==='result')render(false);
   }catch(e){}
@@ -1820,6 +1846,18 @@ function romanize(str){
     out+=ini+V[s.v]+fin;
   });
   return out;
+}
+/* ---- SCR-02 Language picker: after onboarding's [Get started], and from Settings > Language ---- */
+function scrLang(p){
+  return `<div class="scr full langsel">
+    <header class="appbar sub">${p.first?'<span style="width:44px;height:44px"></span>':`<button class="ib gl" data-act="back" aria-label="${tr('back')}"><span class="ms">arrow_back</span></button>`}</header>
+    <main class="content">
+      <span class="ms lang-ic">translate</span>
+      <h1 class="lang-h">${tr('langT')}</h1><p class="lang-d">${tr('langD')}</p>
+      <div class="lang-list" role="radiogroup" aria-label="${tr('langT')}">${LANGS.map(([c,n,e])=>{const on=PREF.lang===c;return `<button class="lang-row ${on?'on':''}" role="radio" aria-checked="${on}" data-act="pickLang" data-lang="${c}" lang="${c}"><span class="ln">${n}</span><span class="le">${c==='en'?'':e}</span><span class="ms ${on?'f':''}">${on?'radio_button_checked':'radio_button_unchecked'}</span></button>`}).join('')}</div>
+    </main>
+    <div class="lang-go"><button class="btn filled lg" data-act="langDone">${tr('langGo')}</button></div>
+  </div>`;
 }
 function scrError(){
   return `<div class="scr full"><div class="empty"><span class="ms">error</span><h2>${tr('errT')}</h2><p>${tr('errD')}</p><button class="btn tonal" data-act="back">${tr('retryLoad')}</button></div></div>`;
@@ -1856,7 +1894,9 @@ const ACT={
   peek:(el,e)=>{if(e.target.closest('[data-act=star]'))return;const s=byId[el.dataset.id];sheet(`<div style="position:relative">${starBtn(s.id)}${backHTML(s)}</div>`)},
   toggleRoman:()=>{DB.showRoman=!DB.showRoman;save();render(false)},
   voice:()=>{if(ttsOK())snack(tr('protoTts'));else dlgVoice()},
-  lang:()=>{setLang(PREF.lang==='ko'?'en':'ko')},
+  lang:()=>push('lang',{first:false}),
+  pickLang:el=>setLang(el.dataset.lang),
+  langDone:()=>{if(cur().p.first){stack=[{name:'tabs',p:{tab:'learn'}}];anim='fade';render()}else pop()},
   replayIntro:()=>push('onboarding',{first:false}),
   reset:()=>dlgReset(),
   licenses:()=>snack(tr('protoLic')),
