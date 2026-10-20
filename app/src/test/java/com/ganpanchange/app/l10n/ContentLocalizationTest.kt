@@ -94,6 +94,13 @@ class ContentLocalizationTest {
         }
     }
 
+    @Test fun `L10N-13 일본어·중국어 콘텐츠는 전각 문장부호를 쓴다`() {
+        listOf("ja", "zh-CN").forEach { tag ->
+            val bad = CjkPunctuation.halfWidthNextToCjk(File(content, "i18n/$tag.json").readText())
+            assertTrue(bad.isEmpty(), "$tag uses half-width punctuation next to CJK text (use ，！？：（）): ${bad.take(5)}")
+        }
+    }
+
     @Test fun `L10N-07 콘텐츠 문구에도 ☆가 없다`() {
         File(content, "i18n").listFiles().orEmpty().forEach { f ->
             assertTrue('☆' !in f.readText(), "${f.name} still uses ☆ (use ♡)")

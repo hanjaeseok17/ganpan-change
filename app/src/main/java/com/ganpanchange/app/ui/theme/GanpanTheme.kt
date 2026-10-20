@@ -18,6 +18,8 @@ object GanpanPalette {
     val surface = Color(0xFFFFFFFF)
     val textPrimary = Color(0xFF3B2B33)
     val textSecondary = Color(0xFF7A6570)
+    /** Outline and button edge (PRD §4.2.1 `outline`). */
+    val outline = Color(0xFFF5C2D3)
     val error = Color(0xFFD93A3A)
 }
 

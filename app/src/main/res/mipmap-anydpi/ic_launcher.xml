@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Placeholder launcher icon: pink background + white sign plate. The final "간" icon comes in Phase 6 (PRD §4.17). -->
+<!-- Launcher icon (PRD §4.17): pink background, white sign plate with a pink "간". -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@color/ganpan_primary" />
     <foreground android:drawable="@drawable/ic_launcher_foreground" />
-    <monochrome android:drawable="@drawable/ic_launcher_foreground" />
+    <monochrome android:drawable="@drawable/ic_launcher_monochrome" />
 </adaptive-icon>

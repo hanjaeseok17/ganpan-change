@@ -160,6 +160,7 @@
 ├── settings.gradle.kts          # include(":app", ":domain")
 ├── build.gradle.kts
 ├── gradle.properties            # android.overridePathCheck=true (한글 경로, PRD §8.4)
+│                                # 빌드 결과물은 ~/.ganpan-build/GanpanChange-<해시>/ (루트 build.gradle.kts, PRD §8.4)
 ├── gradle/libs.versions.toml
 ├── domain/                      # 순수 Kotlin(JVM) — kotlin("jvm") + `java-test-fixtures`
 │   └── src/

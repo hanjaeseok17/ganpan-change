@@ -89,6 +89,21 @@ class StringResourcesTest {
         if (!quoted) assertTrue(!Regex("""(?<!\\)'""").containsMatchIn(raw), "$name: escape ' as \\' (or quote the whole text)")
     }
 
+    @Test fun `L10N-13 일본어·중국어 UI 문구는 전각 문장부호를 쓴다`() {
+        listOf("ja", "zh-rCN").forEach { lang ->
+            localized.getValue(lang).rawTexts().forEach { (key, raw) ->
+                val bad = CjkPunctuation.halfWidthNextToCjk(raw)
+                assertTrue(bad.isEmpty(), "values-$lang $key: half-width punctuation $bad (use ，！？：（）)")
+            }
+        }
+    }
+
+    @Test fun `L10N-13 검사 자체 - 반각은 잡고 전각과 숫자 사이는 통과`() {
+        assertEquals(listOf("张,"), CjkPunctuation.halfWidthNextToCjk("第4张,共10张"))
+        assertEquals(listOf("た!"), CjkPunctuation.halfWidthNextToCjk("見ました!"))
+        assertEquals(emptyList(), CjkPunctuation.halfWidthNextToCjk("第4张，共10张！（答对1题）9:00"))
+    }
+
     @Test fun `L10N-07 저장 아이콘은 ♡이고 ☆는 쓰지 않는다`() {
         (localized + ("en" to source)).forEach { (lang, file) ->
             file.rawTexts().forEach { (key, raw) -> assertTrue('☆' !in raw, "$lang $key still uses ☆ (use ♡)") }

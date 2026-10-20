@@ -1148,10 +1148,10 @@ ID는 사진 파일 이름에도 쓰인다(§6.4.1). 표준 발음은 표기와 
 | 종류 | 앱 경로 | 프로토타입 경로 | 이름 |
 |---|---|---|---|
 | 실제 사진 | `app/src/main/assets/photos/` | `design/photos/` | `<id>.jpg`, 두 번째부터 `<id>-2.jpg`, `<id>-3.jpg` … |
-| AI 사진 | `app/src/main/assets/photos/ai/` | `design/photos/ai/` | `<id>.png` |
+| AI 사진 | `app/src/main/assets/photos/ai/` | `design/photos/ai/` | 앱 `<id>.jpg` (원본 `<id>.png`) |
 
 - `<id>`는 카드 ID(§5.2 표의 ID 열). 예: 식당 → `sikdang.jpg`, 버스 정류장 → `beoseu-jeongnyujang.jpg`
-- 확장자는 `jpg` · `jpeg` · `png` · `webp` 모두 허용. 앱 빌드 시 `webp`로 변환(품질 80)을 권장한다.
+- 확장자는 `jpg` · `jpeg` · `png` · `webp` 모두 허용. 앱에는 `tools/export/convert-photos.ps1`로 **JPEG(품질 85)**로 바꿔 넣는다(원본 PNG 60장 139MB → 약 14MB, 장당 약 230KB). webp는 변환 도구가 생기면 바꿔도 된다(파일 이름 규칙은 같음).
 - 앱은 시작할 때 `AssetManager.list("photos")`로 파일 목록을 읽어 카드 `id`와 짝을 짓는다. **JSON 수정이나 코드 수정이 필요 없다.**
 - 같은 카드에 실제 사진이 1장이라도 있으면 AI 사진은 쓰지 않는다. 실제 사진을 다 모으면 `photos/ai/` 폴더를 지워도 된다.
 - 번호가 이어지지 않으면(`-2` 없이 `-3`) `-3`부터는 무시한다.
@@ -1159,7 +1159,7 @@ ID는 사진 파일 이름에도 쓰인다(§6.4.1). 표준 발음은 표기와 
 #### 6.4.2 사진 규격 · 촬영 가이드
 | 항목 | 기준 |
 |---|---|
-| 비율 · 크기 | 세로 **3:4**, 1080 × 1440px 이상 (앱에는 1080 × 1440 webp, 장당 300KB 이하로 넣는다). 현재 AI 사진 60장은 Gemini 원본 896 × 1200px PNG — 앱에 넣을 때 같은 크기의 webp로 바꾼다 |
+| 비율 · 크기 | 세로 **3:4**, 1080 × 1440px 이상 (앱에는 장당 300KB 이하 JPEG로 넣는다). 현재 AI 사진 60장은 Gemini 원본 896 × 1200px PNG — 앱에는 같은 크기의 JPEG(품질 85)로 넣었다 |
 | 구도 | 학습 단어가 **화면에서 가장 크고 선명한 글자**여야 한다. 간판이 사진 높이의 30~60%를 차지하도록 |
 | 영어 | 간판에 영어 번역이 함께 있으면 잘라내거나 다른 간판을 찍는다(앞면에서 정답이 보이면 안 됨) |
 | 개인정보 | 사람 얼굴, 차량 번호판은 흐리게 처리하거나 피한다 |
@@ -1200,7 +1200,7 @@ ID는 사진 파일 이름에도 쓰인다(§6.4.1). 표준 발음은 표기와 
 |---|---|
 | NFR-1 | 스와이프·뒤집기 애니메이션은 중급 기기에서 끊김 없이(60fps, 프레임 드롭 5% 이하) 동작한다. |
 | NFR-2 | 앱 콜드 스타트부터 Learn 탭 표시까지 2초 이내(중급 기기 기준). |
-| NFR-3 | 설치 용량: 사진 제외 15MB 이하(내장 글꼴 Nunito·Jua, 음성 파일, ML Kit 한국어 인식 모델 포함). 사진은 장당 300KB 이하 webp로 넣어 실제 사진 100장 기준 전체 50MB 이하. 150장을 넘으면 Play Asset Delivery(install-time pack)로 분리를 검토한다. |
+| NFR-3 | 설치 용량: 사진 제외 15MB 이하(내장 글꼴 Nunito·Jua, 음성 파일, ML Kit 한국어 인식 모델 포함). 사진은 장당 300KB 이하 JPEG(또는 webp)로 넣어 실제 사진 100장 기준 전체 50MB 이하. 150장을 넘으면 Play Asset Delivery(install-time pack)로 분리를 검토한다. |
 
 ### 7.2 오프라인 · 개인정보
 | ID | 요구사항 |
@@ -1306,7 +1306,8 @@ app/src/main/java/.../ganpan/
 
 ### 8.4 개발 환경 제약
 - 프로젝트 경로(`바탕화면\간판`)에 한글이 포함되어 있어, Windows에서 Android Gradle Plugin 빌드가 실패할 수 있다. `gradle.properties`에 `android.overridePathCheck=true`를 추가한다.
-- 프로젝트 폴더가 OneDrive 동기화 대상이므로 `build/`, `.gradle/` 등 빌드 산출물은 `.gitignore`에 포함하고, 빌드 속도 문제 발생 시 OneDrive 밖으로 이동을 검토한다.
+- **빌드 결과물은 프로젝트 밖** `%USERPROFILE%.ganpan-buildGanpanChange-<경로 해시>`에 만든다(루트 `build.gradle.kts`). 한글 경로에서는 Gradle 테스트 실행기가 테스트 클래스를 읽지 못하고(ClassNotFoundException), OneDrive가 빌드 결과물을 동기화하지 않게 하기 위해서다. 위치는 `-Pganpan.buildRoot=…`로 바꿀 수 있다.
+- 빌드에는 Android Studio 내장 JDK(JBR)를 쓴다(`JAVA_HOME`). 시스템의 JDK 11로는 Gradle 9가 실행되지 않는다.
 
 ---
 
