@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light pink theme only (NFR-32). Colors on screen come from ui/theme; this is the window behind Compose. -->
+    <style name="Theme.Ganpan" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">@color/ganpan_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

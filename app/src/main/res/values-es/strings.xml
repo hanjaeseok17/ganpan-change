@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">Ganpan Change</string>
+    <plurals name="signs_count">
+        <item quantity="one">%d letrero</item>
+        <item quantity="many">%d letreros</item>
+        <item quantity="other">%d letreros</item>
+    </plurals>
+    <string name="error_title">No se han podido cargar los letreros</string>
+    <string name="error_body">Si vuelve a pasar, reinstala la app.</string>
+    <string name="error_retry">Reintentar</string>
+</resources>

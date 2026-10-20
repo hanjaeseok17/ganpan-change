@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_title">간판체인지</string>
+    <plurals name="signs_count">
+        <item quantity="other">%d장</item>
+    </plurals>
+    <string name="error_title">간판 데이터를 불러오지 못했어요</string>
+    <string name="error_body">계속되면 앱을 다시 설치해 주세요.</string>
+    <string name="error_retry">다시 시도</string>
+</resources>

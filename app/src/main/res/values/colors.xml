@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Window and launcher colors only. Compose colors: ui/theme/GanpanColors (PRD §4.2.1). -->
+    <color name="ganpan_background">#FFF6F3</color>
+    <color name="ganpan_primary">#D6336C</color>
+    <color name="ganpan_on_primary">#FFFFFF</color>
+</resources>

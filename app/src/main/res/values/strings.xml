@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Source strings (English, release default). Every key here must exist in values-ko, -es, -ja and -zh-rCN
+  with the same placeholders (TC-L10N-01..04). Localize, don't translate (docs/IMPLEMENTATION_DESIGN.md §8.7).
+  Source of the copy: design/prototype3.html STR.en / STR.ko, design/i18n.js ui.es / ui.ja / ui.zh.
+-->
+<resources>
+    <!-- Launcher label. Same in every language (PRD §4.17). -->
+    <string name="app_name" translatable="false">Ganpan Change</string>
+    <!-- Title shown inside the app (Learn tab). Korean UI: 간판체인지. -->
+    <string name="app_title">Ganpan Change</string>
+    <!-- Number of sign cards, e.g. "60 signs". -->
+    <plurals name="signs_count">
+        <item quantity="one">%d sign</item>
+        <item quantity="other">%d signs</item>
+    </plurals>
+    <!-- SCR-90 data error screen (PRD §4.15) -->
+    <string name="error_title">Couldn\'t load signs</string>
+    <string name="error_body">Please reinstall the app if this keeps happening.</string>
+    <!-- SCR-90 button: reload the card data -->
+    <string name="error_retry">Try again</string>
+</resources>
