@@ -6,7 +6,7 @@
 | 문서 버전 | **v1.0 (최종)** — `design/prototype3.html` 기준으로 최종 갱신. 이 문서와 prototype3로 설계·개발을 진행한다 (변경 내역 §1.6) |
 | 작성일 | 2026-10-07 (v0.5 수정 2026-10-18, v1.0 최종 갱신 2026-10-20) |
 | 작성자 | 한재석 |
-| 플랫폼 | Android (Kotlin + Jetpack Compose) |
+| 플랫폼 | Android **네이티브 앱** (Kotlin + Jetpack Compose) |
 | 기준 프로토타입 | `design/prototype3.html` (화면·디자인·동작·문구의 기준) |
 | 상태 | 확정 — 개발 기준 문서 |
 
@@ -44,6 +44,7 @@
 - iOS 버전
 
 ### 1.5 기준 프로토타입 (`design/prototype3.html`)
+- 앱은 **Kotlin 네이티브 앱**이다. prototype3의 HTML을 WebView·하이브리드로 감싸 쓰지 않고, 화면을 Jetpack Compose로 새로 만든다. prototype3는 "이렇게 보이고 이렇게 동작해야 한다"는 기준으로만 쓴다.
 - 앱은 **`design/prototype3.html`의 화면·디자인·동작·문구 그대로** 만든다. 이 문서는 그 내용을 Android 개발에 필요한 규격(dp·sp·색상 토큰·데이터·권한·저장 방식)으로 옮겨 적은 것이다.
 - 이 문서와 prototype3가 다르면 **화면 모양·동작·문구는 prototype3를**, 저장 방식·권한·라이브러리 같은 Android 구현 사항은 **이 문서를** 따른다. 다른 점을 발견하면 둘 중 하나를 고쳐 맞춘다.
 - 프로토타입 실행: 로컬 서버 `node tools/ai-photos/server.js 5173` → `http://localhost:5173/design/prototype3.html` (사진·음성·사진 번역 OCR이 서버를 통해 동작). 폭 760px 이하 창에서는 폰 화면만 꽉 차게 보인다.
