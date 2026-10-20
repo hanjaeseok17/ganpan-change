@@ -11,8 +11,9 @@
         android:localeConfig="@xml/locales_config"
         android:supportsRtl="true"
         android:theme="@style/Theme.Ganpan"
-        tools:ignore="UnusedAttribute">
-        <!-- localeConfig is read on API 33+; older versions use AppCompat's AppLocalesMetadataHolderService below -->
+        tools:ignore="UnusedAttribute,DataExtractionRules">
+        <!-- localeConfig is read on API 33+; older versions use AppCompat's AppLocalesMetadataHolderService below.
+             Backup: allowBackup=false turns it off up to Android 11; data_extraction_rules covers 12+ (NFR-12). -->
 
         <activity
             android:name=".MainActivity"

@@ -26,6 +26,9 @@ private val colorScheme = lightColorScheme(
     onPrimary = GanpanPalette.onPrimary,
     primaryContainer = GanpanPalette.primaryContainer,
     onPrimaryContainer = GanpanPalette.onPrimaryContainer,
+    // Tonal buttons use the pink container too (CMP-07)
+    secondaryContainer = GanpanPalette.primaryContainer,
+    onSecondaryContainer = GanpanPalette.onPrimaryContainer,
     background = GanpanPalette.background,
     onBackground = GanpanPalette.textPrimary,
     surface = GanpanPalette.surface,
