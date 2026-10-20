@@ -1,0 +1,951 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "food",
+      "order": 1
+    },
+    {
+      "id": "shopping",
+      "order": 2
+    },
+    {
+      "id": "hot",
+      "order": 3
+    },
+    {
+      "id": "landmarks",
+      "order": 4
+    },
+    {
+      "id": "transport",
+      "order": 5
+    },
+    {
+      "id": "essentials",
+      "order": 6
+    }
+  ],
+  "signs": [
+    {
+      "id": "sikdang",
+      "korean": "식당",
+      "pronunciation": "식땅",
+      "romanization": "sikdang",
+      "category": "food",
+      "loanword": null,
+      "style": {
+        "type": "storefront",
+        "background": "#B71C1C",
+        "foreground": "#FFFFFF",
+        "border": "#FFD54F",
+        "subText": "☎ 02-123-4567"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "jeonju-bibimbap",
+      "korean": "전주비빔밥",
+      "pronunciation": "전주비빔빱",
+      "romanization": "jeonju bibimbap",
+      "category": "food",
+      "loanword": null,
+      "style": {
+        "type": "storefront",
+        "background": "#4E342E",
+        "foreground": "#FFF8E1",
+        "border": "#D7CCC8"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "bunsik",
+      "korean": "분식",
+      "pronunciation": null,
+      "romanization": "bunsik",
+      "category": "food",
+      "loanword": null,
+      "style": {
+        "type": "storefront",
+        "background": "#F9A825",
+        "foreground": "#3E2723",
+        "border": "#3E2723"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "gogitjip",
+      "korean": "고깃집",
+      "pronunciation": "고기찝",
+      "romanization": "gogitjip",
+      "category": "food",
+      "loanword": null,
+      "style": {
+        "type": "storefront",
+        "background": "#4E342E",
+        "foreground": "#FFCC80",
+        "border": "#FFCC80"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "chikin",
+      "korean": "치킨",
+      "pronunciation": null,
+      "romanization": "chikin",
+      "category": "food",
+      "loanword": {
+        "word": "chicken",
+        "language": "en"
+      },
+      "style": {
+        "type": "storefront",
+        "background": "#FFC107",
+        "foreground": "#B71C1C",
+        "border": "#B71C1C"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "kape",
+      "korean": "카페",
+      "pronunciation": null,
+      "romanization": "kape",
+      "category": "food",
+      "loanword": {
+        "word": "café",
+        "language": "fr"
+      },
+      "style": {
+        "type": "storefront",
+        "background": "#3E2723",
+        "foreground": "#FFF3E0",
+        "border": "#A1887F"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "ppangjip",
+      "korean": "빵집",
+      "pronunciation": "빵찝",
+      "romanization": "ppangjip",
+      "category": "food",
+      "loanword": null,
+      "style": {
+        "type": "storefront",
+        "background": "#FFF8E1",
+        "foreground": "#6D4C41",
+        "border": "#A1887F"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "pojangmacha",
+      "korean": "포장마차",
+      "pronunciation": null,
+      "romanization": "pojangmacha",
+      "category": "food",
+      "loanword": null,
+      "style": {
+        "type": "storefront",
+        "background": "#FF6F00",
+        "foreground": "#FFFFFF",
+        "border": "#FFFFFF"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "gukbap",
+      "korean": "국밥",
+      "pronunciation": "국빱",
+      "romanization": "gukbap",
+      "category": "food",
+      "loanword": null,
+      "style": {
+        "type": "storefront",
+        "background": "#FFFFFF",
+        "foreground": "#212121",
+        "border": "#B71C1C"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "hoetjip",
+      "korean": "횟집",
+      "pronunciation": "회찝",
+      "romanization": "hoetjip",
+      "category": "food",
+      "loanword": null,
+      "style": {
+        "type": "storefront",
+        "background": "#0277BD",
+        "foreground": "#FFFFFF",
+        "border": "#FFFFFF"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "pyeonuijeom",
+      "korean": "편의점",
+      "pronunciation": "펴니점",
+      "romanization": "pyeonuijeom",
+      "category": "shopping",
+      "loanword": null,
+      "style": {
+        "type": "storefront",
+        "background": "#37474F",
+        "foreground": "#FFFFFF",
+        "border": "#80CBC4",
+        "subText": "24"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "myeonsejeom",
+      "korean": "면세점",
+      "pronunciation": null,
+      "romanization": "myeonsejeom",
+      "category": "shopping",
+      "loanword": null,
+      "style": {
+        "type": "storefront",
+        "background": "#212121",
+        "foreground": "#FFD54F",
+        "border": "#FFD54F"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "hwajangpum",
+      "korean": "화장품",
+      "pronunciation": null,
+      "romanization": "hwajangpum",
+      "category": "shopping",
+      "loanword": null,
+      "style": {
+        "type": "storefront",
+        "background": "#FCE4EC",
+        "foreground": "#AD1457",
+        "border": "#AD1457"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "jeontongsijang",
+      "korean": "전통시장",
+      "pronunciation": null,
+      "romanization": "jeontongsijang",
+      "category": "shopping",
+      "loanword": null,
+      "style": {
+        "type": "storefront",
+        "background": "#5D4037",
+        "foreground": "#FFF8E1",
+        "border": "#FFD54F"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "yasijang",
+      "korean": "야시장",
+      "pronunciation": null,
+      "romanization": "yasijang",
+      "category": "shopping",
+      "loanword": null,
+      "style": {
+        "type": "storefront",
+        "background": "#1A237E",
+        "foreground": "#FFEB3B",
+        "border": "#FF4081"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "baekhwajeom",
+      "korean": "백화점",
+      "pronunciation": "배콰점",
+      "romanization": "baekhwajeom",
+      "category": "shopping",
+      "loanword": null,
+      "style": {
+        "type": "storefront",
+        "background": "#263238",
+        "foreground": "#FFFFFF",
+        "border": "#B0BEC5"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "ginyeompum",
+      "korean": "기념품",
+      "pronunciation": null,
+      "romanization": "ginyeompum",
+      "category": "shopping",
+      "loanword": null,
+      "style": {
+        "type": "storefront",
+        "background": "#00695C",
+        "foreground": "#FFFFFF",
+        "border": "#FFD54F"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "angyeongjeom",
+      "korean": "안경점",
+      "pronunciation": null,
+      "romanization": "angyeongjeom",
+      "category": "shopping",
+      "loanword": null,
+      "style": {
+        "type": "storefront",
+        "background": "#FFFFFF",
+        "foreground": "#0D47A1",
+        "border": "#0D47A1"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "harin",
+      "korean": "할인",
+      "pronunciation": "하린",
+      "romanization": "harin",
+      "category": "shopping",
+      "loanword": null,
+      "style": {
+        "type": "sticker",
+        "background": "#FFEB3B",
+        "foreground": "#D50000",
+        "shape": "rect"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "yeongeopjung",
+      "korean": "영업중",
+      "pronunciation": "영업쭝",
+      "romanization": "yeongeopjung",
+      "category": "shopping",
+      "loanword": null,
+      "style": {
+        "type": "sticker",
+        "background": "#2E7D32",
+        "foreground": "#FFFFFF",
+        "shape": "circle"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "noraebang",
+      "korean": "노래방",
+      "pronunciation": null,
+      "romanization": "noraebang",
+      "category": "hot",
+      "loanword": null,
+      "style": {
+        "type": "storefront",
+        "background": "#6A1B9A",
+        "foreground": "#FFEB3B",
+        "border": "#F06292"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "gongbang",
+      "korean": "공방",
+      "pronunciation": null,
+      "romanization": "gongbang",
+      "category": "hot",
+      "loanword": null,
+      "style": {
+        "type": "storefront",
+        "background": "#5D4037",
+        "foreground": "#FFF8E1",
+        "border": "#BCAAA4"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "jjimjilbang",
+      "korean": "찜질방",
+      "pronunciation": null,
+      "romanization": "jjimjilbang",
+      "category": "hot",
+      "loanword": null,
+      "style": {
+        "type": "storefront",
+        "background": "#BF360C",
+        "foreground": "#FFFFFF",
+        "border": "#FFCC80"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "bangtalchul",
+      "korean": "방탈출",
+      "pronunciation": null,
+      "romanization": "bangtalchul",
+      "category": "hot",
+      "loanword": null,
+      "style": {
+        "type": "storefront",
+        "background": "#212121",
+        "foreground": "#FF1744",
+        "border": "#FF1744"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "selpeu-sajingwan",
+      "korean": "셀프 사진관",
+      "pronunciation": null,
+      "romanization": "selpeu sajingwan",
+      "category": "hot",
+      "loanword": {
+        "word": "self",
+        "language": "en"
+      },
+      "style": {
+        "type": "storefront",
+        "background": "#FFFFFF",
+        "foreground": "#212121",
+        "border": "#212121"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "manhwakape",
+      "korean": "만화카페",
+      "pronunciation": null,
+      "romanization": "manhwakape",
+      "category": "hot",
+      "loanword": null,
+      "style": {
+        "type": "storefront",
+        "background": "#FFEB3B",
+        "foreground": "#212121",
+        "border": "#212121"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "hanbok-daeyeojeom",
+      "korean": "한복대여점",
+      "pronunciation": "한복때여점",
+      "romanization": "hanbok daeyeojeom",
+      "category": "hot",
+      "loanword": null,
+      "style": {
+        "type": "storefront",
+        "background": "#AD1457",
+        "foreground": "#FFFFFF",
+        "border": "#F8BBD0"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "jeonmangdae",
+      "korean": "전망대",
+      "pronunciation": null,
+      "romanization": "jeonmangdae",
+      "category": "hot",
+      "loanword": null,
+      "style": {
+        "type": "public",
+        "background": "#1565C0",
+        "foreground": "#FFFFFF",
+        "icon": "landscape"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "hanongmaeul",
+      "korean": "한옥마을",
+      "pronunciation": "하농마을",
+      "romanization": "hanongmaeul",
+      "category": "hot",
+      "loanword": null,
+      "style": {
+        "type": "public",
+        "background": "#5D4037",
+        "foreground": "#FFFFFF",
+        "icon": "cottage"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "bangmulgwan",
+      "korean": "박물관",
+      "pronunciation": "방물관",
+      "romanization": "bangmulgwan",
+      "category": "hot",
+      "loanword": null,
+      "style": {
+        "type": "public",
+        "background": "#37474F",
+        "foreground": "#FFFFFF",
+        "icon": "museum"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "gyeongbokgung",
+      "korean": "경복궁",
+      "pronunciation": "경복꿍",
+      "romanization": "gyeongbokgung",
+      "category": "landmarks",
+      "loanword": null,
+      "style": {
+        "type": "public",
+        "background": "#6D4C41",
+        "foreground": "#FFFFFF",
+        "icon": "castle"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "changdeokgung",
+      "korean": "창덕궁",
+      "pronunciation": "창덕꿍",
+      "romanization": "changdeokgung",
+      "category": "landmarks",
+      "loanword": null,
+      "style": {
+        "type": "public",
+        "background": "#6D4C41",
+        "foreground": "#FFFFFF",
+        "icon": "castle"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "myeongdong",
+      "korean": "명동",
+      "pronunciation": null,
+      "romanization": "myeongdong",
+      "category": "landmarks",
+      "loanword": null,
+      "style": {
+        "type": "public",
+        "background": "#6D4C41",
+        "foreground": "#FFFFFF",
+        "icon": "shopping_bag"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "insadong",
+      "korean": "인사동",
+      "pronunciation": null,
+      "romanization": "insadong",
+      "category": "landmarks",
+      "loanword": null,
+      "style": {
+        "type": "public",
+        "background": "#6D4C41",
+        "foreground": "#FFFFFF",
+        "icon": "palette"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "namsangongwon",
+      "korean": "남산공원",
+      "pronunciation": null,
+      "romanization": "namsangongwon",
+      "category": "landmarks",
+      "loanword": null,
+      "style": {
+        "type": "public",
+        "background": "#6D4C41",
+        "foreground": "#FFFFFF",
+        "icon": "park"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "gwangjangsijang",
+      "korean": "광장시장",
+      "pronunciation": null,
+      "romanization": "gwangjangsijang",
+      "category": "landmarks",
+      "loanword": null,
+      "style": {
+        "type": "public",
+        "background": "#6D4C41",
+        "foreground": "#FFFFFF",
+        "icon": "storefront"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "dongdaemun",
+      "korean": "동대문",
+      "pronunciation": null,
+      "romanization": "dongdaemun",
+      "category": "landmarks",
+      "loanword": null,
+      "style": {
+        "type": "public",
+        "background": "#6D4C41",
+        "foreground": "#FFFFFF",
+        "icon": "apartment"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "hongdaeipgu",
+      "korean": "홍대입구",
+      "pronunciation": "홍대입꾸",
+      "romanization": "hongdaeipgu",
+      "category": "landmarks",
+      "loanword": null,
+      "style": {
+        "type": "public",
+        "background": "#6D4C41",
+        "foreground": "#FFFFFF",
+        "icon": "music_note"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "itaewon",
+      "korean": "이태원",
+      "pronunciation": null,
+      "romanization": "itaewon",
+      "category": "landmarks",
+      "loanword": null,
+      "style": {
+        "type": "public",
+        "background": "#6D4C41",
+        "foreground": "#FFFFFF",
+        "icon": "public"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "hanganggongwon",
+      "korean": "한강공원",
+      "pronunciation": null,
+      "romanization": "hanganggongwon",
+      "category": "landmarks",
+      "loanword": null,
+      "style": {
+        "type": "public",
+        "background": "#6D4C41",
+        "foreground": "#FFFFFF",
+        "icon": "water"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "jihacheol",
+      "korean": "지하철",
+      "pronunciation": null,
+      "romanization": "jihacheol",
+      "category": "transport",
+      "loanword": null,
+      "style": {
+        "type": "public",
+        "background": "#263238",
+        "foreground": "#FFFFFF",
+        "icon": "subway"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "gonghang",
+      "korean": "공항",
+      "pronunciation": null,
+      "romanization": "gonghang",
+      "category": "transport",
+      "loanword": null,
+      "style": {
+        "type": "public",
+        "background": "#0277BD",
+        "foreground": "#FFFFFF",
+        "icon": "flight"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "beoseu-jeongnyujang",
+      "korean": "버스 정류장",
+      "pronunciation": "버스 정뉴장",
+      "romanization": "beoseu jeongnyujang",
+      "category": "transport",
+      "loanword": null,
+      "style": {
+        "type": "public",
+        "background": "#1565C0",
+        "foreground": "#FFFFFF",
+        "icon": "directions_bus"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "taeksi",
+      "korean": "택시",
+      "pronunciation": null,
+      "romanization": "taeksi",
+      "category": "transport",
+      "loanword": {
+        "word": "taxi",
+        "language": "en"
+      },
+      "style": {
+        "type": "public",
+        "background": "#F9A825",
+        "foreground": "#212121",
+        "icon": "local_taxi"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "gichayeok",
+      "korean": "기차역",
+      "pronunciation": null,
+      "romanization": "gichayeok",
+      "category": "transport",
+      "loanword": null,
+      "style": {
+        "type": "public",
+        "background": "#455A64",
+        "foreground": "#FFFFFF",
+        "icon": "train"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "garataneun-got",
+      "korean": "갈아타는 곳",
+      "pronunciation": "가라타는 곧",
+      "romanization": "garataneun got",
+      "category": "transport",
+      "loanword": null,
+      "style": {
+        "type": "public",
+        "background": "#2E7D32",
+        "foreground": "#FFFFFF",
+        "icon": "transfer_within_a_station"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "chulgu",
+      "korean": "출구",
+      "pronunciation": null,
+      "romanization": "chulgu",
+      "category": "transport",
+      "loanword": null,
+      "style": {
+        "type": "public",
+        "background": "#FFD600",
+        "foreground": "#212121",
+        "icon": "logout"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "maepyoso",
+      "korean": "매표소",
+      "pronunciation": null,
+      "romanization": "maepyoso",
+      "category": "transport",
+      "loanword": null,
+      "style": {
+        "type": "public",
+        "background": "#37474F",
+        "foreground": "#FFFFFF",
+        "icon": "confirmation_number"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "gwangwangannaeso",
+      "korean": "관광안내소",
+      "pronunciation": null,
+      "romanization": "gwangwangannaeso",
+      "category": "transport",
+      "loanword": null,
+      "style": {
+        "type": "public",
+        "background": "#E65100",
+        "foreground": "#FFFFFF",
+        "icon": "info"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "mulpumbogwanham",
+      "korean": "물품보관함",
+      "pronunciation": null,
+      "romanization": "mulpumbogwanham",
+      "category": "transport",
+      "loanword": null,
+      "style": {
+        "type": "public",
+        "background": "#455A64",
+        "foreground": "#FFFFFF",
+        "icon": "luggage"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "hwajangsil",
+      "korean": "화장실",
+      "pronunciation": null,
+      "romanization": "hwajangsil",
+      "category": "essentials",
+      "loanword": null,
+      "style": {
+        "type": "public",
+        "background": "#37474F",
+        "foreground": "#FFFFFF",
+        "icon": "wc"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "yakguk",
+      "korean": "약국",
+      "pronunciation": "약꾹",
+      "romanization": "yakguk",
+      "category": "essentials",
+      "loanword": null,
+      "style": {
+        "type": "vertical",
+        "background": "#FFFFFF",
+        "foreground": "#D32F2F",
+        "border": "#D32F2F"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "hwanjeon",
+      "korean": "환전",
+      "pronunciation": null,
+      "romanization": "hwanjeon",
+      "category": "essentials",
+      "loanword": null,
+      "style": {
+        "type": "storefront",
+        "background": "#0D47A1",
+        "foreground": "#FFD54F",
+        "border": "#FFD54F"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "eunhaeng",
+      "korean": "은행",
+      "pronunciation": null,
+      "romanization": "eunhaeng",
+      "category": "essentials",
+      "loanword": null,
+      "style": {
+        "type": "storefront",
+        "background": "#1565C0",
+        "foreground": "#FFFFFF"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "byeongwon",
+      "korean": "병원",
+      "pronunciation": null,
+      "romanization": "byeongwon",
+      "category": "essentials",
+      "loanword": null,
+      "style": {
+        "type": "storefront",
+        "background": "#FFFFFF",
+        "foreground": "#00695C",
+        "border": "#00897B"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "hotel",
+      "korean": "호텔",
+      "pronunciation": null,
+      "romanization": "hotel",
+      "category": "essentials",
+      "loanword": {
+        "word": "hotel",
+        "language": "en"
+      },
+      "style": {
+        "type": "vertical",
+        "background": "#212121",
+        "foreground": "#FFD54F",
+        "border": "#FFD54F"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "muryo-waipai",
+      "korean": "무료 와이파이",
+      "pronunciation": null,
+      "romanization": "muryo waipai",
+      "category": "essentials",
+      "loanword": {
+        "word": "Wi-Fi",
+        "language": "en"
+      },
+      "style": {
+        "type": "sticker",
+        "background": "#FFFFFF",
+        "foreground": "#1565C0",
+        "shape": "rect"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "heubyeonguyeok",
+      "korean": "흡연구역",
+      "pronunciation": "흐변구역",
+      "romanization": "heubyeonguyeok",
+      "category": "essentials",
+      "loanword": null,
+      "style": {
+        "type": "public",
+        "background": "#455A64",
+        "foreground": "#FFFFFF",
+        "icon": "smoking_rooms"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "geumyeon",
+      "korean": "금연",
+      "pronunciation": "그면",
+      "romanization": "geumyeon",
+      "category": "essentials",
+      "loanword": null,
+      "style": {
+        "type": "sticker",
+        "background": "#FFFFFF",
+        "foreground": "#C62828",
+        "border": "#C62828",
+        "shape": "circle"
+      },
+      "photoFocus": null
+    },
+    {
+      "id": "chungjeon",
+      "korean": "충전",
+      "pronunciation": null,
+      "romanization": "chungjeon",
+      "category": "essentials",
+      "loanword": null,
+      "style": {
+        "type": "public",
+        "background": "#2E7D32",
+        "foreground": "#FFFFFF",
+        "icon": "battery_charging_full"
+      },
+      "photoFocus": null
+    }
+  ]
+}

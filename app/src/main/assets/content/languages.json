@@ -1,0 +1,28 @@
+[
+  {
+    "tag": "ko",
+    "nativeName": "한국어",
+    "englishName": "Korean",
+    "meaningFrom": "en"
+  },
+  {
+    "tag": "en",
+    "nativeName": "English",
+    "englishName": "English"
+  },
+  {
+    "tag": "es",
+    "nativeName": "Español",
+    "englishName": "Spanish"
+  },
+  {
+    "tag": "ja",
+    "nativeName": "日本語",
+    "englishName": "Japanese"
+  },
+  {
+    "tag": "zh-CN",
+    "nativeName": "简体中文",
+    "englishName": "Chinese (Simplified)"
+  }
+]

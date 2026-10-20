@@ -1,0 +1,331 @@
+{
+  "tag": "en",
+  "categories": {
+    "food": "Food & Drink",
+    "shopping": "Convenience & Shopping",
+    "hot": "Hot Places",
+    "landmarks": "Landmarks",
+    "transport": "Getting Around",
+    "essentials": "Travel Essentials"
+  },
+  "signs": {
+    "sikdang": {
+      "meaning": "Restaurant",
+      "note": "General word for a place to eat. Often the last part of a name, e.g. 김밥식당 (gimbap restaurant)."
+    },
+    "jeonju-bibimbap": {
+      "meaning": "Jeonju bibimbap",
+      "note": "Bibimbap from Jeonju, the city most famous for it: rice topped with seasoned vegetables, beef, egg and gochujang. “전주” on a sign promises that style."
+    },
+    "bunsik": {
+      "meaning": "Korean snack food",
+      "note": "Cheap, casual eats like tteokbokki, gimbap and ramyeon — great for a quick meal."
+    },
+    "gogitjip": {
+      "meaning": "Korean BBQ restaurant",
+      "note": "Grill meat at your table. Many places need at least 2 servings per order."
+    },
+    "chikin": {
+      "meaning": "Fried chicken",
+      "note": "Korean fried chicken, often paired with beer: 치맥 (chimaek)."
+    },
+    "kape": {
+      "meaning": "Café",
+      "note": "Sound it out and you already know it! There are cafés on almost every corner."
+    },
+    "ppangjip": {
+      "meaning": "Bakery",
+      "note": "빵 (ppang) means bread, 집 (jip) means house or shop."
+    },
+    "pojangmacha": {
+      "meaning": "Street food tent",
+      "note": "Orange tents serving snacks and soju, mostly at night."
+    },
+    "gukbap": {
+      "meaning": "Rice soup",
+      "note": "Hot soup with rice — cheap and filling. Many shops are open 24 hours."
+    },
+    "hoetjip": {
+      "meaning": "Raw fish restaurant",
+      "note": "Seafood restaurant with fish tanks out front. Common near the sea and fish markets."
+    },
+    "pyeonuijeom": {
+      "meaning": "Convenience store",
+      "note": "Open 24/7 almost everywhere — snacks, drinks, transit card top-ups and more."
+    },
+    "myeonsejeom": {
+      "meaning": "Duty-free shop",
+      "note": "Tax-free shopping for travelers. Bring your passport."
+    },
+    "hwajangpum": {
+      "meaning": "Cosmetics",
+      "note": "Korean skincare and makeup shops — a favorite for visitors."
+    },
+    "jeontongsijang": {
+      "meaning": "Traditional market",
+      "note": "Old-style markets full of street food and local goods."
+    },
+    "yasijang": {
+      "meaning": "Night market",
+      "note": "Food stalls and shops that open in the evening."
+    },
+    "baekhwajeom": {
+      "meaning": "Department store",
+      "note": "Big stores with a food hall on the basement floor — worth a visit."
+    },
+    "ginyeompum": {
+      "meaning": "Souvenirs",
+      "note": "Gift shops for magnets, keychains and snacks to take home."
+    },
+    "angyeongjeom": {
+      "meaning": "Glasses shop",
+      "note": "Glasses are quick and affordable here — many visitors get a pair made in a day."
+    },
+    "harin": {
+      "meaning": "Discount",
+      "note": "Often shown with a percentage, e.g. 30% 할인."
+    },
+    "yeongeopjung": {
+      "meaning": "Open (now)",
+      "note": "Hung on the door while the shop is open for business."
+    },
+    "noraebang": {
+      "meaning": "Karaoke room",
+      "note": "Rent a private room by the hour and sing with friends."
+    },
+    "gongbang": {
+      "meaning": "Craft workshop",
+      "note": "Small studios where you make your own souvenir in a one-day class — rings, candles, pottery or leather goods."
+    },
+    "jjimjilbang": {
+      "meaning": "Korean sauna & spa",
+      "note": "Heated rooms, baths and snacks. Many are open all night."
+    },
+    "bangtalchul": {
+      "meaning": "Escape room",
+      "note": "Solve puzzles to escape the room. Some games are available in English."
+    },
+    "selpeu-sajingwan": {
+      "meaning": "Self photo studio",
+      "note": "Photo booths with props — take strip photos with friends."
+    },
+    "manhwakape": {
+      "meaning": "Comic book café",
+      "note": "Read comics with snacks and drinks, often in cozy cabins."
+    },
+    "hanbok-daeyeojeom": {
+      "meaning": "Hanbok rental",
+      "note": "Rent a traditional Korean outfit by the hour. Wear it to palaces like Gyeongbokgung and you get in free."
+    },
+    "jeonmangdae": {
+      "meaning": "Observatory",
+      "note": "A viewpoint high up, like the top of N Seoul Tower."
+    },
+    "hanongmaeul": {
+      "meaning": "Hanok village",
+      "note": "Streets of traditional Korean houses, like Bukchon in Seoul."
+    },
+    "bangmulgwan": {
+      "meaning": "Museum",
+      "note": "Many national museums are free to enter."
+    },
+    "gyeongbokgung": {
+      "meaning": "Gyeongbokgung Palace",
+      "note": "The largest royal palace of the Joseon dynasty. 궁 (gung) means palace. Entry is free if you wear hanbok."
+    },
+    "changdeokgung": {
+      "meaning": "Changdeokgung Palace",
+      "note": "A UNESCO World Heritage palace, famous for its Secret Garden (후원)."
+    },
+    "myeongdong": {
+      "meaning": "Myeongdong",
+      "note": "Seoul’s busiest shopping street — cosmetics, street food and currency exchange."
+    },
+    "insadong": {
+      "meaning": "Insadong",
+      "note": "Traditional crafts, tea houses and galleries. Great for souvenirs."
+    },
+    "namsangongwon": {
+      "meaning": "Namsan Park",
+      "note": "The park on Namsan mountain, home of N Seoul Tower. 공원 (gongwon) means park."
+    },
+    "gwangjangsijang": {
+      "meaning": "Gwangjang Market",
+      "note": "One of Seoul’s oldest markets, famous for bindaetteok and mayak gimbap."
+    },
+    "dongdaemun": {
+      "meaning": "Dongdaemun",
+      "note": "Shopping district open late into the night, next to the DDP. 문 (mun) means gate."
+    },
+    "hongdaeipgu": {
+      "meaning": "Hongdae (Hongik Univ.)",
+      "note": "Young, lively area with street performers, cafés and nightlife. 입구 (ipgu) means entrance."
+    },
+    "itaewon": {
+      "meaning": "Itaewon",
+      "note": "International neighborhood with restaurants from around the world."
+    },
+    "hanganggongwon": {
+      "meaning": "Han River Park",
+      "note": "Riverside parks along the Han River — order fried chicken and have a picnic."
+    },
+    "jihacheol": {
+      "meaning": "Subway",
+      "note": "Follow this sign to find the station entrance."
+    },
+    "gonghang": {
+      "meaning": "Airport",
+      "note": "Look for 공항철도 (airport railroad) at Seoul Station."
+    },
+    "beoseu-jeongnyujang": {
+      "meaning": "Bus stop",
+      "note": "버스 is “bus”, 정류장 is “stop”."
+    },
+    "taeksi": {
+      "meaning": "Taxi",
+      "note": "Taxi stand. It sounds just like “taxi”."
+    },
+    "gichayeok": {
+      "meaning": "Train station",
+      "note": "기차 means train, 역 means station — KTX trains leave from here."
+    },
+    "garataneun-got": {
+      "meaning": "Transfer",
+      "note": "In subway stations, follow this to change lines."
+    },
+    "chulgu": {
+      "meaning": "Exit",
+      "note": "Subway exits are numbered, e.g. 3번 출구 (Exit 3). Friends often meet “at Exit 3”."
+    },
+    "maepyoso": {
+      "meaning": "Ticket office",
+      "note": "Where you buy tickets at stations, palaces and attractions."
+    },
+    "gwangwangannaeso": {
+      "meaning": "Tourist information",
+      "note": "Free maps and help in English, Chinese and Japanese."
+    },
+    "mulpumbogwanham": {
+      "meaning": "Lockers",
+      "note": "Coin or card lockers for your bags, found in big stations."
+    },
+    "hwajangsil": {
+      "meaning": "Restroom",
+      "note": "Usually free and clean in subway stations and public buildings."
+    },
+    "yakguk": {
+      "meaning": "Pharmacy",
+      "note": "Look for the big red 약 (medicine) sign. Most close around 9 pm."
+    },
+    "hwanjeon": {
+      "meaning": "Currency exchange",
+      "note": "Exchange booths in Myeongdong often have good rates."
+    },
+    "eunhaeng": {
+      "meaning": "Bank",
+      "note": "Banks open on weekdays from 9 am to 4 pm. Look for global ATMs."
+    },
+    "byeongwon": {
+      "meaning": "Hospital / Clinic",
+      "note": "Used for big hospitals and small neighborhood clinics."
+    },
+    "hotel": {
+      "meaning": "Hotel",
+      "note": "A loanword — it sounds just like “hotel”."
+    },
+    "muryo-waipai": {
+      "meaning": "Free Wi-Fi",
+      "note": "무료 means free. You will see it in cafés, buses and subways."
+    },
+    "heubyeonguyeok": {
+      "meaning": "Smoking area",
+      "note": "Smoking is only allowed in marked areas like this one."
+    },
+    "geumyeon": {
+      "meaning": "No smoking",
+      "note": "Smoking is banned in most public places and near entrances."
+    },
+    "chungjeon": {
+      "meaning": "Charging",
+      "note": "Phone or battery charging. Some cafés offer it for free."
+    }
+  },
+  "gloss": {
+    "pattern": "{name} {word}",
+    "words": {
+      "시장": "Market",
+      "마트": "Mart",
+      "슈퍼": "Supermarket",
+      "상가": "Shopping arcade",
+      "쇼핑몰": "Shopping mall",
+      "아울렛": "Outlet",
+      "공원": "Park",
+      "역": "Station",
+      "지하철역": "Subway station",
+      "터미널": "Terminal",
+      "정류장": "Stop",
+      "공항": "Airport",
+      "항구": "Port",
+      "궁": "Palace",
+      "사찰": "Temple",
+      "성당": "Cathedral",
+      "교회": "Church",
+      "박물관": "Museum",
+      "미술관": "Art museum",
+      "도서관": "Library",
+      "대학교": "University",
+      "학교": "School",
+      "병원": "Hospital",
+      "의원": "Clinic",
+      "치과": "Dental clinic",
+      "한의원": "Korean medicine clinic",
+      "약국": "Pharmacy",
+      "은행": "Bank",
+      "우체국": "Post office",
+      "경찰서": "Police station",
+      "파출소": "Police box",
+      "소방서": "Fire station",
+      "시청": "City hall",
+      "구청": "District office",
+      "주민센터": "Community center",
+      "호텔": "Hotel",
+      "모텔": "Motel",
+      "게스트하우스": "Guesthouse",
+      "식당": "Restaurant",
+      "카페": "Café",
+      "빵집": "Bakery",
+      "베이커리": "Bakery",
+      "분식": "Snack bar",
+      "치킨": "Fried chicken",
+      "주점": "Pub",
+      "호프": "Beer pub",
+      "횟집": "Raw fish restaurant",
+      "고깃집": "Korean BBQ",
+      "공방": "Craft workshop",
+      "국밥": "Rice soup",
+      "비빔밥": "Bibimbap",
+      "냉면": "Cold noodles",
+      "칼국수": "Knife-cut noodles",
+      "김밥": "Gimbap",
+      "미용실": "Hair salon",
+      "노래방": "Karaoke",
+      "찜질방": "Korean sauna",
+      "목욕탕": "Bathhouse",
+      "세탁소": "Laundry",
+      "편의점": "Convenience store",
+      "주차장": "Parking lot",
+      "화장실": "Restroom",
+      "출구": "Exit",
+      "입구": "Entrance",
+      "매표소": "Ticket office",
+      "안내소": "Information center",
+      "거리": "Street",
+      "마을": "Village",
+      "해수욕장": "Beach",
+      "타워": "Tower",
+      "빌딩": "Building",
+      "센터": "Center",
+      "대교": "Bridge"
+    }
+  }
+}

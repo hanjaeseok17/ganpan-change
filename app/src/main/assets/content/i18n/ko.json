@@ -1,0 +1,271 @@
+{
+  "tag": "ko",
+  "categories": {
+    "food": "음식점",
+    "shopping": "편의점·쇼핑",
+    "hot": "핫플레이스",
+    "landmarks": "명소",
+    "transport": "교통",
+    "essentials": "여행 필수"
+  },
+  "signs": {
+    "sikdang": {
+      "note": "밥 먹는 곳을 두루 이르는 말. 김밥식당처럼 가게 이름 끝에 자주 붙어요."
+    },
+    "jeonju-bibimbap": {
+      "note": "비빔밥으로 가장 유명한 도시가 전주예요. 간판에 \"전주\"가 붙으면 나물·소고기·달걀·고추장을 올린 전주식 비빔밥을 판다는 뜻이에요."
+    },
+    "bunsik": {
+      "note": "떡볶이·김밥·라면 같은 싸고 간단한 음식. 빨리 한 끼 먹기 좋아요."
+    },
+    "gogitjip": {
+      "note": "테이블에서 고기를 직접 구워 먹는 곳. 2인분부터 주문받는 곳이 많아요."
+    },
+    "chikin": {
+      "note": "한국식 프라이드치킨. 맥주와 함께 먹는 \"치맥\"이 유명해요."
+    },
+    "kape": {
+      "note": "소리 내어 읽으면 바로 아는 말! 골목마다 카페가 있어요."
+    },
+    "ppangjip": {
+      "note": "빵(ppang)은 bread, 집(jip)은 house·가게라는 뜻이에요."
+    },
+    "pojangmacha": {
+      "note": "주로 밤에 주황색 천막을 치고 안주와 소주를 파는 곳이에요."
+    },
+    "gukbap": {
+      "note": "뜨거운 국에 밥을 만 음식. 싸고 든든하며 24시간 여는 집이 많아요."
+    },
+    "hoetjip": {
+      "note": "가게 앞에 수조가 있는 생선회 식당. 바닷가나 수산시장 근처에 많아요."
+    },
+    "pyeonuijeom": {
+      "note": "거의 어디서나 24시간 영업. 간식, 음료, 교통카드 충전까지 돼요."
+    },
+    "myeonsejeom": {
+      "note": "여행객을 위한 면세 쇼핑. 여권을 꼭 챙기세요."
+    },
+    "hwajangpum": {
+      "note": "한국 스킨케어·메이크업 가게. 여행객이 가장 좋아하는 쇼핑 중 하나예요."
+    },
+    "jeontongsijang": {
+      "note": "길거리 음식과 지역 물건이 가득한 옛 방식의 시장이에요."
+    },
+    "yasijang": {
+      "note": "저녁에 문을 여는 먹거리 노점과 가게들이에요."
+    },
+    "baekhwajeom": {
+      "note": "지하층 식품관이 특히 볼거리인 대형 상점이에요."
+    },
+    "ginyeompum": {
+      "note": "자석, 열쇠고리, 과자 등 집에 가져갈 선물을 파는 가게예요."
+    },
+    "angyeongjeom": {
+      "note": "안경을 빠르고 싸게 맞출 수 있어, 하루 만에 맞춰 가는 여행객이 많아요."
+    },
+    "harin": {
+      "note": "30% 할인처럼 숫자와 함께 자주 보여요."
+    },
+    "yeongeopjung": {
+      "note": "가게가 문을 열었을 때 문에 걸어 두는 표시예요."
+    },
+    "noraebang": {
+      "note": "시간 단위로 방을 빌려 친구들과 노래하는 곳이에요."
+    },
+    "gongbang": {
+      "note": "반지·향초·도자기·가죽 소품 같은 걸 직접 만들어 보는 작은 작업실. 원데이 클래스로 나만의 기념품을 만들 수 있어요."
+    },
+    "jjimjilbang": {
+      "note": "뜨거운 방, 목욕탕, 간식까지. 밤새 여는 곳이 많아요."
+    },
+    "bangtalchul": {
+      "note": "퍼즐을 풀어 방을 탈출하는 게임. 영어로 할 수 있는 테마도 있어요."
+    },
+    "selpeu-sajingwan": {
+      "note": "소품을 쓰며 친구들과 즉석 사진을 찍는 포토부스예요."
+    },
+    "manhwakape": {
+      "note": "간식과 음료를 먹으며 만화책을 읽는 곳. 아늑한 칸막이 자리가 많아요."
+    },
+    "hanbok-daeyeojeom": {
+      "note": "한복을 시간 단위로 빌려 입는 가게. 한복을 입으면 경복궁 같은 고궁에 무료로 들어갈 수 있어요."
+    },
+    "jeonmangdae": {
+      "note": "N서울타워 꼭대기처럼 높은 곳에서 경치를 보는 곳이에요."
+    },
+    "hanongmaeul": {
+      "note": "서울 북촌처럼 전통 한옥이 모여 있는 거리예요."
+    },
+    "bangmulgwan": {
+      "note": "국립 박물관은 대부분 무료로 들어갈 수 있어요."
+    },
+    "gyeongbokgung": {
+      "note": "조선 시대 가장 큰 궁궐. 궁(gung)은 palace라는 뜻이고, 한복을 입으면 무료 입장이에요."
+    },
+    "changdeokgung": {
+      "note": "후원(비밀의 정원)으로 유명한 유네스코 세계유산 궁궐이에요."
+    },
+    "myeongdong": {
+      "note": "화장품, 길거리 음식, 환전소가 모인 서울 대표 쇼핑 거리예요."
+    },
+    "insadong": {
+      "note": "전통 공예품, 찻집, 갤러리가 모인 곳. 기념품 사기 좋아요."
+    },
+    "namsangongwon": {
+      "note": "N서울타워가 있는 남산의 공원. 공원(gongwon)은 park라는 뜻이에요."
+    },
+    "gwangjangsijang": {
+      "note": "빈대떡과 마약김밥으로 유명한 서울의 오래된 시장이에요."
+    },
+    "dongdaemun": {
+      "note": "DDP 옆, 밤늦게까지 여는 쇼핑 지역. 문(mun)은 gate라는 뜻이에요."
+    },
+    "hongdaeipgu": {
+      "note": "버스킹, 카페, 밤문화로 활기찬 젊은 동네. 입구(ipgu)는 entrance라는 뜻이에요."
+    },
+    "itaewon": {
+      "note": "세계 각국 음식점이 모인 국제적인 동네예요."
+    },
+    "hanganggongwon": {
+      "note": "한강을 따라 있는 공원. 치킨을 배달시켜 소풍을 즐겨요."
+    },
+    "jihacheol": {
+      "note": "이 표지를 따라가면 역 입구가 나와요."
+    },
+    "gonghang": {
+      "note": "서울역에서 공항철도 표지를 찾으세요."
+    },
+    "beoseu-jeongnyujang": {
+      "note": "버스는 bus, 정류장은 stop이라는 뜻이에요."
+    },
+    "taeksi": {
+      "note": "택시 타는 곳. \"taxi\"와 소리가 거의 같아요."
+    },
+    "gichayeok": {
+      "note": "기차는 train, 역은 station. KTX가 출발하는 곳이에요."
+    },
+    "garataneun-got": {
+      "note": "지하철역에서 다른 노선으로 갈아탈 때 따라가는 표지예요."
+    },
+    "chulgu": {
+      "note": "지하철 출구에는 번호가 있어요(예: 3번 출구). \"3번 출구에서 만나자\"처럼 약속 장소로 써요."
+    },
+    "maepyoso": {
+      "note": "역, 궁궐, 관광지에서 표를 사는 곳이에요."
+    },
+    "gwangwangannaeso": {
+      "note": "영어·중국어·일본어로 무료 지도와 안내를 받을 수 있어요."
+    },
+    "mulpumbogwanham": {
+      "note": "큰 역에 있는 동전·카드식 짐 보관함이에요."
+    },
+    "hwajangsil": {
+      "note": "지하철역과 공공건물 화장실은 보통 무료이고 깨끗해요."
+    },
+    "yakguk": {
+      "note": "큰 빨간 \"약\" 글자를 찾으세요. 대부분 밤 9시쯤 닫아요."
+    },
+    "hwanjeon": {
+      "note": "명동 환전소는 환율이 좋은 편이에요."
+    },
+    "eunhaeng": {
+      "note": "평일 오전 9시~오후 4시 영업. 해외 카드가 되는 ATM을 찾으세요."
+    },
+    "byeongwon": {
+      "note": "큰 병원과 동네 의원 모두에 쓰는 말이에요."
+    },
+    "hotel": {
+      "note": "외래어라 \"hotel\"과 소리가 거의 같아요."
+    },
+    "muryo-waipai": {
+      "note": "무료는 free라는 뜻. 카페, 버스, 지하철에서 볼 수 있어요."
+    },
+    "heubyeonguyeok": {
+      "note": "흡연은 이렇게 표시된 구역에서만 할 수 있어요."
+    },
+    "geumyeon": {
+      "note": "대부분의 공공장소와 출입구 근처는 금연이에요."
+    },
+    "chungjeon": {
+      "note": "휴대폰·배터리 충전. 무료로 충전해 주는 카페도 있어요."
+    }
+  },
+  "gloss": {
+    "pattern": "{name} {word}",
+    "words": {
+      "시장": "Market",
+      "마트": "Mart",
+      "슈퍼": "Supermarket",
+      "상가": "Shopping arcade",
+      "쇼핑몰": "Shopping mall",
+      "아울렛": "Outlet",
+      "공원": "Park",
+      "역": "Station",
+      "지하철역": "Subway station",
+      "터미널": "Terminal",
+      "정류장": "Stop",
+      "공항": "Airport",
+      "항구": "Port",
+      "궁": "Palace",
+      "사찰": "Temple",
+      "성당": "Cathedral",
+      "교회": "Church",
+      "박물관": "Museum",
+      "미술관": "Art museum",
+      "도서관": "Library",
+      "대학교": "University",
+      "학교": "School",
+      "병원": "Hospital",
+      "의원": "Clinic",
+      "치과": "Dental clinic",
+      "한의원": "Korean medicine clinic",
+      "약국": "Pharmacy",
+      "은행": "Bank",
+      "우체국": "Post office",
+      "경찰서": "Police station",
+      "파출소": "Police box",
+      "소방서": "Fire station",
+      "시청": "City hall",
+      "구청": "District office",
+      "주민센터": "Community center",
+      "호텔": "Hotel",
+      "모텔": "Motel",
+      "게스트하우스": "Guesthouse",
+      "식당": "Restaurant",
+      "카페": "Café",
+      "빵집": "Bakery",
+      "베이커리": "Bakery",
+      "분식": "Snack bar",
+      "치킨": "Fried chicken",
+      "주점": "Pub",
+      "호프": "Beer pub",
+      "횟집": "Raw fish restaurant",
+      "고깃집": "Korean BBQ",
+      "공방": "Craft workshop",
+      "국밥": "Rice soup",
+      "비빔밥": "Bibimbap",
+      "냉면": "Cold noodles",
+      "칼국수": "Knife-cut noodles",
+      "김밥": "Gimbap",
+      "미용실": "Hair salon",
+      "노래방": "Karaoke",
+      "찜질방": "Korean sauna",
+      "목욕탕": "Bathhouse",
+      "세탁소": "Laundry",
+      "편의점": "Convenience store",
+      "주차장": "Parking lot",
+      "화장실": "Restroom",
+      "출구": "Exit",
+      "입구": "Entrance",
+      "매표소": "Ticket office",
+      "안내소": "Information center",
+      "거리": "Street",
+      "마을": "Village",
+      "해수욕장": "Beach",
+      "타워": "Tower",
+      "빌딩": "Building",
+      "센터": "Center",
+      "대교": "Bridge"
+    }
+  }
+}

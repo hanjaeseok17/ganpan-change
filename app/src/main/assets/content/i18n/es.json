@@ -1,0 +1,331 @@
+{
+  "tag": "es",
+  "categories": {
+    "food": "Comer y beber",
+    "shopping": "Tiendas y compras",
+    "hot": "Planes de moda",
+    "landmarks": "Lugares famosos",
+    "transport": "Moverse por la ciudad",
+    "essentials": "Básicos del viaje"
+  },
+  "signs": {
+    "sikdang": {
+      "meaning": "Restaurante",
+      "note": "Es la palabra para «sitio donde comer». Suele ir al final del nombre del local, como en 김밥식당 (restaurante de gimbap)."
+    },
+    "jeonju-bibimbap": {
+      "meaning": "Bibimbap de Jeonju",
+      "note": "El bibimbap es un bol de arroz con verduras, carne, huevo y salsa picante (gochujang). Jeonju es la ciudad más famosa por él, así que «전주» en el letrero es una garantía."
+    },
+    "bunsik": {
+      "meaning": "Snacks coreanos",
+      "note": "Comida rápida, barata y sin complicaciones: tteokbokki (pastelitos de arroz picantes), gimbap y ramen."
+    },
+    "gogitjip": {
+      "meaning": "Barbacoa coreana",
+      "note": "Te traen la carne cruda y la haces tú en una parrilla en la mesa. Ojo: muchos sitios piden mínimo dos raciones."
+    },
+    "chikin": {
+      "meaning": "Pollo frito",
+      "note": "El pollo frito coreano se toma con cerveza; a ese plan lo llaman «chimaek» (치맥)."
+    },
+    "kape": {
+      "meaning": "Cafetería",
+      "note": "Léelo en voz alta: suena igual que «café». Hay una en cada esquina."
+    },
+    "ppangjip": {
+      "meaning": "Panadería",
+      "note": "빵 (ppang) es «pan» y 집 (jip), «casa» o «tienda»."
+    },
+    "pojangmacha": {
+      "meaning": "Puesto callejero (bajo carpa)",
+      "note": "Carpas naranjas en la calle donde se cena algo con soju. Ambiente de noche y muy local."
+    },
+    "gukbap": {
+      "meaning": "Sopa con arroz",
+      "note": "Caldo caliente con arroz: barato, reconfortante y abundante. Muchos abren las 24 horas."
+    },
+    "hoetjip": {
+      "meaning": "Marisquería (pescado crudo)",
+      "note": "Restaurante de pescado y marisco con las peceras a la vista; el pescado se sirve crudo, al estilo sashimi."
+    },
+    "pyeonuijeom": {
+      "meaning": "Tienda 24 horas",
+      "note": "Abren día y noche y hay en todas partes: bebidas, snacks, comida preparada y recarga de la tarjeta de transporte."
+    },
+    "myeonsejeom": {
+      "meaning": "Tienda libre de impuestos (duty free)",
+      "note": "Compras sin impuestos para viajeros. Hace falta enseñar el pasaporte."
+    },
+    "hwajangpum": {
+      "meaning": "Cosmética",
+      "note": "Tiendas de cosmética coreana (la famosa «K-beauty»): cremas, mascarillas y maquillaje."
+    },
+    "jeontongsijang": {
+      "meaning": "Mercado tradicional",
+      "note": "Mercados de toda la vida, con puestos de comida callejera y productos locales."
+    },
+    "yasijang": {
+      "meaning": "Mercado nocturno",
+      "note": "Puestos de comida y tiendas que abren al caer la tarde, con mucho ambiente."
+    },
+    "baekhwajeom": {
+      "meaning": "Grandes almacenes",
+      "note": "Centros comerciales enormes. No te pierdas la planta sótano: está llena de puestos de comida."
+    },
+    "ginyeompum": {
+      "meaning": "Tienda de recuerdos",
+      "note": "Imanes, llaveros y dulces típicos para llevar de regalo."
+    },
+    "angyeongjeom": {
+      "meaning": "Óptica",
+      "note": "Las gafas aquí son baratas y rápidas: muchos turistas se las hacen en el mismo día."
+    },
+    "harin": {
+      "meaning": "Descuento",
+      "note": "Suele ir con un porcentaje: 30% 할인 significa «30% de descuento»."
+    },
+    "yeongeopjung": {
+      "meaning": "Abierto",
+      "note": "El cartel que se cuelga en la puerta mientras la tienda está abierta."
+    },
+    "noraebang": {
+      "meaning": "Karaoke (sala privada)",
+      "note": "Alquilas una sala solo para tu grupo por horas y cantas a gusto."
+    },
+    "gongbang": {
+      "meaning": "Taller de artesanía",
+      "note": "Pequeños talleres donde haces tu propio recuerdo en una clase de un día: anillos, velas, cerámica o piel."
+    },
+    "jjimjilbang": {
+      "meaning": "Spa coreano",
+      "note": "Saunas, baños calientes y zonas de descanso donde se puede picar algo e incluso pasar la noche."
+    },
+    "bangtalchul": {
+      "meaning": "Escape room",
+      "note": "Resuelve enigmas para salir de la sala a tiempo. Algunos tienen versión en inglés."
+    },
+    "selpeu-sajingwan": {
+      "meaning": "Fotomatón",
+      "note": "Cabinas de fotos con accesorios divertidos: te llevas una tira de fotos con tus amigos."
+    },
+    "manhwakape": {
+      "meaning": "Café de cómics",
+      "note": "Cafetería donde lees cómics coreanos (manhwa) con algo de comer, a menudo en cubículos muy cómodos."
+    },
+    "hanbok-daeyeojeom": {
+      "meaning": "Alquiler de hanbok",
+      "note": "Alquila el traje tradicional coreano por horas. Si lo llevas puesto, entras gratis a palacios como Gyeongbokgung (y las fotos salen preciosas)."
+    },
+    "jeonmangdae": {
+      "meaning": "Mirador",
+      "note": "Un punto alto para ver la ciudad, como lo alto de la N Seoul Tower."
+    },
+    "hanongmaeul": {
+      "meaning": "Barrio de casas tradicionales (hanok)",
+      "note": "Calles de casas coreanas tradicionales con tejados curvos, como Bukchon en Seúl."
+    },
+    "bangmulgwan": {
+      "meaning": "Museo",
+      "note": "Muchos museos nacionales son gratis."
+    },
+    "gyeongbokgung": {
+      "meaning": "Palacio Gyeongbokgung",
+      "note": "El palacio real más grande de la dinastía Joseon. 궁 (gung) significa «palacio». Si vas vestido con hanbok (el traje tradicional), entras gratis."
+    },
+    "changdeokgung": {
+      "meaning": "Palacio Changdeokgung",
+      "note": "Palacio declarado Patrimonio de la Humanidad, famoso por su Jardín Secreto (후원)."
+    },
+    "myeongdong": {
+      "meaning": "Myeongdong",
+      "note": "La calle de compras más animada de Seúl: cosmética, comida callejera y casas de cambio."
+    },
+    "insadong": {
+      "meaning": "Insadong",
+      "note": "Artesanía tradicional, casas de té y galerías. Perfecto para comprar recuerdos."
+    },
+    "namsangongwon": {
+      "meaning": "Parque Namsan",
+      "note": "El parque de la montaña Namsan, donde está la N Seoul Tower. 공원 (gongwon) significa «parque»."
+    },
+    "gwangjangsijang": {
+      "meaning": "Mercado de Gwangjang",
+      "note": "Uno de los mercados más antiguos de Seúl, famoso por sus tortitas de soja (bindaetteok) y su mini gimbap."
+    },
+    "dongdaemun": {
+      "meaning": "Dongdaemun",
+      "note": "Zona de tiendas que cierra muy tarde, junto al edificio DDP. 문 (mun) significa «puerta»."
+    },
+    "hongdaeipgu": {
+      "meaning": "Hongdae",
+      "note": "El barrio universitario: músicos callejeros, cafés y vida nocturna. 입구 (ipgu) significa «entrada»."
+    },
+    "itaewon": {
+      "meaning": "Itaewon",
+      "note": "El barrio más internacional, con restaurantes de todo el mundo."
+    },
+    "hanganggongwon": {
+      "meaning": "Parque del río Han",
+      "note": "Parques junto al río Han. El plan típico: pedir pollo frito y hacer un pícnic."
+    },
+    "jihacheol": {
+      "meaning": "Metro",
+      "note": "Sigue este letrero y llegarás a la boca de metro."
+    },
+    "gonghang": {
+      "meaning": "Aeropuerto",
+      "note": "En la estación de Seúl, busca 공항철도: el tren que va al aeropuerto."
+    },
+    "beoseu-jeongnyujang": {
+      "meaning": "Parada de autobús",
+      "note": "버스 es «bus» y 정류장, «parada»."
+    },
+    "taeksi": {
+      "meaning": "Taxi",
+      "note": "Parada de taxis. Suena igual que «taxi»."
+    },
+    "gichayeok": {
+      "meaning": "Estación de tren",
+      "note": "기차 es «tren» y 역, «estación». De aquí salen los KTX, los trenes de alta velocidad."
+    },
+    "garataneun-got": {
+      "meaning": "Transbordo",
+      "note": "En el metro, sigue este letrero para cambiar de línea."
+    },
+    "chulgu": {
+      "meaning": "Salida",
+      "note": "Las salidas del metro van numeradas: 3번 출구 es la salida 3. Los coreanos quedan así: «nos vemos en la salida 3»."
+    },
+    "maepyoso": {
+      "meaning": "Taquilla",
+      "note": "Donde se compran las entradas en estaciones, palacios y atracciones."
+    },
+    "gwangwangannaeso": {
+      "meaning": "Oficina de turismo",
+      "note": "Mapas gratis y atención en inglés, chino y japonés."
+    },
+    "mulpumbogwanham": {
+      "meaning": "Consigna (taquillas)",
+      "note": "Taquillas para dejar las maletas, con monedas o tarjeta, en las estaciones grandes."
+    },
+    "hwajangsil": {
+      "meaning": "Baños",
+      "note": "En el metro y en los edificios públicos suelen ser gratis y estar limpios."
+    },
+    "yakguk": {
+      "meaning": "Farmacia",
+      "note": "Busca el gran 약 rojo (significa «medicina»). La mayoría cierra hacia las 9 de la noche."
+    },
+    "hwanjeon": {
+      "meaning": "Casa de cambio",
+      "note": "Las casas de cambio de Myeongdong suelen dar buen cambio."
+    },
+    "eunhaeng": {
+      "meaning": "Banco",
+      "note": "Abren de lunes a viernes, de 9 a 16 h. Busca los cajeros que aceptan tarjetas extranjeras."
+    },
+    "byeongwon": {
+      "meaning": "Hospital / Clínica",
+      "note": "Se usa tanto para hospitales grandes como para consultorios de barrio."
+    },
+    "hotel": {
+      "meaning": "Hotel",
+      "note": "Palabra prestada del inglés: suena igual que «hotel»."
+    },
+    "muryo-waipai": {
+      "meaning": "Wi-Fi gratis",
+      "note": "무료 significa «gratis». Lo verás en cafeterías, autobuses y en el metro."
+    },
+    "heubyeonguyeok": {
+      "meaning": "Zona de fumadores",
+      "note": "Solo se puede fumar en zonas señalizadas como esta."
+    },
+    "geumyeon": {
+      "meaning": "Prohibido fumar",
+      "note": "No se puede fumar en casi ningún lugar público ni cerca de las entradas."
+    },
+    "chungjeon": {
+      "meaning": "Carga de móviles",
+      "note": "Para cargar el móvil o la batería. Algunas cafeterías te dejan cargar gratis."
+    }
+  },
+  "gloss": {
+    "pattern": "{word} {name}",
+    "words": {
+      "시장": "Mercado",
+      "마트": "Supermercado",
+      "슈퍼": "Súper",
+      "상가": "Galería comercial",
+      "쇼핑몰": "Centro comercial",
+      "아울렛": "Outlet",
+      "공원": "Parque",
+      "역": "Estación",
+      "지하철역": "Estación de metro",
+      "터미널": "Estación de autobuses",
+      "정류장": "Parada",
+      "공항": "Aeropuerto",
+      "항구": "Puerto",
+      "궁": "Palacio",
+      "사찰": "Templo budista",
+      "성당": "Iglesia católica",
+      "교회": "Iglesia",
+      "박물관": "Museo",
+      "미술관": "Museo de arte",
+      "도서관": "Biblioteca",
+      "대학교": "Universidad",
+      "학교": "Colegio",
+      "병원": "Hospital",
+      "의원": "Consultorio",
+      "치과": "Dentista",
+      "한의원": "Clínica de medicina tradicional coreana",
+      "약국": "Farmacia",
+      "은행": "Banco",
+      "우체국": "Correos",
+      "경찰서": "Comisaría",
+      "파출소": "Puesto de policía",
+      "소방서": "Parque de bomberos",
+      "시청": "Ayuntamiento",
+      "구청": "Junta de distrito",
+      "주민센터": "Centro vecinal",
+      "호텔": "Hotel",
+      "모텔": "Motel",
+      "게스트하우스": "Hostal",
+      "식당": "Restaurante",
+      "카페": "Cafetería",
+      "빵집": "Panadería",
+      "베이커리": "Panadería",
+      "분식": "Snacks coreanos",
+      "치킨": "Pollo frito",
+      "주점": "Bar",
+      "호프": "Cervecería",
+      "횟집": "Marisquería",
+      "고깃집": "Barbacoa coreana",
+      "공방": "Taller de artesanía",
+      "국밥": "Sopa con arroz",
+      "비빔밥": "Bibimbap",
+      "냉면": "Fideos fríos",
+      "칼국수": "Sopa de fideos caseros",
+      "김밥": "Gimbap (rollito de arroz)",
+      "미용실": "Peluquería",
+      "노래방": "Karaoke",
+      "찜질방": "Spa coreano",
+      "목욕탕": "Baños públicos",
+      "세탁소": "Tintorería",
+      "편의점": "Tienda 24 horas",
+      "주차장": "Aparcamiento",
+      "화장실": "Baños",
+      "출구": "Salida",
+      "입구": "Entrada",
+      "매표소": "Taquilla",
+      "안내소": "Información",
+      "거리": "Calle",
+      "마을": "Barrio",
+      "해수욕장": "Playa",
+      "타워": "Torre",
+      "빌딩": "Edificio",
+      "센터": "Centro",
+      "대교": "Puente"
+    }
+  }
+}
