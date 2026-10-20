@@ -102,12 +102,12 @@
  {
   "id": "noraebang",
   "ko": "노래방",
-  "prompt": "Photorealistic smartphone photo of a Korean karaoke building at night in Seoul with a purple and pink neon signboard that reads exactly \"노래방\" in large, bold, correctly spelled Hangul. No other words on the sign, no English, no people anywhere in the scene, no license plates, no brand logos. Wide, straight-on street-level shot like a real smartphone photo; the sign is mounted on the actual building or structure. Real photograph with natural lighting and real textures — not an illustration, painting, cartoon or 3D render. Vertical 3:4."
+  "prompt": "Photorealistic smartphone photo of a real Korean noraebang (karaoke) entrance at night on a lively but clean street in Hongdae: a big glowing neon sign with a microphone and music-note icons reads exactly \"노래방\" in large, correctly spelled Hangul (3 syllables, nothing else on the sign); colorful LED strip lights around a doorway with stairs going up, and through a window a karaoke room with a big lyrics screen, a tambourine, microphones and a disco mirror ball lit in pink and blue. Modern and well kept. No English, no other readable words, no people anywhere in the scene."
  },
  {
-  "id": "koinnoraebang",
-  "ko": "코인노래방",
-  "prompt": "Photorealistic smartphone photo of a coin karaoke entrance in a Seoul alley at night, a glowing neon signboard that reads exactly \"코인노래방\" in large, bold, correctly spelled Hangul. No other words on the sign, no English, no people anywhere in the scene, no brand logos. Wide, straight-on street-level shot like a real smartphone photo; the sign is mounted on the actual building or structure. Real photograph with natural lighting and real textures — not an illustration, painting, cartoon or 3D render. Vertical 3:4."
+  "id": "gongbang",
+  "ko": "공방",
+  "prompt": "Photorealistic smartphone photo of a charming craft workshop (one-day class studio) on the ground floor of a renovated building in Seongsu-dong, Seoul: a big window shows a long wooden worktable with handmade rings, scented candles, small pottery cups and leather wallets on display, plants and warm pendant lights inside; a neat wooden signboard above the door reads exactly \"공방\" in large, correctly spelled Hangul (2 syllables, nothing else on the sign). Clean and well kept, modern and cozy. No English, no other readable words, no people anywhere in the scene."
  },
  {
   "id": "jjimjilbang",
@@ -130,9 +130,9 @@
   "prompt": "Photorealistic smartphone photo of a comic book café entrance in Seoul with shelves of comics visible through the window, a yellow signboard that reads exactly \"만화카페\" in large, bold, correctly spelled Hangul. No other words on the sign, no English, no people anywhere in the scene, no brand logos. Wide, straight-on street-level shot like a real smartphone photo; the sign is mounted on the actual building or structure. Real photograph with natural lighting and real textures — not an illustration, painting, cartoon or 3D render. Vertical 3:4."
  },
  {
-  "id": "rupeutap",
-  "ko": "루프탑",
-  "prompt": "Photorealistic smartphone photo of a sign at the entrance of a rooftop bar in Seoul, string lights and city skyline at dusk, a green signboard with an arrow pointing up that reads exactly \"루프탑\" in large, bold, correctly spelled Hangul. No other words on the sign, no English, no people anywhere in the scene, no brand logos. Wide, straight-on street-level shot like a real smartphone photo; the sign is mounted on the actual building or structure. Real photograph with natural lighting and real textures — not an illustration, painting, cartoon or 3D render. Vertical 3:4."
+  "id": "hanbok-daeyeojeom",
+  "ko": "한복대여점",
+  "prompt": "Photorealistic smartphone photo of a hanbok rental shop on a clean street near a royal palace in Seoul: through a large glass shop front, racks full of colorful silk hanbok (pink, sky blue, yellow, red) and a mirror, a mannequin wearing a beautiful hanbok in the window; the shop has a tidy hanok-style tiled eave and wooden frame; a sign above the door reads exactly \"한복대여점\" in large, correctly spelled Hangul (5 syllables, nothing else on the sign). Bright daytime, well kept. No English, no other readable words, no people anywhere in the scene."
  },
  {
   "id": "jeonmangdae",

@@ -100,11 +100,6 @@
   "sign": "Above the entrance is a wide horizontal purple signboard with pink neon edges."
  },
   {
-  "id": "koinnoraebang",
-  "scene": "A coin karaoke entrance in a Seoul alley at night with neon-lit stairs, photographed straight on.",
-  "sign": "Above the entrance is a wide horizontal deep purple signboard with cyan neon edges."
- },
-  {
   "id": "jjimjilbang",
   "scene": "A Korean sauna and spa building entrance at dusk in Seoul, photographed straight on.",
   "sign": "Above the entrance is a wide horizontal burnt orange signboard."
@@ -123,11 +118,6 @@
   "id": "manhwakape",
   "scene": "A comic book café entrance in Seoul with shelves of comics visible through the window, photographed straight on.",
   "sign": "Above the window is a wide horizontal bright yellow signboard."
- },
-  {
-  "id": "rupeutap",
-  "scene": "The entrance to a rooftop bar in Seoul at dusk with string lights and city skyline, photographed straight on.",
-  "sign": "Next to the stairs stands a wide horizontal dark green signboard."
  },
   {
   "id": "jeonmangdae",

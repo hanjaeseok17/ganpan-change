@@ -209,7 +209,7 @@
 | FR-111 | **촬영**: 후면 카메라 미리보기와 안내 틀("간판을 네모 안에 맞춰 찍어 주세요"), 셔터 버튼을 보여준다. 카메라 권한은 처음 촬영할 때 요청하고, 거부하면 사진 올리기로 안내한다. | P1 |
 | FR-112 | **사진 올리기**: 시스템 Photo Picker로 사진 1장을 고른다(저장소 권한 불필요). 촬영 화면에서도 갤러리 버튼으로 바로 고를 수 있다. | P1 |
 | FR-113 | 고른/찍은 사진에서 한글을 읽는 동안 사진과 진행 표시("글자를 읽는 중…")를 보여준다. 목표 시간: 중급 기기 3초 이내, 최대 5초. | P1 |
-| FR-114 | 읽은 글자를 카드 단어와 비교한다(띄어쓰기 무시). **정확히 일치**하면 "앱에 있는 간판"으로 그 카드(사진 썸네일, 단어, 발음·로마자, 영어 뜻, 설명, 🔊, ☆)를 보여준다. 긴 단어가 짧은 단어를 포함하면 긴 쪽만 보여준다(예: 코인노래방 ⊃ 노래방). | P1 |
+| FR-114 | 읽은 글자를 카드 단어와 비교한다(띄어쓰기 무시). **정확히 일치**하면 "앱에 있는 간판"으로 그 카드(사진 썸네일, 단어, 발음·로마자, 영어 뜻, 설명, 🔊, ☆)를 보여준다. 긴 카드 단어가 짧은 카드 단어를 포함하면 긴 쪽만 보여준다. | P1 |
 | FR-115 | 4음절 이상 단어가 **한 글자만 다르게** 읽히면 "혹시 이 간판인가요?"로 제안한다(예: 칼아타는 곳 → 갈아타는 곳). 정확히 일치한 카드와 한 글자 차이인 카드는 제안하지 않는다(화장실 ↔ 화장품). | P2 |
 | FR-116 | 카드에 없는 글자는 원문 + 로마자(국어의 로마자 표기법, 연음·ㄹ 동화 등 기본 규칙)를 보여주고, 기기 번역 모델이 있으면 영어 번역도 보여준다(§8.1 ML Kit Translation). 카드가 하나라도 찾아졌으면 인식 잡음일 가능성이 높으므로 표시하지 않는다. | P2 |
 | FR-117 | 결과 카드를 탭하면 그 카드부터 카드 뷰어(SCR-11, 덱 = All Signs)를 연다. 🔊·☆는 카드 뷰어와 같게 동작한다. | P1 |
@@ -869,12 +869,12 @@ ID는 사진 파일 이름에도 쓰인다(§6.4.1). 표준 발음은 표기와 
 | `harin` | 할인 | [하린] | harin | Discount | shopping | 스티커 |
 | `yeongeopjung` | 영업중 | [영업쭝] | yeongeopjung | Open (now) | shopping | 스티커(원) |
 | `noraebang` | 노래방 | – | noraebang | Karaoke room | hot | 가로 간판 |
-| `koinnoraebang` | 코인노래방 | – | koinnoraebang | Coin karaoke (← coin) | hot | 가로 간판 |
+| `gongbang` | 공방 | – | gongbang | Craft workshop | hot | 가로 간판 |
 | `jjimjilbang` | 찜질방 | – | jjimjilbang | Korean sauna & spa | hot | 가로 간판 |
 | `bangtalchul` | 방탈출 | – | bangtalchul | Escape room | hot | 가로 간판 |
 | `selpeu-sajingwan` | 셀프 사진관 | – | selpeu sajingwan | Self photo studio (← self) | hot | 가로 간판 |
 | `manhwakape` | 만화카페 | – | manhwakape | Comic book café | hot | 가로 간판 |
-| `rupeutap` | 루프탑 | – | rupeutap | Rooftop (← rooftop) | hot | 가로 간판 |
+| `hanbok-daeyeojeom` | 한복대여점 | [한복때여점] | hanbok daeyeojeom | Hanbok rental | hot | 가로 간판 |
 | `jeonmangdae` | 전망대 | – | jeonmangdae | Observatory | hot | 안내 표지판 |
 | `hanongmaeul` | 한옥마을 | [하농마을] | hanongmaeul | Hanok village | hot | 안내 표지판 |
 | `bangmulgwan` | 박물관 | [방물관] | bangmulgwan | Museum | hot | 안내 표지판 |
