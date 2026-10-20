@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.ganpanchange.app.R
 import com.ganpanchange.app.ui.component.TonalEdgeButton
-import com.ganpanchange.app.ui.theme.GanpanPalette
+import com.ganpanchange.app.ui.theme.GanpanColors
 import com.ganpanchange.app.ui.theme.GanpanTheme
 
 /**
@@ -40,24 +40,24 @@ fun ErrorScreen(onRetry: () -> Unit, modifier: Modifier = Modifier) {
             modifier = Modifier
                 .padding(bottom = 8.dp)
                 .size(128.dp)
-                .background(GanpanPalette.primaryContainer, CircleShape),
+                .background(GanpanColors.primaryContainer, CircleShape),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                painter = painterResource(R.drawable.ic_error),
+                painter = painterResource(R.drawable.ms_error),
                 contentDescription = null, // decorative: the title says what happened
-                tint = GanpanPalette.primary,
+                tint = GanpanColors.primary,
                 modifier = Modifier.size(64.dp),
             )
         }
         Text(
             stringResource(R.string.error_title),
-            color = GanpanPalette.textPrimary,
+            color = GanpanColors.textPrimary,
             fontSize = 20.sp, lineHeight = 26.sp, fontWeight = FontWeight.ExtraBold, textAlign = TextAlign.Center,
         )
         Text(
             stringResource(R.string.error_body),
-            color = GanpanPalette.textSecondary,
+            color = GanpanColors.textSecondary,
             fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center,
         )
         TonalEdgeButton(
