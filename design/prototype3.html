@@ -969,8 +969,10 @@ const CATS=[
   {id:'essentials',title:'Travel Essentials'}
 ];
 const SIGNS=[];
+// Source language of each loanword (FR-13): café came from French, the others from English.
+const LOAN_LANG={kape:'fr'};
 function S(cat,ko,pron,roman,meaning,note,style,loan){
-  SIGNS.push({id:roman.replace(/ /g,'-'),korean:ko,pron,roman,meaning,note,category:cat,style,loan:loan||null});
+  SIGNS.push({id:roman.replace(/ /g,'-'),korean:ko,pron,roman,meaning,note,category:cat,style,loan:loan||null,loanLang:loan?(LOAN_LANG[roman.replace(/ /g,'-')]||'en'):null});
 }
 const H=(bg,fg,bd,sub)=>({t:'storefront',bg,fg,bd,sub});
 const V=(bg,fg,bd)=>({t:'vertical',bg,fg,bd});
@@ -1067,7 +1069,7 @@ const STR={
   onb3t:'퀴즈로 확인해요',onb3d:'짧은 퀴즈를 풀고 틀린 간판은 저장해 두세요.',
   qPerRound:'한 회 10문제',qtA:'간판 → 뜻',qtB:'뜻 → 단어',qtC:'듣고 → 단어',needsVoice:'한국어 음성 필요',chooseDeck:'카테고리 선택',
   best:'최고',notTaken:'아직 안 풀었어요',saveFirst:'먼저 카드를 저장하세요.',start:'시작',
-  noSaved:'저장한 간판이 없어요',noSavedHint:'카드의 ☆을 누르면 여기에 모여요.',browse:'카테고리 둘러보기',study:'학습',
+  noSaved:'저장한 간판이 없어요',noSavedHint:'카드의 ♡를 누르면 여기에 모여요.',browse:'카테고리 둘러보기',study:'학습',
   ariaFront:k=>'간판: '+k+'. 두 번 탭하면 뜻이 보여요.',seenAll:n=>n+'장을 모두 봤어요!',readyQuiz:'퀴즈로 확인해 볼까요?',
   takeQuiz:'퀴즈 풀기',startOver:'섞어서 처음부터',backDecks:'카테고리 목록으로',back:'뒤로',shuffle:'섞기',hint:'탭해서 뒤집기 · 밀어서 다음',
   prevSign:'이전 간판',nextSign:'다음 간판',done:'완료',deckComplete:'카테고리 완료',
@@ -1100,7 +1102,7 @@ const STR={
   onb3t:'Test yourself',onb3d:'Take quick quizzes and save the signs you miss.',
   qPerRound:'10 questions per round',qtA:'Sign → meaning',qtB:'Meaning → word',qtC:'Listen → word',needsVoice:'needs Korean voice',chooseDeck:'Choose a category',
   best:'Best',notTaken:'Not taken yet',saveFirst:'Save some signs first.',start:'Start',
-  noSaved:'No saved signs yet',noSavedHint:'Tap ☆ on any card to save it here.',browse:'Browse categories',study:'Study',
+  noSaved:'No saved signs yet',noSavedHint:'Tap ♡ on any card to save it here.',browse:'Browse categories',study:'Study',
   ariaFront:k=>'Sign: '+k+'. Double-tap to reveal meaning.',seenAll:n=>"You've seen all "+n+' sign'+(n>1?'s':'')+'!',readyQuiz:'Ready to test yourself?',
   takeQuiz:'Take quiz',startOver:'Shuffle & start over',backDecks:'Back to categories',back:'Back',shuffle:'Shuffle',hint:'Tap to flip · Swipe for next',
   prevSign:'Previous sign',nextSign:'Next sign',done:'Done',deckComplete:'Category complete',
@@ -1285,7 +1287,7 @@ function backHTML(s,withPhoto){
     <div class="kw-row"><span class="kw">${esc(s.korean)}</span>${sayBtn(s.korean)}</div>
     ${pronLine(s)?`<div class="pr">${pronLine(s)}</div>`:''}
     <div class="mn">${esc(meaningOf(s))}</div>
-    ${s.loan?`<span class="chip loan">${tr('loan',esc(s.loan))}</span>`:''}
+    ${s.loan?`<span class="chip loan">${tr('loan',esc(s.loan),s.loanLang)}</span>`:''}
     <div class="note">${esc(noteOf(s))}</div>
     <span class="chip cat">#${esc(catTitle(s.category))}</span>
   </div>`;
@@ -1578,7 +1580,7 @@ function quizTabBody(){
 }
 function savedBody(){
   const ids=deckIds('saved');
-  if(!ids.length)return `<div class="empty"><span class="ms f">favorite</span><h2>${tr('noSaved')}</h2><p>${tr('noSavedHint').replace('☆','♡')}</p><button class="btn tonal" data-act="tab" data-tab="learn">${tr('browse')}</button></div>`;
+  if(!ids.length)return `<div class="empty"><span class="ms f">favorite</span><h2>${tr('noSaved')}</h2><p>${tr('noSavedHint')}</p><button class="btn tonal" data-act="tab" data-tab="learn">${tr('browse')}</button></div>`;
   return `<div class="sacts"><button class="btn filled" data-act="openDeck" data-deck="saved"><span class="ms">play_arrow</span>${tr('study')}</button><button class="btn tonal" data-act="startQuiz" data-deck="saved"><span class="ms">quiz</span>${tr('quiz')}</button></div>
     <div class="sgrid">${ids.map(id=>{const s=byId[id];return `<div class="tile" data-act="openSaved" data-id="${id}" role="button" aria-label="${esc(s.korean)}, ${esc(meaningOf(s))}">
       <div class="hc-ph">${signHTML(s)}</div><div class="hc-sc"></div>${starBtn(id,'tstar')}
@@ -1846,8 +1848,9 @@ function nextQ(){
   stopSpeech();
   if(Q.qi<Q.qs.length-1){Q.qi++;Q.ans=null;Q.played=false;quizSave();render(false);return}
   const total=Q.qs.length,pct=Math.round(Q.correct/total*100),prev=DB.best[Q.deckId];
-  const newBest=!!prev&&pct>prev.pct;
-  if(!prev||pct>prev.pct){DB.best[Q.deckId]={pct,date:Date.now()};save()}
+  // Retry rounds only ask the missed cards, so they never count as a best score (FR-82)
+  const newBest=!Q.retry&&!!prev&&pct>prev.pct;
+  if(!Q.retry&&(!prev||pct>prev.pct)){DB.best[Q.deckId]={pct,date:Date.now()};save()}
   R={deckId:Q.deckId,total,correct:Q.correct,missed:Q.missed.slice(),newBest};
   if(!Q.retry){delete DB.quiz[Q.deckId];save()}
   Q=null;

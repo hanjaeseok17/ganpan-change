@@ -37,8 +37,6 @@ require(path.join(root, 'design', 'i18n.js'));
 const L10N = global.window.GANPAN_I18N;
 
 // ---- decisions that the prototype data does not carry (docs/IMPLEMENTATION_DESIGN.md §12) ----
-/** Source language of each loanword. café is French; the others came in from English. */
-const LOANWORD_LANGUAGE = { kape: 'fr' };
 /** Prototype language codes → BCP-47 tags used by the app. */
 const TAG = { ko: 'ko', en: 'en', es: 'es', ja: 'ja', zh: 'zh-CN' };
 /** Glossary word order: es puts the word first ("Mercado Gwangyang"). */
@@ -66,7 +64,7 @@ const signs = {
     pronunciation: s.pron || null,
     romanization: s.roman,
     category: s.category,
-    loanword: s.loan ? { word: s.loan, language: LOANWORD_LANGUAGE[s.id] || 'en' } : null,
+    loanword: s.loan ? { word: s.loan, language: s.loanLang || 'en' } : null,   // prototype3 LOAN_LANG
     style: style(s.style),
     photoFocus: s.focus || null,
   })),
