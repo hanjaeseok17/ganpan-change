@@ -1,0 +1,2309 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ganpan Change Prototype 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;600;700;900&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0" rel="stylesheet">
+<style>
+/* ===== Page chrome (outside the phone) ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Nunito','Noto Sans KR',system-ui,sans-serif;background:#E6E8EC;color:#1A1C20;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+@media (prefers-color-scheme:dark){body{background:#0B0D12;color:#E7E9EE}}
+button{font:inherit;color:inherit;cursor:pointer}
+.stage{min-height:100%;display:flex;align-items:flex-start;justify-content:center;gap:40px;padding:24px}
+.panel{width:280px;flex:none;display:flex;flex-direction:column;gap:16px;font-size:13px;line-height:18px}
+.panel h1{font-size:18px;line-height:24px;font-weight:700}
+.panel h2{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-bottom:6px}
+.panel .box{background:rgba(255,255,255,.7);border:1px solid rgba(0,0,0,.08);border-radius:12px;padding:12px}
+@media (prefers-color-scheme:dark){.panel .box{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}}
+.panel .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.panel .pb{border:1px solid rgba(127,127,127,.35);background:transparent;border-radius:8px;padding:6px 8px;text-align:left;font-size:12px}
+.panel .pb:hover{background:rgba(127,127,127,.12)}
+.panel .pb.on{background:#1F2A44;color:#fff;border-color:#1F2A44}
+.panel .seg{display:flex;gap:6px}.panel .seg .pb{flex:1;text-align:center}
+.panel label{display:flex;gap:8px;align-items:center;padding:3px 0}
+.panel .muted{opacity:.65}
+.panel kbd{font-family:ui-monospace,monospace;font-size:11px;border:1px solid rgba(127,127,127,.4);border-radius:4px;padding:0 4px}
+.phone-wrap{flex:none;width:380px}
+@media (max-width:760px){
+  .panel{display:none}
+  .stage{padding:0}
+  .phone-wrap{width:100vw;height:100dvh!important}
+  .phone{width:100vw!important;height:100dvh!important;border-radius:0!important;box-shadow:none!important;transform:none!important;margin:0!important}
+}
+
+/* ===== Design tokens: dark photo look (redesign) ===== */
+.phone{
+  --cta:#2A62E8;--onCta:#FFFFFF;
+  --primary:#1F4FD1;--onPrimary:#FFFFFF;--primaryContainer:#E4ECFF;--onPrimaryContainer:#1B3F9E;
+  --accent:#2A62E8;--onAccent:#FFFFFF;--background:#F4F5F7;--surface:#FFFFFF;--surfaceVariant:#ECEEF2;
+  --glass:rgba(16,20,30,.05);--glassLine:rgba(16,20,30,.10);
+  --textPrimary:#111318;--textSecondary:#5B6170;--textDisabled:#A0A6B1;--outline:#DADDE3;
+  --success:#1E8E57;--successContainer:#E3F6EC;--error:#D23C3C;--errorContainer:#FDECEC;--star:#E09B00;
+  --scrim:rgba(0,0,0,.45);--sh1:0 1px 3px rgba(16,24,40,.08);--sh2:0 10px 30px rgba(16,24,40,.14);
+  --inv:#1C1F26;--onInv:#F5F6F8;--invAct:#8FB0FF;--navBg:rgba(255,255,255,.84);
+}
+.phone[data-theme=dark]{
+  --cta:#2A62E8;--onCta:#FFFFFF;
+  --primary:#7FA3FF;--onPrimary:#08090C;--primaryContainer:rgba(42,98,232,.22);--onPrimaryContainer:#C9D7FF;
+  --accent:#5B8CFF;--onAccent:#08090C;--background:#08090C;--surface:#14161C;--surfaceVariant:rgba(255,255,255,.07);
+  --glass:rgba(255,255,255,.07);--glassLine:rgba(255,255,255,.10);
+  --textPrimary:#F5F6F8;--textSecondary:#A3A7B0;--textDisabled:#5C616B;--outline:rgba(255,255,255,.12);
+  --success:#3DD68C;--successContainer:rgba(61,214,140,.12);--error:#FF6B6B;--errorContainer:rgba(255,107,107,.12);--star:#FFC14D;
+  --scrim:rgba(0,0,0,.6);--sh1:none;--sh2:0 20px 40px rgba(0,0,0,.45);
+  --inv:#E7E9EE;--onInv:#111318;--invAct:#1F4FD1;--navBg:rgba(12,13,17,.8);
+}
+
+/* ===== Phone frame ===== */
+.phone{width:360px;height:800px;position:relative;overflow:hidden;border-radius:44px;margin:10px;
+  background:var(--background);color:var(--textPrimary);transform-origin:top left;
+  box-shadow:0 0 0 10px #0E1117,0 0 0 11px #2A2F3A,0 30px 60px rgba(0,0,0,.35)}
+.statusbar{position:absolute;top:0;left:0;right:0;height:24px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;font:500 13px/1 'Nunito',sans-serif;z-index:50;pointer-events:none;color:var(--textPrimary)}
+.statusbar .ms{font-size:16px}
+.phone.sb-light .statusbar{color:#fff}
+.gesture{position:absolute;bottom:0;left:0;right:0;height:16px;display:grid;place-items:center;z-index:50;pointer-events:none}
+.gesture i{width:108px;height:4px;border-radius:2px;background:var(--textPrimary);opacity:.45}
+.phone.sb-light .gesture i{background:#fff}
+#host{position:absolute;inset:0}
+
+/* ===== Type & icons ===== */
+.ms{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;direction:ltr;font-feature-settings:'liga';-webkit-font-smoothing:antialiased;font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;user-select:none}
+.ms.f{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
+.ko{font-family:'Noto Sans KR',sans-serif}
+
+/* ===== Screens ===== */
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;padding-top:24px;background:var(--background)}
+.scr.full{padding-bottom:16px}
+.scr.enter{animation:slideIn .3s cubic-bezier(.2,.8,.2,1)}
+.scr.fade{animation:fadeIn .15s ease-out}
+@keyframes slideIn{from{transform:translateX(100%)}to{transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.phone.rm .scr.enter,.phone.rm .scr.fade{animation:fadeIn .1s}
+.appbar{height:64px;z-index:3;flex:none;display:flex;align-items:center;gap:4px;padding:0 4px 0 16px;background:var(--background);transition:background .15s;border-bottom:1px solid transparent}
+.appbar.scrolled{background:var(--surface);border-bottom-color:var(--outline)}
+.appbar.sub{padding:0 4px}
+.appbar .ttl{flex:1;min-width:0}
+.appbar h1{font:800 30px/36px 'Nunito','Noto Sans KR',sans-serif;letter-spacing:-.02em}
+.appbar .asub{font:500 14px/20px 'Nunito',sans-serif;color:var(--textSecondary)}
+.appbar .t{flex:1;min-width:0;font:700 16px/22px 'Nunito',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;border:0;background:transparent;color:var(--textPrimary);position:relative}
+.ib:hover{background:color-mix(in srgb,var(--textPrimary) 8%,transparent)}
+.ib:disabled{opacity:.38;cursor:default;background:transparent}
+.ib.on{color:var(--primary)}
+.ib.on::before{content:'';position:absolute;inset:6px;border-radius:50%;background:var(--primaryContainer);z-index:-1}
+.content{flex:1;overflow-y:auto;padding:8px 20px 16px;overscroll-behavior:contain}
+.tabs .content{padding-bottom:100px}
+.ib.gl{width:44px;height:44px;background:var(--glass);border:1px solid var(--glassLine)}
+.ib.gl:hover{background:var(--glassLine)}
+.sec{font:700 20px/26px 'Nunito',sans-serif;letter-spacing:-.01em;margin:16px 0 8px}
+
+/* Buttons (CMP-06..09) */
+.btn{height:48px;border-radius:16px;border:0;padding:0 20px;font:700 16px/20px 'Nunito','Noto Sans KR',sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn.lg{height:56px;width:100%}
+.btn.sm{height:40px;padding:0 16px;font-size:14px}
+.btn.filled{background:var(--cta);color:var(--onCta);box-shadow:0 10px 30px rgba(42,98,232,.3)}
+.btn.tonal{background:var(--glass);color:var(--textPrimary);border:1px solid var(--glassLine)}
+.btn.outline{background:var(--glass);border:1px solid var(--glassLine);color:var(--textPrimary)}
+.btn.text{background:transparent;color:var(--primary);padding:0 12px}
+.btn.text.danger{color:var(--error)}
+.btn:not(:disabled):hover{filter:brightness(1.06)}
+.btn.text:not(:disabled):hover,.btn.outline:not(:disabled):hover{background:color-mix(in srgb,var(--primary) 8%,transparent);filter:none}
+.btn:disabled{background:color-mix(in srgb,var(--textPrimary) 12%,transparent);color:var(--textDisabled);border-color:transparent;cursor:default}
+.btn.text:disabled{background:transparent}
+
+/* Progress (CMP-10) */
+.bar{height:4px;border-radius:2px;background:var(--surfaceVariant);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--cta);border-radius:2px;transition:width .25s}
+
+/* Bottom nav (CMP-02) */
+.nav{position:absolute;left:0;right:0;bottom:0;z-index:4;height:84px;padding-bottom:20px;background:var(--navBg);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);display:flex;border-top:1px solid var(--outline)}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:none;color:var(--textSecondary);font:600 11px/14px 'Nunito','Noto Sans KR',sans-serif}
+.nav .pill{width:48px;height:28px;display:grid;place-items:center}
+.nav button[aria-selected=true]{color:var(--textPrimary);font-weight:700}
+.nav button[aria-selected=true] .pill{color:var(--accent)}
+
+/* Chips (CMP-14) */
+.chip{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:15px;background:var(--glass);border:1px solid var(--glassLine);font:600 12px/16px 'Nunito','Noto Sans KR',sans-serif;color:var(--textSecondary);align-self:flex-start}
+
+/* ===== Sign rendering (CMP-03, spec §4.5) ===== */
+.bd{width:100%;height:100%;display:grid;place-items:center;container-type:size;position:relative;overflow:hidden}
+.bd-wall{background:repeating-linear-gradient(0deg,rgba(60,40,20,.05) 0 1px,transparent 1px 7cqh),linear-gradient(#E4DED5,#D6CFC4)}
+.bd-con{background:linear-gradient(#D4DAE0,#C9CFD6)}
+.bd-glass{background:linear-gradient(115deg,transparent 16%,rgba(255,255,255,.32) 16% 21%,transparent 21% 26%,rgba(255,255,255,.32) 26% 27.5%,transparent 27.5%),linear-gradient(135deg,#CFE3EE,#A9C6D6)}
+.sg{background:var(--bg);color:var(--fg);font-family:'Noto Sans KR',sans-serif;font-weight:900;position:relative;display:grid;place-items:center;container-type:size;box-shadow:0 .8cqh 2cqh rgba(0,0,0,.28);line-height:1}
+.sg .tx{position:relative;white-space:nowrap}
+.sg-h{width:min(88cqw,206cqh);aspect-ratio:2.6/1;border-radius:4px}
+.sg-h::before{content:'';position:absolute;inset:7cqh 2.6cqw;border:max(1px,4.5cqh) solid var(--bd);border-radius:2px}
+.sg-h .tx{font-size:min(55cqh,calc(78cqw / var(--n) / 1.12));letter-spacing:.08em;margin-right:-.08em}
+.sg-h .subt{position:absolute;right:6cqw;bottom:15cqh;font-size:9cqh;font-weight:500;opacity:.9;font-family:'Nunito',sans-serif}
+.sg-v{height:min(85cqh,280cqw);aspect-ratio:1/3.2;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqh}
+.sg-v::before{content:'';position:absolute;inset:5cqw;border:max(1px,3.5cqw) solid var(--bd);border-radius:4px}
+.sg-v span{position:relative;font-size:min(60cqw,calc(78cqh / var(--n) / 1.25))}
+.sg-p{width:min(88cqw,160cqh);aspect-ratio:2/1;border-radius:4cqh;display:flex;align-items:center;padding:0 7cqw;gap:3cqw}
+.sg-p .pic{font-size:50cqh;flex:none;font-variation-settings:'FILL' 1,'wght' 500,'GRAD' 0,'opsz' 48}
+.sg-p .tx{flex:1;text-align:center;line-height:1.1;font-size:min(calc(68cqh / (var(--l) + .7)),calc(56cqw / var(--n) / 1.08))}
+.sg-s.rect{width:min(80cqw,140cqh);aspect-ratio:2/1;border-radius:6cqh;border:max(1px,3cqh) solid var(--bd)}
+.sg-s.circle{width:min(70cqw,70cqh);aspect-ratio:1;border-radius:50%;border:max(1px,3.5cqw) solid var(--bd)}
+.sg-s .tx{text-align:center;line-height:1.1;font-size:min(calc(76cqh / (var(--l) + .5)),calc(76cqw / var(--n) / 1.1))}
+.sg-s.circle .tx{font-size:min(calc(60cqh / (var(--l) + .5)),calc(72cqw / var(--n) / 1.1))}
+@container (max-width:140px){.sg-h .subt{display:none}}
+.thumb{width:56px;height:56px;border-radius:14px;overflow:hidden;flex:none;position:relative}
+
+/* ===== App icon / splash (§4.17) ===== */
+.appicon{width:var(--sz,96px);height:var(--sz,96px);border-radius:calc(var(--sz,96px)*.25);background:#2A62E8;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.appicon b{width:72%;aspect-ratio:2.2;background:#fff;color:#2A62E8;border-radius:calc(var(--sz,96px)*.06);display:grid;place-items:center;font:900 calc(var(--sz,96px)*.3)/1 'Noto Sans KR',sans-serif}
+.splash{background:#08090C;align-items:center;justify-content:center;gap:20px}
+.splash .nm{color:#fff;font:600 20px/28px 'Nunito',sans-serif;opacity:.9}
+
+/* ===== Onboarding (SCR-01) ===== */
+.onb-top{height:64px;flex:none;display:flex;justify-content:flex-end;align-items:center;padding:0 4px}
+.onb .pager{flex:1}
+.onb-page{flex:0 0 100%;display:flex;flex-direction:column;align-items:center;padding:24px 32px 0;text-align:center}
+.onb-ill{width:240px;height:240px;border-radius:28px;overflow:hidden;background:var(--surface);box-shadow:var(--sh2);display:grid;place-items:center;position:relative;flex:none}
+.onb-page h2{font:600 24px/32px 'Nunito',sans-serif;margin-top:32px}
+.onb-page p{font:400 16px/24px 'Nunito',sans-serif;color:var(--textSecondary);margin-top:12px}
+.dots{display:flex;gap:8px;justify-content:center;padding:16px 0}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--outline);transition:background .2s}
+.dots i.on{background:var(--primary)}
+.onb-cta{padding:8px 16px 24px}
+.ill-card{width:150px;height:190px;border-radius:16px;background:var(--surface);box-shadow:0 4px 14px rgba(0,0,0,.18);overflow:hidden;padding:10px}
+.ill-hand{position:absolute;right:46px;bottom:40px;font-size:48px;color:var(--primary);animation:hand 1.2s ease-in-out infinite}
+@keyframes hand{0%{transform:translateX(0);opacity:0}15%{opacity:1}70%{transform:translateX(-90px);opacity:1}100%{transform:translateX(-90px);opacity:0}}
+.phone.rm .ill-hand{animation:none}
+.ill-q{width:180px;display:flex;flex-direction:column;gap:10px}
+.ill-q i{height:30px;border-radius:8px;border:1px solid var(--outline);background:var(--surface)}
+.ill-q i.ok{border:2px solid var(--success);background:var(--successContainer);animation:okpulse 2.4s infinite}
+@keyframes okpulse{0%,40%{border-color:var(--outline);background:var(--surface)}55%,100%{border-color:var(--success);background:var(--successContainer)}}
+
+/* ===== Learn tab (SCR-10) ===== */
+.deck{display:flex;gap:16px;align-items:center;padding:16px;min-height:88px;width:100%;border-radius:16px;background:var(--surface);box-shadow:var(--sh1);margin-bottom:12px;border:0;text-align:left;color:var(--textPrimary)}
+.deck:hover{filter:brightness(.98)}
+.deck .meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.deck .lbl{font:500 14px/20px 'Nunito',sans-serif;color:var(--textSecondary)}
+.deck .name{font:600 18px/24px 'Nunito',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deck .sub{font:500 14px/20px 'Nunito',sans-serif;color:var(--textSecondary)}
+.deck .bar{margin-top:6px}
+.deck .chev{color:var(--textSecondary)}
+.deck.hero{background:var(--primary);color:var(--onPrimary)}
+.deck.hero .sub,.deck.hero .chev{color:inherit;opacity:.8}
+.deck.hero .bar{background:color-mix(in srgb,var(--onPrimary) 22%,transparent)}
+.deck.cont{background:var(--primaryContainer);color:var(--onPrimaryContainer);padding:12px 16px;box-shadow:none}
+.deck.cont .lbl{color:inherit;opacity:.75}
+.deck.cont .sub{color:inherit;opacity:.85}
+.deck.cont>.ms{width:40px;height:40px;border-radius:50%;background:var(--primary);color:var(--onPrimary);display:grid;place-items:center}
+
+/* ===== Card viewer (SCR-11/12) ===== */
+.pager{flex:1;overflow:hidden;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.track{display:flex;height:100%;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.track.nt{transition:none}
+.page{flex:0 0 100%;height:100%;padding:16px 24px;display:flex;align-items:center;justify-content:center}
+.flip{width:100%;height:100%;max-height:520px;cursor:pointer}
+.flip-in{position:relative;width:100%;height:100%}
+.face{position:absolute;inset:0;border-radius:20px;background:var(--surface);box-shadow:var(--sh2);overflow:hidden}
+.face.front{padding:16px}
+.face.front .bdw{width:100%;height:100%;border-radius:12px;overflow:hidden}
+.face.front.photo{padding:0}
+.face.front.photo .bdw{border-radius:20px}
+/* Photo mode of CMP-03 (spec §4.5.1) */
+.phb{background:#2A2F3A}
+.phb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none;animation:fadeIn .15s}
+/* Whole photo, never cropped: photo frames take the photo's own 3:4 shape */
+.phb.full{background:transparent}
+.phb .phfg{object-fit:contain}
+.page{container-type:size}
+/* largest exact 3:4 box that fits the page, whatever its width or height */
+.flip.ph34{width:min(100cqw,75cqh,420px);height:min(100cqh,133.333cqw,560px);max-height:none}
+.page,.onb-page{min-width:0;overflow:hidden}
+.prompt.a.photo{height:300px;width:auto;aspect-ratio:3/4;margin:0 auto;background:transparent;box-shadow:none;border:0}
+.aib{position:absolute;left:8px;bottom:8px;height:20px;padding:0 8px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;font:500 12px/20px 'Nunito',sans-serif;letter-spacing:.02em;pointer-events:none}
+@container (max-width:120px){.aib{display:none}}
+/* The card is 3D only while it turns (.anim, 300 ms). At rest both faces are flat,
+   so photos and text are drawn directly instead of being resampled from a 3D layer (blurry). */
+.face.back{display:flex;flex-direction:column;visibility:hidden}
+.flip.on .face.back{visibility:visible}
+.flip.on .face.front{visibility:hidden}
+.flip.anim{perspective:1400px}
+.flip.anim .flip-in{transform-style:preserve-3d}
+.flip.anim .face.front,.flip.anim .face.back{visibility:visible;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip.anim .face.back{transform:rotateY(180deg)}
+.face .starb,.sheet .starb{position:absolute;top:8px;right:8px;z-index:3}
+.face.front .starb{background:color-mix(in srgb,var(--surface) 88%,transparent)}
+.starb .ms{color:var(--textSecondary)}
+.starb.on .ms{color:var(--star);font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
+.starb.pop .ms{animation:pop .2s}
+@keyframes pop{50%{transform:scale(1.2)}}
+.bk{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column}
+.bk .kw-row{display:flex;align-items:center;gap:8px;padding-right:36px}
+.bk .kw{font:700 36px/44px 'Noto Sans KR',sans-serif}
+.bk .pr{font:400 16px/24px 'Nunito','Noto Sans KR',sans-serif;color:var(--textSecondary);margin-top:2px}
+.bk .mn{font:600 28px/36px 'Nunito',sans-serif;color:var(--primary);margin-top:24px}
+.bk .loan{margin-top:8px}
+.bk .note{font:400 16px/24px 'Nunito','Noto Sans KR',sans-serif;margin-top:16px;word-break:keep-all}
+.bk .cat{margin-top:auto;padding-top:16px}
+.say{color:var(--primary)}
+.say.off{color:var(--textDisabled)}
+.say.playing .ms{animation:pulse .8s infinite}
+@keyframes pulse{50%{opacity:.4}}
+.hint{height:24px;flex:none;text-align:center;font:400 12px/16px 'Nunito',sans-serif;color:var(--textSecondary);transition:opacity .2s}
+.hint.hide{opacity:0}
+.controls{height:64px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
+.circ{border:1px solid var(--outline);background:var(--surface)}
+.pos{font:500 16px/20px 'Nunito',sans-serif}
+.vprog{flex:none;padding:4px 24px 12px}
+.done{width:100%;height:100%;max-height:520px;border-radius:20px;background:var(--surface);box-shadow:var(--sh2);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;gap:12px}
+.done .big{font-size:72px;color:var(--accent)}
+.done h2{font:600 24px/32px 'Nunito',sans-serif}
+.done p{font:400 16px/24px 'Nunito',sans-serif;color:var(--textSecondary);margin-bottom:12px}
+.done .btn.lg{height:48px}
+
+/* ===== Quiz tab (SCR-20) ===== */
+.qinfo{background:var(--surfaceVariant);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.qinfo .qi-t{font:600 18px/24px 'Nunito',sans-serif;margin-bottom:4px}
+.qinfo .qi-r{display:flex;gap:10px;align-items:center;font:500 14px/20px 'Nunito',sans-serif}
+.qinfo .qi-r .ms{font-size:20px;color:var(--primary)}
+.qinfo .qi-r.off{color:var(--textDisabled)}.qinfo .qi-r.off .ms{color:var(--textDisabled)}
+.qinfo em{font-style:normal;font-weight:400}
+.qitem{display:flex;align-items:center;gap:12px;min-height:72px;padding:12px 12px 12px 16px;border-radius:16px;background:var(--surface);box-shadow:var(--sh1);margin-bottom:12px;cursor:pointer}
+.qitem.dis{cursor:default}
+.qitem .meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.qitem .name{font:600 18px/24px 'Nunito',sans-serif;display:flex;align-items:center;gap:6px}
+.qitem .name .ms{font-size:20px;color:var(--star)}
+.qitem .sub{font:400 12px/16px 'Nunito',sans-serif;color:var(--textSecondary)}
+.qitem .btn{width:88px}
+
+/* ===== Quiz run (SCR-21) ===== */
+.qcount{font:500 14px/20px 'Nunito',sans-serif;color:var(--textSecondary);padding-right:12px}
+.qbody{flex:1;overflow-y:auto;padding:20px 24px 24px;transition:padding .2s}
+.qbody.pad{padding-bottom:200px}
+.prompt{height:220px;border-radius:20px;background:var(--surface);box-shadow:var(--sh2);overflow:hidden}
+.prompt.a{padding:12px}.prompt.a .bdw{width:100%;height:100%;border-radius:12px;overflow:hidden}
+.prompt.a.photo{padding:0}.prompt.a.photo .bdw{border-radius:20px}
+.prompt.b{display:grid;place-items:center;font:600 28px/36px 'Nunito',sans-serif;text-align:center;padding:24px;color:var(--primary)}
+.prompt.c{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.bigsay{width:96px;height:96px;border-radius:50%;background:var(--primary);color:var(--onPrimary);border:0;display:grid;place-items:center}
+.bigsay .ms{font-size:40px}
+.bigsay.playing .ms{animation:pulse .8s infinite}
+.prompt.c .cap{font:400 12px/16px 'Nunito',sans-serif;color:var(--textSecondary)}
+.qtext{text-align:center;color:var(--textSecondary);margin:16px 0 20px;font:400 16px/24px 'Nunito',sans-serif}
+.choice{width:100%;min-height:56px;border-radius:12px;border:1px solid var(--outline);background:var(--surface);color:var(--textPrimary);display:flex;align-items:center;padding:12px 16px;margin-bottom:12px;font:400 18px/24px 'Nunito',sans-serif;text-align:left;gap:12px;transition:background .15s,border-color .15s,color .15s}
+.choice.koc{font:500 22px/28px 'Noto Sans KR',sans-serif}
+.choice .ms{margin-left:auto}
+.choice:not(:disabled):hover{border-color:var(--primary)}
+.choice:not(:disabled):active{background:var(--primaryContainer);border-color:var(--primary)}
+.choice.ok{background:var(--successContainer);border:2px solid var(--success);padding:11px 15px}
+.choice.ok .ms{color:var(--success)}
+.choice.bad{background:var(--errorContainer);border:2px solid var(--error);padding:11px 15px}
+.choice.bad .ms{color:var(--error)}
+.choice.dim{color:var(--textDisabled)}
+.choice:disabled{cursor:default}
+.fb{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:20px 20px 0 0;box-shadow:0 -4px 16px rgba(0,0,0,.14);padding:16px 16px 32px;transform:translateY(105%);transition:transform .2s ease-out;z-index:5}
+.phone[data-theme=dark] .fb{box-shadow:0 -1px 0 var(--outline)}
+.fb.show{transform:none}
+.fb .fb-t{font:600 18px/24px 'Nunito',sans-serif;display:flex;align-items:center;gap:6px}
+.fb .fb-t.ok{color:var(--success)}.fb .fb-t.bad{color:var(--error)}
+.fb .fb-i{display:flex;align-items:center;gap:4px;margin:4px 0 12px;font:400 16px/24px 'Nunito','Noto Sans KR',sans-serif;color:var(--textSecondary)}
+.fb .fb-i b{font-family:'Noto Sans KR';color:var(--textPrimary)}
+
+/* ===== Result (SCR-22) ===== */
+.res-body{display:flex;flex-direction:column;align-items:center;padding-top:0}
+.ring{width:160px;height:160px;position:relative;margin-top:8px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12}
+.ring .trk{stroke:var(--surfaceVariant)}
+.ring .val{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
+.ring-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-c b{font:700 40px/48px 'Nunito',sans-serif}
+.ring-c span{font:500 14px/20px 'Nunito',sans-serif;color:var(--textSecondary)}
+.res-msg{font:600 22px/28px 'Nunito',sans-serif;margin-top:16px;text-align:center}
+.badge{display:inline-flex;gap:4px;align-items:center;margin-top:8px;padding:4px 12px;border-radius:8px;background:var(--accent);color:var(--onAccent);font:600 14px/20px 'Nunito',sans-serif}
+.badge .ms{font-size:18px}
+.secrow{align-self:stretch;display:flex;align-items:center;justify-content:space-between;margin:24px 0 8px}
+.secrow h2{font:600 18px/24px 'Nunito',sans-serif}
+.mitem{align-self:stretch;display:flex;align-items:center;gap:16px;min-height:72px;padding:8px 4px 8px 8px;border-radius:16px;background:var(--surface);box-shadow:var(--sh1);margin-bottom:12px;cursor:pointer}
+.mitem .meta{flex:1;min-width:0}
+.mitem .name{font:600 18px/24px 'Noto Sans KR',sans-serif}
+.mitem .sub{font:500 14px/20px 'Nunito',sans-serif;color:var(--textSecondary)}
+.perfect{display:flex;flex-direction:column;align-items:center;gap:8px;margin:24px 0;color:var(--textSecondary);text-align:center}
+.perfect .ms{font-size:64px;color:var(--accent)}
+.resbtns{align-self:stretch;display:flex;flex-direction:column;gap:12px;margin-top:12px}
+
+/* ===== Saved tab (SCR-30) ===== */
+.sacts{display:flex;gap:12px;margin-bottom:16px}.sacts .btn{flex:1}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{height:168px;border-radius:16px;background:var(--surface);box-shadow:var(--sh1);padding:8px;display:flex;flex-direction:column;cursor:pointer;transition:opacity .2s,transform .2s}
+.tile.gone{opacity:0;transform:scale(.95)}
+.tile .tb{height:96px;border-radius:10px;overflow:hidden;flex:none}
+.tile .tr{display:flex;align-items:center;margin-top:4px;height:32px}
+.tile .tk{flex:1;font:600 18px/24px 'Noto Sans KR',sans-serif;padding-left:4px}
+.tile .tr .ib{width:40px;height:40px;margin-right:-4px}
+.tile .tm{font:500 14px/20px 'Nunito',sans-serif;color:var(--textSecondary);padding-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:24px}
+.empty .ms{font-size:96px;color:var(--textDisabled)}
+.empty h2{font:600 18px/24px 'Nunito',sans-serif}
+.empty p{font:400 16px/24px 'Nunito',sans-serif;color:var(--textSecondary);margin-bottom:12px}
+
+/* ===== Settings (SCR-40) ===== */
+.sgroup{font:500 14px/20px 'Nunito',sans-serif;color:var(--primary);padding:16px 16px 4px}
+.srow{display:flex;align-items:center;gap:16px;min-height:56px;padding:8px 16px;width:100%;border:0;background:none;text-align:left;color:var(--textPrimary)}
+button.srow:hover{background:color-mix(in srgb,var(--textPrimary) 5%,transparent)}
+.srow .st{flex:1;display:flex;flex-direction:column}
+.srow .st b{font:400 16px/24px 'Nunito',sans-serif}
+.srow .st span{font:400 14px/20px 'Nunito',sans-serif;color:var(--textSecondary)}
+.srow.danger .st b{color:var(--error)}
+.srow .val{color:var(--textSecondary);font:400 14px/20px 'Nunito',sans-serif}
+.srow>.ms{color:var(--textSecondary)}
+.sw{width:52px;height:32px;border-radius:16px;background:var(--surfaceVariant);border:2px solid var(--outline);position:relative;flex:none;transition:background .15s}
+.sw::after{content:'';position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:50%;background:var(--textSecondary);transition:transform .15s,background .15s}
+.sw.on{background:var(--primary);border-color:var(--primary)}
+.sw.on::after{transform:translateX(20px);background:var(--onPrimary)}
+
+/* ===== Overlays: snackbar, dialog, sheet ===== */
+#snack{position:absolute;left:16px;right:16px;bottom:112px;min-height:48px;border-radius:8px;background:var(--inv);color:var(--onInv);display:flex;align-items:center;gap:8px;padding:4px 4px 4px 16px;font:400 14px/20px 'Nunito',sans-serif;z-index:60;opacity:0;transform:translateY(8px);transition:opacity .15s,transform .15s;pointer-events:none}
+#snack.show{opacity:1;transform:none;pointer-events:auto}
+#snack span{flex:1}
+#snack .btn{color:var(--invAct);height:40px}
+#dlg,#sheet{position:absolute;inset:0;z-index:70;display:none}
+#dlg.show,#sheet.show{display:block}
+.scrim{position:absolute;inset:0;background:var(--scrim);animation:fadeIn .15s}
+.dlg{position:absolute;left:24px;right:24px;top:50%;transform:translateY(-50%);background:var(--surface);border-radius:28px;padding:24px 24px 16px;animation:fadeIn .15s}
+.dlg h2{font:400 24px/32px 'Nunito',sans-serif}
+.dlg p{font:400 14px/20px 'Nunito',sans-serif;color:var(--textSecondary);margin-top:16px}
+.dlg-acts{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:60%;background:var(--surface);border-radius:28px 28px 0 0;display:flex;flex-direction:column;animation:sheetIn .2s ease-out;padding-bottom:16px}
+@keyframes sheetIn{from{transform:translateY(100%)}to{transform:none}}
+.sheet .grab{width:32px;height:4px;border-radius:2px;background:var(--outline);margin:12px auto 0;flex:none}
+.sheet .bk{padding-top:12px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* =========================================================
+   Redesign: dark, photo-first screens
+   (later rules here override the originals above)
+   ========================================================= */
+.eyebrow{font:700 11px/16px 'Nunito',sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.bar.lt{background:rgba(255,255,255,.22)}
+.bar.lt>i{background:#F5F6F8}
+.hc-ph{position:absolute;inset:0}
+.hc-sc{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,12,0) 38%,rgba(8,9,12,.9) 100%);pointer-events:none}
+.hc-ph .aib,.dtile .aib,.tile .aib{top:8px;bottom:auto}
+
+/* ---- Onboarding: full-bleed photos that crossfade ---- */
+.scr.onbx{padding:0;background:#08090C;color:#F5F6F8}
+.onb-bg{position:absolute;inset:0;overflow:hidden;background:#08090C}
+.onb-ph{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.onb-ph.on{opacity:1}
+.onb-ph>.bd{animation:kb 9s ease-out infinite alternate}
+.onb-ph .aib{display:none}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+.phone.rm .onb-ph>.bd{animation:none}
+.phone.rm .onb-ph{transition:opacity .1s}
+.onb-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,9,12,.45) 0,rgba(8,9,12,0) 16%,rgba(8,9,12,0) 40%,rgba(8,9,12,.82) 64%,#08090C 88%)}
+.onbx .onb-top{position:absolute;top:28px;right:8px;z-index:3;height:48px;padding:0}
+.onbx .onb-skip{color:#F5F6F8;opacity:.85}
+.onbx .pager{flex:1;z-index:2}
+.onbx .onb-page{flex:0 0 100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;padding:0 24px}
+.onbx .onb-eyebrow{font:700 11px/16px 'Nunito',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(245,246,248,.74)}
+.onbx .onb-page h2{font:800 32px/37px 'Nunito','Noto Sans KR',sans-serif;letter-spacing:-.02em;margin-top:10px;color:#F5F6F8;word-break:keep-all;text-wrap:balance}
+.onbx .onb-page p{font:400 15px/22px 'Nunito','Noto Sans KR',sans-serif;color:rgba(245,246,248,.76);margin-top:12px;word-break:keep-all}
+.onb-foot{position:relative;z-index:2;padding:24px 24px 34px;display:flex;flex-direction:column;gap:20px}
+.dots2{display:flex;gap:6px}
+.dots2 i{width:6px;height:6px;border-radius:3px;background:rgba(245,246,248,.35);transition:width .25s,background .25s}
+.dots2 i.on{width:22px;background:#F5F6F8}
+.onb-foot .btn.lg{height:56px}
+
+/* ---- Learn tab ---- */
+.hero-card{position:relative;display:block;width:100%;height:208px;border-radius:24px;overflow:hidden;border:0;padding:0;margin:4px 0 4px;text-align:left;color:#F5F6F8;background:#14161C}
+.hc-body{position:absolute;left:18px;right:18px;bottom:16px;display:flex;align-items:flex-end;gap:14px}
+.hc-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.hc-t{font:800 22px/28px 'Nunito','Noto Sans KR',sans-serif;letter-spacing:-.01em}
+.hc-s{font:500 13px/18px 'Nunito','Noto Sans KR',sans-serif;opacity:.8}
+.hc-meta .bar{margin-top:8px}
+.hc-play{width:52px;height:52px;border-radius:26px;background:var(--cta);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 8px 24px rgba(42,98,232,.45)}
+.sec-row{display:flex;align-items:baseline;justify-content:space-between;margin:24px 0 12px}
+.sec-row .sec{margin:0}
+.sec-c{font:500 13px/18px 'Nunito','Noto Sans KR',sans-serif;color:var(--textSecondary)}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dtile{position:relative;height:168px;border-radius:20px;overflow:hidden;border:0;padding:0;text-align:left;color:#F5F6F8;background:#14161C}
+.dtile.wide{grid-column:1/-1;height:140px}
+.dt-body{position:absolute;left:14px;right:14px;bottom:12px;display:flex;flex-direction:column;gap:1px}
+.dt-n{font:700 16px/22px 'Nunito','Noto Sans KR',sans-serif}
+.dt-s{font:500 12px/16px 'Nunito','Noto Sans KR',sans-serif;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dtile .bar{height:3px;margin-top:6px}
+.hero-card:hover,.dtile:hover{filter:brightness(1.06)}
+
+/* ---- Quiz tab ---- */
+.qinfo{background:var(--glass);border:1px solid var(--glassLine)}
+.qinfo .qi-r .ms{color:var(--accent)}
+.qitem{background:var(--glass);border:1px solid var(--glassLine);box-shadow:none;border-radius:18px;gap:14px;padding:10px 10px 10px 10px}
+.qitem .name{font:700 17px/22px 'Nunito','Noto Sans KR',sans-serif}
+.qitem .sub{font-size:13px;line-height:18px}
+
+/* ---- Saved tab ---- */
+.tile{position:relative;height:196px;border-radius:20px;overflow:hidden;padding:0;background:#14161C;box-shadow:none;display:block;color:#F5F6F8}
+.tile .tk{font:900 22px/28px 'Noto Sans KR',sans-serif;padding:0;color:#F5F6F8}
+.tile .tstar{position:absolute;top:6px;right:6px;z-index:2}
+.tile .dt-body{bottom:14px}
+
+/* ---- Star buttons over photos ---- */
+.tile .starb,.face .starb,.sheet .starb{width:44px;height:44px;background:rgba(12,13,17,.62);border:1px solid rgba(255,255,255,.14)}
+.face .starb .ms,.tile .starb .ms,.sheet .starb .ms{color:#F5F6F8}
+.face .starb.on .ms,.tile .starb.on .ms,.sheet .starb.on .ms,.starb.on .ms{color:var(--star);font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
+.face .starb,.sheet .starb{top:12px;right:12px}
+
+/* ---- Card viewer ---- */
+.viewer .appbar .t{text-align:center}
+.page{padding:8px 12px}
+.flip{max-height:560px}
+/* Photo cards use the whole page: the front is the largest 3:4 box centred in it (photo never
+   cropped), the back fills the page so the whole photo fits with the text under it. */
+.flip.ph34{width:100%;height:100%}
+.flip.ph34 .face.front{margin:auto;width:min(100cqw,75cqh);height:min(100cqh,133.333cqw)}
+.face{border-radius:28px;background:var(--surface);box-shadow:var(--sh2)}
+.face.front,.face.front.photo{padding:0}
+.face.front .bdw,.face.front.photo .bdw{border-radius:28px}
+/* No backdrop blur and no opacity/transform here: those put the chip on its own GPU layer,
+   which made its text blurry. It blinks by repainting its colours instead. */
+.tapchip{position:absolute;left:0;right:0;margin:0 auto;width:max-content;bottom:20px;z-index:2;height:40px;padding:0 16px;border-radius:20px;background:rgba(12,13,17,.72);border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;gap:8px;color:#F5F6F8;font:600 14px/1 'Nunito','Noto Sans KR',sans-serif;white-space:nowrap;pointer-events:none}
+.tapchip .ms{font-size:18px}
+.tapchip{animation:tapblink 1.4s ease-in-out infinite}
+@keyframes tapblink{0%,100%{color:#F5F6F8;background-color:rgba(12,13,17,.72);border-color:rgba(255,255,255,.16)}50%{color:rgba(245,246,248,.3);background-color:rgba(12,13,17,.25);border-color:rgba(255,255,255,.04)}}
+.phone.rm .tapchip{animation:none}
+.onb-ph .phfg{object-position:50% 0}
+.face.front .aib{left:12px;top:12px;bottom:auto}
+/* Card back: the whole photo edge to edge (exact 3:4, nothing cropped), compact text under it;
+   the back scrolls if the text does not fit. */
+.face.back:has(.bk-ph){overflow-y:auto;scrollbar-width:none}
+.face.back:has(.bk-ph)::-webkit-scrollbar{display:none}
+.face.back:has(.bk-ph) .bk{flex:none;overflow:visible}
+.bk-ph{width:100%;aspect-ratio:3/4;flex:none;position:relative;overflow:hidden}
+.bk-ph .phb .phfg{object-fit:cover;object-position:50% 50%!important}
+.bk-ph .aib{display:none}
+.bk{padding:20px 24px 24px}
+.bk .kw-row{padding-right:0;justify-content:space-between}
+.bk .kw{font:900 44px/52px 'Noto Sans KR',sans-serif;letter-spacing:.02em}
+.bk .say:not(.off),.bk .say.playing{background:var(--cta);color:#fff}
+.bk .say:not(.off):hover{background:var(--cta);filter:brightness(1.08)}
+.bk .pr{font:500 15px/22px 'Nunito','Noto Sans KR',sans-serif;margin-top:4px}
+.bk .mn{font:800 28px/34px 'Nunito','Noto Sans KR',sans-serif;color:var(--textPrimary);margin-top:16px;letter-spacing:-.01em;padding-top:16px;border-top:1px solid var(--outline)}
+.bk .note{font:400 15px/23px 'Nunito','Noto Sans KR',sans-serif;color:var(--textSecondary);margin-top:10px}
+/* smaller text on the card back so the photo gets the room (the Saved sheet keeps the big text) */
+.face .bk{padding:10px 16px 16px}
+.face .bk .kw{font-size:28px;line-height:34px}
+.face .bk .say{width:36px;height:36px}
+.face .bk .say .ms{font-size:20px}
+.face .bk .pr{font-size:13px;line-height:18px;margin-top:0}
+.face .bk .mn{font-size:19px;line-height:24px;margin-top:8px;padding-top:8px}
+.face .bk .note{font-size:13px;line-height:19px;margin-top:6px}
+.face .bk .cat{padding-top:10px}
+.hint{color:var(--textSecondary)}
+.controls{padding:0 24px;height:72px}
+.circ{width:56px;height:56px;border:1px solid var(--glassLine);background:var(--glass)}
+.pos{font:700 15px/20px 'Nunito',sans-serif}
+.vprog{padding:4px 24px 14px}
+.done{border-radius:28px;background:var(--surface)}
+.done .big{color:var(--accent)}
+.done h2{font:800 24px/30px 'Nunito','Noto Sans KR',sans-serif}
+
+/* ---- Quiz run ---- */
+.qbody{padding:16px 20px 24px}
+.prompt{height:300px;border-radius:24px;background:var(--glass);box-shadow:none}
+.prompt.a,.prompt.a.photo{padding:0}
+.prompt.a .bdw,.prompt.a.photo .bdw{border-radius:24px}
+.prompt.b{font:800 28px/34px 'Nunito','Noto Sans KR',sans-serif;color:var(--textPrimary);border:1px solid var(--glassLine)}
+.bigsay{background:var(--cta);color:#fff}
+.qtext{text-align:left;color:var(--textPrimary);font:800 22px/28px 'Nunito','Noto Sans KR',sans-serif;letter-spacing:-.01em;margin:20px 0 14px}
+.choice{min-height:56px;border-radius:16px;border:1px solid var(--glassLine);background:var(--glass);font:600 17px/22px 'Nunito','Noto Sans KR',sans-serif;gap:14px;padding:12px 16px;margin-bottom:10px}
+.choice.koc{font:700 20px/26px 'Noto Sans KR',sans-serif}
+.choice .num{width:28px;height:28px;border-radius:9px;background:var(--glass);display:grid;place-items:center;font:700 13px/1 'Nunito',sans-serif;color:var(--textSecondary);flex:none}
+.choice .ct{flex:1}
+.choice .ms{margin-left:0}
+.choice:not(:disabled):hover{border-color:var(--accent)}
+.choice:not(:disabled):active{background:var(--primaryContainer);border-color:var(--accent)}
+.choice.ok{padding:11px 15px}
+.choice.ok .num{background:var(--successContainer);color:var(--success)}
+.choice.bad{padding:11px 15px}
+.choice.bad .num{background:var(--errorContainer);color:var(--error)}
+.choice.dim{opacity:.45}
+.fb{background:var(--surface);border-radius:28px 28px 0 0;padding:20px 20px 34px}
+.phone[data-theme=dark] .fb{box-shadow:0 -20px 40px rgba(0,0,0,.5);border-top:1px solid var(--outline)}
+.fb .fb-t{font:800 18px/24px 'Nunito','Noto Sans KR',sans-serif}
+.fb .fb-i b{font-weight:900;font-size:18px}
+
+/* ---- Result ---- */
+.ring .val{stroke:var(--cta)}
+.ring-c b{font:800 40px/48px 'Nunito',sans-serif}
+.res-msg{font:800 28px/34px 'Nunito','Noto Sans KR',sans-serif;letter-spacing:-.02em}
+.badge{background:rgba(255,193,77,.14);color:var(--star);border-radius:15px;font:700 13px/20px 'Nunito','Noto Sans KR',sans-serif}
+.secrow h2{font:700 18px/24px 'Nunito','Noto Sans KR',sans-serif}
+.mitem{background:var(--glass);border:1px solid var(--glassLine);box-shadow:none;border-radius:18px;padding:10px 4px 10px 10px;gap:14px}
+.mitem .name{font:900 20px/26px 'Noto Sans KR',sans-serif}
+.mitem .sub{font-size:13px}
+.perfect .ms{color:var(--accent)}
+
+/* ---- Settings / overlays ---- */
+.sw.on{background:var(--cta);border-color:var(--cta)}
+.sw.on::after{background:#fff}
+.dlg{border:1px solid var(--outline)}
+.dlg h2{font:800 22px/28px 'Nunito','Noto Sans KR',sans-serif}
+.sheet{background:var(--surface)}
+
+/* ---- SCR-50 Photo translate (FR-110~) ---- */
+.scan-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 12px}
+.scan-btn{height:64px;border-radius:18px;border:1px solid var(--glassLine);background:var(--glass);color:var(--textPrimary);display:flex;align-items:center;gap:10px;padding:0 12px;font:700 14px/18px 'Nunito','Noto Sans KR',sans-serif;text-align:left;cursor:pointer}
+.scan-btn .ms{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--cta);color:#fff;font-size:20px;flex:none}
+.scan .appbar .t{flex:1;text-align:center;font:700 17px/22px 'Nunito','Noto Sans KR',sans-serif}
+.scan .stage{flex:1;position:relative;overflow:hidden;background:#000;margin:0 12px;border-radius:24px}
+.scan video,.scan .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scan .stage img.fit{object-fit:contain}
+.scan .guide{position:absolute;left:10%;right:10%;top:32%;bottom:32%;border:2px solid rgba(255,255,255,.9);border-radius:16px;box-shadow:0 0 0 999px rgba(0,0,0,.28)}
+.scan .gtext{position:absolute;left:0;right:0;top:calc(32% - 36px);text-align:center;color:#fff;font:600 14px/20px 'Nunito','Noto Sans KR',sans-serif;z-index:1}
+.scan .pickbox{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#C9CDD6;text-align:center;padding:24px;font:500 14px/21px 'Nunito','Noto Sans KR',sans-serif}
+.scan .pickbox .ms{font-size:64px;color:#8A90A0}
+.scan .busy{position:absolute;left:0;right:0;bottom:18px;margin:0 auto;width:max-content;max-width:88%;min-height:40px;padding:8px 16px;border-radius:20px;background:rgba(12,13,17,.8);color:#F5F6F8;display:flex;align-items:center;gap:10px;font:600 14px/20px 'Nunito','Noto Sans KR',sans-serif;z-index:2}
+.spin{width:16px;height:16px;flex:none;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scan .shoot{height:108px;flex:none;display:flex;align-items:center;justify-content:space-around;padding:0 24px}
+.shutter{width:76px;height:76px;border-radius:50%;border:4px solid var(--textPrimary);background:transparent;padding:5px;cursor:pointer}
+.shutter i{display:block;width:100%;height:100%;border-radius:50%;background:var(--textPrimary)}
+.scan .res{flex:1;overflow-y:auto;padding:4px 16px 12px}
+.scan .res-ph{border-radius:20px;overflow:hidden;background:#000;display:flex;justify-content:center}
+.scan .res-ph img{display:block;max-width:100%;max-height:300px;object-fit:contain}
+.scan .res h3{font:700 13px/18px 'Nunito','Noto Sans KR',sans-serif;color:var(--textSecondary);margin:18px 0 0}
+.scan .res .tip{font:400 12px/17px 'Nunito','Noto Sans KR',sans-serif;color:var(--textSecondary);margin-top:8px}
+.scan .res-none{text-align:center;padding:24px 8px;font:400 14px/21px 'Nunito','Noto Sans KR',sans-serif;color:var(--textSecondary)}
+.scan .res-none b{display:block;font:700 17px/24px 'Nunito','Noto Sans KR',sans-serif;color:var(--textPrimary);margin-bottom:4px}
+.hit{display:flex;gap:12px;align-items:center;padding:10px;border-radius:18px;background:var(--glass);border:1px solid var(--glassLine);margin-top:10px;cursor:pointer}
+.hit.o{cursor:default}
+.hit .thumb{width:64px;height:64px}
+.hit .meta{flex:1;min-width:0}
+.hit .k{font:900 22px/28px 'Noto Sans KR',sans-serif}
+.hit .r{font:500 12px/16px 'Nunito','Noto Sans KR',sans-serif;color:var(--textSecondary)}
+.hit .m{font:700 15px/20px 'Nunito','Noto Sans KR',sans-serif;margin-top:2px}
+.hit .n{font:400 12px/17px 'Nunito','Noto Sans KR',sans-serif;color:var(--textSecondary);margin-top:2px}
+.hit .ha{display:flex;flex-direction:column;gap:4px}
+.hit .say{width:40px;height:40px}
+.hit .starb{width:40px;height:40px}
+.scan .acts{display:flex;gap:10px;padding:8px 16px 0;flex:none}
+.scan .acts .btn{flex:1;padding:0 12px}
+/* ---- SCR-02 Language picker ---- */
+.langsel .content{display:flex;flex-direction:column;padding-top:4px}
+.lang-ic{font-size:40px;color:var(--primary);margin:4px 0 8px}
+.lang-h{font-size:26px;line-height:32px;font-weight:800;margin:0}
+.lang-d{font-size:14px;line-height:20px;color:var(--textSecondary);margin:6px 0 18px}
+.lang-list{display:flex;flex-direction:column;gap:10px}
+.lang-row{display:flex;align-items:center;gap:12px;min-height:60px;padding:0 16px;border-radius:16px;border:1px solid var(--outline);background:var(--surface);color:var(--textPrimary);text-align:left;cursor:pointer;font-family:inherit}
+.lang-row.on{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
+.lang-row .ln{font-size:17px;line-height:22px;font-weight:700}
+.lang-row .le{flex:1;font-size:13px;line-height:18px;color:var(--textSecondary)}
+.lang-row .ms{color:var(--primary)}
+.lang-go{padding:8px 20px 0;flex:none}
+
+/* =========================================================
+   Prototype 3: light pink look (Claude Design "Ganpan Change")
+   Same screens and features as prototype 2; only the look changes.
+   ========================================================= */
+.phone,.phone[data-theme=dark]{
+  --cta:#D6336C;--onCta:#FFFFFF;--ctaEdge:#A8244F;
+  --primary:#D6336C;--onPrimary:#FFFFFF;--primaryContainer:#FFE3EC;--onPrimaryContainer:#A8244F;
+  --accent:#D6336C;--onAccent:#FFFFFF;--background:#FFF6F3;--surface:#FFFFFF;--surfaceVariant:#F4EEF1;
+  --glass:#FFFFFF;--glassLine:#F4E4EA;
+  --textPrimary:#3B2B33;--textSecondary:#7A6570;--textDisabled:#B9A9B1;--outline:#F5C2D3;
+  --success:#2F8F5B;--successContainer:#E2F7EA;--error:#D93A3A;--errorContainer:#FFE8E8;--star:#E84B7F;
+  --scrim:rgba(59,43,51,.45);--sh1:0 4px 14px rgba(214,51,108,.08);--sh2:0 10px 28px rgba(214,51,108,.14);--shb:0 3px 10px rgba(214,51,108,.12);
+  --inv:#3B2B33;--onInv:#FFF6F3;--invAct:#FFB3CC;--navBg:#FFFFFF;
+}
+.phone *:not(.ms){font-family:'Nunito','Noto Sans KR',system-ui,sans-serif}
+.phone .sg,.phone .sg *:not(.ms),.phone .appicon b{font-family:'Noto Sans KR',sans-serif}
+/* Korean words in the rounded Jua face (Jua has one weight) */
+.phone .bk .kw,.phone .tile .tk,.phone .mitem .name,.phone .hit .k,.phone .fb .fb-i b,.phone .choice.koc .ct{font-family:'Jua','Noto Sans KR',sans-serif;font-weight:400}
+
+/* ---- App bar, round icon buttons ---- */
+.appbar{padding:0 12px 0 20px;background:var(--background)}
+.appbar.sub{padding:0 12px;gap:12px}
+.appbar.scrolled{background:var(--background);border-bottom-color:transparent;box-shadow:0 6px 14px rgba(214,51,108,.06)}
+.appbar .ttl{display:flex;align-items:baseline;gap:8px}
+.appbar h1{font-size:24px;line-height:32px;font-weight:800;letter-spacing:0;color:var(--primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab-learn .appbar h1::after{content:'';display:inline-block;width:16px;height:16px;margin-left:6px;vertical-align:-1px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FFC93C' d='M12 3c.7 5 3.9 8.3 9 9-5.1.7-8.3 4-9 9-.7-5-3.9-8.3-9-9 5.1-.7 8.3-4 9-9z'/%3E%3C/svg%3E") center/contain no-repeat}
+.appbar .asub{font-size:14px;line-height:20px;font-weight:800;color:var(--textSecondary);white-space:nowrap}
+.appbar .t{font-size:18px;line-height:24px;font-weight:800;text-align:center}
+.ib.gl{width:44px;height:44px;background:#fff;border:0;box-shadow:var(--shb);color:var(--textPrimary)}
+.ib.gl:hover{background:#fff;filter:brightness(.98)}
+.tabs .appbar .ib.gl{color:var(--textSecondary)}
+.ib.gl.on{background:var(--primaryContainer);color:var(--primary)}
+.ib.gl.on::before{display:none}
+.sec{font-size:18px;line-height:24px;font-weight:800;letter-spacing:0}
+.sec-c{font-weight:700}
+
+/* ---- Buttons: chunky, pill-shaped, with a solid edge underneath ---- */
+.btn{border-radius:999px;font-weight:800;transition:transform .08s,box-shadow .08s}
+.btn.lg{height:56px;font-size:17px}
+.btn.sm{height:40px;padding:0 18px;font-size:14px}
+.btn.filled{background:var(--cta);color:#fff;box-shadow:0 5px 0 var(--ctaEdge)}
+.btn.tonal{background:var(--primaryContainer);color:var(--onPrimaryContainer);border:0;box-shadow:0 3px 0 #F5C2D3}
+.btn.outline{background:#fff;border:2px solid #F5C2D3;box-shadow:0 4px 0 #F5C2D3;color:var(--onPrimaryContainer)}
+.btn.outline.lg{height:50px;font-size:15px}
+.btn.text{color:var(--onPrimaryContainer)}
+.btn.text.danger{color:var(--error)}
+.btn.filled:not(:disabled):active{transform:translateY(3px);box-shadow:0 2px 0 var(--ctaEdge)}
+.btn.outline:not(:disabled):active,.btn.tonal:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 #F5C2D3}
+.btn.text:not(:disabled):hover,.btn.outline:not(:disabled):hover{background:#FFF0F4}
+.btn:disabled{background:var(--surfaceVariant);color:var(--textDisabled);box-shadow:none;border-color:transparent}
+.btn.text:disabled{background:transparent}
+.chip{height:28px;border-radius:14px;background:var(--surfaceVariant);border:0;font-size:12px;font-weight:800;color:var(--textSecondary)}
+
+/* ---- Progress bars ---- */
+.bar{height:8px;border-radius:4px;background:var(--primaryContainer)}
+.bar>i{background:var(--cta);border-radius:4px}
+
+/* ---- Bottom nav ---- */
+.nav{height:84px;padding:0 12px 16px;background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;border-top:0;border-radius:28px 28px 0 0;box-shadow:0 -6px 20px rgba(214,51,108,.10)}
+.nav button{gap:4px;color:var(--textSecondary);font-size:13px;line-height:18px;font-weight:700}
+.nav .pill{width:64px;height:32px;border-radius:16px;transition:background .15s}
+.nav button[aria-selected=true]{color:var(--primary);font-weight:800}
+.nav button[aria-selected=true] .pill{background:var(--primaryContainer);color:var(--primary)}
+
+/* ---- Learn tab: photo buttons, continue card and deck rows ---- */
+.scan-btn{border:0;background:#fff;box-shadow:var(--sh1);border-radius:22px;font-weight:800}
+.scan-btn .ms{background:var(--cta);box-shadow:0 3px 0 var(--ctaEdge)}
+.hero-card,.dtile{display:flex;align-items:center;gap:12px;height:auto;min-height:88px;padding:14px 16px 14px 14px;border-radius:24px;overflow:visible;color:var(--textPrimary);margin:0}
+.hero-card{background:var(--primaryContainer);margin:4px 0 0}
+.hero-card .hc-ph,.dtile .hc-ph{position:relative;inset:auto;width:60px;height:60px;flex:none;border:3px solid #fff;border-radius:18px;overflow:hidden;background:#fff}
+.hero-card .hc-sc,.dtile .hc-sc{display:none}
+.hc-body{position:static;flex:1;min-width:0;display:flex;align-items:center;gap:12px}
+.hc-meta{gap:0}
+.hero-card .eyebrow{font-size:12px;line-height:16px;font-weight:800;letter-spacing:.06em;color:var(--onPrimaryContainer);opacity:1}
+.hc-t{font-size:18px;line-height:24px;font-weight:800;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hc-s{font-size:14px;line-height:20px;font-weight:600;color:var(--textSecondary);opacity:1}
+.hero-card .bar.lt,.dtile .bar.lt{height:8px;margin-top:6px;background:#fff}
+.hero-card .bar.lt>i,.dtile .bar.lt>i{background:var(--cta)}
+.hc-play{width:44px;height:44px;border-radius:22px;background:var(--cta);box-shadow:0 4px 0 var(--ctaEdge)}
+.dgrid{grid-template-columns:1fr;gap:12px}
+.sec-row{margin:20px 4px 12px}
+.dt-body{position:static;flex:1;min-width:0;gap:2px}
+.dt-n{font-size:18px;line-height:24px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dt-s{font-size:14px;line-height:20px;font-weight:600;color:var(--textSecondary);opacity:1}
+.dtile .bar{height:8px;margin-top:4px}
+.dtile[data-deck=food]{background:#FFE9DC}
+.dtile[data-deck=shopping]{background:#EEE8FF}
+.dtile[data-deck=hot]{background:#FFF2C8}
+.dtile[data-deck=landmarks]{background:#F1EDE4}
+.dtile[data-deck=transport]{background:#E0F0FF}
+.dtile[data-deck=essentials]{background:#DFF6EA}
+.dtile.wide{grid-column:auto;height:auto;background:var(--cta);color:#fff;box-shadow:0 5px 0 var(--ctaEdge);margin-bottom:4px}
+.dtile.wide .dt-s{color:#fff}
+.dtile.wide .bar.lt{background:rgba(255,255,255,.35)}
+.dtile.wide .bar.lt>i{background:#FFD66B}
+.hero-card:hover,.dtile:hover{filter:brightness(.98)}
+.hero-card:active,.dtile:active{transform:translateY(2px)}
+
+/* ---- Quiz tab ---- */
+.qinfo{background:#EEE8FF;border:0;border-radius:24px;padding:16px 18px}
+.qinfo .qi-t{font-size:18px;line-height:24px;font-weight:800;margin-bottom:2px}
+.qinfo .qi-r{font-size:14px;line-height:20px;font-weight:700;color:#4F4260}
+.qinfo .qi-r .ms{width:30px;height:30px;border-radius:15px;background:#fff;display:grid;place-items:center;font-size:18px;color:#6A4FC2}
+.qinfo .qi-r.off,.qinfo .qi-r.off .ms{color:var(--textDisabled)}
+.qitem{background:#fff;border:0;box-shadow:var(--sh1);border-radius:24px;min-height:72px;padding:12px;gap:12px}
+.qitem .thumb{width:46px;height:46px;border-radius:16px}
+.qitem .name{font-size:17px;line-height:22px;font-weight:800}
+.qitem .name .ms{color:var(--star)}
+.qitem .sub{font-size:12px;line-height:16px;font-weight:700}
+.qitem .btn{width:auto}
+
+/* ---- Saved tab ---- */
+.sacts .btn{height:50px;font-size:15px}
+.sacts .btn.tonal{background:#fff;border:2px solid #F5C2D3;box-shadow:0 4px 0 #F5C2D3}
+.tile{display:grid;grid-template-columns:minmax(0,1fr) 44px;grid-template-rows:96px auto;row-gap:6px;height:auto;min-height:168px;padding:8px;border-radius:24px;background:#fff;box-shadow:var(--sh1);color:var(--textPrimary);overflow:hidden}
+.tile .hc-ph{position:relative;inset:auto;grid-column:1/-1;grid-row:1;border-radius:18px;overflow:hidden}
+.tile .hc-sc{display:none}
+.tile .dt-body{position:static;grid-column:1;grid-row:2;align-self:center;padding-left:6px;gap:0}
+.tile .tk{font-size:19px;line-height:24px;color:var(--textPrimary)}
+.tile .dt-s{font-size:13px;line-height:18px;font-weight:700}
+.tile .tstar{position:relative;top:auto;right:auto;grid-column:2;grid-row:2;align-self:center}
+.starb.on::before{display:none}
+.empty>.ms{width:128px;height:128px;border-radius:50%;background:var(--primaryContainer);color:var(--primary);display:grid;place-items:center;font-size:64px;margin-bottom:8px}
+.empty h2{font-size:20px;line-height:26px;font-weight:800}
+.empty p{font-weight:600}
+
+/* ---- Heart (save) buttons ---- */
+.starb,.tile .starb,.face .starb,.sheet .starb{width:44px;height:44px;background:#fff;border:0;box-shadow:0 3px 8px rgba(60,40,20,.15)}
+.starb .ms,.face .starb .ms,.tile .starb .ms,.sheet .starb .ms{color:var(--primary)}
+.starb.on,.tile .starb.on,.face .starb.on,.sheet .starb.on{background:var(--primaryContainer)}
+.starb.on .ms,.face .starb.on .ms,.tile .starb.on .ms,.sheet .starb.on .ms{color:var(--star);font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
+.tile .starb,.tile .starb.on{background:transparent;box-shadow:none}
+.mitem .starb,.hit .starb{background:var(--background);box-shadow:none}
+.mitem .starb.on,.hit .starb.on{background:var(--primaryContainer)}
+.face .starb,.sheet .starb{top:24px;right:24px}
+
+/* ---- Card viewer: white frame around an exact 3:4 photo ---- */
+.face{border-radius:32px;background:#fff;box-shadow:var(--sh2)}
+.face.front,.face.front.photo{padding:12px}
+.face.front .bdw,.face.front.photo .bdw{border-radius:22px}
+.flip.ph34 .face.front{--iw:min(100cqw - 24px,(100cqh - 24px) * .75);width:calc(var(--iw) + 24px);height:calc(var(--iw) * 4 / 3 + 24px)}
+.face.back .bk-ph{width:calc(100% - 24px);margin:12px auto 0;border-radius:22px}
+.face.front .aib{left:24px;top:24px}
+.tapchip{bottom:28px;background:var(--cta);border:0;color:#fff;font-size:13px;font-weight:800;box-shadow:0 3px 0 var(--ctaEdge)}
+@keyframes tapblink{0%,100%{color:#fff;background-color:#D6336C}50%{color:rgba(255,255,255,.45);background-color:#E8799F}}
+.bk{padding:20px 24px 24px}
+.face .bk{padding:14px 18px 18px}
+.bk .kw-row{gap:10px;justify-content:flex-start}
+.bk .kw{font-size:44px;line-height:52px;letter-spacing:0}
+.face .bk .kw{font-size:30px;line-height:38px}
+.bk .say:not(.off),.bk .say.playing{background:var(--cta);color:#fff;box-shadow:0 4px 0 var(--ctaEdge)}
+.bk .say:not(.off):hover{background:var(--cta)}
+.face .bk .say{width:40px;height:40px}
+.bk .pr{align-self:flex-start;display:inline-flex;align-items:center;min-height:30px;padding:2px 12px;border-radius:15px;background:#FFF2C8;color:#5A3A00;font-size:15px;line-height:20px;font-weight:700;margin-top:6px}
+.face .bk .pr{min-height:26px;font-size:13px;line-height:18px;margin-top:4px}
+.bk .mn{font-size:30px;line-height:38px;font-weight:800;color:var(--primary);border-top:0;padding-top:0;margin-top:18px}
+.face .bk .mn{font-size:21px;line-height:27px;padding-top:0;margin-top:10px}
+.bk .note{font-size:16px;line-height:24px;font-weight:600;color:#5E4D56}
+.face .bk .note{font-size:13px;line-height:19px}
+.bk .chip.cat{background:#FFE9DC;color:#9A4A1E}
+.bk .chip.loan{background:#EEE8FF;color:#4F4260}
+.hint{align-self:center;width:max-content;max-width:calc(100% - 48px);height:28px;margin-top:6px;padding:0 14px;border-radius:14px;background:var(--primaryContainer);color:var(--onPrimaryContainer);font-size:12px;line-height:28px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.controls{height:76px}
+.circ{width:52px;height:52px;border:2px solid #F5C2D3;background:#fff;box-shadow:0 4px 0 #F5C2D3;color:var(--primary)}
+.circ:hover{background:#fff}
+#nextBtn{background:var(--cta);border-color:var(--cta);box-shadow:0 4px 0 var(--ctaEdge);color:#fff}
+.circ:not(:disabled):active{transform:translateY(3px);box-shadow:0 1px 0 #F5C2D3}
+#nextBtn:not(:disabled):active{box-shadow:0 1px 0 var(--ctaEdge)}
+.circ:disabled,#nextBtn:disabled{opacity:1;background:var(--surfaceVariant);border-color:var(--surfaceVariant);box-shadow:none;color:var(--textDisabled)}
+.pos{height:36px;padding:0 16px;border-radius:18px;background:#fff;font-size:16px;line-height:36px;font-weight:800}
+.vprog{padding:2px 24px 14px}
+.done{border-radius:32px;background:#fff;box-shadow:var(--sh2)}
+.done .big{position:relative;width:122px;height:122px;border-radius:50%;background:var(--primaryContainer);color:var(--primary);display:grid;place-items:center;font-size:60px;margin-bottom:8px}
+.done .big::before,.done .big::after{content:'';position:absolute;border-radius:50%}
+.done .big::before{left:-14px;top:18px;width:14px;height:14px;background:#FFD66B}
+.done .big::after{right:-10px;bottom:22px;width:12px;height:12px;background:#D9CCFF}
+.done h2{font-size:26px;line-height:34px;font-weight:800}
+.done p{font-weight:600}
+.done .btn.text{color:var(--textSecondary)}
+
+/* ---- Quiz run ---- */
+.quiz .appbar .t{font-size:16px;line-height:22px}
+.qcount{font-size:15px;font-weight:800;color:var(--primary);padding-right:4px}
+.quiz>.bar{flex:none;height:12px;border-radius:6px!important;margin:0 20px}
+.quiz>.bar>i{border-radius:6px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.prompt{border-radius:28px;background:#fff;box-shadow:0 10px 28px rgba(214,51,108,.12)}
+.prompt.a,.prompt.a.photo{padding:12px}
+.prompt.a .bdw,.prompt.a.photo .bdw{border-radius:18px}
+.prompt.a.photo{width:231px;aspect-ratio:auto}
+.prompt.b{border:0;color:var(--primary);font-size:28px;line-height:36px;font-weight:800}
+.bigsay{background:var(--cta);box-shadow:0 5px 0 var(--ctaEdge)}
+.qtext{text-align:center;font-size:17px;line-height:24px;font-weight:800;margin:16px 0 14px}
+.choice{min-height:54px;border-radius:20px;border:2px solid #F4E4EA;background:#fff;box-shadow:0 4px 0 #F4E4EA;font-size:17px;line-height:22px;font-weight:800;padding:12px 14px 12px 18px;margin-bottom:12px;transition:transform .08s,box-shadow .08s,background .15s,border-color .15s}
+.choice .num{display:none}
+.choice.koc .ct{font-size:22px;line-height:28px}
+.choice:not(:disabled):hover{border-color:#F5C2D3}
+.choice:not(:disabled):active{background:#FFF0F4;border-color:#F5C2D3;transform:translateY(3px);box-shadow:0 1px 0 #F4E4EA}
+.choice .ms{font-size:28px}
+.choice.ok{border:2px solid var(--success);background:var(--successContainer);box-shadow:0 4px 0 #9ED8B6;color:#1F5E3C;padding:12px 14px 12px 18px}
+.choice.bad{border:2px solid var(--error);background:var(--errorContainer);box-shadow:0 4px 0 #F2AFAF;color:#8E2222;padding:12px 14px 12px 18px}
+.choice.dim{opacity:1;color:var(--textDisabled)}
+.fb{border-radius:28px 28px 0 0;padding:18px 20px 30px;box-shadow:0 -6px 20px rgba(214,51,108,.10)}
+.phone[data-theme=dark] .fb{border-top:0}
+.fb:has(.fb-t.ok){background:var(--successContainer)}
+.fb:has(.fb-t.bad){background:var(--errorContainer)}
+.fb .fb-t{font-size:19px;line-height:24px;font-weight:800}
+.fb .fb-t.ok{color:#1F7A4A}.fb .fb-t.bad{color:#B32626}
+.fb .fb-i{font-size:15px;line-height:22px;font-weight:700;color:#5E4D56}
+.fb .fb-i b{font-size:18px}
+.fb .say{width:48px;height:48px;flex:none;margin-left:auto;background:#fff;color:var(--primary)}
+.fb:has(.fb-t.ok) .say{color:var(--success)}
+.fb:has(.fb-t.bad) .say{color:var(--error)}
+.fb:has(.fb-t.ok) .btn.filled{background:var(--success);box-shadow:0 5px 0 #1F6B42}
+.fb:has(.fb-t.bad) .btn.filled{background:var(--error);box-shadow:0 5px 0 #A82424}
+
+/* ---- Result ---- */
+.res .appbar .btn.text{height:40px;padding:0 16px;border-radius:20px;background:#fff;box-shadow:var(--shb)}
+.ring::before,.ring::after{content:'';position:absolute;border-radius:50%}
+.ring::before{left:-18px;top:14px;width:14px;height:14px;background:#FFD66B}
+.ring::after{right:-14px;bottom:26px;width:12px;height:12px;background:#BFEBDD}
+.ring circle{stroke-width:14}
+.ring .trk{stroke:var(--primaryContainer);fill:#fff}
+.ring-c b{font-size:40px;line-height:46px;font-weight:800;color:var(--primary)}
+.ring-c span{font-weight:800}
+.res-msg{font-size:24px;line-height:30px;font-weight:800;letter-spacing:0}
+.badge{height:30px;padding:0 14px 0 10px;border-radius:15px;background:#FFD66B;box-shadow:0 3px 0 #E8B53A;color:#5A3A00;font-size:13px;font-weight:800;gap:6px}
+.secrow{margin:20px 0 8px}
+.secrow h2{font-size:18px;line-height:24px;font-weight:800}
+.secrow .btn.text{height:36px;padding:0 14px;border-radius:18px;background:var(--primaryContainer)}
+.secrow .btn.text:disabled{background:var(--surfaceVariant)}
+.mitem{background:#fff;border:0;box-shadow:var(--sh1);border-radius:22px;padding:8px 6px 8px 8px;gap:12px;margin-bottom:10px}
+.mitem .thumb{border-radius:16px}
+.mitem .name{font-size:20px;line-height:24px}
+.mitem .sub{font-size:14px;line-height:20px;font-weight:700}
+
+/* ---- Settings: white rounded groups ---- */
+.sgroup{padding:16px 24px 8px;font-size:13px;line-height:18px;font-weight:800;color:var(--onPrimaryContainer);letter-spacing:.04em;text-transform:uppercase}
+.srow{position:relative;width:calc(100% - 32px);margin:0 16px;padding:8px 16px;background:#fff}
+.srow+.srow::before{content:'';position:absolute;left:16px;right:16px;top:0;height:2px;border-radius:1px;background:#FFF0F4}
+.sgroup+.srow{border-radius:24px 24px 0 0}
+.srow:has(+ .sgroup),.srow:last-child{border-bottom-left-radius:24px;border-bottom-right-radius:24px}
+.sgroup+.srow:has(+ .sgroup){border-radius:24px}
+button.srow:hover{background:#FFF9FB}
+.srow .st b{font-size:16px;line-height:24px;font-weight:700}
+.srow .st span{font-size:13px;line-height:18px;font-weight:600}
+.srow.danger .st b{color:#C62828;font-weight:800}
+.srow .val{font-weight:700}
+.srow>.ms{color:var(--textDisabled)}
+.sw{width:54px;height:32px;border:0;background:#F4E4EA}
+.sw::after{top:3px;left:3px;width:26px;height:26px;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.15)}
+.sw.on{background:var(--cta)}
+.sw.on::after{transform:translateX(22px);background:#fff}
+
+/* ---- Snackbar, dialog, sheet ---- */
+#snack{border-radius:16px;font-weight:700}
+#snack .btn{font-weight:800}
+.dlg{border:0;box-shadow:var(--sh2)}
+.dlg h2{font-size:22px;line-height:28px;font-weight:800}
+.dlg p{font-size:15px;line-height:22px;font-weight:600}
+.sheet{border-radius:28px 28px 0 0}
+.sheet .grab{background:#F5C2D3;width:40px;height:5px}
+
+/* ---- Splash and app icon ---- */
+.appicon{background:var(--cta)}
+.appicon b{color:var(--cta)}
+.splash{background:var(--cta)}
+.splash .appicon{background:#fff;box-shadow:0 8px 0 rgba(0,0,0,.12)}
+.splash .appicon b{background:var(--cta);color:#fff}
+.splash .nm{font-size:22px;line-height:28px;font-weight:800;opacity:1}
+
+/* ---- Onboarding: the photos still crossfade, now fading into the pink background ---- */
+.scr.onbx,.onb-bg{background:var(--background);color:var(--textPrimary)}
+.onb-scrim{background:linear-gradient(180deg,rgba(59,43,51,.4) 0,rgba(59,43,51,0) 15%,rgba(255,246,243,0) 40%,rgba(255,246,243,.92) 60%,#FFF6F3 76%)}
+.onbx .onb-skip{height:40px;padding:0 16px;border-radius:20px;background:#fff;color:var(--onPrimaryContainer);opacity:1;font-size:14px;font-weight:800;box-shadow:var(--shb)}
+.onbx .onb-eyebrow{font-size:12px;line-height:16px;font-weight:800;letter-spacing:.08em;color:var(--onPrimaryContainer)}
+.onbx .onb-page h2{font-size:28px;line-height:35px;font-weight:800;letter-spacing:-.01em;color:var(--textPrimary)}
+.onbx .onb-page p{font-size:16px;line-height:24px;font-weight:600;color:var(--textSecondary)}
+.dots2 i{width:8px;height:8px;border-radius:4px;background:#F5C2D3}
+.dots2 i.on{width:24px;background:var(--cta)}
+.phone.sb-light:has(.onbx) .gesture i{background:var(--textPrimary)}
+.onb-ph .phfg{object-position:50% 0!important}
+.onb-ph>.bd{transform-origin:50% 0}
+
+/* ---- Language picker ---- */
+.lang-ic{width:64px;height:64px;border-radius:50%;background:var(--primaryContainer);display:grid;place-items:center;font-size:34px;color:var(--primary)}
+.lang-h{font-weight:800}
+.lang-d{font-weight:600}
+.lang-row{min-height:60px;border-radius:20px;border:2px solid #F4E4EA;background:#fff;box-shadow:0 4px 0 #F4E4EA}
+.lang-row.on{border-color:var(--primary);background:#FFF0F4;box-shadow:0 4px 0 #F5C2D3}
+.lang-row .ln{font-weight:800}
+.lang-row .le{font-weight:600}
+
+/* ---- Photo translate ---- */
+.scan .stage{border-radius:28px;background:#2B1F25;display:block;min-height:0;padding:0}/* not the page-chrome .stage */
+.scan .busy{background:rgba(59,43,51,.85);font-weight:700}
+.shutter{border-color:var(--cta)}
+.shutter i{background:var(--cta)}
+.scan .res-ph{border-radius:24px;background:#2B1F25}
+.scan .res h3{font-weight:800;color:var(--onPrimaryContainer)}
+.scan .res-none b{font-weight:800}
+.hit{background:#fff;border:0;box-shadow:var(--sh1);border-radius:22px}
+.hit .thumb{border-radius:16px}
+.hit .m{font-weight:800;color:var(--primary)}
+.hit .say:not(.off){background:var(--cta);color:#fff;box-shadow:0 3px 0 var(--ctaEdge)}
+:focus-visible{outline-color:#F08CAE}
+</style>
+</head>
+<body>
+<div class="stage">
+  <aside class="panel" aria-label="Prototype controls">
+    <div>
+      <h1>Ganpan Change</h1>
+      <div class="muted">프로토타입 3 · 밝은 분홍 디자인 · 360×800dp</div>
+    </div>
+    <div class="box">
+      <h2>화면 바로가기</h2>
+      <div class="grid" id="jump"></div>
+    </div>
+    <div class="box">
+      <h2>언어 · Language</h2>
+      <div class="seg" id="langSeg"><button class="pb" data-lang="ko">한국어</button><button class="pb" data-lang="en">English</button><button class="pb" data-lang="es">Español</button><button class="pb" data-lang="ja">日本語</button><button class="pb" data-lang="zh">中文</button></div>
+    </div>
+    <div class="box" style="display:none">
+      <h2>테마</h2>
+      <div class="seg" id="themeSeg">
+        <button class="pb" data-theme="system">시스템</button>
+        <button class="pb" data-theme="light">라이트</button>
+        <button class="pb" data-theme="dark">다크</button>
+      </div>
+    </div>
+    <div class="box">
+      <h2>간판 이미지</h2>
+      <div class="seg" id="imgSeg">
+        <button class="pb" data-img="photo">사진</button>
+        <button class="pb" data-img="drawn">그린 간판만</button>
+      </div>
+      <div class="muted" id="photoStatus" style="margin-top:6px">사진 확인 중…</div>
+      <div class="muted" style="margin-top:4px"><kbd>design/photos/</kbd>(실제) 또는 <kbd>design/photos/ai/</kbd>(AI)에 카드 ID 이름으로 파일을 넣고 새로 고침하세요.</div>
+    </div>
+    <div class="box">
+      <h2>상황 재현</h2>
+      <label><input type="checkbox" id="simNoVoice"> 한국어 음성 없음</label>
+      <label><input type="checkbox" id="simRm"> 애니메이션 줄이기</label>
+      <div class="muted" id="voiceStatus" style="margin-top:6px">한국어 음성: 확인 중…</div>
+    </div>
+    <div class="box">
+      <h2>기기</h2>
+      <div class="seg">
+        <button class="pb" id="sysBack">◁ 뒤로</button>
+        <button class="pb" id="resetAll">데이터 초기화</button>
+      </div>
+      <div class="muted" style="margin-top:8px">키보드: <kbd>←</kbd> <kbd>→</kbd> 이전/다음 · <kbd>Space</kbd> 뒤집기 · <kbd>Esc</kbd> 뒤로</div>
+    </div>
+  </aside>
+  <div class="phone-wrap" id="wrap">
+    <div class="phone" id="phone" data-theme="light">
+      <div class="statusbar"><span>9:41</span><span><span class="ms">signal_cellular_alt</span> <span class="ms">wifi</span> <span class="ms">battery_full</span></span></div>
+      <div id="host"></div>
+      <div id="snack" role="status" aria-live="polite"></div>
+      <div id="sheet"></div>
+      <div id="dlg"></div>
+      <div class="gesture"><i></i></div>
+    </div>
+  </div>
+</div>
+
+<script src="i18n.js"></script>
+<script>
+/* =========================================================
+   Content: 50 signs (spec §5, §6.2). Style types: storefront,
+   vertical, public, sticker. Signs are drawn in code (FR-20).
+   ========================================================= */
+const CATS=[
+  {id:'food',title:'Food & Drink'},
+  {id:'shopping',title:'Convenience & Shopping'},
+  {id:'hot',title:'Hot Places'},
+  {id:'landmarks',title:'Landmarks'},
+  {id:'transport',title:'Getting Around'},
+  {id:'essentials',title:'Travel Essentials'}
+];
+const SIGNS=[];
+function S(cat,ko,pron,roman,meaning,note,style,loan){
+  SIGNS.push({id:roman.replace(/ /g,'-'),korean:ko,pron,roman,meaning,note,category:cat,style,loan:loan||null});
+}
+const H=(bg,fg,bd,sub)=>({t:'storefront',bg,fg,bd,sub});
+const V=(bg,fg,bd)=>({t:'vertical',bg,fg,bd});
+const P=(bg,fg,icon)=>({t:'public',bg,fg,icon});
+const K=(bg,fg,shape,bd)=>({t:'sticker',bg,fg,shape,bd});
+
+// Food & Drink
+S('food','식당','식땅','sikdang','Restaurant','General word for a place to eat. Often the last part of a name, e.g. 김밥식당 (gimbap restaurant).',H('#B71C1C','#FFFFFF','#FFD54F','☎ 02-123-4567'));
+S('food','전주비빔밥','전주비빔빱','jeonju bibimbap','Jeonju bibimbap','Bibimbap from Jeonju, the city most famous for it: rice topped with seasoned vegetables, beef, egg and gochujang. “전주” on a sign promises that style.',H('#4E342E','#FFF8E1','#D7CCC8'));
+S('food','분식',null,'bunsik','Korean snack food','Cheap, casual eats like tteokbokki, gimbap and ramyeon — great for a quick meal.',H('#F9A825','#3E2723','#3E2723'));
+S('food','고깃집','고기찝','gogitjip','Korean BBQ restaurant','Grill meat at your table. Many places need at least 2 servings per order.',H('#4E342E','#FFCC80','#FFCC80'));
+S('food','치킨',null,'chikin','Fried chicken','Korean fried chicken, often paired with beer: 치맥 (chimaek).',H('#FFC107','#B71C1C','#B71C1C'),'chicken');
+S('food','카페',null,'kape','Café','Sound it out and you already know it! There are cafés on almost every corner.',H('#3E2723','#FFF3E0','#A1887F'),'café');
+S('food','빵집','빵찝','ppangjip','Bakery','빵 (ppang) means bread, 집 (jip) means house or shop.',H('#FFF8E1','#6D4C41','#A1887F'));
+S('food','포장마차',null,'pojangmacha','Street food tent','Orange tents serving snacks and soju, mostly at night.',H('#FF6F00','#FFFFFF','#FFFFFF'));
+S('food','국밥','국빱','gukbap','Rice soup','Hot soup with rice — cheap and filling. Many shops are open 24 hours.',H('#FFFFFF','#212121','#B71C1C'));
+S('food','횟집','회찝','hoetjip','Raw fish restaurant','Seafood restaurant with fish tanks out front. Common near the sea and fish markets.',H('#0277BD','#FFFFFF','#FFFFFF'));
+// Convenience & Shopping
+S('shopping','편의점','펴니점','pyeonuijeom','Convenience store','Open 24/7 almost everywhere — snacks, drinks, transit card top-ups and more.',H('#37474F','#FFFFFF','#80CBC4','24'));
+S('shopping','면세점',null,'myeonsejeom','Duty-free shop','Tax-free shopping for travelers. Bring your passport.',H('#212121','#FFD54F','#FFD54F'));
+S('shopping','화장품',null,'hwajangpum','Cosmetics','Korean skincare and makeup shops — a favorite for visitors.',H('#FCE4EC','#AD1457','#AD1457'));
+S('shopping','전통시장',null,'jeontongsijang','Traditional market','Old-style markets full of street food and local goods.',H('#5D4037','#FFF8E1','#FFD54F'));
+S('shopping','야시장',null,'yasijang','Night market','Food stalls and shops that open in the evening.',H('#1A237E','#FFEB3B','#FF4081'));
+S('shopping','백화점','배콰점','baekhwajeom','Department store','Big stores with a food hall on the basement floor — worth a visit.',H('#263238','#FFFFFF','#B0BEC5'));
+S('shopping','기념품',null,'ginyeompum','Souvenirs','Gift shops for magnets, keychains and snacks to take home.',H('#00695C','#FFFFFF','#FFD54F'));
+S('shopping','안경점',null,'angyeongjeom','Glasses shop','Glasses are quick and affordable here — many visitors get a pair made in a day.',H('#FFFFFF','#0D47A1','#0D47A1'));
+S('shopping','할인','하린','harin','Discount','Often shown with a percentage, e.g. 30% 할인.',K('#FFEB3B','#D50000','rect'));
+S('shopping','영업중','영업쭝','yeongeopjung','Open (now)','Hung on the door while the shop is open for business.',K('#2E7D32','#FFFFFF','circle'));
+// Hot Places
+S('hot','노래방',null,'noraebang','Karaoke room','Rent a private room by the hour and sing with friends.',H('#6A1B9A','#FFEB3B','#F06292'));
+S('hot','공방',null,'gongbang','Craft workshop','Small studios where you make your own souvenir in a one-day class — rings, candles, pottery or leather goods.',H('#5D4037','#FFF8E1','#BCAAA4'));
+S('hot','찜질방',null,'jjimjilbang','Korean sauna & spa','Heated rooms, baths and snacks. Many are open all night.',H('#BF360C','#FFFFFF','#FFCC80'));
+S('hot','방탈출',null,'bangtalchul','Escape room','Solve puzzles to escape the room. Some games are available in English.',H('#212121','#FF1744','#FF1744'));
+S('hot','셀프 사진관',null,'selpeu sajingwan','Self photo studio','Photo booths with props — take strip photos with friends.',H('#FFFFFF','#212121','#212121'),'self');
+S('hot','만화카페',null,'manhwakape','Comic book café','Read comics with snacks and drinks, often in cozy cabins.',H('#FFEB3B','#212121','#212121'));
+S('hot','한복대여점','한복때여점','hanbok daeyeojeom','Hanbok rental','Rent a traditional Korean outfit by the hour. Wear it to palaces like Gyeongbokgung and you get in free.',H('#AD1457','#FFFFFF','#F8BBD0'));
+S('hot','전망대',null,'jeonmangdae','Observatory','A viewpoint high up, like the top of N Seoul Tower.',P('#1565C0','#FFFFFF','landscape'));
+S('hot','한옥마을','하농마을','hanongmaeul','Hanok village','Streets of traditional Korean houses, like Bukchon in Seoul.',P('#5D4037','#FFFFFF','cottage'));
+S('hot','박물관','방물관','bangmulgwan','Museum','Many national museums are free to enter.',P('#37474F','#FFFFFF','museum'));
+// Landmarks (brown tourist-sign style when no photo)
+S('landmarks','경복궁','경복꿍','gyeongbokgung','Gyeongbokgung Palace','The largest royal palace of the Joseon dynasty. 궁 (gung) means palace. Entry is free if you wear hanbok.',P('#6D4C41','#FFFFFF','castle'));
+S('landmarks','창덕궁','창덕꿍','changdeokgung','Changdeokgung Palace','A UNESCO World Heritage palace, famous for its Secret Garden (후원).',P('#6D4C41','#FFFFFF','castle'));
+S('landmarks','명동',null,'myeongdong','Myeongdong','Seoul’s busiest shopping street — cosmetics, street food and currency exchange.',P('#6D4C41','#FFFFFF','shopping_bag'));
+S('landmarks','인사동',null,'insadong','Insadong','Traditional crafts, tea houses and galleries. Great for souvenirs.',P('#6D4C41','#FFFFFF','palette'));
+S('landmarks','남산공원',null,'namsangongwon','Namsan Park','The park on Namsan mountain, home of N Seoul Tower. 공원 (gongwon) means park.',P('#6D4C41','#FFFFFF','park'));
+S('landmarks','광장시장',null,'gwangjangsijang','Gwangjang Market','One of Seoul’s oldest markets, famous for bindaetteok and mayak gimbap.',P('#6D4C41','#FFFFFF','storefront'));
+S('landmarks','동대문',null,'dongdaemun','Dongdaemun','Shopping district open late into the night, next to the DDP. 문 (mun) means gate.',P('#6D4C41','#FFFFFF','apartment'));
+S('landmarks','홍대입구','홍대입꾸','hongdaeipgu','Hongdae (Hongik Univ.)','Young, lively area with street performers, cafés and nightlife. 입구 (ipgu) means entrance.',P('#6D4C41','#FFFFFF','music_note'));
+S('landmarks','이태원',null,'itaewon','Itaewon','International neighborhood with restaurants from around the world.',P('#6D4C41','#FFFFFF','public'));
+S('landmarks','한강공원',null,'hanganggongwon','Han River Park','Riverside parks along the Han River — order fried chicken and have a picnic.',P('#6D4C41','#FFFFFF','water'));
+// Getting Around
+S('transport','지하철',null,'jihacheol','Subway','Follow this sign to find the station entrance.',P('#263238','#FFFFFF','subway'));
+S('transport','공항',null,'gonghang','Airport','Look for 공항철도 (airport railroad) at Seoul Station.',P('#0277BD','#FFFFFF','flight'));
+S('transport','버스 정류장','버스 정뉴장','beoseu jeongnyujang','Bus stop','버스 is “bus”, 정류장 is “stop”.',P('#1565C0','#FFFFFF','directions_bus'));
+S('transport','택시',null,'taeksi','Taxi','Taxi stand. It sounds just like “taxi”.',P('#F9A825','#212121','local_taxi'),'taxi');
+S('transport','기차역',null,'gichayeok','Train station','기차 means train, 역 means station — KTX trains leave from here.',P('#455A64','#FFFFFF','train'));
+S('transport','갈아타는 곳','가라타는 곧','garataneun got','Transfer','In subway stations, follow this to change lines.',P('#2E7D32','#FFFFFF','transfer_within_a_station'));
+S('transport','출구',null,'chulgu','Exit','Subway exits are numbered, e.g. 3번 출구 (Exit 3). Friends often meet “at Exit 3”.',P('#FFD600','#212121','logout'));
+S('transport','매표소',null,'maepyoso','Ticket office','Where you buy tickets at stations, palaces and attractions.',P('#37474F','#FFFFFF','confirmation_number'));
+S('transport','관광안내소',null,'gwangwangannaeso','Tourist information','Free maps and help in English, Chinese and Japanese.',P('#E65100','#FFFFFF','info'));
+S('transport','물품보관함',null,'mulpumbogwanham','Lockers','Coin or card lockers for your bags, found in big stations.',P('#455A64','#FFFFFF','luggage'));
+// Travel Essentials
+S('essentials','화장실',null,'hwajangsil','Restroom','Usually free and clean in subway stations and public buildings.',P('#37474F','#FFFFFF','wc'));
+S('essentials','약국','약꾹','yakguk','Pharmacy','Look for the big red 약 (medicine) sign. Most close around 9 pm.',V('#FFFFFF','#D32F2F','#D32F2F'));
+S('essentials','환전',null,'hwanjeon','Currency exchange','Exchange booths in Myeongdong often have good rates.',H('#0D47A1','#FFD54F','#FFD54F'));
+S('essentials','은행',null,'eunhaeng','Bank','Banks open on weekdays from 9 am to 4 pm. Look for global ATMs.',H('#1565C0','#FFFFFF',null));
+S('essentials','병원',null,'byeongwon','Hospital / Clinic','Used for big hospitals and small neighborhood clinics.',H('#FFFFFF','#00695C','#00897B'));
+S('essentials','호텔',null,'hotel','Hotel','A loanword — it sounds just like “hotel”.',V('#212121','#FFD54F','#FFD54F'),'hotel');
+S('essentials','무료 와이파이',null,'muryo waipai','Free Wi-Fi','무료 means free. You will see it in cafés, buses and subways.',K('#FFFFFF','#1565C0','rect'),'Wi-Fi');
+S('essentials','흡연구역','흐변구역','heubyeonguyeok','Smoking area','Smoking is only allowed in marked areas like this one.',P('#455A64','#FFFFFF','smoking_rooms'));
+S('essentials','금연','그면','geumyeon','No smoking','Smoking is banned in most public places and near entrances.',K('#FFFFFF','#C62828','circle','#C62828'));
+S('essentials','충전',null,'chungjeon','Charging','Phone or battery charging. Some cafés offer it for free.',P('#2E7D32','#FFFFFF','battery_charging_full'));
+
+const byId=Object.fromEntries(SIGNS.map(s=>[s.id,s]));
+
+/* ===== Persistence (prototype stand-in for DataStore, §6.1) ===== */
+const KEY='ganpan-proto-v1', PKEY='ganpan-proto-prefs';
+const DEF={saved:{},lastPos:{},lastDeck:null,shuffle:{},order:{},finished:{},quiz:{},best:{},showRoman:true,onboardingDone:false,hintFlipped:false,hintSwiped:false};
+function fresh(){return JSON.parse(JSON.stringify(DEF))}
+function load(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v?Object.assign(d,v):d}catch(e){return d}}
+let DB=load(KEY,fresh());
+let PREF=load(PKEY,{theme:'dark',noVoice:false,rm:false,drawn:false,lang:'ko'});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
+function savePref(){try{localStorage.setItem(PKEY,JSON.stringify(PREF))}catch(e){}}
+
+/* ===== UI language (spec NFR-30): Korean while developing, English for release =====
+   Switch in Settings or the side panel. Every on-screen string lives here. */
+const STR={
+ ko:{appName:'간판체인지',learn:'학습',quiz:'퀴즈',saved:'저장',settings:'설정',decks:'덱',continue:'이어서 보기',
+  signOf:(i,n)=>i+' / '+n+'번째',nSigns:n=>n+'장',allSigns:'전체',savedDeck:'저장한 카드',
+  skip:'건너뛰기',next:'다음',getStarted:'시작하기',
+  onb1t:'진짜 한국 간판을 읽어 보세요',onb1d:'한국의 핫플레이스와 주요 명소 간판을 넘겨 보세요. 한 번에 5분이면 충분해요.',
+  onb2t:'밀어서 다음 간판',onb2d:'왼쪽으로 밀면 다음, 오른쪽으로 밀면 이전 간판이에요. 카드를 탭하면 뜻이 보여요.',
+  onb3t:'퀴즈로 확인해요',onb3d:'짧은 퀴즈를 풀고 틀린 간판은 저장해 두세요.',
+  qPerRound:'한 회 10문제',qtA:'간판 → 뜻',qtB:'뜻 → 단어',qtC:'듣고 → 단어',needsVoice:'한국어 음성 필요',chooseDeck:'덱 선택',
+  best:'최고',notTaken:'아직 안 풀었어요',saveFirst:'먼저 카드를 저장하세요.',start:'시작',
+  noSaved:'저장한 간판이 없어요',noSavedHint:'카드의 ☆을 누르면 여기에 모여요.',browse:'덱 둘러보기',study:'학습',
+  ariaFront:k=>'간판: '+k+'. 두 번 탭하면 뜻이 보여요.',seenAll:n=>n+'장을 모두 봤어요!',readyQuiz:'퀴즈로 확인해 볼까요?',
+  takeQuiz:'퀴즈 풀기',startOver:'섞어서 처음부터',backDecks:'덱 목록으로',back:'뒤로',shuffle:'섞기',hint:'탭해서 뒤집기 · 밀어서 다음',
+  prevSign:'이전 간판',nextSign:'다음 간판',done:'완료',deckComplete:'덱 완료',
+  qA:'이 간판의 뜻은?',qB:'이 뜻의 단어는?',qC:'들은 단어는?',listenAgain:'탭해서 다시 듣기',playWord:'단어 듣기',
+  correct:'정답!',notQuite:'아쉬워요',seeResults:'결과 보기',
+  perfect:'만점!',great:'잘했어요!',good:'좋아요, 조금만 더!',keep:'조금 더 연습해 봐요!',allRight:'모든 간판을 맞혔어요.',
+  missed:'틀린 문제',saveAll:'모두 저장',newBest:'최고 기록!',retry:'틀린 문제 다시 풀기',newQuiz:'새 퀴즈',
+  sLearning:'학습',showRoman:'로마자 표기 보기',romanEx:'예: yakguk',voice:'한국어 음성',vChecking:'확인 중…',vReady:'사용 가능',vMissing:'설치 안 됨',
+  language:'언어 · Language',langName:'한국어',sHelp:'도움말',replay:'소개 다시 보기',sData:'데이터',reset:'기록 초기화',resetSub:'저장 카드, 진행 위치, 퀴즈 점수',
+  sAbout:'앱 정보',version:'버전',licenses:'오픈소스 라이선스',
+  errT:'간판 데이터를 불러오지 못했어요',errD:'계속되면 앱을 다시 설치해 주세요.',retryLoad:'다시 시도',
+  quitT:'퀴즈를 그만둘까요?',quitD:'지금까지 푼 곳까지 저장돼요. 다음에 이어서 풀 수 있어요.',quitDNoSave:'이번 회의 답은 저장되지 않아요.',keepGoing:'계속하기',quitB:'그만두기',
+  resumeT:'이어서 풀까요?',resumeD:(d,t,c)=>'지난번에 '+t+'문제 중 '+d+'문제까지 풀었어요(맞힘 '+c+'개). 이어서 풀까요, 처음부터 새로 풀까요?',resumeB:'이어서 풀기',restartB:'처음부터',qPaused:(d,t)=>d+'/'+t+'에서 멈춤',snQuizSaved:'퀴즈 진행 상황을 저장했어요',
+  resetT:'모든 기록을 초기화할까요?',resetD:'저장 카드, 덱 위치, 퀴즈 점수가 삭제되며 되돌릴 수 없어요.',cancel:'취소',resetB:'초기화',
+  voiceT:'한국어 음성이 없어요',voiceD:'발음을 들으려면 기기의 텍스트 음성 변환(TTS) 설정에서 한국어를 추가하세요.',notNow:'나중에',openSettings:'설정 열기',
+  snSaved:'저장했어요',snRemoved:'저장을 해제했어요',undo:'되돌리기',snShuffled:'섞었어요',snOrder:'원래 순서로 돌아왔어요',snSavedN:n=>n+'장을 저장했어요',snReset:'기록을 초기화했어요',
+  protoExit:'프로토타입: 여기서 앱이 종료돼요',protoTts:'프로토타입: 기기의 TTS 설정이 열려요',protoLic:'프로토타입: 라이선스 화면이 열려요',
+  loan:w=>w+'에서 온 말',tapReveal:'탭해서 뜻 보기',aiBadge:'AI 이미지',saveSign:'카드 저장',unsaveSign:'저장 해제',playPron:'발음 듣기',playing:'재생 중',
+  scanCam:'촬영해서 번역',scanPick:'사진 올려서 번역',scanTitle:'사진 번역',scanGuide:'간판을 네모 안에 맞춰 찍어 주세요',scanShoot:'촬영',scanGallery:'사진 올리기',
+  scanPickD:'간판이 찍힌 사진을 골라 주세요.',scanSample:'예시 사진으로 해 보기',scanLoading:'글자 인식 준비 중…',scanReading:p=>'글자를 읽는 중… '+p+'%',
+  scanFound:'앱에 있는 간판',scanMaybe:'혹시 이 간판인가요?',scanReadingW:'글자를 읽는 중…',scanOther:'그 밖에 읽은 글자',scanPart:(k,e)=>`'${k}' = ${e}`,scanNone:'글자를 찾지 못했어요',scanNoneD:'간판이 크고 또렷하게 나오도록 다시 찍어 보세요.',
+  scanAgain:'다시 찍기',scanAnother:'다른 사진',scanNoCam:'카메라를 열 수 없어요. 사진 올리기를 써 보세요.',
+  scanNoTr:'카드에 없는 글자는 발음만 보여 줘요. 실제 앱에서는 기기 번역(ML Kit)으로 뜻도 보여 줘요.',
+  scanFail:'글자 인식 모듈을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.',scanSampleFail:'예시 사진은 로컬 서버(localhost)로 열었을 때만 돼요.'},
+ en:{appName:'Ganpan Change',learn:'Learn',quiz:'Quiz',saved:'Saved',settings:'Settings',decks:'Decks',continue:'Continue',
+  signOf:(i,n)=>'Sign '+i+' of '+n,nSigns:n=>n+' sign'+(n>1?'s':''),allSigns:'All Signs',savedDeck:'Saved',
+  skip:'Skip',next:'Next',getStarted:'Get started',
+  onb1t:'Read real Korean street signs',onb1d:'Swipe through signs from Korea’s hot spots and landmarks. About 5 minutes a session.',
+  onb2t:'Swipe for the next sign',onb2d:'Swipe left for the next sign, right to go back. Tap a card to see its meaning.',
+  onb3t:'Test yourself',onb3d:'Take quick quizzes and save the signs you miss.',
+  qPerRound:'10 questions per round',qtA:'Sign → meaning',qtB:'Meaning → word',qtC:'Listen → word',needsVoice:'needs Korean voice',chooseDeck:'Choose a deck',
+  best:'Best',notTaken:'Not taken yet',saveFirst:'Save some signs first.',start:'Start',
+  noSaved:'No saved signs yet',noSavedHint:'Tap ☆ on any card to save it here.',browse:'Browse decks',study:'Study',
+  ariaFront:k=>'Sign: '+k+'. Double-tap to reveal meaning.',seenAll:n=>"You've seen all "+n+' sign'+(n>1?'s':'')+'!',readyQuiz:'Ready to test yourself?',
+  takeQuiz:'Take quiz',startOver:'Shuffle & start over',backDecks:'Back to decks',back:'Back',shuffle:'Shuffle',hint:'Tap to flip · Swipe for next',
+  prevSign:'Previous sign',nextSign:'Next sign',done:'Done',deckComplete:'Deck complete',
+  qA:'What does this sign mean?',qB:'Which word means this?',qC:'Which word did you hear?',listenAgain:'Tap to listen again',playWord:'Play the word',
+  correct:'Correct!',notQuite:'Not quite',seeResults:'See results',
+  perfect:'Perfect!',great:'Great job!',good:'Nice work — keep going!',keep:"Keep practicing. You've got this!",allRight:'You got every sign right.',
+  missed:'Missed',saveAll:'Save all',newBest:'New best!',retry:'Retry mistakes',newQuiz:'New quiz',
+  sLearning:'Learning',showRoman:'Show romanization',romanEx:'e.g. yakguk',voice:'Korean voice',vChecking:'Checking…',vReady:'Ready',vMissing:'Not installed',
+  language:'Language · 언어',langName:'English',sHelp:'Help',replay:'Replay intro',sData:'Data',reset:'Reset progress',resetSub:'Saved signs, positions and quiz scores',
+  sAbout:'About',version:'Version',licenses:'Open-source licenses',
+  errT:"Couldn't load signs",errD:'Please reinstall the app if this keeps happening.',retryLoad:'Try again',
+  quitT:'Quit quiz?',quitD:"Your progress is saved — you can pick up where you left off.",quitDNoSave:"Your answers in this round won't be saved.",keepGoing:'Keep going',quitB:'Quit',
+  resumeT:'Continue your quiz?',resumeD:(d,t,c)=>'Last time you answered '+d+' of '+t+' ('+c+' correct). Continue, or start a new quiz?',resumeB:'Continue',restartB:'Start over',qPaused:(d,t)=>'Paused at '+d+'/'+t,snQuizSaved:'Quiz progress saved',
+  resetT:'Reset all progress?',resetD:"Saved signs, deck positions and quiz scores will be deleted. This can't be undone.",cancel:'Cancel',resetB:'Reset',
+  voiceT:'Korean voice not installed',voiceD:"To hear pronunciations, add Korean in your device's text-to-speech settings.",notNow:'Not now',openSettings:'Open settings',
+  snSaved:'Saved to your list',snRemoved:'Removed from Saved',undo:'Undo',snShuffled:'Shuffled',snOrder:'Original order',snSavedN:n=>n+' sign'+(n>1?'s':'')+' saved',snReset:'Progress reset',
+  protoExit:'Prototype: the app would close here',protoTts:'Prototype: would open system TTS settings',protoLic:'Prototype: would open the licenses screen',
+  loan:w=>'from '+w,tapReveal:'Tap to reveal the meaning',aiBadge:'AI image',saveSign:'Save sign',unsaveSign:'Remove from saved',playPron:'Play pronunciation',playing:'Playing',
+  scanCam:'Snap & translate',scanPick:'Translate a photo',scanTitle:'Photo translate',scanGuide:'Fit the sign inside the frame',scanShoot:'Take photo',scanGallery:'Upload photo',
+  scanPickD:'Choose a photo with a sign in it.',scanSample:'Try a sample photo',scanLoading:'Getting text reader ready…',scanReading:p=>'Reading the text… '+p+'%',
+  scanFound:'Signs in this app',scanMaybe:'Is it this sign?',scanReadingW:'Reading the text…',scanOther:'Other text found',scanPart:(k,e)=>`'${k}' means ${e}`,scanNone:'No text found',scanNoneD:'Try again with the sign large and in focus.',
+  scanAgain:'Retake',scanAnother:'Another photo',scanNoCam:"Can't open the camera. Try uploading a photo.",
+  scanNoTr:'Text that is not a card shows its pronunciation. The real app also translates it on the device (ML Kit).',
+  scanFail:"Couldn't load the text reader. Check your internet connection.",scanSampleFail:'Sample photos only work when the prototype is opened from localhost.'}
+};
+// Spanish / Japanese / Chinese and the language-picker text come from i18n.js (shared by both prototypes).
+const L10N=window.GANPAN_I18N||null;
+if(L10N){for(const l in L10N.ui)STR[l]=Object.assign({},L10N.ui[l],STR[l]||{});}
+const LANGS=L10N?L10N.langs:[['ko','한국어','Korean'],['en','English','English']];
+function tr(k,...a){const v=(STR[PREF.lang]||STR.en)[k]??STR.en[k];return typeof v==='function'?v(...a):v}
+const CAT_KO={food:'음식점',shopping:'편의점·쇼핑',hot:'핫플레이스',landmarks:'명소',transport:'교통',essentials:'여행 필수'};
+const NOTE_KO={
+ sikdang:'밥 먹는 곳을 두루 이르는 말. 김밥식당처럼 가게 이름 끝에 자주 붙어요.',
+ 'jeonju-bibimbap':'비빔밥으로 가장 유명한 도시가 전주예요. 간판에 "전주"가 붙으면 나물·소고기·달걀·고추장을 올린 전주식 비빔밥을 판다는 뜻이에요.',
+ bunsik:'떡볶이·김밥·라면 같은 싸고 간단한 음식. 빨리 한 끼 먹기 좋아요.',
+ gogitjip:'테이블에서 고기를 직접 구워 먹는 곳. 2인분부터 주문받는 곳이 많아요.',
+ chikin:'한국식 프라이드치킨. 맥주와 함께 먹는 "치맥"이 유명해요.',
+ kape:'소리 내어 읽으면 바로 아는 말! 골목마다 카페가 있어요.',
+ ppangjip:'빵(ppang)은 bread, 집(jip)은 house·가게라는 뜻이에요.',
+ pojangmacha:'주로 밤에 주황색 천막을 치고 안주와 소주를 파는 곳이에요.',
+ gukbap:'뜨거운 국에 밥을 만 음식. 싸고 든든하며 24시간 여는 집이 많아요.',
+ hoetjip:'가게 앞에 수조가 있는 생선회 식당. 바닷가나 수산시장 근처에 많아요.',
+ pyeonuijeom:'거의 어디서나 24시간 영업. 간식, 음료, 교통카드 충전까지 돼요.',
+ myeonsejeom:'여행객을 위한 면세 쇼핑. 여권을 꼭 챙기세요.',
+ hwajangpum:'한국 스킨케어·메이크업 가게. 여행객이 가장 좋아하는 쇼핑 중 하나예요.',
+ jeontongsijang:'길거리 음식과 지역 물건이 가득한 옛 방식의 시장이에요.',
+ yasijang:'저녁에 문을 여는 먹거리 노점과 가게들이에요.',
+ baekhwajeom:'지하층 식품관이 특히 볼거리인 대형 상점이에요.',
+ ginyeompum:'자석, 열쇠고리, 과자 등 집에 가져갈 선물을 파는 가게예요.',
+ angyeongjeom:'안경을 빠르고 싸게 맞출 수 있어, 하루 만에 맞춰 가는 여행객이 많아요.',
+ harin:'30% 할인처럼 숫자와 함께 자주 보여요.',
+ yeongeopjung:'가게가 문을 열었을 때 문에 걸어 두는 표시예요.',
+ noraebang:'시간 단위로 방을 빌려 친구들과 노래하는 곳이에요.',
+ gongbang:'반지·향초·도자기·가죽 소품 같은 걸 직접 만들어 보는 작은 작업실. 원데이 클래스로 나만의 기념품을 만들 수 있어요.',
+ jjimjilbang:'뜨거운 방, 목욕탕, 간식까지. 밤새 여는 곳이 많아요.',
+ bangtalchul:'퍼즐을 풀어 방을 탈출하는 게임. 영어로 할 수 있는 테마도 있어요.',
+ 'selpeu-sajingwan':'소품을 쓰며 친구들과 즉석 사진을 찍는 포토부스예요.',
+ manhwakape:'간식과 음료를 먹으며 만화책을 읽는 곳. 아늑한 칸막이 자리가 많아요.',
+ 'hanbok-daeyeojeom':'한복을 시간 단위로 빌려 입는 가게. 한복을 입으면 경복궁 같은 고궁에 무료로 들어갈 수 있어요.',
+ jeonmangdae:'N서울타워 꼭대기처럼 높은 곳에서 경치를 보는 곳이에요.',
+ hanongmaeul:'서울 북촌처럼 전통 한옥이 모여 있는 거리예요.',
+ bangmulgwan:'국립 박물관은 대부분 무료로 들어갈 수 있어요.',
+ gyeongbokgung:'조선 시대 가장 큰 궁궐. 궁(gung)은 palace라는 뜻이고, 한복을 입으면 무료 입장이에요.',
+ changdeokgung:'후원(비밀의 정원)으로 유명한 유네스코 세계유산 궁궐이에요.',
+ myeongdong:'화장품, 길거리 음식, 환전소가 모인 서울 대표 쇼핑 거리예요.',
+ insadong:'전통 공예품, 찻집, 갤러리가 모인 곳. 기념품 사기 좋아요.',
+ namsangongwon:'N서울타워가 있는 남산의 공원. 공원(gongwon)은 park라는 뜻이에요.',
+ gwangjangsijang:'빈대떡과 마약김밥으로 유명한 서울의 오래된 시장이에요.',
+ dongdaemun:'DDP 옆, 밤늦게까지 여는 쇼핑 지역. 문(mun)은 gate라는 뜻이에요.',
+ hongdaeipgu:'버스킹, 카페, 밤문화로 활기찬 젊은 동네. 입구(ipgu)는 entrance라는 뜻이에요.',
+ itaewon:'세계 각국 음식점이 모인 국제적인 동네예요.',
+ hanganggongwon:'한강을 따라 있는 공원. 치킨을 배달시켜 소풍을 즐겨요.',
+ jihacheol:'이 표지를 따라가면 역 입구가 나와요.',
+ gonghang:'서울역에서 공항철도 표지를 찾으세요.',
+ 'beoseu-jeongnyujang':'버스는 bus, 정류장은 stop이라는 뜻이에요.',
+ taeksi:'택시 타는 곳. "taxi"와 소리가 거의 같아요.',
+ gichayeok:'기차는 train, 역은 station. KTX가 출발하는 곳이에요.',
+ 'garataneun-got':'지하철역에서 다른 노선으로 갈아탈 때 따라가는 표지예요.',
+ chulgu:'지하철 출구에는 번호가 있어요(예: 3번 출구). "3번 출구에서 만나자"처럼 약속 장소로 써요.',
+ maepyoso:'역, 궁궐, 관광지에서 표를 사는 곳이에요.',
+ gwangwangannaeso:'영어·중국어·일본어로 무료 지도와 안내를 받을 수 있어요.',
+ mulpumbogwanham:'큰 역에 있는 동전·카드식 짐 보관함이에요.',
+ hwajangsil:'지하철역과 공공건물 화장실은 보통 무료이고 깨끗해요.',
+ yakguk:'큰 빨간 "약" 글자를 찾으세요. 대부분 밤 9시쯤 닫아요.',
+ hwanjeon:'명동 환전소는 환율이 좋은 편이에요.',
+ eunhaeng:'평일 오전 9시~오후 4시 영업. 해외 카드가 되는 ATM을 찾으세요.',
+ byeongwon:'큰 병원과 동네 의원 모두에 쓰는 말이에요.',
+ hotel:'외래어라 "hotel"과 소리가 거의 같아요.',
+ 'muryo-waipai':'무료는 free라는 뜻. 카페, 버스, 지하철에서 볼 수 있어요.',
+ heubyeonguyeok:'흡연은 이렇게 표시된 구역에서만 할 수 있어요.',
+ geumyeon:'대부분의 공공장소와 출입구 근처는 금연이에요.',
+ chungjeon:'휴대폰·배터리 충전. 무료로 충전해 주는 카페도 있어요.'
+};
+// In es/ja/zh the meaning and note are translated (i18n.js); in Korean mode the meaning stays English (NFR-31).
+const cardL=s=>L10N&&L10N.cards[PREF.lang]&&L10N.cards[PREF.lang][s.id];
+const meaningOf=s=>{const c=cardL(s);return c?c[0]:s.meaning};
+const noteOf=s=>{if(PREF.lang==='ko'&&NOTE_KO[s.id])return NOTE_KO[s.id];const c=cardL(s);return c?c[1]:s.note};
+
+
+/* ===== Helpers ===== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function shuffleArr(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const catTitle=id=>{if(PREF.lang==='ko'&&CAT_KO[id])return CAT_KO[id];const t=L10N&&L10N.cats[PREF.lang];return (t&&t[id])||((CATS.find(c=>c.id===id)||{}).title||id)};
+const deckTitle=id=>id==='all'?tr('allSigns'):id==='saved'?tr('savedDeck'):catTitle(id);
+function deckIds(id){
+  if(id==='all')return SIGNS.map(s=>s.id);
+  if(id==='saved')return Object.entries(DB.saved).filter(([k])=>byId[k]).sort((a,b)=>b[1]-a[1]).map(([k])=>k);
+  return SIGNS.filter(s=>s.category===id).map(s=>s.id);
+}
+const fmtDate=d=>new Date(d).toLocaleDateString((L10N&&L10N.locale[PREF.lang])||(PREF.lang==='ko'?'ko-KR':'en-US'),{month:'short',day:'numeric'});
+const isSaved=id=>!!DB.saved[id];
+function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+
+/* ===== Photos (spec §6.4): real photo → AI photo → drawn sign =====
+   Drop files next to this page — no code change needed:
+     photos/<id>.jpg, photos/<id>-2.jpg, …   real photos (any of jpg/jpeg/png/webp)
+     photos/ai/<id>.png                      AI placeholder (used only if no real photo) */
+const EXT=['jpg','jpeg','png','webp'];
+const PHOTOS={};               // id -> [{src, ai}]
+let photoScan='pending';       // pending | done
+function probe(url){return new Promise(r=>{const i=new Image();i.onload=()=>r(true);i.onerror=()=>r(false);i.src=url})}
+async function findFile(base){for(const e of EXT){const u=`${base}.${e}`;if(await probe(u))return u}return null}
+async function scanPhotos(){
+  await Promise.all(SIGNS.map(async s=>{
+    const list=[], first=await findFile(`photos/${s.id}`);
+    if(first){
+      list.push({src:first,ai:false});
+      for(let k=2;k<=30;k++){const u=await findFile(`photos/${s.id}-${k}`);if(!u)break;list.push({src:u,ai:false})}
+    }else{
+      const a=await findFile(`photos/ai/${s.id}`);
+      if(a)list.push({src:a,ai:true});
+    }
+    PHOTOS[s.id]=list;
+  }));
+  photoScan='done';
+  render(false);
+}
+function pickPhoto(s,random){
+  if(PREF.drawn)return null;
+  const l=PHOTOS[s.id];
+  if(!l||!l.length)return null;
+  return random?l[Math.floor(Math.random()*l.length)]:l[0];
+}
+const hasPhoto=s=>!!pickPhoto(s);
+function signHTML(s,random,full){
+  const ph=pickPhoto(s,random);
+  if(ph)return `<div class="bd phb${full?' full':''}" role="img" aria-label="${ph.ai?'AI-generated photo':'Photo'} of a sign: ${esc(s.korean)}"><img class="${full?'phfg':''}" src="${esc(ph.src)}" alt="" draggable="false" style="object-position:${s.focus||'50% 50%'}"></div>`;
+  return drawnHTML(s);
+}
+function drawnHTML(s){
+  const st=s.style, txt=s.korean;
+  const vars=`--bg:${st.bg};--fg:${st.fg};--bd:${st.bd||'transparent'};--n:${[...txt].length}`;
+  const aria=`role="img" aria-label="Sign: ${esc(txt)}"`;
+  if(st.t==='vertical'){
+    const chars=[...txt.replace(/ /g,'')];
+    return `<div class="bd bd-wall" ${aria}><div class="sg sg-v" style="${vars};--n:${chars.length}">${chars.map(c=>`<span>${c}</span>`).join('')}</div></div>`;
+  }
+  // Multi-word public/sticker signs wrap at the space, like real two-line signs
+  const lines=txt.split(' '), lv=`--n:${Math.max(...lines.map(l=>[...l].length))};--l:${lines.length}`, ltx=lines.map(esc).join('<br>');
+  if(st.t==='public')return `<div class="bd bd-con" ${aria}><div class="sg sg-p" style="${vars};${lv}"><span class="ms pic">${st.icon}</span><span class="tx">${ltx}</span></div></div>`;
+  if(st.t==='sticker')return `<div class="bd bd-glass" ${aria}><div class="sg sg-s ${st.shape||'rect'}" style="${vars};${lv}"><span class="tx">${ltx}</span></div></div>`;
+  return `<div class="bd bd-wall" ${aria}><div class="sg sg-h" style="${vars}"><span class="tx">${esc(txt)}</span>${st.sub?`<span class="subt">${esc(st.sub)}</span>`:''}</div></div>`;
+}
+function pronLine(s){
+  const p=s.pron?`[${esc(s.pron)}]`:'';
+  if(!DB.showRoman)return p;
+  return p?`${p} · ${esc(s.roman)}`:esc(s.roman);
+}
+function sayBtn(text,cls=''){
+  const ok=canSay(text);
+  return `<button class="ib say ${ok?'':'off'} ${cls}" data-act="say" data-say="${esc(text)}" aria-label="${tr('playPron')}"><span class="ms">volume_up</span></button>`;
+}
+function starBtn(id,extra=''){
+  const on=isSaved(id);
+  return `<button class="ib starb ${on?'on':''} ${extra}" data-act="star" data-id="${id}" aria-label="${on?tr('unsaveSign'):tr('saveSign')}" aria-pressed="${on}"><span class="ms">favorite</span></button>`;
+}
+function backHTML(s,withPhoto){
+  return `${withPhoto?`<div class="bk-ph">${signHTML(s,false,true)}</div>`:''}<div class="bk">
+    <div class="kw-row"><span class="kw">${esc(s.korean)}</span>${sayBtn(s.korean)}</div>
+    ${pronLine(s)?`<div class="pr">${pronLine(s)}</div>`:''}
+    <div class="mn">${esc(meaningOf(s))}</div>
+    ${s.loan?`<span class="chip loan">${tr('loan',esc(s.loan))}</span>`:''}
+    <div class="note">${esc(noteOf(s))}</div>
+    <span class="chip cat">#${esc(catTitle(s.category))}</span>
+  </div>`;
+}
+const appIcon=(sz=96)=>`<div class="appicon" style="--sz:${sz}px"><b>간</b></div>`;
+
+/* ===== Text-to-speech (FR-30..32) ===== */
+const synth=window.speechSynthesis||null;
+let koVoice=null, voicesChecked=!synth;
+function loadVoices(){
+  if(!synth)return;
+  const v=synth.getVoices();
+  koVoice=v.find(x=>/^ko([-_]|$)/i.test(x.lang))||null;
+  if(v.length)voicesChecked=true;
+  updatePanel();
+}
+function initVoices(){
+  if(!synth)return;
+  loadVoices();synth.onvoiceschanged=loadVoices;
+  setTimeout(()=>{voicesChecked=true;updatePanel();if(cur().name==='settings'||cur().name==='tabs')render(false)},1500);
+}
+const ttsOK=()=>!PREF.noVoice&&!!koVoice;
+/* Recorded pronunciation: Typecast voice "은경", pre-generated by tools/tts/typecast.js into audio/<id>.mp3.
+   Plays offline; cards without a file fall back to the device's Korean TTS. */
+const AUDIO=new Set();
+const byKorean=Object.fromEntries(SIGNS.map(s=>[s.korean,s]));
+let player=null;
+function probeAudio(src){return new Promise(r=>{const a=new Audio();a.preload='metadata';a.onloadedmetadata=()=>r(true);a.onerror=()=>r(false);a.src=src})}
+async function scanAudio(){
+  await Promise.all(SIGNS.map(async s=>{if(await probeAudio(`audio/${s.id}.mp3`))AUDIO.add(s.id)}));
+  updatePanel();render(false);
+}
+const canSay=text=>{const s=byKorean[text];return (s&&AUDIO.has(s.id))||ttsOK()};
+function setPlaying(text,on){
+  document.querySelectorAll('[data-act=say]').forEach(b=>{
+    if(b.dataset.say!==text)return;
+    b.classList.toggle('playing',on);
+    const i=b.querySelector('.ms'); if(i&&!b.classList.contains('bigsay'))i.textContent=on?'graphic_eq':'volume_up';
+    b.setAttribute('aria-label',on?tr('playing'):tr('playPron'));
+  });
+}
+function speak(text){
+  const card=byKorean[text];
+  if(card&&AUDIO.has(card.id)){
+    stopSpeech();
+    player=new Audio(`audio/${card.id}.mp3`);
+    player.onplay=()=>setPlaying(text,true);
+    player.onended=player.onerror=player.onpause=()=>setPlaying(text,false);
+    player.play().catch(()=>setPlaying(text,false));
+    return;
+  }
+  if(!ttsOK()){dlgVoice();return}
+  synth.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='ko-KR';u.voice=koVoice;u.rate=.9;
+  u.onstart=()=>setPlaying(text,true);
+  u.onend=u.onerror=()=>setPlaying(text,false);
+  synth.speak(u);
+}
+function stopSpeech(){if(synth)synth.cancel();if(player){player.pause();player=null}}
+
+/* ===== Navigation stack (spec §4.3) ===== */
+let stack=[{name:'splash',p:{}}];
+let anim='';
+const cur=()=>stack[stack.length-1];
+function push(name,p={}){stack.push({name,p});anim='enter';render()}
+function pop(){stopSpeech();if(stack.length>1)stack.pop();if(!stack.length)stack=[{name:'tabs',p:{tab:'learn'}}];anim='fade';render()}
+function replace(name,p={}){stack[stack.length-1]={name,p};anim='enter';render()}
+function popToTabs(){stopSpeech();while(stack.length>1&&cur().name!=='tabs')stack.pop();if(cur().name!=='tabs')stack=[{name:'tabs',p:{tab:'learn'}}];anim='fade';render()}
+function setTab(t){const b=stack.find(x=>x.name==='tabs');stack=[b||{name:'tabs',p:{}}];stack[0].p.tab=t;anim='fade';render()}
+
+function back(){
+  if($('#dlg').classList.contains('show')){closeDialog();return}
+  if($('#sheet').classList.contains('show')){closeSheet();return}
+  const t=cur();
+  switch(t.name){
+    case 'splash':return;
+    case 'quiz':dlgQuit();return;
+    case 'tabs':
+      if(t.p.tab!=='learn'){setTab('learn')}else snack(tr('protoExit'));
+      return;
+    case 'onboarding':
+      if(t.p.first){snack(tr('protoExit'));return}
+      pop();return;
+    case 'result':popToTabs();return;
+    default:pop();
+  }
+}
+
+/* ===== Overlays ===== */
+let snackT=null;
+function snackBottom(){
+  const n=cur().name;
+  if(n==='tabs')return 112;
+  if(n==='viewer')return 120;
+  if(n==='quiz')return 24;
+  return 32;
+}
+function snack(text,action,fn){
+  const o=$('#snack');clearTimeout(snackT);
+  o.innerHTML=`<span>${esc(text)}</span>${action?`<button class="btn text">${esc(action)}</button>`:''}`;
+  o.style.bottom=snackBottom()+'px';
+  o.classList.add('show');
+  if(action)o.querySelector('button').onclick=()=>{hideSnack();fn&&fn()};
+  snackT=setTimeout(hideSnack,4000);
+}
+function hideSnack(){$('#snack').classList.remove('show')}
+function dialog({title,body,actions}){
+  const o=$('#dlg');
+  o.innerHTML=`<div class="scrim"></div><div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlgT" aria-describedby="dlgB"><h2 id="dlgT">${esc(title)}</h2><p id="dlgB">${esc(body)}</p><div class="dlg-acts">${actions.map((a,i)=>`<button class="btn text ${a.danger?'danger':''}" data-i="${i}">${esc(a.label)}</button>`).join('')}</div></div>`;
+  o.classList.add('show');
+  o.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{closeDialog();const f=actions[b.dataset.i].fn;f&&f()});
+  o.querySelector('.scrim').onclick=closeDialog;
+  o.querySelector('[data-i]').focus();
+}
+function closeDialog(){const o=$('#dlg');o.classList.remove('show');o.innerHTML=''}
+function sheet(html){
+  const o=$('#sheet');
+  o.innerHTML=`<div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div>`;
+  o.classList.add('show');
+  o.querySelector('.scrim').onclick=closeSheet;
+}
+function closeSheet(){const o=$('#sheet');o.classList.remove('show');o.innerHTML='';stopSpeech()}
+function dlgQuit(){
+  const keep=!Q.retry&&(Q.qi>0||Q.ans!==null);   // retry rounds and untouched quizzes are not kept
+  dialog({title:tr('quitT'),body:tr(keep?'quitD':'quitDNoSave'),actions:[{label:tr('keepGoing')},{label:tr('quitB'),fn:()=>{quizSave();Q=null;pop();if(keep)snack(tr('snQuizSaved'))}}]});
+}
+function dlgReset(){dialog({title:tr('resetT'),body:tr('resetD'),actions:[{label:tr('cancel')},{label:tr('resetB'),danger:true,fn:()=>{const keep={onboardingDone:DB.onboardingDone,hintFlipped:DB.hintFlipped,hintSwiped:DB.hintSwiped,showRoman:DB.showRoman};DB=Object.assign(fresh(),keep);save();render(false);snack(tr('snReset'))}}]})}
+function dlgVoice(){dialog({title:tr('voiceT'),body:tr('voiceD'),actions:[{label:tr('notNow')},{label:tr('openSettings'),fn:()=>snack(tr('protoTts'))}]})}
+
+/* ===== Saving (FR-50..53) ===== */
+function toggleSave(id,el){
+  const was=DB.saved[id];
+  if(was){delete DB.saved[id]}else{DB.saved[id]=Date.now()}
+  save();
+  const undo=()=>{if(was)DB.saved[id]=was;else delete DB.saved[id];save();afterSaveChange(id)};
+  snack(was?tr('snRemoved'):tr('snSaved'),tr('undo'),undo);
+  afterSaveChange(id,true);
+}
+function afterSaveChange(id,popAnim){
+  const n=cur().name;
+  if(n==='viewer'||n==='quiz'||$('#sheet').classList.contains('show')){
+    document.querySelectorAll(`[data-act=star][data-id="${id}"]`).forEach(b=>{
+      const on=isSaved(id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);
+      b.setAttribute('aria-label',on?tr('unsaveSign'):tr('saveSign'));
+      if(popAnim){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+    });
+    if(n!=='viewer'&&n!=='quiz')render(false);
+  }else render(false);
+}
+
+/* =========================================================
+   Screens
+   ========================================================= */
+const SCREENS={lang:scrLang,splash:scrSplash,onboarding:scrOnboarding,tabs:scrTabs,viewer:scrViewer,quiz:scrQuiz,result:scrResult,settings:scrSettings,error:scrError,scan:scrScan};
+
+let lastScr=null;
+function render(withAnim=true){
+  const host=$('#host'), t=cur();
+  if(t.name==='onboarding'&&lastScr!=='onboarding'){onbIdx=0;onbPh=0}
+  if(t.name!=='onboarding')clearInterval(onbTimer);
+  if(t.name!=='scan')scanStop();
+  lastScr=t.name;
+  host.innerHTML=SCREENS[t.name](t.p);
+  const scr=host.firstElementChild;
+  if(withAnim&&anim&&scr)scr.classList.add(anim);
+  anim='';
+  $('#phone').classList.toggle('sb-light',t.name==='splash'||t.name==='onboarding');
+  const after=AFTER[t.name];after&&after(t.p);
+  const content=host.querySelector('.content');
+  const bar=host.querySelector('.appbar');
+  if(content&&bar)content.addEventListener('scroll',()=>bar.classList.toggle('scrolled',content.scrollTop>0));
+  updatePanel();
+}
+const AFTER={};
+
+/* ---- SCR-00 Splash ---- */
+function scrSplash(){return `<div class="scr splash">${appIcon(112)}<div class="nm">${tr('appName')}</div></div>`}
+AFTER.splash=()=>setTimeout(()=>{
+  if(cur().name!=='splash')return;
+  stack=[{name:'tabs',p:{tab:'learn'}}];
+  if(!DB.onboardingDone)stack.push({name:'onboarding',p:{first:true}});
+  anim='fade';render();
+},900);
+
+/* ---- SCR-01 Onboarding ---- */
+const ONB=[{t:'onb1t',d:'onb1d'},{t:'onb2t',d:'onb2d'},{t:'onb3t',d:'onb3d'}];
+let onbIdx=0, onbPh=0, onbTimer=null;
+/* Background photos: signs that have a photo in photos/ (preferred ones first), up to 4.
+   Falls back to drawn signs when no photo is available yet. */
+const ONB_PREF=['sikdang','yakguk','pyeonuijeom','noraebang','chulgu','gukbap','hwajangsil','jihacheol'];
+function onbSigns(){
+  const pool=[...new Set([...ONB_PREF,...SIGNS.map(s=>s.id)])].filter(id=>byId[id]);
+  const withPh=pool.filter(id=>hasPhoto(byId[id]));
+  return (withPh.length?withPh:['sikdang','yakguk','pyeonuijeom']).slice(0,4);
+}
+function scrOnboarding(){
+  const ids=onbSigns();
+  if(onbPh>=ids.length)onbPh=0;
+  return `<div class="scr onbx">
+    <div class="onb-bg" aria-hidden="true">${ids.map((id,i)=>`<div class="onb-ph ${i===onbPh?'on':''}">${signHTML(byId[id],false,true)}</div>`).join('')}</div>
+    <div class="onb-scrim"></div>
+    <div class="onb-top"><button class="btn text onb-skip" data-act="onbDone">${tr('skip')}</button></div>
+    <div class="pager" id="pager"><div class="track" id="track">${ONB.map(o=>`<div class="onb-page"><div class="onb-eyebrow">${esc(tr('appName'))}</div><h2>${tr(o.t)}</h2><p>${tr(o.d)}</p></div>`).join('')}</div></div>
+    <div class="onb-foot">
+      <div class="dots2" id="dots" aria-hidden="true">${ONB.map((_,i)=>`<i class="${i===onbIdx?'on':''}"></i>`).join('')}</div>
+      <button class="btn filled lg" data-act="onbNext" id="onbBtn">${tr('next')}</button>
+    </div>
+  </div>`;
+}
+AFTER.onboarding=()=>{
+  const ctl={count:()=>ONB.length,index:()=>onbIdx,go:i=>{onbIdx=i;onbUpdate()}};
+  attachSwipe($('#pager'),$('#track'),ctl);
+  onbUpdate(true);
+  clearInterval(onbTimer);
+  if(document.querySelectorAll('.onb-ph').length>1)onbTimer=setInterval(()=>{
+    const l=document.querySelectorAll('.onb-ph');
+    if(!l.length||cur().name!=='onboarding'){clearInterval(onbTimer);return}
+    onbPh=(onbPh+1)%l.length;
+    l.forEach((e,i)=>e.classList.toggle('on',i===onbPh));
+  },2500);
+};
+function onbUpdate(instant){
+  positionTrack($('#track'),$('#pager'),onbIdx,instant);
+  document.querySelectorAll('#dots i').forEach((d,i)=>d.classList.toggle('on',i===onbIdx));
+  $('#onbBtn').textContent=onbIdx===ONB.length-1?tr('getStarted'):tr('next');
+}
+function onbFinish(){
+  const first=cur().p.first;
+  DB.onboardingDone=true;save();
+  if(first){stack=[{name:'lang',p:{first:true}}];anim='fade';render()}else replace('lang',{first:false});
+}
+
+/* ---- Tabs: SCR-10 / SCR-20 / SCR-30 ---- */
+function scrTabs(p){
+  const tab=p.tab||'learn';
+  let title,sub='',body;
+  if(tab==='learn'){title=tr('appName');body=learnBody()}
+  else if(tab==='quiz'){title=tr('quiz');body=quizTabBody()}
+  else{const n=deckIds('saved').length;title=tr('saved');sub=n?tr('nSigns',n):'';body=savedBody()}
+  return `<div class="scr tabs tab-${tab}">
+    <header class="appbar"><div class="ttl"><h1>${title}</h1>${sub?`<div class="asub">${sub}</div>`:''}</div>
+      <button class="ib gl" data-act="settings" aria-label="${tr('settings')}"><span class="ms">settings</span></button></header>
+    <main class="content">${body}</main>
+    <nav class="nav" role="tablist">${[['learn','menu_book',tr('learn')],['quiz','quiz',tr('quiz')],['saved','favorite',tr('saved')]].map(([id,ic,l])=>
+      `<button role="tab" aria-selected="${tab===id}" data-act="tab" data-tab="${id}"><span class="pill"><span class="ms ${tab===id?'f':''}">${ic}</span></span>${l}</button>`).join('')}</nav>
+  </div>`;
+}
+function coverId(deckId){const ids=deckIds(deckId);return ids.find(id=>hasPhoto(byId[id]))||ids[0]}
+function learnBody(){
+  let h=`<div class="scan-row"><button class="scan-btn" data-act="scanCam"><span class="ms">photo_camera</span>${tr('scanCam')}</button><button class="scan-btn" data-act="scanPickOpen"><span class="ms">add_photo_alternate</span>${tr('scanPick')}</button></div>`;
+  const ld=DB.lastDeck;
+  if(ld){
+    const ids=deckOrder(ld), pid=DB.lastPos[ld], i=ids.indexOf(pid);
+    if(i>0&&!DB.finished[ld])h+=`<button class="hero-card" data-act="continue" aria-label="${tr('continue')} ${esc(deckTitle(ld))}, ${tr('signOf',i+1,ids.length)}">
+      <div class="hc-ph">${signHTML(byId[pid])}</div><div class="hc-sc"></div>
+      <div class="hc-body"><div class="hc-meta"><span class="eyebrow">${tr('continue')}</span><span class="hc-t">${esc(deckTitle(ld))}</span><span class="hc-s">${tr('signOf',i+1,ids.length)}</span><div class="bar lt"><i style="width:${(i+1)/ids.length*100}%"></i></div></div>
+      <span class="hc-play"><span class="ms f">play_arrow</span></span></div></button>`;
+  }
+  h+=`<div class="sec-row"><h2 class="sec">${tr('decks')}</h2><span class="sec-c">${tr('nSigns',SIGNS.length)}</span></div><div class="dgrid">`+deckItem('all',true);
+  CATS.forEach(c=>{if(deckIds(c.id).length)h+=deckItem(c.id)});
+  return h+'</div>';
+}
+function deckItem(id,wide){
+  const ids=deckOrder(id), pid=DB.lastPos[id], i=pid?ids.indexOf(pid):-1;
+  const sub=i>=0?`${tr('nSigns',ids.length)} · ${i+1}/${ids.length}`:tr('nSigns',ids.length);
+  const pct=i>=0?(i+1)/ids.length*100:0;
+  return `<button class="dtile ${wide?'wide':''}" data-act="openDeck" data-deck="${id}" aria-label="${esc(deckTitle(id))}, ${sub}">
+    <div class="hc-ph">${signHTML(byId[coverId(id)])}</div><div class="hc-sc"></div>
+    <div class="dt-body"><span class="dt-n">${esc(deckTitle(id))}</span><span class="dt-s">${sub}</span>${pct?`<div class="bar lt"><i style="width:${pct}%"></i></div>`:''}</div></button>`;
+}
+function quizTabBody(){
+  const tts=ttsOK();
+  let h=`<div class="qinfo"><div class="qi-t">${tr('qPerRound')}</div>
+    <div class="qi-r"><span class="ms">image</span>${tr('qtA')}</div>
+    <div class="qi-r"><span class="ms">translate</span>${tr('qtB')}</div>
+    <div class="qi-r ${tts?'':'off'}"><span class="ms">hearing</span>${tr('qtC')}${tts?'':` <em>· ${tr('needsVoice')}</em>`}</div></div>
+    <h2 class="sec">${tr('chooseDeck')}</h2>`;
+  ['all',...CATS.filter(c=>deckIds(c.id).length).map(c=>c.id),'saved'].forEach(id=>{
+    const n=deckIds(id).length, b=DB.best[id];
+    let sub=b?`${tr('best')} ${b.pct}% · ${fmtDate(b.date)}`:tr('notTaken');
+    if(id==='saved')sub=n?`${tr('nSigns',n)}${b?` · ${tr('best')} ${b.pct}%`:''}`:tr('saveFirst');
+    const sv=quizSaved(id);if(sv)sub=tr('qPaused',sv.qi+(sv.ans!==null?1:0),sv.qs.length)+' · '+sub;
+    const act=n?`data-act="startQuiz" data-deck="${id}"`:'';
+    h+=`<div class="qitem ${n?'':'dis'}" ${act}>
+      ${n?`<div class="thumb">${signHTML(byId[coverId(id)])}</div>`:''}<div class="meta"><span class="name">${id==='saved'?'<span class="ms f">favorite</span>':''}${esc(deckTitle(id))}</span><span class="sub">${sub}</span></div>
+      <button class="btn tonal sm" ${n?act:'disabled'} aria-label="${esc(deckTitle(id))} ${tr('start')}">${tr('start')}</button></div>`;
+  });
+  return h;
+}
+function savedBody(){
+  const ids=deckIds('saved');
+  if(!ids.length)return `<div class="empty"><span class="ms f">favorite</span><h2>${tr('noSaved')}</h2><p>${tr('noSavedHint').replace('☆','♡')}</p><button class="btn tonal" data-act="tab" data-tab="learn">${tr('browse')}</button></div>`;
+  return `<div class="sacts"><button class="btn filled" data-act="openDeck" data-deck="saved"><span class="ms">play_arrow</span>${tr('study')}</button><button class="btn tonal" data-act="startQuiz" data-deck="saved"><span class="ms">quiz</span>${tr('quiz')}</button></div>
+    <div class="sgrid">${ids.map(id=>{const s=byId[id];return `<div class="tile" data-act="openSaved" data-id="${id}" role="button" aria-label="${esc(s.korean)}, ${esc(meaningOf(s))}">
+      <div class="hc-ph">${signHTML(s)}</div><div class="hc-sc"></div>${starBtn(id,'tstar')}
+      <div class="dt-body"><span class="tk">${esc(s.korean)}</span><span class="dt-s">${esc(meaningOf(s))}</span></div></div>`}).join('')}</div>`;
+}
+
+/* ---- SCR-11 / SCR-12 Card viewer ---- */
+let VW=null;
+// A deck keeps its card order between visits, so "continue" lands on the card where you stopped.
+// Once the whole deck has been seen (FR-46), the next visit starts a new round in a random order.
+function deckOrder(deckId){
+  const base=deckIds(deckId), o=DB.order[deckId];
+  if(!o)return base;
+  const has=new Set(base), kept=o.filter(id=>has.has(id)), inKept=new Set(kept);
+  return kept.concat(base.filter(id=>!inKept.has(id)));          // new cards go to the end (FR-94)
+}
+// Deck complete -> [Start over]: a new round right away, in a new random order (FR-46).
+function restartShuffled(){
+  const d=VW.deckId, ids=shuffleArr(deckOrder(d));
+  VW.ids=ids;VW.index=0;
+  DB.order[d]=ids;DB.shuffle[d]=true;DB.finished[d]=false;DB.lastPos[d]=ids[0];DB.lastDeck=d;save();
+  render(false);snack(tr('snShuffled'));
+}
+function openDeck(deckId,startId){
+  let ids=deckOrder(deckId);
+  if(!ids.length)return;
+  if(!startId&&DB.finished[deckId]){
+    ids=shuffleArr(ids);DB.order[deckId]=ids;DB.shuffle[deckId]=true;
+    DB.finished[deckId]=false;DB.lastPos[deckId]=ids[0];
+  }
+  const sid=startId||DB.lastPos[deckId];
+  VW={deckId,ids,index:Math.max(0,ids.indexOf(sid))};
+  DB.lastDeck=deckId;DB.lastPos[deckId]=ids[VW.index];save();
+  push('viewer');
+}
+function scrViewer(){
+  const v=VW, n=v.ids.length, sh=!!DB.shuffle[v.deckId];
+  const pages=v.ids.map(id=>{const s=byId[id];return `<div class="page"><div class="flip ${hasPhoto(s)?'ph34':''}" data-id="${id}">
+      <div class="flip-in">
+        <div class="face front ${hasPhoto(s)?'photo':''}" aria-label="${tr('ariaFront',esc(s.korean))}">${starBtn(id)}<div class="bdw">${signHTML(s,false,true)}</div><span class="tapchip" aria-hidden="true"><span class="ms">touch_app</span>${tr('tapReveal')}</span></div>
+        <div class="face back" aria-hidden="true">${starBtn(id)}${backHTML(s,true)}</div>
+      </div></div></div>`}).join('');
+  const done=`<div class="page"><div class="done">
+      <span class="ms big">celebration</span>
+      <h2>${tr('seenAll',n)}</h2>
+      <p>${tr('readyQuiz')}</p>
+      <button class="btn filled lg" data-act="startQuiz" data-deck="${v.deckId}">${tr('takeQuiz')}</button>
+      <button class="btn outline lg" data-act="startOver">${tr('startOver')}</button>
+      <button class="btn text" data-act="back">${tr('backDecks')}</button>
+    </div></div>`;
+  return `<div class="scr full viewer">
+    <header class="appbar sub"><button class="ib gl" data-act="back" aria-label="${tr('back')}"><span class="ms">close</span></button>
+      <div class="t">${esc(deckTitle(v.deckId))}</div>
+      <button class="ib gl ${sh?'on':''}" data-act="shuffle" aria-label="${tr('shuffle')}, ${sh?'on':'off'}" aria-pressed="${sh}"><span class="ms">${sh?'shuffle_on':'shuffle'}</span></button></header>
+    <div class="pager" id="pager" aria-roledescription="carousel"><div class="track" id="track">${pages}${done}</div></div>
+    <div class="hint" id="hint">${tr('hint')}</div>
+    <div class="controls">
+      <button class="ib circ" data-act="prev" id="prevBtn" aria-label="${tr('prevSign')}"><span class="ms">chevron_left</span></button>
+      <div class="pos" id="pos" aria-live="polite"></div>
+      <button class="ib circ" data-act="next" id="nextBtn" aria-label="${tr('nextSign')}"><span class="ms">chevron_right</span></button>
+    </div>
+    <div class="vprog"><div class="bar"><i id="vbar"></i></div></div>
+  </div>`;
+}
+AFTER.viewer=()=>{
+  attachSwipe($('#pager'),$('#track'),{
+    count:()=>VW.ids.length+1,index:()=>VW.index,
+    go:(i,swiped)=>viewerGo(i,swiped),
+    onTap:e=>{if(e.target.closest('.flip'))flipCurrent()}
+  });
+  viewerChrome(true);
+};
+function viewerGo(i,swiped){
+  const n=VW.ids.length;
+  i=Math.max(0,Math.min(n,i));
+  if(i!==VW.index){
+    const cur=document.querySelectorAll('#track .page')[VW.index];
+    const f=cur&&cur.querySelector('.flip.on');
+    if(f)setTimeout(()=>{f.classList.remove('on');setFaces(f,false)},300);
+    VW.index=i;stopSpeech();
+    if(swiped)DB.hintSwiped=true;
+    if(i<n){DB.lastPos[VW.deckId]=VW.ids[i];DB.lastDeck=VW.deckId}
+    if(i>=n-1)DB.finished[VW.deckId]=true;
+    save();
+  }
+  viewerChrome();
+}
+function viewerChrome(instant){
+  const n=VW.ids.length,i=VW.index;
+  positionTrack($('#track'),$('#pager'),i,instant);
+  $('#pos').textContent=i<n?`${i+1} / ${n}`:tr('done');
+  $('#pos').setAttribute('aria-label',i<n?tr('signOf',i+1,n):tr('deckComplete'));
+  $('#prevBtn').disabled=i===0;
+  $('#nextBtn').disabled=i>=n;
+  $('#vbar').style.width=(i<n?(i+1)/n*100:100)+'%';
+  $('#hint').classList.toggle('hide',(DB.hintFlipped&&DB.hintSwiped)||i>=n);
+}
+function setFaces(f,on){
+  f.querySelector('.front').setAttribute('aria-hidden',on);
+  f.querySelector('.back').setAttribute('aria-hidden',!on);
+}
+// Turn a card with a 3D animation, then drop back to flat faces (see .flip.anim in the CSS).
+function turnCard(f,on){
+  f.classList.toggle('on',on);
+  if($('#phone').classList.contains('rm')||!f.animate)return;
+  const t=f._turn=(f._turn||0)+1;
+  if(f._anim)f._anim.cancel();
+  f.classList.add('anim');
+  f._anim=f.querySelector('.flip-in').animate(
+    [{transform:`rotateY(${on?0:180}deg)`},{transform:`rotateY(${on?180:0}deg)`}],
+    {duration:300,easing:'cubic-bezier(.4,0,.2,1)'});
+  f._anim.onfinish=f._anim.oncancel=()=>{if(f._turn===t)f.classList.remove('anim')};
+  // the animation clock (and its events) stop in a hidden window, so finish the turn by timer too
+  setTimeout(()=>{if(f._turn===t){f._anim.cancel();f.classList.remove('anim')}},450);
+}
+function flipCurrent(){
+  if(VW.index>=VW.ids.length)return;
+  const f=document.querySelectorAll('#track .page')[VW.index].querySelector('.flip');
+  const on=!f.classList.contains('on');
+  turnCard(f,on);setFaces(f,on);
+  if(!on)stopSpeech();
+  if(!DB.hintFlipped){DB.hintFlipped=true;save();viewerChrome()}
+}
+
+/* ---- Swipe controller (FR-2, FR-3, FR-4, FR-8) ---- */
+let SCALE=1;
+function positionTrack(track,pager,i,instant){
+  if(!track||!pager)return;
+  track.classList.toggle('nt',!!instant);
+  const el=track.children[i];
+  track.style.transform=`translateX(${-(el?el.offsetLeft:i*pager.clientWidth)}px)`;
+  if(instant){void track.offsetWidth;track.classList.remove('nt')}
+}
+function attachSwipe(pager,track,ctl){
+  let st=null;
+  pager.addEventListener('pointerdown',e=>{
+    if(e.button!==0||e.target.closest('button,a,input')){st=null;return}
+    st={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId,drag:false,dx:0};
+  });
+  pager.addEventListener('pointermove',e=>{
+    if(!st||e.pointerId!==st.id)return;
+    const dx=(e.clientX-st.x)/SCALE, dy=(e.clientY-st.y)/SCALE;
+    if(!st.drag){
+      if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){st.drag=true;try{pager.setPointerCapture(e.pointerId)}catch(_){}track.classList.add('nt')}
+      else if(Math.abs(dy)>8){st=null;return}
+      else return;
+    }
+    const w=pager.clientWidth,i=ctl.index(),last=ctl.count()-1;
+    let d=dx;
+    if((i===0&&dx>0)||(i===last&&dx<0))d=dx*.3; // edge rubber-band (FR-4)
+    st.dx=dx;
+    const el=track.children[i];
+    track.style.transform=`translateX(${-(el?el.offsetLeft:i*w)+d}px)`;
+  });
+  const end=e=>{
+    if(!st||e.pointerId!==st.id)return;
+    const s=st;st=null;
+    if(!s.drag){
+      const dx=(e.clientX-s.x)/SCALE,dy=(e.clientY-s.y)/SCALE;
+      if(e.type==='pointerup'&&Math.abs(dx)<8&&Math.abs(dy)<8&&performance.now()-s.t<500&&ctl.onTap)ctl.onTap(e);
+      return;
+    }
+    track.classList.remove('nt');
+    const w=pager.clientWidth,v=s.dx/Math.max(1,performance.now()-s.t);
+    let i=ctl.index();
+    if(e.type==='pointerup'){
+      if((s.dx<-.3*w||v<-.5)&&i<ctl.count()-1)i++;        // finger ← : next
+      else if((s.dx>.3*w||v>.5)&&i>0)i--;                // finger → : previous
+    }
+    const changed=i!==ctl.index();
+    ctl.go(i,changed);
+    if(!changed){const el=track.children[i];track.style.transform=`translateX(${-(el?el.offsetLeft:i*w)}px)`}
+  };
+  pager.addEventListener('pointerup',end);
+  pager.addEventListener('pointercancel',end);
+}
+
+/* ---- SCR-21 Quiz (FR-70..83) ---- */
+let Q=null, R=null;
+const choiceText=(q,c)=>q.type==='A'?meaningOf(byId[c.id]):byId[c.id].korean;
+function makeQuiz(pool,count=10){
+  const picks=shuffleArr(pool).slice(0,Math.min(count,pool.length));
+  const kinds=(ttsOK()||AUDIO.size)?['A','B','C']:['A','B'];
+  let typeSeq=[];while(typeSeq.length<picks.length)typeSeq=typeSeq.concat(shuffleArr(kinds));
+  return picks.map((id,i)=>{
+    const s=byId[id], type=typeSeq[i]==='C'&&!canSay(s.korean)?'B':typeSeq[i], key=type==='A'?'meaning':'korean'; // listening needs audio for this card
+    const val=c=>key==='meaning'?meaningOf(c):c.korean;
+    const same=shuffleArr(SIGNS.filter(x=>x.id!==id&&x.category===s.category));
+    const other=shuffleArr(SIGNS.filter(x=>x.id!==id&&x.category!==s.category));
+    const seen=new Set([val(s)]),dis=[];
+    for(const c of same.concat(other)){if(dis.length===3)break;if(seen.has(val(c)))continue;seen.add(val(c));dis.push(c)}
+    return {id,type,choices:shuffleArr([s,...dis]).map(c=>({id:c.id,text:val(c)}))};
+  });
+}
+// A quiz in progress is saved per deck after every answer (FR-84), so leaving it — or closing the
+// app — loses nothing. Starting that deck's quiz again asks: continue, or start over?
+function startQuiz(deckId,ids){
+  const pool=ids||deckIds(deckId);
+  if(!pool.length)return;
+  const go=()=>{if(cur().name==='result')replace('quiz');else push('quiz')};
+  const fresh=()=>{if(!ids){delete DB.quiz[deckId];save()}Q={deckId,qs:makeQuiz(pool),qi:0,ans:null,correct:0,missed:[],retry:!!ids};go()};
+  const sv=!ids&&quizSaved(deckId);
+  if(!sv)return fresh();
+  const done=sv.qi+(sv.ans!==null?1:0);
+  dialog({title:tr('resumeT'),body:tr('resumeD',done,sv.qs.length,sv.correct),actions:[
+    {label:tr('restartB'),fn:fresh},
+    {label:tr('resumeB'),fn:()=>{Q={deckId,qs:sv.qs.map(q=>({...q})),qi:sv.qi,ans:sv.ans,correct:sv.correct,missed:sv.missed.slice(),retry:false};go()}}]});
+}
+function quizSave(){
+  if(!Q||Q.retry)return;
+  if(Q.qi===0&&Q.ans===null)delete DB.quiz[Q.deckId];
+  else DB.quiz[Q.deckId]={qs:Q.qs.map(q=>({id:q.id,type:q.type,choices:q.choices})),qi:Q.qi,ans:Q.ans,correct:Q.correct,missed:Q.missed.slice(),at:Date.now()};
+  save();
+}
+function quizSaved(deckId){
+  const v=DB.quiz[deckId];
+  if(!v||!Array.isArray(v.qs)||!v.qs.length||v.qs.some(q=>!byId[q.id]||q.choices.some(c=>!byId[c.id])))return null;   // cards removed since
+  return v;
+}
+function scrQuiz(){
+  const q=Q.qs[Q.qi], s=byId[q.id], total=Q.qs.length, answered=Q.ans!==null;
+  let prompt,qt;
+  if(q.type==='A'){
+    if(!q.photoHTML)q.photoHTML=signHTML(s,true,true); // random photo per question (FR-25), stable across re-renders
+    prompt=`<div class="prompt a ${hasPhoto(s)?'photo':''}"><div class="bdw">${q.photoHTML}</div></div>`;qt=tr('qA');
+  }
+  else if(q.type==='B'){prompt=`<div class="prompt b">${esc(meaningOf(s))}</div>`;qt=tr('qB')}
+  else{prompt=`<div class="prompt c"><button class="bigsay" data-act="say" data-say="${esc(s.korean)}" aria-label="${tr('playWord')}"><span class="ms">volume_up</span></button><span class="cap">${tr('listenAgain')}</span></div>`;qt=tr('qC')}
+  const choices=q.choices.map((c,i)=>{
+    let cls='',icon='',lab=choiceText(q,c);
+    if(answered){
+      const right=c.id===q.id, mine=i===Q.ans;
+      if(right){cls='ok';icon='check_circle';lab+=mine?', correct':', correct answer'}
+      else if(mine){cls='bad';icon='cancel';lab+=', your answer, incorrect'}
+      else cls='dim';
+    }
+    return `<button class="choice ${q.type==='A'?'':'koc'} ${cls}" data-act="answer" data-i="${i}" ${answered?'disabled':''} aria-label="Option ${i+1}: ${esc(lab)}"><span class="num" aria-hidden="true">${i+1}</span><span class="ct">${esc(choiceText(q,c))}</span>${icon?`<span class="ms f">${icon}</span>`:''}</button>`;
+  }).join('');
+  const ok=answered&&q.choices[Q.ans].id===q.id;
+  const last=Q.qi===total-1;
+  return `<div class="scr full quiz">
+    <header class="appbar sub"><button class="ib gl" data-act="quitQuiz" aria-label="Quit quiz"><span class="ms">close</span></button>
+      <div class="t">${esc(deckTitle(Q.deckId))}</div><span class="qcount" aria-label="Question ${Q.qi+1} of ${total}">${Q.qi+1}/${total}</span></header>
+    <div class="bar" style="border-radius:0"><i style="width:${(Q.qi+(answered?1:0))/total*100}%"></i></div>
+    <main class="qbody ${answered?'pad':''}">${prompt}<div class="qtext">${qt}</div><div role="group" aria-label="Choices">${choices}</div></main>
+    <div class="fb" id="fb">${answered?`
+      <div class="fb-t ${ok?'ok':'bad'}"><span class="ms f">${ok?'check_circle':'cancel'}</span>${ok?tr('correct'):tr('notQuite')}</div>
+      <div class="fb-i"><span><b>${esc(s.korean)}</b> · ${pronLine(s)?pronLine(s)+' · ':''}${esc(meaningOf(s))}</span>${sayBtn(s.korean)}</div>
+      <button class="btn filled lg" data-act="nextQ" id="nextQ">${last?tr('seeResults'):tr('next')} <span class="ms">arrow_forward</span></button>`:''}</div>
+  </div>`;
+}
+AFTER.quiz=()=>{
+  const q=Q.qs[Q.qi];
+  if(Q.ans!==null){requestAnimationFrame(()=>requestAnimationFrame(()=>$('#fb').classList.add('show')));setTimeout(()=>{const b=$('#nextQ');b&&b.focus({preventScroll:true})},220)}
+  else if(q.type==='C'&&!Q.played){Q.played=true;setTimeout(()=>{if(cur().name==='quiz'&&Q&&Q.qs[Q.qi]===q)speak(byId[q.id].korean)},300)}
+};
+function answer(i){
+  if(Q.ans!==null)return;
+  const q=Q.qs[Q.qi];
+  Q.ans=i;
+  if(q.choices[i].id===q.id){Q.correct++;buzz(20)}else{Q.missed.push(q.id);buzz([20,60,20])}
+  quizSave();render(false);
+}
+function nextQ(){
+  stopSpeech();
+  if(Q.qi<Q.qs.length-1){Q.qi++;Q.ans=null;Q.played=false;quizSave();render(false);return}
+  const total=Q.qs.length,pct=Math.round(Q.correct/total*100),prev=DB.best[Q.deckId];
+  const newBest=!!prev&&pct>prev.pct;
+  if(!prev||pct>prev.pct){DB.best[Q.deckId]={pct,date:Date.now()};save()}
+  R={deckId:Q.deckId,total,correct:Q.correct,missed:Q.missed.slice(),newBest};
+  if(!Q.retry){delete DB.quiz[Q.deckId];save()}
+  Q=null;
+  replace('result');
+}
+
+/* ---- SCR-22 Result ---- */
+function scrResult(){
+  const r=R,pct=Math.round(r.correct/r.total*100),C=2*Math.PI*68;
+  const msg=pct===100?tr('perfect'):pct>=80?tr('great'):pct>=50?tr('good'):tr('keep');
+  const allSaved=r.missed.every(isSaved);
+  const missed=pct===100?`<div class="perfect"><span class="ms">celebration</span><div>${tr('allRight')}</div></div>`:
+    `<div class="secrow"><h2>${tr('missed')} (${r.missed.length})</h2><button class="btn text" data-act="saveAll" ${allSaved?'disabled':''}>${tr('saveAll')}</button></div>
+     ${r.missed.map(id=>{const s=byId[id];return `<div class="mitem" data-act="peek" data-id="${id}" role="button" aria-label="${esc(s.korean)}, ${esc(meaningOf(s))}"><div class="thumb">${signHTML(s)}</div><div class="meta"><div class="name">${esc(s.korean)}</div><div class="sub">${esc(meaningOf(s))}</div></div>${starBtn(id)}</div>`}).join('')}`;
+  return `<div class="scr full res">
+    <header class="appbar sub"><span style="flex:1"></span><button class="btn text" data-act="resDone">${tr('done')}</button></header>
+    <main class="content res-body">
+      <div class="ring" role="img" aria-label="Score ${r.correct} out of ${r.total}, ${pct} percent">
+        <svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="68" class="trk"/><circle cx="80" cy="80" r="68" class="val" id="ringv" style="stroke-dasharray:${C};stroke-dashoffset:${C}" data-to="${C*(1-pct/100)}"/></svg>
+        <div class="ring-c"><b id="scoreN">0/${r.total}</b><span>${pct}%</span></div></div>
+      <div class="res-msg">${msg}</div>
+      ${r.newBest?`<div class="badge"><span class="ms f">star</span>${tr('newBest')}</div>`:''}
+      ${missed}
+      <div class="resbtns">
+        ${r.missed.length?`<button class="btn filled lg" data-act="retry">${tr('retry')}</button>`:''}
+        <button class="btn outline lg" data-act="newQuiz">${tr('newQuiz')}</button>
+      </div>
+    </main></div>`;
+}
+AFTER.result=()=>{
+  const c=$('#ringv'),b=$('#scoreN');
+  if(!c||c.dataset.done)return;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=c.dataset.to}));
+  const t0=performance.now(),dur=$('#phone').classList.contains('rm')?1:800;
+  (function tick(t){const k=Math.min(1,(t-t0)/dur);b.textContent=`${Math.round(R.correct*k)}/${R.total}`;if(k<1)requestAnimationFrame(tick)})(t0);
+};
+
+/* ---- SCR-40 Settings ---- */
+function scrSettings(){
+  const vs=!voicesChecked?tr('vChecking'):ttsOK()?tr('vReady'):tr('vMissing');
+  return `<div class="scr full">
+    <header class="appbar sub"><button class="ib gl" data-act="back" aria-label="${tr('back')}"><span class="ms">arrow_back</span></button><div class="t">${tr('settings')}</div></header>
+    <main class="content" style="padding:0">
+      <div class="sgroup">${tr('sLearning')}</div>
+      <button class="srow" data-act="toggleRoman" role="switch" aria-checked="${DB.showRoman}"><div class="st"><b>${tr('showRoman')}</b><span>${tr('romanEx')}</span></div><span class="sw ${DB.showRoman?'on':''}"></span></button>
+      <button class="srow" data-act="voice"><div class="st"><b>${tr('voice')}</b><span>${vs}</span></div><span class="ms">chevron_right</span></button>
+      <button class="srow" data-act="lang"><div class="st"><b>${tr('language')}</b><span>${tr('langName')}</span></div><span class="ms">translate</span></button>
+      <div class="sgroup">${tr('sHelp')}</div>
+      <button class="srow" data-act="replayIntro"><div class="st"><b>${tr('replay')}</b></div><span class="ms">chevron_right</span></button>
+      <div class="sgroup">${tr('sData')}</div>
+      <button class="srow danger" data-act="reset"><div class="st"><b>${tr('reset')}</b><span>${tr('resetSub')}</span></div></button>
+      <div class="sgroup">${tr('sAbout')}</div>
+      <div class="srow"><div class="st"><b>${tr('version')}</b></div><span class="val">1.0.0 (prototype)</span></div>
+      <button class="srow" data-act="licenses"><div class="st"><b>${tr('licenses')}</b></div><span class="ms">chevron_right</span></button>
+    </main></div>`;
+}
+
+/* ---- SCR-90 Data error ---- */
+/* ---- SCR-50 Photo translate (FR-110~117) ----
+   Snap a sign (live camera) or upload a photo -> read the Korean text -> show the matching cards
+   (meaning, pronunciation, save, open) plus any other text with its romanization.
+   Prototype: OCR is Tesseract.js (Korean, loaded on first use); the Android app uses ML Kit
+   text recognition + on-device translation instead. */
+let SCAN={stage:'camera'},scanStream=null,ocrWorker=null;
+function openScan(mode,replaceTop){
+  if(SCAN.url)URL.revokeObjectURL(SCAN.url);
+  SCAN={stage:mode==='pick'?'pick':'camera',hits:[],other:[]};
+  if(replaceTop&&cur().name==='scan')render(false);else push('scan');
+}
+function scrScan(){
+  const s=SCAN;
+  const head=`<header class="appbar sub"><button class="ib gl" data-act="back" aria-label="${tr('back')}"><span class="ms">close</span></button><div class="t">${tr('scanTitle')}</div><span style="width:44px"></span></header>`;
+  const file=`<input type="file" id="scanFile" accept="image/*" hidden>`;
+  if(s.stage==='camera'||s.stage==='pick')return `<div class="scr full scan">${head}
+    <div class="stage">${s.stage==='camera'
+      ?`<video id="scanVid" playsinline muted autoplay></video><div class="guide"></div><div class="gtext">${tr('scanGuide')}</div>`
+      :`<div class="pickbox"><span class="ms">add_photo_alternate</span>${tr('scanPickD')}</div>`}
+      ${s.err?`<div class="busy">${esc(s.err)}</div>`:''}</div>
+    <div class="shoot">
+      <button class="ib gl" data-act="scanPick" aria-label="${tr('scanGallery')}"><span class="ms">photo_library</span></button>
+      ${s.stage==='camera'?`<button class="shutter" data-act="scanShoot" aria-label="${tr('scanShoot')}"><i></i></button>`
+        :`<button class="btn filled" data-act="scanPick"><span class="ms">upload</span>${tr('scanGallery')}</button>`}
+      <button class="ib gl" data-act="scanSample" aria-label="${tr('scanSample')}" title="${tr('scanSample')}"><span class="ms">auto_awesome</span></button>
+    </div>${file}</div>`;
+  if(s.stage==='working')return `<div class="scr full scan">${head}
+    <div class="stage"><img class="fit" src="${s.url}" alt=""><div class="busy"><span class="spin"></span><span id="scanMsg">${esc(s.msg)}</span></div></div>
+    <div class="shoot"></div>${file}</div>`;
+  const card=id=>{const c=byId[id];return `<div class="hit" data-act="scanCard" data-id="${id}" role="button" aria-label="${esc(c.korean)}, ${esc(meaningOf(c))}">
+      <div class="thumb">${signHTML(c)}</div>
+      <div class="meta"><div class="k">${esc(c.korean)}</div><div class="r">${c.pron?`[${esc(c.pron)}] · `:''}${esc(c.roman)}</div><div class="m">${esc(meaningOf(c))}</div><div class="n">${esc(noteOf(c))}</div></div>
+      <div class="ha">${sayBtn(c.korean)}${starBtn(id)}</div></div>`};
+  const hits=s.hits.map(card).join(''), maybe=(s.maybe||[]).map(card).join('');
+  const other=s.other.map(o=>`<div class="hit o"><div class="meta"><div class="k">${esc(o.text)}</div><div class="r">${esc(o.roman)}</div>${o.tr?`<div class="m">${esc(o.tr)}</div>`:''}${o.part?`<div class="n">${tr('scanPart',esc(o.part),esc(glossWord(o.part)))}</div>`:''}</div><div class="ha">${sayBtn(o.text)}</div></div>`).join('');
+  return `<div class="scr full scan">${head}
+    <div class="res">
+      <div class="res-ph"><img src="${s.url}" alt=""></div>
+      ${s.err?`<div class="res-none"><b>${esc(s.err)}</b></div>`:''}
+      ${hits?`<h3>${tr('scanFound')}</h3>${hits}`:''}
+      ${maybe?`<h3>${tr('scanMaybe')}</h3>${maybe}`:''}
+      ${other?`<h3>${tr('scanOther')}</h3>${other}${s.other.some(o=>!o.tr)?`<p class="tip">${tr('scanNoTr')}</p>`:''}`:''}
+      ${!s.err&&!hits&&!maybe&&!other?`<div class="res-none"><b>${tr('scanNone')}</b>${tr('scanNoneD')}</div>`:''}
+    </div>
+    <div class="acts"><button class="btn tonal" data-act="scanAgain"><span class="ms">photo_camera</span>${tr('scanAgain')}</button><button class="btn tonal" data-act="scanPick"><span class="ms">photo_library</span>${tr('scanAnother')}</button></div>
+    ${file}</div>`;
+}
+AFTER.scan=()=>{
+  $('#scanFile').addEventListener('change',e=>{const f=e.target.files[0];if(f)scanRun(f)});
+  if(SCAN.stage==='camera')scanStart();
+};
+function scanPickFile(){const f=$('#scanFile');if(f){f.value='';f.click()}}
+async function scanStart(){
+  const v=$('#scanVid');if(!v)return;
+  try{
+    if(!scanStream)scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});
+    if(cur().name!=='scan'||SCAN.stage!=='camera'){scanStop();return}
+    v.srcObject=scanStream;await v.play().catch(()=>{});
+  }catch(e){scanStop();SCAN.stage='pick';SCAN.err=tr('scanNoCam');if(cur().name==='scan')render(false)}
+}
+function scanStop(){if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null}}
+function scanShoot(){
+  const v=$('#scanVid');if(!v||!v.videoWidth)return;
+  const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;
+  c.getContext('2d').drawImage(v,0,0);
+  c.toBlob(b=>b&&scanRun(b),'image/jpeg',.92);
+}
+function scanSample(){
+  const s=shuffleArr(SIGNS.filter(x=>hasPhoto(x)))[0];
+  fetch(pickPhoto(s).src).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(scanRun)
+    .catch(()=>{SCAN.err=tr('scanSampleFail');render(false)});
+}
+function loadScript(src){return new Promise((res,rej)=>{const el=document.createElement('script');el.src=src;el.onload=res;el.onerror=rej;document.head.appendChild(el)})}
+function scanMsg(t){SCAN.msg=t;const el=$('#scanMsg');if(el)el.textContent=t}
+async function ocrReady(){
+  if(ocrWorker)return ocrWorker;
+  if(!window.Tesseract)await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
+  ocrWorker=await Tesseract.createWorker('kor',1,{logger:m=>{
+    if(m.status==='recognizing text')scanMsg(tr('scanReading',Math.round(m.progress*100)));
+  }});
+  return ocrWorker;
+}
+// Text reading, best engine first:
+//  1. Windows' own OCR through the local design server (tools/ai-photos/server.js -> POST /api/ocr);
+//     reads street signs far better than Tesseract, but only on a Windows PC running that server.
+//  2. Tesseract.js in the page (whole photo as scattered text + the middle band as one line).
+const OCR_URL=(location.protocol.startsWith('http')?'':'http://localhost:5173')+'/api/ocr';
+async function ocrWindows(blob){
+  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),35000);
+  try{
+    const r=await fetch(OCR_URL,{method:'POST',body:blob,headers:{'Content-Type':blob.type||'image/jpeg'},signal:ac.signal});
+    if(!r.ok)return null;
+    const j=await r.json();return Array.isArray(j.lines)?j.lines:null;
+  }catch(e){return null}finally{clearTimeout(tm)}
+}
+async function ocrTesseract(c){
+  const w=await ocrReady(), band=document.createElement('canvas');
+  band.width=c.width;band.height=Math.round(c.height*.5);
+  band.getContext('2d').drawImage(c,0,c.height*.25,c.width,band.height,0,0,band.width,band.height);
+  const out=[];
+  for(const [psm,img] of [['11',c],['7',band]]){
+    await w.setParameters({tessedit_pageseg_mode:psm});
+    const {data}=await w.recognize(img);
+    out.push(...(data.lines&&data.lines.length?data.lines.filter(l=>l.confidence>=40).map(l=>l.text):String(data.text||'').split('\n')));
+  }
+  return out;
+}
+async function scanRun(blob){
+  scanStop();
+  if(SCAN.url)URL.revokeObjectURL(SCAN.url);
+  SCAN={stage:'working',url:URL.createObjectURL(blob),msg:tr('scanReadingW'),hits:[],maybe:[],other:[]};
+  render(false);
+  const live=()=>cur().name==='scan'&&SCAN.stage==='working';
+  try{
+    const bm=await createImageBitmap(blob), k=Math.min(1,1600/Math.max(bm.width,bm.height));
+    const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);
+    c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+    const jpg=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));
+    let lines=await ocrWindows(jpg);
+    if(!live())return;
+    if(!lines||!scanMatch(lines).hits.length){
+      scanMsg(tr('scanLoading'));
+      try{lines=[...(lines||[]),...await ocrTesseract(c)]}catch(e){if(!lines)throw e}
+    }
+    if(!live())return;
+    scanResult(lines);
+  }catch(e){
+    if(cur().name!=='scan')return;
+    SCAN.stage='result';SCAN.err=tr('scanFail');render(false);
+  }
+}
+// Match the text against the cards: exact (spaces ignored) -> found;
+// one wrong syllable in a 4+ syllable word (e.g. 칼아타는 곳) -> "is it this sign?".
+function scanMatch(lines){
+  const clean=lines.map(t=>String(t).replace(/[^가-힣0-9A-Za-z ]+/g,' ').replace(/\s+/g,' ').trim()).filter(t=>/[가-힣]/.test(t));
+  const all=clean.join(' '), flat=all.replace(/ /g,''), key=s=>s.korean.replace(/ /g,'');
+  const near=(k,t)=>{for(let i=0;i+k.length<=t.length;i++){let d=0;for(let j=0;j<k.length&&d<2;j++)if(k[j]!==t[i+j])d++;if(d<2)return true}return false};
+  const longest=l=>l.filter(h=>!l.some(o=>o!==h&&key(o).includes(key(h))));   // a longer card word wins over a shorter one inside it
+  const hits=longest(SIGNS.filter(s=>flat.includes(key(s))));
+  // Landmark names are proper nouns: only an exact read counts (광양시장 is not 광장시장).
+  const maybe=longest(SIGNS.filter(s=>!hits.includes(s)&&s.category!=='landmarks'&&key(s).length>=4&&near(key(s),flat)))
+    .filter(s=>!hits.some(h=>key(h).includes(key(s))||(key(h).length===key(s).length&&near(key(s),key(h)))));
+  // Words ending in a common sign word are translated from the glossary: 시장 -> Market,
+  // 광양시장 / 광양 시장 -> Gwangyang Market. A name split from its sign word is joined back.
+  const known=w=>hits.some(h=>key(h)===w);
+  const glossed=[];
+  clean.forEach(line=>{
+    const tk=line.split(' ').filter(w=>/^[가-힣]+$/.test(w));
+    tk.forEach((w,i)=>{
+      const g=glossOf(w);
+      if(!g||known(w))return;
+      if(!g.name&&i>0&&!glossOf(tk[i-1])&&tk[i-1].length<=4){const j=glossOf(tk[i-1]+w);if(j)return glossed.push({text:tk[i-1]+' '+w,...j})}
+      glossed.push({text:w,...g});
+    });
+  });
+  // Other text is mostly OCR noise when a card was found, so it is only offered when nothing matched,
+  // and only words made of the 2,350 everyday syllables (KS X 1001) — noise is full of rare ones.
+  const words=hits.length||maybe.length?[]:[...new Set(all.split(' ').filter(w=>/^[가-힣]{2,8}$/.test(w)&&[...w].every(ch=>commonSyl().has(ch))))]
+    .filter(w=>!glossed.some(g=>g.text.replace(/ /g,'').includes(w))).slice(0,3);
+  const seen=new Set();
+  return {hits,maybe,words,glossed:glossed.filter(g=>!seen.has(g.text)&&seen.add(g.text)).slice(0,4)};
+}
+// Common words on Korean signs (end of a word) -> English. Used for text that is not a card.
+const GLOSS={시장:'Market',마트:'Mart',슈퍼:'Supermarket',상가:'Shopping arcade',쇼핑몰:'Shopping mall',아울렛:'Outlet',
+  공원:'Park',역:'Station',지하철역:'Subway station',터미널:'Terminal',정류장:'Stop',공항:'Airport',항구:'Port',
+  궁:'Palace',사찰:'Temple',성당:'Cathedral',교회:'Church',박물관:'Museum',미술관:'Art museum',도서관:'Library',
+  대학교:'University',학교:'School',병원:'Hospital',의원:'Clinic',치과:'Dental clinic',한의원:'Korean medicine clinic',
+  약국:'Pharmacy',은행:'Bank',우체국:'Post office',경찰서:'Police station',파출소:'Police box',소방서:'Fire station',
+  시청:'City hall',구청:'District office',주민센터:'Community center',호텔:'Hotel',모텔:'Motel',게스트하우스:'Guesthouse',
+  식당:'Restaurant',카페:'Café',빵집:'Bakery',베이커리:'Bakery',분식:'Snack bar',치킨:'Fried chicken',주점:'Pub',호프:'Beer pub',
+  횟집:'Raw fish restaurant',고깃집:'Korean BBQ',공방:'Craft workshop',국밥:'Rice soup',비빔밥:'Bibimbap',냉면:'Cold noodles',칼국수:'Knife-cut noodles',김밥:'Gimbap',
+  미용실:'Hair salon',노래방:'Karaoke',찜질방:'Korean sauna',목욕탕:'Bathhouse',세탁소:'Laundry',편의점:'Convenience store',
+  주차장:'Parking lot',화장실:'Restroom',출구:'Exit',입구:'Entrance',매표소:'Ticket office',안내소:'Information center',
+  거리:'Street',마을:'Village',해수욕장:'Beach',타워:'Tower',빌딩:'Building',센터:'Center',대교:'Bridge'};
+// glossary word in the UI language (es/ja/zh from i18n.js, otherwise English): Gwangyang Market / Mercado Gwangyang / Gwangyang 市場
+function glossWord(k){const i={es:0,ja:1,zh:2}[PREF.lang],g=L10N&&L10N.gloss[k];return i!==undefined&&g?g[i]:GLOSS[k]}
+function glossName(k,nm){const w=glossWord(k);return !nm?w:PREF.lang==='es'?w+' '+nm:nm+' '+w}
+function glossOf(w){
+  let best=null;
+  for(const k in GLOSS)if(w.endsWith(k)&&(!best||k.length>best.length))best=k;
+  if(!best)return null;
+  const name=w.slice(0,-best.length);
+  if(name.length>4||(best.length===1&&name.length<2))return null;   // 역/궁 need a real name (서울역), not noise
+  if(name&&![...name].every(ch=>commonSyl().has(ch)))return null;
+  const nm=name?romanize(name):'';
+  return {name,part:best,tr:glossName(best,nm?nm[0].toUpperCase()+nm.slice(1):''),roman:romanize(w)};
+}
+let COMMON=null;
+function commonSyl(){
+  if(COMMON)return COMMON;
+  COMMON=new Set();
+  try{const d=new TextDecoder('euc-kr');for(let a=0xB0;a<=0xC8;a++)for(let b=0xA1;b<=0xFE;b++)COMMON.add(d.decode(new Uint8Array([a,b])))}catch(e){}
+  return COMMON;
+}
+function scanResult(lines){
+  const m=scanMatch(lines);
+  SCAN={...SCAN,stage:'result',hits:m.hits.map(s=>s.id),maybe:m.maybe.map(s=>s.id),
+    other:[...m.glossed.map(g=>({text:g.text,roman:romanize(g.text),tr:g.tr,part:g.part})),...m.words.map(w=>({text:w,roman:romanize(w),tr:null}))]};
+  render(false);
+  scanTranslate();
+}
+// Chrome's on-device Translator API when the browser has it; otherwise only the romanization is shown.
+async function scanTranslate(){
+  if(!SCAN.other.some(o=>!o.tr)||!('Translator' in self))return;
+  try{
+    const to=['es','ja','zh'].includes(PREF.lang)?PREF.lang:'en';
+    if(await Translator.availability({sourceLanguage:'ko',targetLanguage:to})==='unavailable')return;
+    const t=await Translator.create({sourceLanguage:'ko',targetLanguage:to});
+    for(const o of SCAN.other)if(!o.tr)o.tr=await t.translate(o.text);
+    if(cur().name==='scan'&&SCAN.stage==='result')render(false);
+  }catch(e){}
+}
+// Revised Romanization, syllable by syllable, with the most common sound rules
+// (a final consonant moves onto a following ㅇ; ㄹ+ㄹ / ㄹ+ㄴ is "ll"; ㅁ·ㅇ+ㄹ is "n").
+function romanize(str){
+  const I=['g','kk','n','d','tt','r','m','b','pp','s','ss','','j','jj','ch','k','t','p','h'];
+  const V=['a','ae','ya','yae','eo','e','yeo','ye','o','wa','wae','oe','yo','u','wo','we','wi','yu','eu','ui','i'];
+  const F=['','k','k','k','n','n','n','t','l','k','m','l','l','l','p','l','m','p','p','t','t','ng','t','t','k','t','p','t'];
+  const MOVE={1:'g',2:'kk',4:'n',7:'d',8:'r',16:'m',17:'b',19:'s',20:'ss',22:'j',23:'ch',24:'k',25:'t',26:'p',27:''};
+  const syl=[...str].map(ch=>{const c=ch.charCodeAt(0)-0xAC00;return c>=0&&c<11172?{i:Math.floor(c/588),v:Math.floor(c%588/28),f:c%28}:{raw:ch}});
+  let out='';
+  syl.forEach((s,n)=>{
+    if(s.raw!==undefined){out+=s.raw;return}
+    const p=syl[n-1], nx=syl[n+1];
+    let ini=I[s.i];
+    if(p&&p.raw===undefined){
+      if(s.i===11&&MOVE[p.f]!==undefined)ini=MOVE[p.f];
+      else if((s.i===5||s.i===2)&&p.f===8)ini='l';
+      else if(s.i===5&&(p.f===16||p.f===21))ini='n';
+    }
+    const fin=nx&&nx.raw===undefined&&nx.i===11&&MOVE[s.f]!==undefined?'':F[s.f];
+    out+=ini+V[s.v]+fin;
+  });
+  return out;
+}
+/* ---- SCR-02 Language picker: after onboarding's [Get started], and from Settings > Language ---- */
+function scrLang(p){
+  return `<div class="scr full langsel">
+    <header class="appbar sub">${p.first?'<span style="width:44px;height:44px"></span>':`<button class="ib gl" data-act="back" aria-label="${tr('back')}"><span class="ms">arrow_back</span></button>`}</header>
+    <main class="content">
+      <span class="ms lang-ic">translate</span>
+      <h1 class="lang-h">${tr('langT')}</h1><p class="lang-d">${tr('langD')}</p>
+      <div class="lang-list" role="radiogroup" aria-label="${tr('langT')}">${LANGS.map(([c,n,e])=>{const on=PREF.lang===c;return `<button class="lang-row ${on?'on':''}" role="radio" aria-checked="${on}" data-act="pickLang" data-lang="${c}" lang="${c}"><span class="ln">${n}</span><span class="le">${c==='en'?'':e}</span><span class="ms ${on?'f':''}">${on?'radio_button_checked':'radio_button_unchecked'}</span></button>`}).join('')}</div>
+    </main>
+    <div class="lang-go"><button class="btn filled lg" data-act="langDone">${tr('langGo')}</button></div>
+  </div>`;
+}
+function scrError(){
+  return `<div class="scr full"><div class="empty"><span class="ms">error</span><h2>${tr('errT')}</h2><p>${tr('errD')}</p><button class="btn tonal" data-act="back">${tr('retryLoad')}</button></div></div>`;
+}
+
+/* ===== Actions (event delegation) ===== */
+const ACT={
+  back:()=>back(),
+  tab:el=>setTab(el.dataset.tab),
+  settings:()=>push('settings'),
+  openDeck:el=>openDeck(el.dataset.deck),
+  continue:()=>openDeck(DB.lastDeck),
+  openSaved:(el,e)=>{if(e.target.closest('[data-act=star]'))return;openDeck('saved',el.dataset.id)},
+  star:(el,e)=>{e.stopPropagation();toggleSave(el.dataset.id,el)},
+  say:el=>speak(el.dataset.say),
+  prev:()=>viewerGo(VW.index-1),
+  next:()=>viewerGo(VW.index+1),
+  shuffle:()=>{
+    const on=!DB.shuffle[VW.deckId];DB.shuffle[VW.deckId]=on;save();
+    VW.ids=on?shuffleArr(deckIds(VW.deckId)):deckIds(VW.deckId);VW.index=0;
+    if(on)DB.order[VW.deckId]=VW.ids;else delete DB.order[VW.deckId];DB.finished[VW.deckId]=false;
+    DB.lastPos[VW.deckId]=VW.ids[0];save();
+    render(false);snack(on?tr('snShuffled'):tr('snOrder'));
+  },
+  startOver:()=>restartShuffled(),
+  startQuiz:(el,e)=>{e.stopPropagation();startQuiz(el.dataset.deck)},
+  answer:el=>answer(+el.dataset.i),
+  nextQ:()=>nextQ(),
+  quitQuiz:()=>dlgQuit(),
+  resDone:()=>popToTabs(),
+  retry:()=>startQuiz(R.deckId,R.missed),
+  newQuiz:()=>startQuiz(R.deckId),
+  saveAll:()=>{const add=R.missed.filter(id=>!isSaved(id));add.forEach((id,i)=>DB.saved[id]=Date.now()+i);save();render(false);snack(tr('snSavedN',add.length))},
+  peek:(el,e)=>{if(e.target.closest('[data-act=star]'))return;const s=byId[el.dataset.id];sheet(`<div style="position:relative">${starBtn(s.id)}${backHTML(s)}</div>`)},
+  toggleRoman:()=>{DB.showRoman=!DB.showRoman;save();render(false)},
+  voice:()=>{if(ttsOK())snack(tr('protoTts'));else dlgVoice()},
+  lang:()=>push('lang',{first:false}),
+  pickLang:el=>setLang(el.dataset.lang),
+  langDone:()=>{if(cur().p.first){stack=[{name:'tabs',p:{tab:'learn'}}];anim='fade';render()}else pop()},
+  replayIntro:()=>push('onboarding',{first:false}),
+  reset:()=>dlgReset(),
+  licenses:()=>snack(tr('protoLic')),
+  onbNext:()=>{if(onbIdx<ONB.length-1){onbIdx++;onbUpdate()}else onbFinish()},
+  onbDone:()=>onbFinish(),
+  scanCam:()=>openScan('camera'),
+  scanPickOpen:()=>{openScan('pick');scanPickFile()},
+  scanPick:()=>scanPickFile(),
+  scanShoot:()=>scanShoot(),
+  scanSample:()=>scanSample(),
+  scanAgain:()=>openScan('camera',true),
+  scanCard:el=>openDeck('all',el.dataset.id)
+};
+function onAct(e){
+  const el=e.target.closest('[data-act]');
+  if(!el||el.disabled)return;
+  const f=ACT[el.dataset.act];
+  if(f)f(el,e);
+}
+$('#host').addEventListener('click',onAct);
+$('#sheet').addEventListener('click',onAct);
+
+document.addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('input'))return;
+  if(e.key==='Escape'){e.preventDefault();back();return}
+  const n=cur().name;
+  if($('#dlg').classList.contains('show'))return;
+  if(n==='viewer'){
+    if(e.key==='ArrowRight'){e.preventDefault();viewerGo(VW.index+1)}
+    else if(e.key==='ArrowLeft'){e.preventDefault();viewerGo(VW.index-1)}
+    else if((e.key===' '||e.key==='Enter')&&!(document.activeElement&&document.activeElement.closest('button'))){e.preventDefault();flipCurrent()}
+  }else if(n==='onboarding'){
+    if(e.key==='ArrowRight'&&onbIdx<ONB.length-1){onbIdx++;onbUpdate()}
+    else if(e.key==='ArrowLeft'&&onbIdx>0){onbIdx--;onbUpdate()}
+  }else if(n==='quiz'&&Q){
+    if(Q.ans===null&&/^[1-4]$/.test(e.key))answer(+e.key-1);
+  }
+});
+
+/* ===== Prototype panel ===== */
+const JUMPS=[
+  ['시작 화면',()=>{stack=[{name:'splash',p:{}}];render()}],
+  ['온보딩',()=>{stack=[{name:'tabs',p:{tab:'learn'}},{name:'onboarding',p:{first:false}}];anim='fade';render()}],
+  ['학습 탭',()=>setTab('learn')],
+  ['사진 번역',()=>{setTab('learn');openScan('camera')}],
+  ['카드 보기',()=>{setTab('learn');openDeck('food')}],
+  ['덱 완료',()=>{setTab('learn');openDeck('essentials');viewerGo(VW.ids.length)}],
+  ['퀴즈 탭',()=>setTab('quiz')],
+  ['퀴즈 문제',()=>{setTab('quiz');startQuiz('all')}],
+  ['퀴즈 결과',()=>{setTab('quiz');R={deckId:'essentials',total:10,correct:8,missed:['yakguk','chulgu'],newBest:true};push('result')}],
+  ['저장 탭',()=>setTab('saved')],
+  ['설정',()=>{setTab('learn');push('settings')}],
+  ['오류 화면',()=>{setTab('learn');push('error')}],
+  ['대화상자: 그만두기',()=>dlgQuit()],
+  ['대화상자: 초기화',()=>dlgReset()],
+  ['대화상자: 음성',()=>dlgVoice()]
+];
+$('#jump').innerHTML=JUMPS.map((j,i)=>`<button class="pb" data-j="${i}">${j[0]}</button>`).join('');
+$('#jump').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)return;closeDialog();closeSheet();hideSnack();stopSpeech();Q=null;JUMPS[b.dataset.j][1]()});
+$('#themeSeg').addEventListener('click',e=>{const b=e.target.closest('[data-theme]');if(!b)return;PREF.theme=b.dataset.theme;savePref();applyTheme()});
+$('#langSeg').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)setLang(b.dataset.lang)});
+$('#imgSeg').addEventListener('click',e=>{const b=e.target.closest('[data-img]');if(!b)return;PREF.drawn=b.dataset.img==='drawn';savePref();render(false)});
+$('#simNoVoice').addEventListener('change',e=>{PREF.noVoice=e.target.checked;savePref();render(false)});
+$('#simRm').addEventListener('change',e=>{PREF.rm=e.target.checked;savePref();applyTheme()});
+$('#sysBack').addEventListener('click',back);
+$('#resetAll').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(_){}DB=fresh();closeDialog();closeSheet();hideSnack();stack=[{name:'splash',p:{}}];render()});
+function setLang(l){PREF.lang=l;savePref();document.documentElement.lang=l;render(false)}
+function updatePanel(){
+  const t=cur(),vs=$('#voiceStatus');
+  vs.textContent=`발음: 은경 녹음 ${AUDIO.size}/${SIGNS.length}개 · 나머지는 기기 음성(`+(!synth?'지원 안 함':!voicesChecked?'확인 중…':koVoice?koVoice.name:'없음')+(PREF.noVoice?', 없음으로 재현 중':'')+')';
+  document.querySelectorAll('#langSeg .pb').forEach(b=>b.classList.toggle('on',b.dataset.lang===PREF.lang));
+  document.querySelectorAll('#themeSeg .pb').forEach(b=>b.classList.toggle('on',b.dataset.theme===PREF.theme));
+  document.querySelectorAll('#imgSeg .pb').forEach(b=>b.classList.toggle('on',(b.dataset.img==='drawn')===!!PREF.drawn));
+  if(photoScan==='done'){
+    let real=0,realCards=0,ai=0;
+    SIGNS.forEach(s=>{const l=PHOTOS[s.id]||[];if(l.length&&!l[0].ai){real+=l.length;realCards++}else if(l.length)ai++});
+    $('#photoStatus').textContent=`사진: 실제 ${real}장(${realCards}개 카드) · AI ${ai}장 · 그린 간판 ${SIGNS.length-realCards-ai}개`;
+  }
+  $('#simNoVoice').checked=PREF.noVoice;$('#simRm').checked=PREF.rm;
+}
+const mqDark=matchMedia('(prefers-color-scheme: dark)'),mqRm=matchMedia('(prefers-reduced-motion: reduce)');
+function applyTheme(){
+  const dark=false; // prototype 3: light pink theme only
+  const ph=$('#phone');ph.dataset.theme=dark?'dark':'light';
+  ph.classList.toggle('rm',PREF.rm||mqRm.matches);
+  updatePanel();
+}
+mqDark.addEventListener&&mqDark.addEventListener('change',applyTheme);
+
+/* ===== Fit the phone to the window on desktop ===== */
+function fit(){
+  const ph=$('#phone'),wrap=$('#wrap');
+  if(innerWidth<=760){SCALE=1;ph.style.transform='';wrap.style.height='';}
+  else{SCALE=Math.min(1,(innerHeight-48)/820);ph.style.transform=`scale(${SCALE})`;wrap.style.height=(820*SCALE)+'px';wrap.style.width=(380*SCALE)+'px'}
+  const t=cur();
+  if(t.name==='viewer')positionTrack($('#track'),$('#pager'),VW.index,true);
+  if(t.name==='onboarding')positionTrack($('#track'),$('#pager'),onbIdx,true);
+}
+addEventListener('resize',fit);
+
+document.documentElement.lang=PREF.lang;applyTheme();fit();render();initVoices();scanPhotos();scanAudio();
+</script>
+</body>
+</html>
