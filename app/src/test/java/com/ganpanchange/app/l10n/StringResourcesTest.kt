@@ -5,6 +5,7 @@ import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
 
 /**
@@ -68,13 +69,24 @@ class StringResourcesTest {
 
     @Test fun `L10N-04 빈 문구, 앞뒤 공백, 이스케이프 안 된 따옴표가 없다`() {
         (localized + ("en" to source)).forEach { (lang, file) ->
-            file.rawTexts().forEach { (key, raw) ->
-                val text = raw.trim('"')
-                assertTrue(text.isNotBlank(), "$lang $key is empty")
-                assertEquals(text.trim(), text, "$lang $key has leading/trailing spaces")
-                assertTrue(!Regex("""(?<!\\)'""").containsMatchIn(raw), "$lang $key: escape ' as \\'")
-            }
+            file.rawTexts().forEach { (key, raw) -> assertValidText("$lang $key", raw) }
         }
+    }
+
+    @Test fun `L10N-04 검사 자체 - 큰따옴표로 감싼 문구의 ' 는 허용하고, 그 밖의 ' 는 잡는다`() {
+        assertValidText("quoted", "\"Couldn't load signs\"")
+        assertValidText("escaped", "Couldn\\'t load signs")
+        assertFailsWith<AssertionError> { assertValidText("bare", "Couldn't load signs") }
+        assertFailsWith<AssertionError> { assertValidText("empty", "\"\"") }
+    }
+
+    /** Android string rules: an apostrophe must be escaped (\') unless the whole text is in double quotes. */
+    private fun assertValidText(name: String, raw: String) {
+        val quoted = raw.length >= 2 && raw.startsWith('"') && raw.endsWith('"')
+        val text = if (quoted) raw.substring(1, raw.length - 1) else raw
+        assertTrue(text.isNotBlank(), "$name is empty")
+        assertEquals(text.trim(), text, "$name has leading/trailing spaces")
+        if (!quoted) assertTrue(!Regex("""(?<!\\)'""").containsMatchIn(raw), "$name: escape ' as \\' (or quote the whole text)")
     }
 
     @Test fun `L10N-07 저장 아이콘은 ♡이고 ☆는 쓰지 않는다`() {

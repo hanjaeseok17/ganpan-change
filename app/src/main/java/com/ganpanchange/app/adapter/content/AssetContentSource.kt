@@ -33,7 +33,8 @@ class AssetContentSource(
         try {
             val signs = json.decodeFromString<SignsFileDto>(require("$DIR/signs.json"))
             val languages = json.decodeFromString<List<LanguageDto>>(require("$DIR/languages.json"))
-            val packs = languages.mapNotNull { it.tag }.distinct().mapNotNull { tag ->
+            // The tag becomes part of a file path: only well-formed BCP-47 tags ("ko", "zh-CN") are read.
+            val packs = languages.mapNotNull { it.tag }.filter { LANGUAGE_TAG.matches(it) }.distinct().mapNotNull { tag ->
                 assets.read("$DIR/i18n/$tag.json")?.let { json.decodeFromString<PackDto>(it) }
                     // the file name decides the language; a pack whose tag disagrees is left out
                     ?.takeIf { it.tag == tag }
@@ -69,5 +70,6 @@ class AssetContentSource(
 
     private companion object {
         const val DIR = "content"
+        val LANGUAGE_TAG = Regex("^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$")
     }
 }

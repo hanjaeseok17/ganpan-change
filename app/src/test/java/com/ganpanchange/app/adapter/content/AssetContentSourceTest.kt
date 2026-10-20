@@ -92,6 +92,17 @@ class AssetContentSourceTest {
         assertEquals(listOf("en"), loaded.content.languages.map { it.tag.value })
     }
 
+    @Test fun `언어 태그 형식이 틀리면 그 파일을 읽지 않는다 (경로 조작 방지)`() = runTest {
+        val badTags = """[{"tag": "en", "nativeName": "English", "englishName": "English"},
+                          {"tag": "../signs", "nativeName": "X", "englishName": "X"},
+                          {"tag": "ko/../en", "nativeName": "X", "englishName": "X"}]"""
+        val lister = MapAssetLister(files("content/languages.json" to badTags))
+        val loaded = assertIs<ContentLoad.Loaded>(AssetContentSource(lister, StandardTestDispatcher(testScheduler)).load())
+        assertEquals(listOf("en"), loaded.content.languages.map { it.tag.value })
+        // signs.json + languages.json + en.json only
+        assertEquals(3, lister.reads)
+    }
+
     @Test fun `언어 팩의 tag가 파일 이름과 다르면 그 팩을 쓰지 않는다`() = runTest {
         val result = source(files("content/i18n/ko.json" to ko.replace("\"tag\": \"ko\"", "\"tag\": \"ja\""))).load()
         val loaded = assertIs<ContentLoad.Loaded>(result)
