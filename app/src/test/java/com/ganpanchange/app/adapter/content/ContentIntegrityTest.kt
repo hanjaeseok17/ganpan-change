@@ -30,4 +30,12 @@ class ContentIntegrityTest {
         val missing = photos.filterValues { it.isEmpty() }.keys.map { it.value }
         assertTrue(missing.isEmpty(), "cards without a photo: $missing")
     }
+
+    @Test fun `CNT-12 모든 픽토그램 이름에 drawable이 있다 (ms_이름_fill)`() = runTest {
+        val content = assertIs<ContentLoad.Loaded>(AssetContentSource(FileAssetLister(), StandardTestDispatcher(testScheduler)).load()).content
+        val icons = content.signs.mapNotNull { it.style.icon }.toSet()
+        assertTrue(icons.isNotEmpty())
+        val missing = icons.filterNot { java.io.File("src/main/res/drawable/ms_${it}_fill.xml").isFile }
+        assertTrue(missing.isEmpty(), "run tools/icon/fetch-symbols.js for: $missing")
+    }
 }

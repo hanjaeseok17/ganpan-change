@@ -19,4 +19,24 @@
     <string name="error_body">Please reinstall the app if this keeps happening.</string>
     <!-- SCR-90 button: reload the card data -->
     <string name="error_retry">Try again</string>
+    <!-- Bottom tab (CMP-02) -->
+    <string name="tab_learn">Learn</string>
+    <string name="tab_quiz">Quiz</string>
+    <string name="tab_saved">Saved</string>
+    <!-- Settings screen title and gear button -->
+    <string name="settings">Settings</string>
+    <!-- Back button (TalkBack label) -->
+    <string name="back">Back</string>
+    <!-- Heart button, not saved yet (TalkBack label) -->
+    <string name="save_sign">Save sign</string>
+    <!-- Heart button, already saved (TalkBack label) -->
+    <string name="unsave_sign">Remove from saved</string>
+    <!-- Speaker button (TalkBack label) -->
+    <string name="play_pronunciation">Play pronunciation</string>
+    <!-- Speaker button while the word plays (TalkBack label) -->
+    <string name="playing">Playing</string>
+    <!-- TalkBack label of a sign image (PRD §4.16); %1$s = the Korean word -->
+    <string name="sign_photo">Photo of a sign: %1$s</string>
+    <string name="sign_photo_ai">AI-generated photo of a sign: %1$s</string>
+    <string name="sign_drawn">Sign: %1$s</string>
 </resources>

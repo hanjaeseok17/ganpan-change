@@ -7,4 +7,16 @@
     <string name="error_title">招牌数据加载失败</string>
     <string name="error_body">如果反复出现，请重新安装应用。</string>
     <string name="error_retry">重试</string>
+    <string name="tab_learn">学习</string>
+    <string name="tab_quiz">小测验</string>
+    <string name="tab_saved">收藏</string>
+    <string name="settings">设置</string>
+    <string name="back">返回</string>
+    <string name="save_sign">加入收藏</string>
+    <string name="unsave_sign">取消收藏</string>
+    <string name="play_pronunciation">听发音</string>
+    <string name="playing">播放中</string>
+    <string name="sign_photo">招牌照片：%1$s</string>
+    <string name="sign_photo_ai">AI生成的招牌照片：%1$s</string>
+    <string name="sign_drawn">招牌：%1$s</string>
 </resources>

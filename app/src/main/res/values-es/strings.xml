@@ -9,4 +9,16 @@
     <string name="error_title">No se han podido cargar los letreros</string>
     <string name="error_body">Si vuelve a pasar, reinstala la app.</string>
     <string name="error_retry">Reintentar</string>
+    <string name="tab_learn">Aprender</string>
+    <string name="tab_quiz">Test</string>
+    <string name="tab_saved">Favoritos</string>
+    <string name="settings">Ajustes</string>
+    <string name="back">Atrás</string>
+    <string name="save_sign">Añadir a Favoritos</string>
+    <string name="unsave_sign">Quitar de Favoritos</string>
+    <string name="play_pronunciation">Escuchar cómo se pronuncia</string>
+    <string name="playing">Sonando</string>
+    <string name="sign_photo">Foto de un letrero: %1$s</string>
+    <string name="sign_photo_ai">Foto de un letrero hecha con IA: %1$s</string>
+    <string name="sign_drawn">Letrero: %1$s</string>
 </resources>

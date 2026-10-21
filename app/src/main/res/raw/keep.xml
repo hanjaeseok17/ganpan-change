@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sign pictograms are looked up by name from the card data (SignBoard.pictogramRes); keep them if resource shrinking is turned on. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ms_*_fill" />

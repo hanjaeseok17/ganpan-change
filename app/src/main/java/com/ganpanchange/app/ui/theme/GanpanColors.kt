@@ -76,6 +76,21 @@ object GanpanColors {
     val photoBarFill = Color(0xFFF5F6F8)
     /** Darker band at the bottom of the quiz progress fill. */
     val quizBarBand = Color(0x1F000000)
+    /** Drawn-sign backdrops (PRD §4.5): building wall, concrete, shop glass. Fixed, not themed. */
+    val wallTop = Color(0xFFE4DED5)
+    val wallBottom = Color(0xFFD6CFC4)
+    val wallLine = Color(0x0D3C2814)
+    val concreteTop = Color(0xFFD4DAE0)
+    val concreteBottom = Color(0xFFC9CFD6)
+    val glassStart = Color(0xFFCFE3EE)
+    val glassEnd = Color(0xFFA9C6D6)
+    val glassShine = Color(0x52FFFFFF)
+    val signShadow = Color(0x47000000)
+    /** Dark fade under the text of a category photo tile. */
+    val tileFadeEnd = Color(0xE608090C)
+    /** Text on photo tiles. */
+    val onPhoto = Color(0xFFFFFFFF)
+    val onPhotoSecondary = Color(0xCCFFFFFF)
     /** Shadow tint of cards and buttons: pink, not grey (PRD §4.2.3). */
     val shadow = Color(0xFFD6336C)
 }
