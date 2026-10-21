@@ -6,7 +6,9 @@ import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
@@ -31,9 +33,14 @@ class NavigationTest {
     private lateinit var nav: NavHostController
     private val go by lazy { Navigator(nav) }
 
-    private fun start(route: Route) = rule.setContent {
-        nav = rememberNavController()
-        GanpanTheme { GanpanNavHost(start = route, nav = nav) }
+    private fun start(route: Route) {
+        // MainActivity loads the card data before showing the NavHost; this bare activity must do it itself.
+        val app = rule.activity.application as com.ganpanchange.app.GanpanApplication
+        kotlinx.coroutines.runBlocking { app.container.contentService.load() }
+        rule.setContent {
+            nav = rememberNavController()
+            GanpanTheme { GanpanNavHost(start = route, nav = nav) }
+        }
     }
 
     private fun systemBack() {
@@ -75,7 +82,15 @@ class NavigationTest {
         start(Tabs())
         tab(MainTab.Saved).performClick()
         rule.runOnIdle { go.openViewer("food") }
-        rule.onNodeWithContentDescription(res.getString(R.string.close)).performClick()
+        // The viewer reads its deck on a background thread, then slides in: wait until ✕ is fully on screen.
+        val close = res.getString(R.string.close)
+        rule.waitUntil(5_000) {
+            rule.onAllNodesWithContentDescription(close).fetchSemanticsNodes().any { node ->
+                node.boundsInRoot.left >= 0f && node.boundsInRoot.right <= rule.onRoot().fetchSemanticsNode().size.width
+            }
+        }
+        rule.mainClock.advanceTimeBy(400)
+        rule.onNodeWithContentDescription(close).performClick()
         rule.waitForIdle()
         tab(MainTab.Saved).assertIsSelected()
     }
