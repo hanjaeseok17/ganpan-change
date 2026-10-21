@@ -1,5 +1,6 @@
 package com.ganpanchange.app.di
 
+import com.ganpanchange.domain.port.UserDataStore
 import com.ganpanchange.domain.service.ContentService
 
 /**
@@ -8,4 +9,5 @@ import com.ganpanchange.domain.service.ContentService
  */
 interface AppContainer {
     val contentService: ContentService
+    val userDataStore: UserDataStore
 }
