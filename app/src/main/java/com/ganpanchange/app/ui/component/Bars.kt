@@ -1,6 +1,7 @@
 package com.ganpanchange.app.ui.component
 
 import androidx.annotation.DrawableRes
+import androidx.annotation.Keep
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -128,7 +129,8 @@ fun SubTopBar(
     }
 }
 
-/** The three tabs of the main screen (PRD §4.6). */
+/** The three tabs of the main screen (PRD §4.6). Kept from R8 renaming: it is a route argument. */
+@Keep
 enum class MainTab(@StringRes val label: Int, @DrawableRes val icon: Int, @DrawableRes val selectedIcon: Int) {
     Learn(R.string.tab_learn, R.drawable.ms_menu_book, R.drawable.ms_menu_book_fill),
     Quiz(R.string.tab_quiz, R.drawable.ms_quiz, R.drawable.ms_quiz_fill),

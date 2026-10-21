@@ -37,6 +37,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
+import androidx.core.graphics.toColorInt
 import com.ganpanchange.app.ui.theme.GanpanColors
 import com.ganpanchange.domain.model.SignStyle
 import com.ganpanchange.domain.model.StickerShape
@@ -145,7 +146,7 @@ private fun Modifier.glassShine(type: StyleType): Modifier = when (type) {
 }
 
 /** "#RRGGBB" from the card data (validated by ContentValidator). */
-internal fun parseColor(hex: String): Color = Color(android.graphics.Color.parseColor(hex))
+internal fun parseColor(hex: String): Color = Color(hex.toColorInt())
 
 /**
  * Pictogram drawable for a Material Symbols name in the card data, e.g. "wc" → ms_wc_fill.

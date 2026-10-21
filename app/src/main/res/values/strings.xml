@@ -27,6 +27,8 @@
     <string name="settings">Settings</string>
     <!-- Back button (TalkBack label) -->
     <string name="back">Back</string>
+    <!-- Close (✕) button (TalkBack label) -->
+    <string name="close">Close</string>
     <!-- Heart button, not saved yet (TalkBack label) -->
     <string name="save_sign">Save sign</string>
     <!-- Heart button, already saved (TalkBack label) -->

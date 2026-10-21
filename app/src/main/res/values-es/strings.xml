@@ -14,6 +14,7 @@
     <string name="tab_saved">Favoritos</string>
     <string name="settings">Ajustes</string>
     <string name="back">Atrás</string>
+    <string name="close">Cerrar</string>
     <string name="save_sign">Añadir a Favoritos</string>
     <string name="unsave_sign">Quitar de Favoritos</string>
     <string name="play_pronunciation">Escuchar cómo se pronuncia</string>
