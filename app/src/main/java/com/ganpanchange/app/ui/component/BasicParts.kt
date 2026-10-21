@@ -64,23 +64,30 @@ fun RoundIconButton(
     selected: Boolean = false,
     iconTint: Color = GanpanColors.textPrimary,
 ) {
+    // Outer box = 48dp touch target (clickable); inner box = the 44dp visible circle.
     Box(
         modifier = modifier
-            .minimumInteractiveComponentSize()
-            .size(44.dp)
-            .ganpanShadow(GanpanShadow.Button, CircleShape)
+            .size(48.dp)
             .clip(CircleShape)
-            .background(if (selected) GanpanColors.primaryContainer else GanpanColors.surface)
             .clickable(role = Role.Button, onClick = onClick)
             .semantics { if (contentDescription != null) this.contentDescription = contentDescription },
         contentAlignment = Alignment.Center,
     ) {
-        Icon(
-            painterResource(icon),
-            contentDescription = null,
-            tint = if (selected) GanpanColors.primary else iconTint,
-            modifier = Modifier.size(24.dp),
-        )
+        Box(
+            modifier = Modifier
+                .size(44.dp)
+                .ganpanShadow(GanpanShadow.Button, CircleShape)
+                .clip(CircleShape)
+                .background(if (selected) GanpanColors.primaryContainer else GanpanColors.surface),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                painterResource(icon),
+                contentDescription = null,
+                tint = if (selected) GanpanColors.primary else iconTint,
+                modifier = Modifier.size(24.dp),
+            )
+        }
     }
 }
 
