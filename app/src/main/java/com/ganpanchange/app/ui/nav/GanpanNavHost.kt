@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.background
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -34,6 +35,9 @@ import com.ganpanchange.app.ui.component.MainTab
 import com.ganpanchange.app.ui.component.SubTopBar
 import com.ganpanchange.app.ui.component.TabTopBar
 import com.ganpanchange.app.ui.screen.learn.LearnRoute
+import com.ganpanchange.app.ui.screen.viewer.ViewerRoute
+import com.ganpanchange.domain.model.DeckId
+import com.ganpanchange.domain.model.SignId
 import com.ganpanchange.app.ui.theme.GanpanColors
 import com.ganpanchange.app.ui.theme.GanpanType
 
@@ -67,7 +71,9 @@ fun GanpanNavHost(
         }
         composable<Viewer> { entry ->
             val r = entry.toRoute<Viewer>()
-            Placeholder(r.deck, R.drawable.ms_close, R.string.close, go::back)
+            val deck = DeckId.parse(r.deck)
+            if (deck == null) LaunchedEffect(Unit) { go.back() }   // malformed route: nothing to show
+            else ViewerRoute(deck, r.startId?.let(::SignId), onClose = go::back)
         }
         composable<QuizRun> { entry ->
             Placeholder(entry.toRoute<QuizRun>().deck, R.drawable.ms_close, R.string.close, go::back)

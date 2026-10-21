@@ -29,4 +29,12 @@
     <string name="categories">Temas</string>
     <string name="deck_all">Todos los letreros</string>
     <string name="deck_saved">Mis favoritos</string>
+    <string name="tap_reveal">Toca para ver qué significa</string>
+    <string name="flip_hint">Toca para darle la vuelta · Desliza para pasar</string>
+    <string name="shuffle">Barajar</string>
+    <string name="snack_shuffled">Barajado</string>
+    <string name="snack_original_order">Orden original</string>
+    <string name="prev_sign">Letrero anterior</string>
+    <string name="next_sign">Siguiente letrero</string>
+    <string name="position_done">Listo</string>
 </resources>

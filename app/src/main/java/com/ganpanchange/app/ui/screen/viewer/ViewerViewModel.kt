@@ -1,0 +1,151 @@
+package com.ganpanchange.app.ui.screen.viewer
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.ganpanchange.app.R
+import com.ganpanchange.app.ui.UiText
+import com.ganpanchange.app.ui.screen.learn.CardImage
+import com.ganpanchange.domain.model.Content
+import com.ganpanchange.domain.model.DeckId
+import com.ganpanchange.domain.model.LanguageTag
+import com.ganpanchange.domain.model.SignId
+import com.ganpanchange.domain.service.ContentService
+import com.ganpanchange.domain.service.ContentState
+import com.ganpanchange.domain.service.DeckService
+import com.ganpanchange.domain.service.DeckSession
+import com.ganpanchange.domain.text.TextResolver
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.filterIsInstance
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+
+/**
+ * SCR-11 card viewer (PRD §4.8): one deck, its position, shuffle. Every move is saved through [DeckService]
+ * so leaving and coming back resumes at the same card (FR-42). Moves run one at a time, in order.
+ */
+class ViewerViewModel(
+    private val deck: DeckId,
+    private val startId: SignId?,
+    private val decks: DeckService,
+    private val content: ContentService,
+) : ViewModel() {
+
+    private val _state = MutableStateFlow<ViewerUiState>(ViewerUiState.Loading)
+    val state: StateFlow<ViewerUiState> = _state.asStateFlow()
+
+    private val _effects = Channel<ViewerEffect>(Channel.BUFFERED)
+    val effects: Flow<ViewerEffect> = _effects.receiveAsFlow()
+
+    private val language = MutableStateFlow(LanguageTag.ENGLISH)
+    private val lock = Mutex()
+    private var session: DeckSession? = null
+    private var loaded: Content? = null
+    private var hintHidden = true
+
+    init {
+        viewModelScope.launch {
+            val c = content.state.filterIsInstance<ContentState.Ready>().first().content
+            loaded = c
+            val opened = lock.withLock { decks.open(deck, startId) }
+            if (opened == null) {
+                _effects.send(ViewerEffect.Close)      // empty deck (e.g. every saved card was removed)
+                return@launch
+            }
+            session = opened
+            publish(opened)
+        }
+        viewModelScope.launch {
+            decks.hintHidden.collect { hidden ->
+                hintHidden = hidden
+                _state.update { if (it is ViewerUiState.Ready) it.copy(hintVisible = !hidden) else it }
+            }
+        }
+    }
+
+    fun setLanguage(tag: LanguageTag) {
+        language.value = tag
+        session?.let(::publish)
+    }
+
+    fun onAction(action: ViewerAction) {
+        when (action) {
+            is ViewerAction.Move -> move { decks.moveTo(it, action.index, action.swiped) }
+            ViewerAction.Previous -> move { decks.moveTo(it, it.index - 1, swiped = false) }
+            ViewerAction.Next -> move { decks.moveTo(it, it.index + 1, swiped = false) }
+            ViewerAction.ToggleShuffle -> move { s ->
+                decks.toggleShuffle(s).also { next ->
+                    _effects.send(ViewerEffect.Snackbar(UiText.Res(if (next.shuffled) R.string.snack_shuffled else R.string.snack_original_order)))
+                }
+            }
+        }
+    }
+
+    private fun move(block: suspend (DeckSession) -> DeckSession) {
+        viewModelScope.launch {
+            lock.withLock {
+                val current = session ?: return@withLock
+                val next = block(current)
+                session = next
+                publish(next)
+            }
+        }
+    }
+
+    private fun publish(s: DeckSession) {
+        val c = loaded ?: return
+        _state.value = ViewerUiState.Ready(
+            title = title(c),
+            cards = s.ids.mapNotNull { id -> c.sign(id)?.let { CardImage(it, c.photosOf(id).firstOrNull()) } },
+            index = s.index,
+            shuffled = s.shuffled,
+            hintVisible = !hintHidden,
+        )
+    }
+
+    private fun title(c: Content): UiText = when (deck) {
+        DeckId.All -> UiText.Res(R.string.deck_all)
+        DeckId.Saved -> UiText.Res(R.string.deck_saved)
+        is DeckId.Of -> UiText.Raw(TextResolver(c).categoryTitle(deck.category, language.value))
+    }
+}
+
+sealed interface ViewerUiState {
+    data object Loading : ViewerUiState
+
+    /** [index] runs 0..cards.size; cards.size is the all-seen page. */
+    data class Ready(
+        val title: UiText,
+        val cards: List<CardImage>,
+        val index: Int,
+        val shuffled: Boolean,
+        val hintVisible: Boolean,
+    ) : ViewerUiState {
+        val total: Int get() = cards.size
+        val onDonePage: Boolean get() = index >= cards.size
+        val canGoBack: Boolean get() = index > 0
+        val canGoNext: Boolean get() = index < cards.size
+        /** CMP-10: current number ÷ cards, 100% on the all-seen page. */
+        val progress: Float get() = if (cards.isEmpty()) 0f else (index + 1).coerceAtMost(cards.size).toFloat() / cards.size
+    }
+}
+
+sealed interface ViewerAction {
+    /** The pager settled on [index]; [swiped] = the user dragged it there. */
+    data class Move(val index: Int, val swiped: Boolean) : ViewerAction
+    data object Previous : ViewerAction
+    data object Next : ViewerAction
+    data object ToggleShuffle : ViewerAction
+}
+
+sealed interface ViewerEffect {
+    data class Snackbar(val message: UiText) : ViewerEffect
+    data object Close : ViewerEffect
+}

@@ -55,4 +55,20 @@
     <string name="deck_all">All Signs</string>
     <!-- Name of the deck with the saved signs -->
     <string name="deck_saved">Saved</string>
+    <!-- Chip on the card front (prototype3 tapReveal) -->
+    <string name="tap_reveal">Tap to reveal the meaning</string>
+    <!-- Hint under the card until the user has flipped and swiped once (prototype3 hint) -->
+    <string name="flip_hint">Tap to flip · Swipe for next</string>
+    <!-- Shuffle toggle in the card viewer (TalkBack label; on/off is read from the toggle state) -->
+    <string name="shuffle">Shuffle</string>
+    <!-- Snackbar after turning shuffle on -->
+    <string name="snack_shuffled">Shuffled</string>
+    <!-- Snackbar after turning shuffle off -->
+    <string name="snack_original_order">Original order</string>
+    <!-- Previous-card button (TalkBack label) -->
+    <string name="prev_sign">Previous sign</string>
+    <!-- Next-card button (TalkBack label) -->
+    <string name="next_sign">Next sign</string>
+    <!-- Position pill on the all-seen page instead of 5 / 12 -->
+    <string name="position_done">Done</string>
 </resources>

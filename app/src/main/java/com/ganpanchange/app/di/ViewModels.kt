@@ -5,6 +5,9 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.ganpanchange.app.ui.AppViewModel
 import com.ganpanchange.app.ui.screen.learn.LearnViewModel
+import com.ganpanchange.app.ui.screen.viewer.ViewerViewModel
+import com.ganpanchange.domain.model.DeckId
+import com.ganpanchange.domain.model.SignId
 
 /** ViewModel factories: services come from the container through constructors (rule D1, D2). */
 object ViewModels {
@@ -14,5 +17,9 @@ object ViewModels {
 
     fun learn(container: AppContainer): ViewModelProvider.Factory = viewModelFactory {
         initializer { LearnViewModel(container.deckService, container.contentService) }
+    }
+
+    fun viewer(container: AppContainer, deck: DeckId, startId: SignId?): ViewModelProvider.Factory = viewModelFactory {
+        initializer { ViewerViewModel(deck, startId, container.deckService, container.contentService) }
     }
 }

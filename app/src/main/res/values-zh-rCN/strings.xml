@@ -27,4 +27,12 @@
     <string name="categories">分类</string>
     <string name="deck_all">全部招牌</string>
     <string name="deck_saved">我的收藏</string>
+    <string name="tap_reveal">点一下看意思</string>
+    <string name="flip_hint">点一下翻面 · 滑动切换</string>
+    <string name="shuffle">打乱顺序</string>
+    <string name="snack_shuffled">已打乱顺序</string>
+    <string name="snack_original_order">已恢复原来的顺序</string>
+    <string name="prev_sign">上一张</string>
+    <string name="next_sign">下一张</string>
+    <string name="position_done">完成</string>
 </resources>

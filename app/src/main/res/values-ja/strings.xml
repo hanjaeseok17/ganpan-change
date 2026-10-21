@@ -27,4 +27,12 @@
     <string name="categories">カテゴリー</string>
     <string name="deck_all">すべての看板</string>
     <string name="deck_saved">お気に入り</string>
+    <string name="tap_reveal">タップして意味を見る</string>
+    <string name="flip_hint">タップで裏返す · スワイプで次へ</string>
+    <string name="shuffle">シャッフル</string>
+    <string name="snack_shuffled">シャッフルしました</string>
+    <string name="snack_original_order">元の順番に戻しました</string>
+    <string name="prev_sign">前の看板</string>
+    <string name="next_sign">次の看板</string>
+    <string name="position_done">完了</string>
 </resources>

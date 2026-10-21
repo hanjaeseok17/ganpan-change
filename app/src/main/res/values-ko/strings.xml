@@ -27,4 +27,12 @@
     <string name="categories">카테고리</string>
     <string name="deck_all">전체</string>
     <string name="deck_saved">저장한 카드</string>
+    <string name="tap_reveal">탭해서 뜻 보기</string>
+    <string name="flip_hint">탭해서 뒤집기 · 밀어서 다음</string>
+    <string name="shuffle">섞기</string>
+    <string name="snack_shuffled">섞었어요</string>
+    <string name="snack_original_order">원래 순서로 돌아왔어요</string>
+    <string name="prev_sign">이전 간판</string>
+    <string name="next_sign">다음 간판</string>
+    <string name="position_done">완료</string>
 </resources>

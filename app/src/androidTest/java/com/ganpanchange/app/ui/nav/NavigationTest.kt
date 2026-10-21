@@ -74,7 +74,7 @@ class NavigationTest {
     @Test fun viewerCloseReturnsToTheTabItWasOpenedFrom() {
         start(Tabs())
         tab(MainTab.Saved).performClick()
-        rule.runOnIdle { go.openViewer("saved") }
+        rule.runOnIdle { go.openViewer("food") }
         rule.onNodeWithContentDescription(res.getString(R.string.close)).performClick()
         rule.waitForIdle()
         tab(MainTab.Saved).assertIsSelected()

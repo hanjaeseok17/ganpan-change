@@ -13,10 +13,11 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlin.random.Random
 
 /** An open deck in the card viewer. [index] runs 0..ids.size; ids.size is the "all seen" page (SCR-12). */
-data class DeckSession(val deck: DeckId, val ids: List<SignId>, val index: Int) {
+data class DeckSession(val deck: DeckId, val ids: List<SignId>, val index: Int, val shuffled: Boolean = false) {
     val size: Int get() = ids.size
     val onDonePage: Boolean get() = index >= ids.size
 }
@@ -62,7 +63,7 @@ class DeckService(
                 ids = DeckOrderPolicy.orderOf(base, progress)
             }
             val index = DeckOrderPolicy.startIndex(ids, startId ?: progress.lastPosition)
-            session = DeckSession(deck, ids, index)
+            session = DeckSession(deck, ids, index, progress.shuffled)
             data.copy(lastDeck = deck, decks = data.decks + (deck to progress.copy(lastPosition = ids[index])))
         }
         return session
@@ -93,7 +94,7 @@ class DeckService(
             val base = DeckOrderPolicy.baseIds(content, session.deck, data).ifEmpty { session.ids }
             val progress = data.decks[session.deck] ?: DeckProgress()
             val ids = if (progress.shuffled) base else DeckOrderPolicy.reshuffle(base, session.ids, random)
-            next = DeckSession(session.deck, ids, 0)
+            next = DeckSession(session.deck, ids, 0, shuffled = !progress.shuffled)
             val updated = progress.copy(
                 order = if (progress.shuffled) null else ids,
                 shuffled = !progress.shuffled, finished = false, lastPosition = ids.first(),
@@ -111,7 +112,7 @@ class DeckService(
                 .copy(order = ids, shuffled = true, finished = false, lastPosition = ids.first())
             data.copy(lastDeck = session.deck, decks = data.decks + (session.deck to progress))
         }
-        return DeckSession(session.deck, ids, 0)
+        return DeckSession(session.deck, ids, 0, shuffled = true)
     }
 
     /** The user flipped a card once (FR-102). */
@@ -122,6 +123,9 @@ class DeckService(
 
     /** "Tap to flip · Swipe for next" hides for good after one flip and one swipe (FR-102, DECK-17). */
     fun hintHidden(data: UserData): Boolean = data.hintFlipped && data.hintSwiped
+
+    /** [hintHidden] as it changes. */
+    val hintHidden: Flow<Boolean> get() = store.data.map(::hintHidden).distinctUntilChanged()
 
     /** The Learn tab: Continue card + All + every category that has cards (FR-40, 41, 44). */
     fun learnHome(): Flow<LearnHome> =
