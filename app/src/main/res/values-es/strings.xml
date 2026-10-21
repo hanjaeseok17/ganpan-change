@@ -47,7 +47,7 @@
     <string name="start_over">Barajar y volver a empezar</string>
     <string name="back_to_categories">Volver a los temas</string>
     <plurals name="seen_all">
-        <item quantity="one">¡Ya has visto el único letrero!</item>
+        <item quantity="one">¡Ya has visto %d letrero!</item>
         <item quantity="many">¡Ya has visto los %d letreros!</item>
         <item quantity="other">¡Ya has visto los %d letreros!</item>
     </plurals>
