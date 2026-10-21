@@ -33,6 +33,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -48,6 +51,13 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
 import com.ganpanchange.app.R
+import com.ganpanchange.app.ui.component.FilledEdgeButton
+import com.ganpanchange.app.ui.component.GanpanTextButton
+import com.ganpanchange.app.ui.component.OutlineEdgeButton
+import com.ganpanchange.app.ui.component.TextButtonColor
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.text.style.TextAlign
 import com.ganpanchange.app.ui.component.GanpanProgressBar
 import com.ganpanchange.app.ui.component.GanpanSnackbarHost
 import com.ganpanchange.app.ui.component.HintPill
@@ -58,7 +68,6 @@ import com.ganpanchange.app.ui.component.sign.PhotoFit
 import com.ganpanchange.app.ui.component.sign.SignBoard
 import com.ganpanchange.app.ui.component.sign.SignImage
 import com.ganpanchange.app.ui.resolve
-import com.ganpanchange.app.ui.screen.learn.CardImage
 import com.ganpanchange.app.ui.theme.GanpanColors
 import com.ganpanchange.app.ui.theme.GanpanShadow
 import com.ganpanchange.app.ui.theme.GanpanShapes
@@ -76,20 +85,24 @@ fun ViewerScreen(
     snackbar: SnackbarHostState,
     onAction: (ViewerAction) -> Unit,
     onClose: () -> Unit,
+    onTakeQuiz: () -> Unit,
 ) {
     Box(Modifier.fillMaxSize().background(GanpanColors.background)) {
-        if (state is ViewerUiState.Ready) ViewerContent(state, onAction, onClose)
+        if (state is ViewerUiState.Ready) ViewerContent(state, onAction, onClose, onTakeQuiz)
         GanpanSnackbarHost(snackbar, SnackbarPlace.Viewer, Modifier.align(Alignment.BottomCenter).navigationBarsPadding())
     }
 }
 
 @Composable
-private fun ViewerContent(state: ViewerUiState.Ready, onAction: (ViewerAction) -> Unit, onClose: () -> Unit) {
+private fun ViewerContent(state: ViewerUiState.Ready, onAction: (ViewerAction) -> Unit, onClose: () -> Unit, onTakeQuiz: () -> Unit) {
     val pager = rememberPagerState(initialPage = state.index) { state.total + 1 }
     val index by rememberUpdatedState(state.index)
     // Buttons and shuffle change the index in the ViewModel; the pager follows.
     LaunchedEffect(state.index, state.cards) { if (pager.currentPage != state.index) pager.animateScrollToPage(state.index) }
     // A page the pager settled on by itself was a swipe.
+    // Only one card can show its back; moving to another page turns it to the front again (DECK-23).
+    var flippedPage by remember { mutableStateOf<Int?>(null) }
+    LaunchedEffect(pager.currentPage, state.cards) { flippedPage = null }
     LaunchedEffect(pager) {
         snapshotFlow { pager.settledPage }.collect { page -> if (page != index) onAction(ViewerAction.Move(page, swiped = true)) }
     }
@@ -117,7 +130,12 @@ private fun ViewerContent(state: ViewerUiState.Ready, onAction: (ViewerAction) -
             pageSpacing = 12.dp,
         ) { page ->
             val card = state.cards.getOrNull(page)
-            if (card != null) CardFront(card) else DonePage()
+            if (card != null) {
+                FlipCard(card, flipped = flippedPage == page, onTap = {
+                    if (flippedPage != page) onAction(ViewerAction.Flipped)
+                    flippedPage = if (flippedPage == page) null else page
+                })
+            } else DonePage(state.total, onTakeQuiz, onStartOver = { onAction(ViewerAction.StartOver) }, onBack = onClose)
         }
         Box(Modifier.fillMaxWidth().height(36.dp), contentAlignment = Alignment.Center) {
             if (state.hintVisible && !state.onDonePage) HintPill(stringResource(R.string.flip_hint))
@@ -149,7 +167,7 @@ private fun ViewerContent(state: ViewerUiState.Ready, onAction: (ViewerAction) -
  * or a page-sized card with the drawn sign. The "Tap to reveal" chip sits 28dp above the card's bottom.
  */
 @Composable
-private fun CardFront(card: CardImage) {
+internal fun CardFront(card: ViewerCard) {
     BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         val cardModifier = if (card.photo != null) {
             val w = min(maxWidth - 24.dp, (maxHeight - 24.dp) * 3 / 4)
@@ -225,12 +243,37 @@ private fun StepButton(@DrawableRes icon: Int, label: String, enabled: Boolean, 
     }
 }
 
-/** SCR-12 all-seen page: built in D9. */
+/**
+ * SCR-12 all-seen page (PRD §4.9): the page after the last card. Celebration circle with two dots,
+ * "You've seen all N signs!", Take quiz, Shuffle & start over, Back to categories.
+ */
 @Composable
-private fun DonePage() {
-    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Box(Modifier.size(128.dp).background(GanpanColors.primaryContainer, CircleShape), contentAlignment = Alignment.Center) {
-            Icon(painterResource(R.drawable.ms_celebration), contentDescription = null, tint = GanpanColors.primary, modifier = Modifier.size(64.dp))
+private fun DonePage(count: Int, onTakeQuiz: () -> Unit, onStartOver: () -> Unit, onBack: () -> Unit) {
+    Column(
+        Modifier
+            .fillMaxSize()
+            .ganpanShadow(GanpanShadow.Sh2, GanpanShapes.studyCard)
+            .clip(GanpanShapes.studyCard)
+            .background(GanpanColors.surface)
+            .padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
+    ) {
+        Box(Modifier.size(150.dp), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(122.dp).background(GanpanColors.primaryContainer, CircleShape), contentAlignment = Alignment.Center) {
+                Icon(painterResource(R.drawable.ms_celebration), contentDescription = null, tint = GanpanColors.primary, modifier = Modifier.size(60.dp))
+            }
+            Box(Modifier.align(Alignment.TopStart).padding(8.dp).size(14.dp).background(GanpanColors.dotYellow, CircleShape))
+            Box(Modifier.align(Alignment.BottomEnd).padding(10.dp).size(12.dp).background(GanpanColors.dotLavender, CircleShape))
         }
+        Text(
+            pluralStringResource(R.plurals.seen_all, count, count),
+            style = GanpanType.doneTitle, color = GanpanColors.textPrimary, textAlign = TextAlign.Center,
+            modifier = Modifier.semantics { heading() },
+        )
+        Text(stringResource(R.string.ready_quiz), style = GanpanType.body, color = GanpanColors.textSecondary, textAlign = TextAlign.Center)
+        FilledEdgeButton(stringResource(R.string.take_quiz), onClick = onTakeQuiz, modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
+        OutlineEdgeButton(stringResource(R.string.start_over), onClick = onStartOver, modifier = Modifier.fillMaxWidth())
+        GanpanTextButton(stringResource(R.string.back_to_categories), onClick = onBack, color = TextButtonColor.Secondary)
     }
 }

@@ -71,4 +71,27 @@
     <string name="next_sign">Next sign</string>
     <!-- Position pill on the all-seen page instead of 5 / 12 -->
     <string name="position_done">Done</string>
+    <!-- Loanword chip on the card back, word from English. %1$s = the original word, e.g. taxi -->
+    <string name="loan_en">from %1$s</string>
+    <!-- Loanword chip, word from French. %1$s = the original word, e.g. café -->
+    <string name="loan_fr">from %1$s</string>
+    <!-- Loanword chip, source language unknown. %1$s = the original word -->
+    <string name="loan_other">from %1$s</string>
+    <!-- Card front, TalkBack: what tapping does -->
+    <string name="card_front">Show meaning</string>
+    <!-- Card back, TalkBack: what tapping does -->
+    <string name="card_back">Show sign</string>
+    <!-- All-seen page, line under the title (prototype3 readyQuiz) -->
+    <string name="ready_quiz">Ready to test yourself?</string>
+    <!-- All-seen page main button -->
+    <string name="take_quiz">Take quiz</string>
+    <!-- All-seen page: shuffle the category and start again from the first card -->
+    <string name="start_over">Shuffle &amp; start over</string>
+    <!-- All-seen page text button: back to the tab the viewer was opened from -->
+    <string name="back_to_categories">Back to categories</string>
+    <!-- All-seen page title. %d = number of signs in the category -->
+    <plurals name="seen_all">
+        <item quantity="one">You\'ve seen the only sign!</item>
+        <item quantity="other">You\'ve seen all %d signs!</item>
+    </plurals>
 </resources>

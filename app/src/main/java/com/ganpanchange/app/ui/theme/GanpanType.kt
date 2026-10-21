@@ -47,6 +47,8 @@ object GanpanType {
     val scanButton = n(14, 18, 800)
     val position = n(16, 22, 800)
     val chipStrong = n(13, 18, 800)
+    val note = n(13, 19, 600)
+    val doneTitle = n(26, 34, 800)
     val navLabelSelected = n(13, 18, 800)
     val countLabel = n(14, 20, 800)
     val labelMedium = n(14, 20, 600)

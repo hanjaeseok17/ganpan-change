@@ -35,4 +35,16 @@
     <string name="prev_sign">이전 간판</string>
     <string name="next_sign">다음 간판</string>
     <string name="position_done">완료</string>
+    <string name="loan_en">%1$s에서 온 말</string>
+    <string name="loan_fr">%1$s에서 온 말</string>
+    <string name="loan_other">%1$s에서 온 말</string>
+    <string name="card_front">뜻 보기</string>
+    <string name="card_back">간판 보기</string>
+    <string name="ready_quiz">퀴즈로 확인해 볼까요?</string>
+    <string name="take_quiz">퀴즈 풀기</string>
+    <string name="start_over">섞어서 처음부터</string>
+    <string name="back_to_categories">카테고리 목록으로</string>
+    <plurals name="seen_all">
+        <item quantity="other">%d장을 모두 봤어요!</item>
+    </plurals>
 </resources>

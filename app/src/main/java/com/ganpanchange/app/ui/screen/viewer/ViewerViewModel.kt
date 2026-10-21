@@ -4,15 +4,18 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ganpanchange.app.R
 import com.ganpanchange.app.ui.UiText
-import com.ganpanchange.app.ui.screen.learn.CardImage
 import com.ganpanchange.domain.model.Content
 import com.ganpanchange.domain.model.DeckId
 import com.ganpanchange.domain.model.LanguageTag
+import com.ganpanchange.domain.model.Loanword
+import com.ganpanchange.domain.model.Photo
+import com.ganpanchange.domain.model.Sign
 import com.ganpanchange.domain.model.SignId
 import com.ganpanchange.domain.service.ContentService
 import com.ganpanchange.domain.service.ContentState
 import com.ganpanchange.domain.service.DeckService
 import com.ganpanchange.domain.service.DeckSession
+import com.ganpanchange.domain.text.PronunciationLine
 import com.ganpanchange.domain.text.TextResolver
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -80,6 +83,10 @@ class ViewerViewModel(
             is ViewerAction.Move -> move { decks.moveTo(it, action.index, action.swiped) }
             ViewerAction.Previous -> move { decks.moveTo(it, it.index - 1, swiped = false) }
             ViewerAction.Next -> move { decks.moveTo(it, it.index + 1, swiped = false) }
+            ViewerAction.StartOver -> move { s ->
+                decks.restartShuffled(s).also { _effects.send(ViewerEffect.Snackbar(UiText.Res(R.string.snack_shuffled))) }
+            }
+            ViewerAction.Flipped -> viewModelScope.launch { decks.markFlipped() }
             ViewerAction.ToggleShuffle -> move { s ->
                 decks.toggleShuffle(s).also { next ->
                     _effects.send(ViewerEffect.Snackbar(UiText.Res(if (next.shuffled) R.string.snack_shuffled else R.string.snack_original_order)))
@@ -103,10 +110,24 @@ class ViewerViewModel(
         val c = loaded ?: return
         _state.value = ViewerUiState.Ready(
             title = title(c),
-            cards = s.ids.mapNotNull { id -> c.sign(id)?.let { CardImage(it, c.photosOf(id).firstOrNull()) } },
+            cards = s.ids.mapNotNull { id -> c.sign(id)?.let { card(c, it) } },
             index = s.index,
             shuffled = s.shuffled,
             hintVisible = !hintHidden,
+        )
+    }
+
+    private fun card(c: Content, sign: Sign): ViewerCard {
+        val text = TextResolver(c)
+        val lang = language.value
+        return ViewerCard(
+            sign = sign,
+            photo = c.photosOf(sign.id).firstOrNull(),
+            pronunciation = PronunciationLine.of(sign, showRomanization = true),   // FR-60 setting arrives with Settings (Phase 4)
+            meaning = text.meaning(sign.id, lang),
+            note = text.note(sign.id, lang),
+            loanword = sign.loanword,
+            category = text.categoryTitle(sign.category, lang),
         )
     }
 
@@ -123,7 +144,7 @@ sealed interface ViewerUiState {
     /** [index] runs 0..cards.size; cards.size is the all-seen page. */
     data class Ready(
         val title: UiText,
-        val cards: List<CardImage>,
+        val cards: List<ViewerCard>,
         val index: Int,
         val shuffled: Boolean,
         val hintVisible: Boolean,
@@ -143,9 +164,25 @@ sealed interface ViewerAction {
     data object Previous : ViewerAction
     data object Next : ViewerAction
     data object ToggleShuffle : ViewerAction
+    /** The user flipped a card (FR-102 hint). */
+    data object Flipped : ViewerAction
+    /** "Shuffle & start over" on the all-seen page (FR-46, DECK-08). */
+    data object StartOver : ViewerAction
 }
 
 sealed interface ViewerEffect {
     data class Snackbar(val message: UiText) : ViewerEffect
     data object Close : ViewerEffect
 }
+
+/** One card in the viewer: the front image and everything on the back (PRD §4.8.2). */
+data class ViewerCard(
+    val sign: Sign,
+    val photo: Photo?,
+    /** "[식땅] · sikdang"; null hides the chip. */
+    val pronunciation: String?,
+    val meaning: String,
+    val note: String,
+    val loanword: Loanword?,
+    val category: String,
+)

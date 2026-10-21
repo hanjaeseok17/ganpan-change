@@ -37,4 +37,18 @@
     <string name="prev_sign">Letrero anterior</string>
     <string name="next_sign">Siguiente letrero</string>
     <string name="position_done">Listo</string>
+    <string name="loan_en">viene del inglés «%1$s»</string>
+    <string name="loan_fr">viene del francés «%1$s»</string>
+    <string name="loan_other">viene de «%1$s»</string>
+    <string name="card_front">Ver qué significa</string>
+    <string name="card_back">Ver el letrero</string>
+    <string name="ready_quiz">¿Te atreves con un test?</string>
+    <string name="take_quiz">Hacer el test</string>
+    <string name="start_over">Barajar y volver a empezar</string>
+    <string name="back_to_categories">Volver a los temas</string>
+    <plurals name="seen_all">
+        <item quantity="one">¡Ya has visto el único letrero!</item>
+        <item quantity="many">¡Ya has visto los %d letreros!</item>
+        <item quantity="other">¡Ya has visto los %d letreros!</item>
+    </plurals>
 </resources>

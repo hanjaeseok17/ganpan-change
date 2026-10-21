@@ -19,7 +19,7 @@ import kotlinx.coroutines.launch
 
 /** Connects [ViewerScreen] to its ViewModel and turns one-off effects into snackbars or closing. */
 @Composable
-fun ViewerRoute(deck: DeckId, startId: SignId?, onClose: () -> Unit) {
+fun ViewerRoute(deck: DeckId, startId: SignId?, onClose: () -> Unit, onTakeQuiz: (DeckId) -> Unit) {
     val app = LocalContext.current.applicationContext as GanpanApplication
     val vm: ViewerViewModel = viewModel(factory = ViewModels.viewer(app.container, deck, startId))
     val language = currentLanguageTag()
@@ -40,5 +40,5 @@ fun ViewerRoute(deck: DeckId, startId: SignId?, onClose: () -> Unit) {
             }
         }
     }
-    ViewerScreen(state, snackbar, vm::onAction, onClose)
+    ViewerScreen(state, snackbar, vm::onAction, onClose, onTakeQuiz = { onTakeQuiz(deck) })
 }

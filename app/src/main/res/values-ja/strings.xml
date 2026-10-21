@@ -35,4 +35,16 @@
     <string name="prev_sign">前の看板</string>
     <string name="next_sign">次の看板</string>
     <string name="position_done">完了</string>
+    <string name="loan_en">英語の「%1$s」が由来</string>
+    <string name="loan_fr">フランス語の「%1$s」が由来</string>
+    <string name="loan_other">「%1$s」が由来</string>
+    <string name="card_front">意味を見る</string>
+    <string name="card_back">看板を見る</string>
+    <string name="ready_quiz">クイズで覚えたか確かめてみましょう。</string>
+    <string name="take_quiz">クイズに挑戦</string>
+    <string name="start_over">シャッフルして最初から</string>
+    <string name="back_to_categories">カテゴリー一覧にもどる</string>
+    <plurals name="seen_all">
+        <item quantity="other">%d枚ぜんぶ見ました！</item>
+    </plurals>
 </resources>

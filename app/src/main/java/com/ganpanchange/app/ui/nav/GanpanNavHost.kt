@@ -73,7 +73,7 @@ fun GanpanNavHost(
             val r = entry.toRoute<Viewer>()
             val deck = DeckId.parse(r.deck)
             if (deck == null) LaunchedEffect(Unit) { go.back() }   // malformed route: nothing to show
-            else ViewerRoute(deck, r.startId?.let(::SignId), onClose = go::back)
+            else ViewerRoute(deck, r.startId?.let(::SignId), onClose = go::back, onTakeQuiz = { go.openQuiz(it.key) })
         }
         composable<QuizRun> { entry ->
             Placeholder(entry.toRoute<QuizRun>().deck, R.drawable.ms_close, R.string.close, go::back)

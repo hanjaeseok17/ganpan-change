@@ -35,4 +35,16 @@
     <string name="prev_sign">上一张</string>
     <string name="next_sign">下一张</string>
     <string name="position_done">完成</string>
+    <string name="loan_en">来自英语“%1$s”</string>
+    <string name="loan_fr">来自法语“%1$s”</string>
+    <string name="loan_other">来自“%1$s”</string>
+    <string name="card_front">看意思</string>
+    <string name="card_back">看招牌</string>
+    <string name="ready_quiz">来做个小测验，检验一下吧？</string>
+    <string name="take_quiz">做小测验</string>
+    <string name="start_over">打乱顺序重新开始</string>
+    <string name="back_to_categories">返回分类</string>
+    <plurals name="seen_all">
+        <item quantity="other">%d张全部看完啦！</item>
+    </plurals>
 </resources>
