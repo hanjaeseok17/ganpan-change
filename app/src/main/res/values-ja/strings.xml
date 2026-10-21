@@ -20,4 +20,11 @@
     <string name="sign_photo">看板の写真：%1$s</string>
     <string name="sign_photo_ai">AIで作った看板の写真：%1$s</string>
     <string name="sign_drawn">看板：%1$s</string>
+    <string name="scan_camera">撮って翻訳</string>
+    <string name="scan_pick">写真を翻訳</string>
+    <string name="continue_label">続きから</string>
+    <string name="sign_position">全%2$d枚中 %1$d枚目</string>
+    <string name="categories">カテゴリー</string>
+    <string name="deck_all">すべての看板</string>
+    <string name="deck_saved">お気に入り</string>
 </resources>

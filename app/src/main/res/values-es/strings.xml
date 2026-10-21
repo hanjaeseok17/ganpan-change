@@ -22,4 +22,11 @@
     <string name="sign_photo">Foto de un letrero: %1$s</string>
     <string name="sign_photo_ai">Foto de un letrero hecha con IA: %1$s</string>
     <string name="sign_drawn">Letrero: %1$s</string>
+    <string name="scan_camera">Traducir con la cámara</string>
+    <string name="scan_pick">Traducir una foto</string>
+    <string name="continue_label">Seguir donde lo dejaste</string>
+    <string name="sign_position">%1$d de %2$d</string>
+    <string name="categories">Temas</string>
+    <string name="deck_all">Todos los letreros</string>
+    <string name="deck_saved">Mis favoritos</string>
 </resources>

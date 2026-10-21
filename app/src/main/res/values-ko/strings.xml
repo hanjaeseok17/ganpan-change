@@ -20,4 +20,11 @@
     <string name="sign_photo">간판 사진: %1$s</string>
     <string name="sign_photo_ai">AI로 만든 간판 사진: %1$s</string>
     <string name="sign_drawn">간판: %1$s</string>
+    <string name="scan_camera">촬영해서 번역</string>
+    <string name="scan_pick">사진 올려서 번역</string>
+    <string name="continue_label">이어서 보기</string>
+    <string name="sign_position">%1$d / %2$d번째</string>
+    <string name="categories">카테고리</string>
+    <string name="deck_all">전체</string>
+    <string name="deck_saved">저장한 카드</string>
 </resources>

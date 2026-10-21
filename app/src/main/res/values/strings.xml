@@ -41,4 +41,18 @@
     <string name="sign_photo">Photo of a sign: %1$s</string>
     <string name="sign_photo_ai">AI-generated photo of a sign: %1$s</string>
     <string name="sign_drawn">Sign: %1$s</string>
+    <!-- Learn tab button: take a photo of a sign and translate it (prototype3 scanCam) -->
+    <string name="scan_camera">Snap &amp; translate</string>
+    <!-- Learn tab button: pick a photo from the gallery and translate it (prototype3 scanPick) -->
+    <string name="scan_pick">Translate a photo</string>
+    <!-- Eyebrow of the Continue card on the Learn tab (shown in capitals) -->
+    <string name="continue_label">Continue</string>
+    <!-- Where the user is in a category: %1$d = card number, %2$d = number of cards -->
+    <string name="sign_position">Sign %1$d of %2$d</string>
+    <!-- Section title above the category photo tiles -->
+    <string name="categories">Categories</string>
+    <!-- Name of the deck with every sign -->
+    <string name="deck_all">All Signs</string>
+    <!-- Name of the deck with the saved signs -->
+    <string name="deck_saved">Saved</string>
 </resources>

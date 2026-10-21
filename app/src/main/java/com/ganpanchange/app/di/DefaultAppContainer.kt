@@ -10,6 +10,8 @@ import com.ganpanchange.app.adapter.media.AssetPhotoCatalog
 import com.ganpanchange.app.adapter.store.DataStoreUserDataStore
 import com.ganpanchange.domain.port.UserDataStore
 import com.ganpanchange.domain.service.ContentService
+import com.ganpanchange.domain.service.DeckService
+import kotlin.random.Random
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 
@@ -28,4 +30,6 @@ class DefaultAppContainer(private val app: Application) : AppContainer {
     override val userDataStore: UserDataStore by lazy {
         DataStoreUserDataStore(app.userPrefs, io)
     }
+
+    override val deckService: DeckService by lazy { DeckService(contentService, userDataStore, Random.Default) }
 }

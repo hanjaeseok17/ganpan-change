@@ -33,6 +33,7 @@ import com.ganpanchange.app.ui.component.GanpanBottomBar
 import com.ganpanchange.app.ui.component.MainTab
 import com.ganpanchange.app.ui.component.SubTopBar
 import com.ganpanchange.app.ui.component.TabTopBar
+import com.ganpanchange.app.ui.screen.learn.LearnRoute
 import com.ganpanchange.app.ui.theme.GanpanColors
 import com.ganpanchange.app.ui.theme.GanpanType
 
@@ -102,8 +103,11 @@ private fun TabsScreen(initial: MainTab, go: Navigator) {
             sparkle = tab == MainTab.Learn,
         )
         Crossfade(tab, Modifier.weight(1f).testTag(TabContentTag), animationSpec = tween(TAB_FADE_MS), label = "tabs") { shown ->
-            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text(stringResource(shown.label), style = GanpanType.body, color = GanpanColors.textSecondary)
+            when (shown) {
+                MainTab.Learn -> LearnRoute(onOpenDeck = { deck, start -> go.openViewer(deck.key, start?.value) }, onScan = go::openScan)
+                else -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Text(stringResource(shown.label), style = GanpanType.body, color = GanpanColors.textSecondary)
+                }
             }
         }
         GanpanBottomBar(selected = tab, onSelect = { tab = it })

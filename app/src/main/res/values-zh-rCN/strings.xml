@@ -20,4 +20,11 @@
     <string name="sign_photo">招牌照片：%1$s</string>
     <string name="sign_photo_ai">AI生成的招牌照片：%1$s</string>
     <string name="sign_drawn">招牌：%1$s</string>
+    <string name="scan_camera">拍照翻译</string>
+    <string name="scan_pick">从相册翻译</string>
+    <string name="continue_label">接着看</string>
+    <string name="sign_position">第%1$d张，共%2$d张</string>
+    <string name="categories">分类</string>
+    <string name="deck_all">全部招牌</string>
+    <string name="deck_saved">我的收藏</string>
 </resources>

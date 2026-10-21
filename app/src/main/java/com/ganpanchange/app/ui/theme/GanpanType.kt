@@ -43,6 +43,8 @@ object GanpanType {
     val dialogTitle = n(22, 28, 800)
     val dialogBody = n(15, 22, 600)
     val navLabel = n(13, 18, 700)
+    val sectionCount = n(13, 18, 700)
+    val scanButton = n(14, 18, 800)
     val navLabelSelected = n(13, 18, 800)
     val countLabel = n(14, 20, 800)
     val labelMedium = n(14, 20, 600)
