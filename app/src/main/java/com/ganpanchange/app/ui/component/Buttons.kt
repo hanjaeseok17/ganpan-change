@@ -76,7 +76,8 @@ private fun EdgeButton(
     val container = if (enabled) style.container else GanpanColors.surfaceVariant
     val content = if (enabled) style.content else GanpanColors.textDisabled
 
-    Box(modifier.padding(bottom = style.edge)) {
+    // propagateMinConstraints: a caller's fillMaxWidth reaches the face; wrap-content buttons stay snug.
+    Box(modifier.padding(bottom = style.edge), propagateMinConstraints = true) {
         Box(
             modifier = Modifier
                 .testTag(tag)
