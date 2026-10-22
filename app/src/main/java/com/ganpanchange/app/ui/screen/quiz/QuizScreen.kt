@@ -44,6 +44,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.ganpanchange.app.R
 import com.ganpanchange.app.ui.component.FilledEdgeButton
+import com.ganpanchange.app.ui.component.FilledTone
 import com.ganpanchange.app.ui.component.GanpanProgressBar
 import com.ganpanchange.app.ui.component.ProgressStyle
 import com.ganpanchange.app.ui.component.SpeakButton
@@ -241,6 +242,7 @@ private fun Feedback(s: QuizUiState.Playing, onAction: (QuizAction) -> Unit) {
             text = stringResource(if (s.isLast) R.string.see_results else R.string.next) + if (s.isLast) "" else "  →",
             onClick = { onAction(QuizAction.Next) },
             modifier = Modifier.fillMaxWidth(),
+            tone = if (ok) FilledTone.Success else FilledTone.Error,
         )
     }
 }

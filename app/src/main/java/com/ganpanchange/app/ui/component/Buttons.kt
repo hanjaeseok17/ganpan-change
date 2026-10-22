@@ -111,15 +111,23 @@ fun FilledEdgeButton(
     enabled: Boolean = true,
     medium: Boolean = false,
     @DrawableRes leadingIcon: Int? = null,
+    tone: FilledTone = FilledTone.Pink,
 ) = EdgeButton(
     text, onClick,
     EdgeStyle(
-        container = GanpanColors.primary, content = GanpanColors.onPrimary, edgeColor = GanpanColors.primaryEdge,
+        container = tone.container, content = GanpanColors.onPrimary, edgeColor = tone.edge,
         edge = 5.dp, pressedEdge = 2.dp, border = null,
         minHeight = if (medium) 50.dp else 56.dp, text = if (medium) GanpanType.buttonSmall else GanpanType.button,
     ),
     enabled, leadingIcon, FilledEdgeButtonTag, modifier,
 )
+
+/** Colour of a filled button: pink, or green / red for the quiz feedback panel (PRD §4.11.4). */
+enum class FilledTone(val container: Color, val edge: Color) {
+    Pink(GanpanColors.primary, GanpanColors.primaryEdge),
+    Success(GanpanColors.success, GanpanColors.successButtonEdge),
+    Error(GanpanColors.error, GanpanColors.errorButtonEdge),
+}
 
 /** CMP-07 tonal button: pink container, 3dp edge. [small] = 40dp / 14sp (e.g. Start in the Quiz tab). */
 @Composable
