@@ -48,6 +48,7 @@ object GanpanType {
     val position = n(16, 22, 800)
     val chipStrong = n(13, 18, 800)
     val note = n(13, 19, 600)
+    val tileMeaning = n(13, 18, 700)
     val doneTitle = n(26, 34, 800)
     val navLabelSelected = n(13, 18, 800)
     val countLabel = n(14, 20, 800)
@@ -62,6 +63,7 @@ object GanpanType {
     val koWordCard = jua(30, 38)
     val koWordSheet = jua(44, 52)
     val koChoice = jua(22, 28)
+    val koWordTile = jua(19, 24)
 }
 
 /** Material components (and plain Text) default to Nunito. */

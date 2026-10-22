@@ -35,6 +35,11 @@ import com.ganpanchange.app.ui.component.MainTab
 import com.ganpanchange.app.ui.component.SubTopBar
 import com.ganpanchange.app.ui.component.TabTopBar
 import com.ganpanchange.app.ui.screen.learn.LearnRoute
+import com.ganpanchange.app.ui.screen.saved.SavedRoute
+import com.ganpanchange.app.ui.component.GanpanSnackbarHost
+import com.ganpanchange.app.ui.component.SnackbarPlace
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.ui.res.pluralStringResource
 import com.ganpanchange.app.ui.screen.viewer.ViewerRoute
 import com.ganpanchange.domain.model.DeckId
 import com.ganpanchange.domain.model.SignId
@@ -102,21 +107,35 @@ fun GanpanNavHost(
 private fun TabsScreen(initial: MainTab, go: Navigator) {
     var tab by rememberSaveable { mutableStateOf(initial) }
     BackHandler(enabled = tab != MainTab.Learn) { tab = MainTab.Learn }
-    Column(Modifier.fillMaxSize().statusBarsPadding()) {
-        TabTopBar(
-            title = stringResource(if (tab == MainTab.Learn) R.string.app_title else tab.label),
-            onSettings = go::openSettings,
-            sparkle = tab == MainTab.Learn,
-        )
-        Crossfade(tab, Modifier.weight(1f).testTag(TabContentTag), animationSpec = tween(TAB_FADE_MS), label = "tabs") { shown ->
-            when (shown) {
-                MainTab.Learn -> LearnRoute(onOpenDeck = { deck, start -> go.openViewer(deck.key, start?.value) }, onScan = go::openScan)
-                else -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text(stringResource(shown.label), style = GanpanType.body, color = GanpanColors.textSecondary)
+    val snackbar = remember { SnackbarHostState() }
+    var savedCount by remember { mutableStateOf<Int?>(null) }
+    Box(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize().statusBarsPadding()) {
+            TabTopBar(
+                title = stringResource(if (tab == MainTab.Learn) R.string.app_title else tab.label),
+                onSettings = go::openSettings,
+                count = savedCount?.takeIf { tab == MainTab.Saved }?.let { pluralStringResource(R.plurals.signs_count, it, it) },
+                sparkle = tab == MainTab.Learn,
+            )
+            Crossfade(tab, Modifier.weight(1f).testTag(TabContentTag), animationSpec = tween(TAB_FADE_MS), label = "tabs") { shown ->
+                when (shown) {
+                    MainTab.Learn -> LearnRoute(onOpenDeck = { deck, start -> go.openViewer(deck.key, start?.value) }, onScan = go::openScan)
+                    MainTab.Saved -> SavedRoute(
+                        snackbar = snackbar,
+                        onCount = { savedCount = it },
+                        onStudy = { go.openViewer(DeckId.Saved.key) },
+                        onQuiz = { go.openQuiz(DeckId.Saved.key) },
+                        onOpenCard = { id -> go.openViewer(DeckId.Saved.key, id.value) },
+                        onBrowse = { tab = MainTab.Learn },
+                    )
+                    MainTab.Quiz -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        Text(stringResource(shown.label), style = GanpanType.body, color = GanpanColors.textSecondary)
+                    }
                 }
             }
+            GanpanBottomBar(selected = tab, onSelect = { tab = it })
         }
-        GanpanBottomBar(selected = tab, onSelect = { tab = it })
+        GanpanSnackbarHost(snackbar, SnackbarPlace.Tabs, Modifier.align(Alignment.BottomCenter).navigationBarsPadding())
     }
 }
 
