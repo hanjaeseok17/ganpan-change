@@ -35,6 +35,7 @@ import com.ganpanchange.app.ui.component.MainTab
 import com.ganpanchange.app.ui.component.SubTopBar
 import com.ganpanchange.app.ui.component.TabTopBar
 import com.ganpanchange.app.ui.screen.learn.LearnRoute
+import com.ganpanchange.app.ui.screen.quiz.QuizHomeRoute
 import com.ganpanchange.app.ui.screen.saved.SavedRoute
 import com.ganpanchange.app.ui.screen.settings.LicensesScreen
 import com.ganpanchange.app.ui.screen.settings.SettingsRoute
@@ -133,9 +134,7 @@ private fun TabsScreen(initial: MainTab, go: Navigator) {
                         onOpenCard = { id -> go.openViewer(DeckId.Saved.key, id.value) },
                         onBrowse = { tab = MainTab.Learn },
                     )
-                    MainTab.Quiz -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        Text(stringResource(shown.label), style = GanpanType.body, color = GanpanColors.textSecondary)
-                    }
+                    MainTab.Quiz -> QuizHomeRoute(onStart = { deck -> go.openQuiz(deck.key) })
                 }
             }
             GanpanBottomBar(selected = tab, onSelect = { tab = it })

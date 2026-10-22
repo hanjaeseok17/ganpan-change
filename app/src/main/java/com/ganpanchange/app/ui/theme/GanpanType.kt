@@ -53,6 +53,7 @@ object GanpanType {
     val rowTitle = n(16, 24, 700)
     val rowTitleStrong = n(16, 24, 800)
     val rowSubtitle = n(13, 18, 600)
+    val rowName = n(17, 22, 800)
     val doneTitle = n(26, 34, 800)
     val navLabelSelected = n(13, 18, 800)
     val countLabel = n(14, 20, 800)

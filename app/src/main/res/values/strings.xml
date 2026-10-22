@@ -160,4 +160,89 @@
     <string name="cancel">Cancel</string>
     <!-- Snackbar after Reset progress -->
     <string name="snack_reset">Progress reset</string>
+    <!-- Quiz tab info card title -->
+    <string name="quiz_per_round">10 questions per round</string>
+    <!-- Quiz tab: question type A -->
+    <string name="quiz_type_a">Sign → meaning</string>
+    <!-- Quiz tab: question type B -->
+    <string name="quiz_type_b">Meaning → word</string>
+    <!-- Quiz tab: question type C (listening) -->
+    <string name="quiz_type_c">Listen → word</string>
+    <!-- Added after type C when the device cannot speak Korean -->
+    <string name="needs_voice">needs Korean voice</string>
+    <!-- Quiz tab section title -->
+    <string name="choose_category">Choose a category</string>
+    <!-- Word before the best score, e.g. Best 80% -->
+    <string name="best_label">Best</string>
+    <!-- Quiz tab row subtitle when never taken -->
+    <string name="not_taken">Not taken yet</string>
+    <!-- Quiz tab Saved row when nothing is saved -->
+    <string name="save_first">Save some signs first.</string>
+    <!-- Quiz tab row button -->
+    <string name="start">Start</string>
+    <!-- Quiz tab row: quiz left in the middle. %1$d answered, %2$d questions -->
+    <string name="quiz_paused">Paused at %1$d/%2$d</string>
+    <!-- DLG-01 title -->
+    <string name="quit_title">Quit quiz?</string>
+    <!-- DLG-01 body when progress is kept -->
+    <string name="quit_body_saved">Your progress is saved — you can pick up where you left off.</string>
+    <!-- DLG-01 body when nothing is kept -->
+    <string name="quit_body_lost">Your answers in this round won\'t be saved.</string>
+    <!-- DLG-01 button: stay in the quiz -->
+    <string name="keep_going">Keep going</string>
+    <!-- DLG-01 button: leave the quiz -->
+    <string name="quit">Quit</string>
+    <!-- DLG-04 title -->
+    <string name="resume_title">Continue your quiz?</string>
+    <!-- DLG-04 body. %1$d answered, %2$d questions, %3$d correct -->
+    <string name="resume_body">Last time you answered %1$d of %2$d (%3$d correct). Continue, or start a new quiz?</string>
+    <!-- DLG-04 button: continue -->
+    <string name="resume_continue">Continue</string>
+    <!-- DLG-04 button: new quiz -->
+    <string name="resume_restart">Start over</string>
+    <!-- Snackbar after leaving a quiz with progress kept -->
+    <string name="snack_quiz_saved">Quiz progress saved</string>
+    <!-- Question type A -->
+    <string name="question_a">What does this sign mean?</string>
+    <!-- Question type B -->
+    <string name="question_b">Which word means this?</string>
+    <!-- Question type C -->
+    <string name="question_c">Which word did you hear?</string>
+    <!-- Type C: the big speaker button, TalkBack label -->
+    <string name="listen_again">Tap to listen again</string>
+    <!-- Feedback panel speaker button, TalkBack label -->
+    <string name="play_word">Play the word</string>
+    <!-- Feedback panel title, right answer -->
+    <string name="answer_correct">Correct!</string>
+    <!-- Feedback panel title, wrong answer -->
+    <string name="answer_wrong">Not quite</string>
+    <!-- Feedback panel button to the next question -->
+    <string name="next">Next</string>
+    <!-- Feedback panel button after the last question -->
+    <string name="see_results">See results</string>
+    <!-- Result message 100% -->
+    <string name="grade_perfect">Perfect!</string>
+    <!-- Result message 80~99% -->
+    <string name="grade_great">Great job!</string>
+    <!-- Result message 50~79% -->
+    <string name="grade_good">Nice work — keep going!</string>
+    <!-- Result message 0~49% -->
+    <string name="grade_keep">Keep practicing. You\'ve got this!</string>
+    <!-- Result: shown instead of the missed list at 100% -->
+    <string name="all_right">You got every sign right.</string>
+    <!-- Result: title of the missed list -->
+    <string name="missed">Missed</string>
+    <!-- Result: save every missed card -->
+    <string name="save_all">Save all</string>
+    <!-- Result: badge for a new best score -->
+    <string name="new_best">New best!</string>
+    <!-- Result: quiz again on the missed cards only -->
+    <string name="retry_mistakes">Retry mistakes</string>
+    <!-- Result: new quiz on the same category -->
+    <string name="new_quiz">New quiz</string>
+    <!-- Snackbar after Save all on the result page. %d = cards added -->
+    <plurals name="snack_saved_n">
+        <item quantity="one">%d sign saved</item>
+        <item quantity="other">%d signs saved</item>
+    </plurals>
 </resources>

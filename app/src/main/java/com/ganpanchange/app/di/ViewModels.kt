@@ -5,6 +5,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.ganpanchange.app.ui.AppViewModel
 import com.ganpanchange.app.ui.screen.learn.LearnViewModel
+import com.ganpanchange.app.ui.screen.quiz.QuizHomeViewModel
 import com.ganpanchange.app.ui.screen.saved.SavedViewModel
 import com.ganpanchange.app.ui.screen.settings.SettingsViewModel
 import com.ganpanchange.app.ui.screen.viewer.ViewerViewModel
@@ -27,6 +28,10 @@ object ViewModels {
 
     fun settings(container: AppContainer): ViewModelProvider.Factory = viewModelFactory {
         initializer { SettingsViewModel(container.settingsService, container.speaker) }
+    }
+
+    fun quizHome(container: AppContainer): ViewModelProvider.Factory = viewModelFactory {
+        initializer { QuizHomeViewModel(container.quizService, container.contentService, container.speaker) }
     }
 
     fun viewer(container: AppContainer, deck: DeckId, startId: SignId?): ViewModelProvider.Factory = viewModelFactory {
