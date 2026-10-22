@@ -34,9 +34,16 @@ android {
         }
         release {
             buildConfigField("String", "DEFAULT_LANGUAGE", "\"en\"")
+            // R8 shrinking for the release candidate (D24).
             optimization {
-                enable = false
+                enable = true
+                keepRules {
+                    files.add(file("proguard-rules.pro"))
+                }
             }
+            // TEMPORARY: signed with the debug key so the release build can be installed and tested.
+            // Replace with the real upload key before publishing.
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
 
