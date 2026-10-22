@@ -10,9 +10,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -68,7 +68,7 @@ fun TabTopBar(
             .fillMaxWidth()
             .scrolledShadow(scrolled)
             .background(GanpanColors.background)
-            .height(BarHeight)
+            .heightIn(min = BarHeight)
             .padding(start = 20.dp, end = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -110,7 +110,7 @@ fun SubTopBar(
             .fillMaxWidth()
             .scrolledShadow(scrolled)
             .background(GanpanColors.background)
-            .height(BarHeight)
+            .heightIn(min = BarHeight)
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -152,7 +152,7 @@ fun GanpanBottomBar(selected: MainTab, onSelect: (MainTab) -> Unit, modifier: Mo
             .ganpanShadow(GanpanShadow.Sh2, shape)
             .background(GanpanColors.surface, shape)
             .windowInsetsPadding(WindowInsets.navigationBars)
-            .height(68.dp)
+            .heightIn(min = 68.dp)   // grows with large system fonts (NFR-23, QA-02)
             .padding(horizontal = 12.dp)
             .selectableGroup()
             .testTag(BottomBarTag),
@@ -163,7 +163,8 @@ fun GanpanBottomBar(selected: MainTab, onSelect: (MainTab) -> Unit, modifier: Mo
             Column(
                 modifier = Modifier
                     .weight(1f)
-                    .fillMaxHeight()
+                    .heightIn(min = 68.dp)
+                    .padding(vertical = 6.dp)
                     .clip(GanpanShapes.listItem)
                     .selectable(isSelected, role = Role.Tab, onClick = { onSelect(tab) }),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -184,6 +185,7 @@ fun GanpanBottomBar(selected: MainTab, onSelect: (MainTab) -> Unit, modifier: Mo
                     style = if (isSelected) GanpanType.navLabelSelected else GanpanType.navLabel,
                     color = color,
                     maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }

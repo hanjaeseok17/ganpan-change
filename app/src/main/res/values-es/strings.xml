@@ -18,7 +18,7 @@
     <string name="save_sign">Añadir a Favoritos</string>
     <string name="unsave_sign">Quitar de Favoritos</string>
     <string name="play_pronunciation">Escuchar cómo se pronuncia</string>
-    <string name="playing">Sonando</string>
+    <string name="playing">Reproduciendo</string>
     <string name="sign_photo">Foto de un letrero: %1$s</string>
     <string name="sign_photo_ai">Foto de un letrero hecha con IA: %1$s</string>
     <string name="sign_drawn">Letrero: %1$s</string>
