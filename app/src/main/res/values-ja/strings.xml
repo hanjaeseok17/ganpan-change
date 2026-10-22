@@ -62,4 +62,22 @@
     <string name="voice_checking">確認中…</string>
     <string name="voice_ready">使用できます</string>
     <string name="voice_missing">未インストール</string>
+    <string name="section_learning">学習</string>
+    <string name="show_romanization">ローマ字の読みを表示</string>
+    <string name="romanization_example">例：yakguk</string>
+    <string name="language_row">言語 · Language</string>
+    <string name="language_name">日本語</string>
+    <string name="section_help">ヘルプ</string>
+    <string name="replay_intro">アプリの紹介をもう一度見る</string>
+    <string name="section_data">データ</string>
+    <string name="reset_progress">学習記録をリセット</string>
+    <string name="reset_progress_sub">お気に入り、進み具合、クイズの成績</string>
+    <string name="section_about">このアプリについて</string>
+    <string name="version">バージョン</string>
+    <string name="licenses">オープンソースライセンス</string>
+    <string name="reset_title">学習記録をすべてリセットしますか？</string>
+    <string name="reset_body">お気に入り、カテゴリーごとの進み具合、クイズの成績が消えます。元には戻せません。</string>
+    <string name="reset_confirm">リセット</string>
+    <string name="cancel">キャンセル</string>
+    <string name="snack_reset">学習記録をリセットしました</string>
 </resources>

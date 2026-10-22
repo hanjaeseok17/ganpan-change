@@ -37,6 +37,9 @@ sealed interface Route
 /** SCR-40. */
 @Serializable data object Settings : Route
 
+/** Open-source licences, from Settings. */
+@Serializable data object Licenses : Route
+
 /** SCR-50 photo translation. */
 @Serializable data class Scan(val mode: ScanMode) : Route
 

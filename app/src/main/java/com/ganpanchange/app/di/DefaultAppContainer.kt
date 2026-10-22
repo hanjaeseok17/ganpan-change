@@ -15,6 +15,7 @@ import com.ganpanchange.domain.port.Clock
 import com.ganpanchange.domain.port.Speaker
 import com.ganpanchange.domain.service.DeckService
 import com.ganpanchange.domain.service.SavedService
+import com.ganpanchange.domain.service.SettingsService
 import kotlin.random.Random
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -42,4 +43,6 @@ class DefaultAppContainer(private val app: Application) : AppContainer {
     override val savedService: SavedService by lazy { SavedService(userDataStore, clock) }
 
     override val speaker: Speaker by lazy { AndroidSpeaker(app, assets, io) }
+
+    override val settingsService: SettingsService by lazy { SettingsService(userDataStore) }
 }

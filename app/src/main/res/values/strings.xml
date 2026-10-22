@@ -124,4 +124,40 @@
     <string name="voice_ready">Ready</string>
     <!-- Settings row subtitle: no Korean voice -->
     <string name="voice_missing">Not installed</string>
+    <!-- Settings section label (shown in capitals) -->
+    <string name="section_learning">Learning</string>
+    <!-- Settings switch: show the Latin-letter reading on cards -->
+    <string name="show_romanization">Show romanization</string>
+    <!-- Subtitle under Show romanization -->
+    <string name="romanization_example">e.g. yakguk</string>
+    <!-- Settings row that opens the language picker; always also says Language so it can be found in any UI language -->
+    <string name="language_row">Language · 언어</string>
+    <!-- Name of this UI language, shown under the Language row -->
+    <string name="language_name">English</string>
+    <!-- Settings section label -->
+    <string name="section_help">Help</string>
+    <!-- Settings row: show the onboarding again -->
+    <string name="replay_intro">Replay intro</string>
+    <!-- Settings section label -->
+    <string name="section_data">Data</string>
+    <!-- Settings row (red): delete saved cards, positions and quiz scores -->
+    <string name="reset_progress">Reset progress</string>
+    <!-- Subtitle under Reset progress -->
+    <string name="reset_progress_sub">Saved signs, positions and quiz scores</string>
+    <!-- Settings section label -->
+    <string name="section_about">About</string>
+    <!-- Settings row: app version -->
+    <string name="version">Version</string>
+    <!-- Settings row and screen title: open-source licenses -->
+    <string name="licenses">Open-source licenses</string>
+    <!-- DLG-02 title -->
+    <string name="reset_title">Reset all progress?</string>
+    <!-- DLG-02 body -->
+    <string name="reset_body">Saved signs, where you stopped in each category and quiz scores will be deleted. This can’t be undone.</string>
+    <!-- DLG-02 red button -->
+    <string name="reset_confirm">Reset</string>
+    <!-- Dialog button -->
+    <string name="cancel">Cancel</string>
+    <!-- Snackbar after Reset progress -->
+    <string name="snack_reset">Progress reset</string>
 </resources>

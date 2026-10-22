@@ -16,6 +16,7 @@ import com.ganpanchange.domain.model.UserData
 import com.ganpanchange.domain.service.ContentService
 import com.ganpanchange.domain.service.DeckService
 import com.ganpanchange.domain.service.SavedService
+import com.ganpanchange.domain.service.SettingsService
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
 import kotlin.random.Random
@@ -39,7 +40,7 @@ class ViewerViewModelTest {
         store.update { data }
         val contentService = ContentService(FakeContentSource.of(content), FakePhotoCatalog(content.photos))
         contentService.load()
-        return ViewerViewModel(deck, start, DeckService(contentService, store, Random(3)), contentService, SavedService(store) { 1_000L }, speaker)
+        return ViewerViewModel(deck, start, DeckService(contentService, store, Random(3)), contentService, SavedService(store) { 1_000L }, speaker, SettingsService(store))
     }
 
     private fun ViewerViewModel.ready() = assertIs<ViewerUiState.Ready>(state.value)
@@ -136,6 +137,13 @@ class ViewerViewModelTest {
             assertEquals(ViewerEffect.VoiceMissing, awaitItem())
         }
         assertTrue(speaker.spoken.isEmpty())
+    }
+
+    @Test fun `SET-01 로마자를 끄면 열린 카드의 발음 칩이 바로 바뀐다`() = runTest {
+        val v = vm()
+        assertEquals("f0", v.ready().cards[0].pronunciation)
+        SettingsService(store).setShowRomanization(false)
+        assertEquals(null, v.ready().cards[0].pronunciation)
     }
 
     @Test fun `빈 Saved 덱이면 닫기`() = runTest {

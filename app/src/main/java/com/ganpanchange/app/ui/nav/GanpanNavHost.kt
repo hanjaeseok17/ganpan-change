@@ -36,6 +36,8 @@ import com.ganpanchange.app.ui.component.SubTopBar
 import com.ganpanchange.app.ui.component.TabTopBar
 import com.ganpanchange.app.ui.screen.learn.LearnRoute
 import com.ganpanchange.app.ui.screen.saved.SavedRoute
+import com.ganpanchange.app.ui.screen.settings.LicensesScreen
+import com.ganpanchange.app.ui.screen.settings.SettingsRoute
 import com.ganpanchange.app.ui.component.GanpanSnackbarHost
 import com.ganpanchange.app.ui.component.SnackbarPlace
 import androidx.compose.material3.SnackbarHostState
@@ -86,7 +88,10 @@ fun GanpanNavHost(
         composable<QuizResult> { entry ->
             Placeholder(entry.toRoute<QuizResult>().deck, R.drawable.ms_close, R.string.close, go::back)
         }
-        composable<Settings> { Placeholder(stringResource(R.string.settings), R.drawable.ms_arrow_back, R.string.back, go::back) }
+        composable<Settings> {
+            SettingsRoute(onBack = go::back, onLanguage = go::openLanguage, onReplayIntro = go::replayOnboarding, onLicenses = go::openLicenses)
+        }
+        composable<Licenses> { LicensesScreen(onBack = go::back) }
         composable<Language> { entry ->
             val first = entry.toRoute<Language>().first
             Placeholder("", R.drawable.ms_arrow_back, R.string.back, if (first) null else go::back)

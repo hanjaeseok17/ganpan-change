@@ -66,4 +66,22 @@
     <string name="voice_checking">Comprobando…</string>
     <string name="voice_ready">Disponible</string>
     <string name="voice_missing">No instalada</string>
+    <string name="section_learning">Aprendizaje</string>
+    <string name="show_romanization">Mostrar la pronunciación en letras latinas</string>
+    <string name="romanization_example">p. ej. yakguk</string>
+    <string name="language_row">Idioma · Language</string>
+    <string name="language_name">Español</string>
+    <string name="section_help">Ayuda</string>
+    <string name="replay_intro">Volver a ver la introducción</string>
+    <string name="section_data">Datos</string>
+    <string name="reset_progress">Borrar mi progreso</string>
+    <string name="reset_progress_sub">Favoritos, por dónde ibas y notas de los tests</string>
+    <string name="section_about">Información</string>
+    <string name="version">Versión</string>
+    <string name="licenses">Licencias de código abierto</string>
+    <string name="reset_title">¿Borrar todo tu progreso?</string>
+    <string name="reset_body">Se borrarán tus favoritos, por dónde ibas en cada tema y las notas de los tests. No hay vuelta atrás.</string>
+    <string name="reset_confirm">Borrar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="snack_reset">Progreso borrado</string>
 </resources>

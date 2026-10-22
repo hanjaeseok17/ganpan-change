@@ -23,6 +23,8 @@ class Navigator(private val nav: NavHostController) {
 
     fun openSettings() = nav.navigate(Settings) { launchSingleTop = true }
 
+    fun openLicenses() = nav.navigate(Licenses) { launchSingleTop = true }
+
     fun openLanguage() = nav.navigate(Language(first = false)) { launchSingleTop = true }
 
     fun replayOnboarding() = nav.navigate(Onboarding(first = false)) { launchSingleTop = true }

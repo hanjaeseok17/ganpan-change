@@ -62,4 +62,22 @@
     <string name="voice_checking">检测中…</string>
     <string name="voice_ready">可以使用</string>
     <string name="voice_missing">未安装</string>
+    <string name="section_learning">学习</string>
+    <string name="show_romanization">显示罗马音</string>
+    <string name="romanization_example">例：yakguk</string>
+    <string name="language_row">语言 · Language</string>
+    <string name="language_name">简体中文</string>
+    <string name="section_help">帮助</string>
+    <string name="replay_intro">重新看一遍介绍</string>
+    <string name="section_data">数据</string>
+    <string name="reset_progress">清空学习记录</string>
+    <string name="reset_progress_sub">收藏、学习进度和测验成绩</string>
+    <string name="section_about">关于</string>
+    <string name="version">版本</string>
+    <string name="licenses">开源许可</string>
+    <string name="reset_title">确定清空所有学习记录吗？</string>
+    <string name="reset_body">收藏、各分类的学习进度和测验成绩都会被删除，而且无法恢复。</string>
+    <string name="reset_confirm">清空</string>
+    <string name="cancel">取消</string>
+    <string name="snack_reset">学习记录已清空</string>
 </resources>

@@ -5,6 +5,7 @@ import com.ganpanchange.domain.service.ContentService
 import com.ganpanchange.domain.port.Speaker
 import com.ganpanchange.domain.service.DeckService
 import com.ganpanchange.domain.service.SavedService
+import com.ganpanchange.domain.service.SettingsService
 
 /**
  * Composition root (rule D2): the only place that builds adapters and services and hands them to ViewModels.
@@ -16,4 +17,5 @@ interface AppContainer {
     val deckService: DeckService
     val savedService: SavedService
     val speaker: Speaker
+    val settingsService: SettingsService
 }

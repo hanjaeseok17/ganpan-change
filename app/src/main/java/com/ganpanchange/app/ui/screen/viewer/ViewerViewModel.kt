@@ -17,6 +17,7 @@ import com.ganpanchange.domain.service.DeckService
 import com.ganpanchange.domain.port.Speaker
 import com.ganpanchange.domain.service.DeckSession
 import com.ganpanchange.domain.service.SavedService
+import com.ganpanchange.domain.service.SettingsService
 import com.ganpanchange.domain.service.UndoToken
 import com.ganpanchange.domain.text.PronunciationLine
 import com.ganpanchange.domain.text.TextResolver
@@ -45,6 +46,7 @@ class ViewerViewModel(
     private val content: ContentService,
     private val saved: SavedService,
     private val speaker: Speaker,
+    private val settings: SettingsService,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow<ViewerUiState>(ViewerUiState.Loading)
@@ -59,6 +61,7 @@ class ViewerViewModel(
     private var loaded: Content? = null
     private var hintHidden = true
     private var savedIds: Set<SignId> = emptySet()
+    private var showRomanization = true
 
     init {
         viewModelScope.launch {
@@ -76,6 +79,13 @@ class ViewerViewModel(
             // The voice check finishing or a recording ending changes what the 🔊 buttons show.
             combine(speaker.status, speaker.playing) { _, playing -> playing }.collect { playing ->
                 _state.update { if (it is ViewerUiState.Ready) it.copy(playingId = playing, speakable = speakable(it.cards)) else it }
+            }
+        }
+        viewModelScope.launch {
+            // FR-60: the pronunciation chip follows the setting at once, even on an open card.
+            settings.showRomanization.collect { show ->
+                showRomanization = show
+                session?.let(::publish)
             }
         }
         viewModelScope.launch {
@@ -161,7 +171,7 @@ class ViewerViewModel(
         return ViewerCard(
             sign = sign,
             photo = c.photosOf(sign.id).firstOrNull(),
-            pronunciation = PronunciationLine.of(sign, showRomanization = true),   // FR-60 setting arrives with Settings (Phase 4)
+            pronunciation = PronunciationLine.of(sign, showRomanization),
             meaning = text.meaning(sign.id, lang),
             note = text.note(sign.id, lang),
             loanword = sign.loanword,
