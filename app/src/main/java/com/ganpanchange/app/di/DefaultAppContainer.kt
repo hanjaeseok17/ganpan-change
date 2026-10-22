@@ -12,6 +12,8 @@ import com.ganpanchange.app.adapter.store.DataStoreUserDataStore
 import com.ganpanchange.domain.port.UserDataStore
 import com.ganpanchange.domain.service.ContentService
 import com.ganpanchange.domain.port.Clock
+import com.ganpanchange.app.adapter.AppCompatAppLanguage
+import com.ganpanchange.domain.port.AppLanguage
 import com.ganpanchange.domain.port.Speaker
 import com.ganpanchange.domain.service.DeckService
 import com.ganpanchange.domain.service.SavedService
@@ -48,4 +50,6 @@ class DefaultAppContainer(private val app: Application) : AppContainer {
     override val settingsService: SettingsService by lazy { SettingsService(userDataStore) }
 
     override val quizService: QuizService by lazy { QuizService(contentService, userDataStore, speaker, Random.Default, clock) }
+
+    override val appLanguage: AppLanguage = AppCompatAppLanguage()
 }

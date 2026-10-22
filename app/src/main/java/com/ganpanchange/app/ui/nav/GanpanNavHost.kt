@@ -34,7 +34,9 @@ import com.ganpanchange.app.ui.component.GanpanBottomBar
 import com.ganpanchange.app.ui.component.MainTab
 import com.ganpanchange.app.ui.component.SubTopBar
 import com.ganpanchange.app.ui.component.TabTopBar
+import com.ganpanchange.app.ui.screen.language.LanguageRoute
 import com.ganpanchange.app.ui.screen.learn.LearnRoute
+import com.ganpanchange.app.ui.screen.onboarding.OnboardingRoute
 import com.ganpanchange.app.ui.screen.quiz.QuizHomeRoute
 import com.ganpanchange.app.ui.screen.quiz.QuizRoute
 import com.ganpanchange.app.ui.screen.quiz.ResultRoute
@@ -123,11 +125,12 @@ fun GanpanNavHost(
         composable<Licenses> { LicensesScreen(onBack = go::back) }
         composable<Language> { entry ->
             val first = entry.toRoute<Language>().first
-            Placeholder("", R.drawable.ms_arrow_back, R.string.back, if (first) null else go::back)
+            LanguageRoute(first, onBack = go::back, onDone = { if (first) go.firstLaunchDone() else go.back() })
         }
         composable<Onboarding> { entry ->
             val first = entry.toRoute<Onboarding>().first
-            Placeholder("", R.drawable.ms_close, R.string.close, if (first) null else go::back)
+            // First launch goes on to the language picker; Replay intro from Settings does too, with a back button (SET-05).
+            OnboardingRoute(onDone = { if (first) go.firstLaunchToLanguage() else go.replayDoneToLanguage() })
         }
         composable<Scan> { Placeholder("", R.drawable.ms_close, R.string.close, go::back) }
     }

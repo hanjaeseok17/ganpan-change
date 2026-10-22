@@ -245,4 +245,26 @@
         <item quantity="one">%d sign saved</item>
         <item quantity="other">%d signs saved</item>
     </plurals>
+    <!-- Onboarding page 1 title -->
+    <string name="onb1_title">Read real Korean street signs</string>
+    <!-- Onboarding page 1 text -->
+    <string name="onb1_body">Swipe through signs from Korea’s hot spots and landmarks. About 5 minutes a session.</string>
+    <!-- Onboarding page 2 title -->
+    <string name="onb2_title">Swipe for the next sign</string>
+    <!-- Onboarding page 2 text -->
+    <string name="onb2_body">Swipe left for the next sign, right to go back. Tap a card to see its meaning.</string>
+    <!-- Onboarding page 3 title -->
+    <string name="onb3_title">Test yourself</string>
+    <!-- Onboarding page 3 text -->
+    <string name="onb3_body">Take quick quizzes and save the signs you miss.</string>
+    <!-- Onboarding: skip to the end -->
+    <string name="skip">Skip</string>
+    <!-- Onboarding last page button -->
+    <string name="get_started">Get started</string>
+    <!-- Language picker title -->
+    <string name="lang_title">Choose your language</string>
+    <!-- Language picker subtitle -->
+    <string name="lang_body">You can change it anytime in Settings.</string>
+    <!-- Language picker button -->
+    <string name="lang_go">Get started</string>
 </resources>

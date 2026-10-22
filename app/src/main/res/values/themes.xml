@@ -7,4 +7,11 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>
+
+    <!-- SCR-00 splash (SplashScreen API): pink background, white icon; stays until the card data is ready. -->
+    <style name="Theme.Ganpan.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/ganpan_primary</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash</item>
+        <item name="postSplashScreenTheme">@style/Theme.Ganpan</item>
+    </style>
 </resources>

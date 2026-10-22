@@ -129,4 +129,15 @@
         <item quantity="many">%d letreros guardados</item>
         <item quantity="other">%d letreros guardados</item>
     </plurals>
+    <string name="onb1_title">Aprende a leer los letreros de Corea</string>
+    <string name="onb1_body">Desliza y descubre los letreros de las zonas más populares y los sitios imprescindibles. Con 5 minutos al día basta.</string>
+    <string name="onb2_title">Desliza para pasar</string>
+    <string name="onb2_body">Desliza a la izquierda para ver el siguiente y a la derecha para volver. Toca la tarjeta para ver qué significa.</string>
+    <string name="onb3_title">Comprueba lo que sabes</string>
+    <string name="onb3_body">Haz tests rápidos y guarda en Favoritos los letreros que se te resistan.</string>
+    <string name="skip">Saltar</string>
+    <string name="get_started">¡Empezar!</string>
+    <string name="lang_title">Elige tu idioma</string>
+    <string name="lang_body">Puedes cambiarlo cuando quieras en Ajustes.</string>
+    <string name="lang_go">¡Empezar!</string>
 </resources>

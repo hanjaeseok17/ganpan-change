@@ -5,6 +5,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.ganpanchange.app.ui.AppViewModel
 import com.ganpanchange.app.ui.screen.learn.LearnViewModel
+import com.ganpanchange.app.ui.screen.onboarding.OnboardingViewModel
 import com.ganpanchange.app.ui.screen.quiz.QuizHomeViewModel
 import com.ganpanchange.app.ui.screen.quiz.QuizViewModel
 import com.ganpanchange.app.ui.screen.quiz.ResultViewModel
@@ -17,7 +18,7 @@ import com.ganpanchange.domain.model.SignId
 /** ViewModel factories: services come from the container through constructors (rule D1, D2). */
 object ViewModels {
     fun app(container: AppContainer): ViewModelProvider.Factory = viewModelFactory {
-        initializer { AppViewModel(container.contentService) }
+        initializer { AppViewModel(container.contentService, container.userDataStore) }
     }
 
     fun learn(container: AppContainer): ViewModelProvider.Factory = viewModelFactory {
@@ -42,6 +43,10 @@ object ViewModels {
 
     fun result(container: AppContainer, total: Int, correct: Int, missed: List<SignId>, newBest: Boolean): ViewModelProvider.Factory =
         viewModelFactory { initializer { ResultViewModel(total, correct, missed, newBest, container.savedService, container.contentService) } }
+
+    fun onboarding(container: AppContainer): ViewModelProvider.Factory = viewModelFactory {
+        initializer { OnboardingViewModel(container.settingsService, container.contentService) }
+    }
 
     fun viewer(container: AppContainer, deck: DeckId, startId: SignId?): ViewModelProvider.Factory = viewModelFactory {
         initializer { ViewerViewModel(deck, startId, container.deckService, container.contentService, container.savedService, container.speaker, container.settingsService) }

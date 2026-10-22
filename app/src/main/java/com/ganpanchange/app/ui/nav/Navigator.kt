@@ -34,5 +34,8 @@ class Navigator(private val nav: NavHostController) {
     /** First launch: onboarding → language → tabs, and none of them stay behind (back then leaves the app). */
     fun firstLaunchToLanguage() = nav.navigate(Language(first = true)) { popUpTo<Onboarding> { inclusive = true } }
 
+    /** Replay intro finished: the language picker (with back) takes the intro's place, back leads to Settings. */
+    fun replayDoneToLanguage() = nav.navigate(Language(first = false)) { popUpTo<Onboarding> { inclusive = true } }
+
     fun firstLaunchDone() = nav.navigate(Tabs()) { popUpTo<Language> { inclusive = true } }
 }

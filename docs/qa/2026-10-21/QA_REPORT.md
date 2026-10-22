@@ -17,7 +17,7 @@
 
 ## 2. 발견한 문제
 
-### QA-01 · 중간 · 스플래시가 끝난 뒤 로딩 화면이 한 번 더 나옴
+### QA-01 · 중간 · 스플래시가 끝난 뒤 로딩 화면이 한 번 더 나옴 — ✅ 해결 (2026-10-22, 스플래시를 데이터 준비까지 유지, 근거 ../2026-10-22/d16_1_splash.png)
 - **근거**: [start_01_splash.png](start_01_splash.png) → [start_02_spinner_after_splash.png](start_02_spinner_after_splash.png) → [start_03_tabs.png](start_03_tabs.png)
 - **설명**:
   - 시스템 스플래시("간" 아이콘)가 사라진 뒤 빈 화면에 작은 분홍 로딩 원이 약 0.7초 보이고, 그다음 탭 화면이 나온다.

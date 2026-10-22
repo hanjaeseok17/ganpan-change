@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Splash icon (PRD SCR-00): white rounded square (25% corners) with the pink sign and a white "간".
+     Same plate and glyph paths as ic_launcher_foreground, colours swapped. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="@color/ganpan_on_primary"
+        android:pathData="M39,24h30a15,15 0,0 1,15,15v30a15,15 0,0 1,-15,15h-30a15,15 0,0 1,-15,-15v-30a15,15 0,0 1,15,-15z" />
+    <path
+        android:fillColor="@color/ganpan_primary"
+        android:pathData="M32.4,42.22h43.2a4.32,4.32 0,0 1,4.32,4.32v14.92a4.32,4.32 0,0 1,-4.32,4.32h-43.2a4.32,4.32 0,0 1,-4.32,-4.32v-14.92a4.32,4.32 0,0 1,4.32,-4.32z" />
+    <path
+        android:fillColor="@color/ganpan_on_primary"
+        android:pathData="M57.39 58.34L57.39 44.02L60.89 44.02L60.89 58.34L57.39 58.34ZM59.94 52.23L59.94 49.40L63.42 49.40L63.42 52.23L59.94 52.23ZM51.69 47.26L51.69 45.49L55.40 45.49Q55.40 48.32 54.35 50.51Q53.29 52.70 51.20 54.23Q49.12 55.75 46.03 56.59L46.03 56.59L44.58 53.85Q47.02 53.22 48.60 52.22Q50.18 51.21 50.93 49.95Q51.69 48.69 51.69 47.26L51.69 47.26ZM45.49 48.25L45.49 45.49L53.59 45.49L53.59 48.25L45.49 48.25ZM47.54 63.98L47.54 61.21L61.47 61.21L61.47 63.98L47.54 63.98ZM47.54 62.49L47.54 56.89L51.04 56.89L51.04 62.49L47.54 62.49Z" />
+</vector>

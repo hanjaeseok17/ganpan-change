@@ -123,4 +123,15 @@
     <plurals name="snack_saved_n">
         <item quantity="other">%d枚をお気に入りに追加しました</item>
     </plurals>
+    <string name="onb1_title">韓国の看板、読めるようになろう</string>
+    <string name="onb1_body">人気スポットや観光名所の看板を、スワイプでどんどん覚えましょう。1日5分でOK。</string>
+    <string name="onb2_title">スワイプで次の看板へ</string>
+    <string name="onb2_body">左にスワイプで次へ、右にスワイプで前に戻ります。カードをタップすると意味が見られます。</string>
+    <string name="onb3_title">クイズで力だめし</string>
+    <string name="onb3_body">サクッとクイズに挑戦して、まちがえた看板はお気に入りに入れておきましょう。</string>
+    <string name="skip">スキップ</string>
+    <string name="get_started">はじめる</string>
+    <string name="lang_title">言語を選んでください</string>
+    <string name="lang_body">あとから設定でいつでも変えられます。</string>
+    <string name="lang_go">はじめる</string>
 </resources>
