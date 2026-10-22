@@ -17,7 +17,10 @@ import com.ganpanchange.domain.port.AppLanguage
 import com.ganpanchange.domain.port.Speaker
 import com.ganpanchange.domain.service.DeckService
 import com.ganpanchange.domain.service.SavedService
+import com.ganpanchange.app.adapter.scan.MlKitTextRecognizer
+import com.ganpanchange.app.adapter.scan.MlKitTranslator
 import com.ganpanchange.domain.service.QuizService
+import com.ganpanchange.domain.service.ScanService
 import com.ganpanchange.domain.service.SettingsService
 import kotlin.random.Random
 import kotlinx.coroutines.CoroutineDispatcher
@@ -52,4 +55,6 @@ class DefaultAppContainer(private val app: Application) : AppContainer {
     override val quizService: QuizService by lazy { QuizService(contentService, userDataStore, speaker, Random.Default, clock) }
 
     override val appLanguage: AppLanguage = AppCompatAppLanguage()
+
+    override val scanService: ScanService by lazy { ScanService(MlKitTextRecognizer(io), MlKitTranslator(io), contentService) }
 }

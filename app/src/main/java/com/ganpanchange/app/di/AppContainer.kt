@@ -7,6 +7,7 @@ import com.ganpanchange.domain.port.Speaker
 import com.ganpanchange.domain.service.DeckService
 import com.ganpanchange.domain.service.SavedService
 import com.ganpanchange.domain.service.QuizService
+import com.ganpanchange.domain.service.ScanService
 import com.ganpanchange.domain.service.SettingsService
 
 /**
@@ -22,4 +23,5 @@ interface AppContainer {
     val settingsService: SettingsService
     val quizService: QuizService
     val appLanguage: AppLanguage
+    val scanService: ScanService
 }
