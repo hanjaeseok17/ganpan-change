@@ -41,8 +41,8 @@ android {
                     files.add(file("proguard-rules.pro"))
                 }
             }
-            // TEMPORARY: signed with the debug key so the release build can be installed and tested.
-            // Replace with the real upload key before publishing.
+            // Signed with the debug key: the app is not published, the release build is for demos and testing.
+            // A store upload would need its own upload key here.
             signingConfig = signingConfigs.getByName("debug")
         }
     }
