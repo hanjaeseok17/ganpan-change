@@ -36,6 +36,9 @@ import com.ganpanchange.app.ui.component.SubTopBar
 import com.ganpanchange.app.ui.component.TabTopBar
 import com.ganpanchange.app.ui.screen.learn.LearnRoute
 import com.ganpanchange.app.ui.screen.quiz.QuizHomeRoute
+import com.ganpanchange.app.ui.screen.quiz.QuizRoute
+import com.ganpanchange.app.ui.screen.quiz.ResultRoute
+import androidx.compose.runtime.collectAsState
 import com.ganpanchange.app.ui.screen.saved.SavedRoute
 import com.ganpanchange.app.ui.screen.settings.LicensesScreen
 import com.ganpanchange.app.ui.screen.settings.SettingsRoute
@@ -53,6 +56,10 @@ private const val SLIDE_MS = 300
 private const val TAB_FADE_MS = 150
 
 const val TabContentTag = "tabContent"
+
+/** One-off message a screen leaves for the tabs frame when it closes (savedStateHandle key and value). */
+private const val SNACK_KEY = "snack"
+private const val SNACK_QUIZ_SAVED = "quizSaved"
 
 /**
  * All destinations (PRD §4.3.4). Sub-screens slide in from the right (300ms); the three tabs share one
@@ -75,7 +82,9 @@ fun GanpanNavHost(
         popExitTransition = { slideOutOfContainer(SlideDirection.End, tween(SLIDE_MS)) },
     ) {
         composable<Tabs> { entry ->
-            TabsScreen(initial = entry.toRoute<Tabs>().tab, go = go)
+            val handoff = entry.savedStateHandle
+            val pending by handoff.getStateFlow<String?>(SNACK_KEY, null).collectAsState()
+            TabsScreen(initial = entry.toRoute<Tabs>().tab, go = go, pendingSnack = pending, onSnackShown = { handoff[SNACK_KEY] = null })
         }
         composable<Viewer> { entry ->
             val r = entry.toRoute<Viewer>()
@@ -84,10 +93,29 @@ fun GanpanNavHost(
             else ViewerRoute(deck, r.startId?.let(::SignId), onClose = go::back, onTakeQuiz = { go.openQuiz(it.key) })
         }
         composable<QuizRun> { entry ->
-            Placeholder(entry.toRoute<QuizRun>().deck, R.drawable.ms_close, R.string.close, go::back)
+            val r = entry.toRoute<QuizRun>()
+            val deck = DeckId.parse(r.deck)
+            if (deck == null) LaunchedEffect(Unit) { go.back() }
+            else QuizRoute(
+                deck, r.retryIds?.map(::SignId),
+                onClose = { kept ->
+                    // "Quiz progress saved" shows on the screen the quiz returns to (tabs frame).
+                    if (kept) nav.previousBackStackEntry?.savedStateHandle?.set(SNACK_KEY, SNACK_QUIZ_SAVED)
+                    go.back()
+                },
+                onFinished = { res ->
+                    go.showResult(QuizResult(res.deck.key, res.total, res.correct, res.missed.map { it.value }, res.newBest, res.retry))
+                },
+            )
         }
         composable<QuizResult> { entry ->
-            Placeholder(entry.toRoute<QuizResult>().deck, R.drawable.ms_close, R.string.close, go::back)
+            val r = entry.toRoute<QuizResult>()
+            ResultRoute(
+                total = r.total, correct = r.correct, missed = r.missed.map(::SignId), newBest = r.newBest,
+                onDone = go::back,
+                onRetry = { ids -> go.replaceResultWithQuiz(r.deck, ids.map { it.value }) },
+                onNewQuiz = { go.replaceResultWithQuiz(r.deck) },
+            )
         }
         composable<Settings> {
             SettingsRoute(onBack = go::back, onLanguage = go::openLanguage, onReplayIntro = go::replayOnboarding, onLicenses = go::openLicenses)
@@ -110,11 +138,18 @@ fun GanpanNavHost(
  * Back on Quiz or Saved goes to Learn; back on Learn leaves the app (PRD §4.3.3).
  */
 @Composable
-private fun TabsScreen(initial: MainTab, go: Navigator) {
+private fun TabsScreen(initial: MainTab, go: Navigator, pendingSnack: String?, onSnackShown: () -> Unit) {
     var tab by rememberSaveable { mutableStateOf(initial) }
     BackHandler(enabled = tab != MainTab.Learn) { tab = MainTab.Learn }
     val snackbar = remember { SnackbarHostState() }
     var savedCount by remember { mutableStateOf<Int?>(null) }
+    val quizSaved = stringResource(R.string.snack_quiz_saved)
+    LaunchedEffect(pendingSnack) {
+        if (pendingSnack == SNACK_QUIZ_SAVED) {
+            onSnackShown()
+            snackbar.showSnackbar(quizSaved)
+        }
+    }
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize().statusBarsPadding()) {
             TabTopBar(

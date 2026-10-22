@@ -32,6 +32,8 @@ sealed interface Route
     val correct: Int,
     val missed: List<String>,
     val newBest: Boolean,
+    /** The finished round was a Retry: "Retry mistakes" again still retries. */
+    val retry: Boolean = false,
 ) : Route
 
 /** SCR-40. */
