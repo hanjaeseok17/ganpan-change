@@ -113,12 +113,17 @@ class NavigationTest {
     }
 
     @Test fun firstLaunchLanguageHasNoBackButtonAndLeavesNothingBehind() {
+        // Onboarding photos change forever, so Compose never idles: drive the clock by hand.
+        rule.mainClock.autoAdvance = false
         start(Onboarding(first = true))
+        rule.mainClock.advanceTimeBy(500)
         rule.onNodeWithContentDescription(res.getString(R.string.close)).assertDoesNotExist()
-        rule.runOnIdle { go.firstLaunchToLanguage() }
+        rule.runOnUiThread { go.firstLaunchToLanguage() }
+        rule.mainClock.advanceTimeBy(1_000)
         rule.onNodeWithContentDescription(res.getString(R.string.back)).assertDoesNotExist()
-        rule.runOnIdle { go.firstLaunchDone() }
-        rule.runOnIdle {
+        rule.runOnUiThread { go.firstLaunchDone() }
+        rule.mainClock.advanceTimeBy(1_000)
+        rule.runOnUiThread {
             val stack = nav.currentBackStack.value.filter { it.destination !is androidx.navigation.NavGraph }.mapNotNull { it.destination.route }
             assertEquals(listOf(true), stack.map { it.contains("Tabs") })
         }
