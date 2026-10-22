@@ -20,6 +20,6 @@ object ViewModels {
     }
 
     fun viewer(container: AppContainer, deck: DeckId, startId: SignId?): ViewModelProvider.Factory = viewModelFactory {
-        initializer { ViewerViewModel(deck, startId, container.deckService, container.contentService) }
+        initializer { ViewerViewModel(deck, startId, container.deckService, container.contentService, container.savedService) }
     }
 }

@@ -51,4 +51,11 @@
         <item quantity="many">¡Ya has visto los %d letreros!</item>
         <item quantity="other">¡Ya has visto los %d letreros!</item>
     </plurals>
+    <string name="snack_saved">Guardado en Favoritos</string>
+    <string name="snack_removed">Quitado de Favoritos</string>
+    <string name="undo">Deshacer</string>
+    <string name="no_saved">Aún no tienes favoritos</string>
+    <string name="no_saved_hint">Toca el ♡ de cualquier tarjeta y aparecerá aquí.</string>
+    <string name="browse_categories">Ver los temas</string>
+    <string name="study">Repasar</string>
 </resources>

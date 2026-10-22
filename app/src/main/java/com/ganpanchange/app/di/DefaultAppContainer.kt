@@ -10,7 +10,9 @@ import com.ganpanchange.app.adapter.media.AssetPhotoCatalog
 import com.ganpanchange.app.adapter.store.DataStoreUserDataStore
 import com.ganpanchange.domain.port.UserDataStore
 import com.ganpanchange.domain.service.ContentService
+import com.ganpanchange.domain.port.Clock
 import com.ganpanchange.domain.service.DeckService
+import com.ganpanchange.domain.service.SavedService
 import kotlin.random.Random
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -32,4 +34,8 @@ class DefaultAppContainer(private val app: Application) : AppContainer {
     }
 
     override val deckService: DeckService by lazy { DeckService(contentService, userDataStore, Random.Default) }
+
+    private val clock = Clock { System.currentTimeMillis() }
+
+    override val savedService: SavedService by lazy { SavedService(userDataStore, clock) }
 }

@@ -14,6 +14,7 @@ import com.ganpanchange.domain.model.SignId
 import com.ganpanchange.domain.model.UserData
 import com.ganpanchange.domain.service.ContentService
 import com.ganpanchange.domain.service.DeckService
+import com.ganpanchange.domain.service.SavedService
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
 import kotlin.random.Random
@@ -36,7 +37,7 @@ class ViewerViewModelTest {
         store.update { data }
         val contentService = ContentService(FakeContentSource.of(content), FakePhotoCatalog(content.photos))
         contentService.load()
-        return ViewerViewModel(deck, start, DeckService(contentService, store, Random(3)), contentService)
+        return ViewerViewModel(deck, start, DeckService(contentService, store, Random(3)), contentService, SavedService(store) { 1_000L })
     }
 
     private fun ViewerViewModel.ready() = assertIs<ViewerUiState.Ready>(state.value)
@@ -99,6 +100,19 @@ class ViewerViewModelTest {
     @Test fun `힌트 - 처음엔 보이고, 뒤집기와 스와이프를 해 봤으면 숨김`() = runTest {
         assertTrue(vm().ready().hintVisible)
         assertFalse(vm(data = UserData(hintFlipped = true, hintSwiped = true)).ready().hintVisible)
+    }
+
+    @Test fun `SAVE ♡ 저장 - 스낵바와 되돌리기, 상태에 저장 표시`() = runTest {
+        val v = vm()
+        v.effects.test {
+            v.onAction(ViewerAction.ToggleSave(SignId("f1")))
+            val e = awaitItem() as ViewerEffect.Snackbar
+            assertEquals(UiText.Res(R.string.snack_saved), e.message)
+            assertTrue(SignId("f1") in v.ready().savedIds)
+            v.onAction(ViewerAction.Undo(checkNotNull(e.undo)))
+            assertFalse(SignId("f1") in v.ready().savedIds)
+            assertTrue(store.current.saved.isEmpty())
+        }
     }
 
     @Test fun `빈 Saved 덱이면 닫기`() = runTest {

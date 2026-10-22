@@ -94,4 +94,18 @@
         <item quantity="one">You\'ve seen the only sign!</item>
         <item quantity="other">You\'ve seen all %d signs!</item>
     </plurals>
+    <!-- Snackbar after ♡ (prototype3 snSaved) -->
+    <string name="snack_saved">Saved to your list</string>
+    <!-- Snackbar after un-saving a card -->
+    <string name="snack_removed">Removed from Saved</string>
+    <!-- Snackbar action that undoes the last change -->
+    <string name="undo">Undo</string>
+    <!-- Saved tab empty state title -->
+    <string name="no_saved">No saved signs yet</string>
+    <!-- Saved tab empty state body -->
+    <string name="no_saved_hint">Tap ♡ on any card to save it here.</string>
+    <!-- Saved tab empty state button: go to the Learn tab -->
+    <string name="browse_categories">Browse categories</string>
+    <!-- Saved tab: open the saved cards in the viewer -->
+    <string name="study">Study</string>
 </resources>

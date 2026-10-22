@@ -60,6 +60,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.text.style.TextAlign
 import com.ganpanchange.app.ui.component.GanpanProgressBar
 import com.ganpanchange.app.ui.component.GanpanSnackbarHost
+import com.ganpanchange.app.ui.component.HeartButton
 import com.ganpanchange.app.ui.component.HintPill
 import com.ganpanchange.app.ui.component.RoundIconButton
 import com.ganpanchange.app.ui.component.SnackbarPlace
@@ -131,7 +132,7 @@ private fun ViewerContent(state: ViewerUiState.Ready, onAction: (ViewerAction) -
         ) { page ->
             val card = state.cards.getOrNull(page)
             if (card != null) {
-                FlipCard(card, flipped = flippedPage == page, onTap = {
+                FlipCard(card, flipped = flippedPage == page, saved = card.sign.id in state.savedIds, onToggleSave = { onAction(ViewerAction.ToggleSave(card.sign.id)) }, onTap = {
                     if (flippedPage != page) onAction(ViewerAction.Flipped)
                     flippedPage = if (flippedPage == page) null else page
                 })
@@ -167,7 +168,7 @@ private fun ViewerContent(state: ViewerUiState.Ready, onAction: (ViewerAction) -
  * or a page-sized card with the drawn sign. The "Tap to reveal" chip sits 28dp above the card's bottom.
  */
 @Composable
-internal fun CardFront(card: ViewerCard) {
+internal fun CardFront(card: ViewerCard, saved: Boolean, onToggleSave: () -> Unit) {
     BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         val cardModifier = if (card.photo != null) {
             val w = min(maxWidth - 24.dp, (maxHeight - 24.dp) * 3 / 4)
@@ -184,6 +185,7 @@ internal fun CardFront(card: ViewerCard) {
             if (card.photo != null) SignImage(card.sign, card.photo, PhotoFit.Whole, image.aspectRatio(3f / 4f))
             else SignImage(card.sign, null, PhotoFit.Whole, image)
             RevealChip(Modifier.align(Alignment.BottomCenter).padding(bottom = 16.dp))
+            HeartButton(saved, onToggleSave, Modifier.align(Alignment.TopEnd).padding(top = 10.dp, end = 10.dp))
         }
     }
 }

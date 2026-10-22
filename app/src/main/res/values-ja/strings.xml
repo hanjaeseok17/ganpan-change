@@ -47,4 +47,11 @@
     <plurals name="seen_all">
         <item quantity="other">%d枚ぜんぶ見ました！</item>
     </plurals>
+    <string name="snack_saved">お気に入りに追加しました</string>
+    <string name="snack_removed">お気に入りから外しました</string>
+    <string name="undo">元に戻す</string>
+    <string name="no_saved">お気に入りはまだありません</string>
+    <string name="no_saved_hint">カードの♡をタップすると、ここに追加されます。</string>
+    <string name="browse_categories">カテゴリーを見る</string>
+    <string name="study">見なおす</string>
 </resources>

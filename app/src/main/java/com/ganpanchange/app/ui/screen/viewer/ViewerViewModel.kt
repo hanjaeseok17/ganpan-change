@@ -15,6 +15,8 @@ import com.ganpanchange.domain.service.ContentService
 import com.ganpanchange.domain.service.ContentState
 import com.ganpanchange.domain.service.DeckService
 import com.ganpanchange.domain.service.DeckSession
+import com.ganpanchange.domain.service.SavedService
+import com.ganpanchange.domain.service.UndoToken
 import com.ganpanchange.domain.text.PronunciationLine
 import com.ganpanchange.domain.text.TextResolver
 import kotlinx.coroutines.channels.Channel
@@ -39,6 +41,7 @@ class ViewerViewModel(
     private val startId: SignId?,
     private val decks: DeckService,
     private val content: ContentService,
+    private val saved: SavedService,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow<ViewerUiState>(ViewerUiState.Loading)
@@ -52,6 +55,7 @@ class ViewerViewModel(
     private var session: DeckSession? = null
     private var loaded: Content? = null
     private var hintHidden = true
+    private var savedIds: Set<SignId> = emptySet()
 
     init {
         viewModelScope.launch {
@@ -64,6 +68,12 @@ class ViewerViewModel(
             }
             session = opened
             publish(opened)
+        }
+        viewModelScope.launch {
+            saved.savedIds.collect { ids ->
+                savedIds = ids.toSet()
+                _state.update { if (it is ViewerUiState.Ready) it.copy(savedIds = savedIds) else it }
+            }
         }
         viewModelScope.launch {
             decks.hintHidden.collect { hidden ->
@@ -86,6 +96,11 @@ class ViewerViewModel(
             ViewerAction.StartOver -> move { s ->
                 decks.restartShuffled(s).also { _effects.send(ViewerEffect.Snackbar(UiText.Res(R.string.snack_shuffled))) }
             }
+            is ViewerAction.ToggleSave -> viewModelScope.launch {
+                val r = saved.toggle(action.id)
+                _effects.send(ViewerEffect.Snackbar(UiText.Res(if (r.nowSaved) R.string.snack_saved else R.string.snack_removed), r.undo))
+            }
+            is ViewerAction.Undo -> viewModelScope.launch { saved.undo(action.token) }
             ViewerAction.Flipped -> viewModelScope.launch { decks.markFlipped() }
             ViewerAction.ToggleShuffle -> move { s ->
                 decks.toggleShuffle(s).also { next ->
@@ -114,6 +129,7 @@ class ViewerViewModel(
             index = s.index,
             shuffled = s.shuffled,
             hintVisible = !hintHidden,
+            savedIds = savedIds,
         )
     }
 
@@ -148,6 +164,7 @@ sealed interface ViewerUiState {
         val index: Int,
         val shuffled: Boolean,
         val hintVisible: Boolean,
+        val savedIds: Set<SignId> = emptySet(),
     ) : ViewerUiState {
         val total: Int get() = cards.size
         val onDonePage: Boolean get() = index >= cards.size
@@ -168,10 +185,14 @@ sealed interface ViewerAction {
     data object Flipped : ViewerAction
     /** "Shuffle & start over" on the all-seen page (FR-46, DECK-08). */
     data object StartOver : ViewerAction
+    /** ♡ on a card (FR-50). */
+    data class ToggleSave(val id: SignId) : ViewerAction
+    data class Undo(val token: UndoToken) : ViewerAction
 }
 
 sealed interface ViewerEffect {
-    data class Snackbar(val message: UiText) : ViewerEffect
+    /** [undo] = show an Undo action that sends [ViewerAction.Undo]. */
+    data class Snackbar(val message: UiText, val undo: UndoToken? = null) : ViewerEffect
     data object Close : ViewerEffect
 }
 

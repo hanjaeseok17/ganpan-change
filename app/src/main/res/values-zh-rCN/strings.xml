@@ -47,4 +47,11 @@
     <plurals name="seen_all">
         <item quantity="other">%d张全部看完啦！</item>
     </plurals>
+    <string name="snack_saved">已加入收藏</string>
+    <string name="snack_removed">已取消收藏</string>
+    <string name="undo">撤销</string>
+    <string name="no_saved">还没有收藏</string>
+    <string name="no_saved_hint">点卡片上的♡，就会收藏到这里。</string>
+    <string name="browse_categories">去看看分类</string>
+    <string name="study">复习</string>
 </resources>

@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.sp
 import com.ganpanchange.app.R
 import com.ganpanchange.app.ui.component.ChipKind
 import com.ganpanchange.app.ui.component.GanpanChip
+import com.ganpanchange.app.ui.component.HeartButton
 import com.ganpanchange.app.ui.component.sign.PhotoFit
 import com.ganpanchange.app.ui.component.sign.SignImage
 import com.ganpanchange.app.ui.theme.GanpanColors
@@ -50,7 +51,7 @@ const val CardBackTag = "cardBack"
  * at rest the card is flat. The back faces the user un-mirrored.
  */
 @Composable
-fun FlipCard(card: ViewerCard, flipped: Boolean, onTap: () -> Unit) {
+fun FlipCard(card: ViewerCard, flipped: Boolean, saved: Boolean, onToggleSave: () -> Unit, onTap: () -> Unit) {
     val angle by animateFloatAsState(if (flipped) 180f else 0f, tween(FLIP_MS), label = "flip")
     val label = stringResource(if (flipped) R.string.card_back else R.string.card_front)
     Box(
@@ -63,8 +64,11 @@ fun FlipCard(card: ViewerCard, flipped: Boolean, onTap: () -> Unit) {
             .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, role = Role.Button, onClickLabel = label, onClick = onTap),
         contentAlignment = Alignment.Center,
     ) {
-        if (angle <= 90f) CardFront(card)
-        else Box(Modifier.fillMaxSize().graphicsLayer { rotationY = 180f }) { CardBack(card) }
+        if (angle <= 90f) CardFront(card, saved, onToggleSave)
+        else Box(Modifier.fillMaxSize().graphicsLayer { rotationY = 180f }) {
+            CardBack(card)
+            HeartButton(saved, onToggleSave, Modifier.align(Alignment.TopEnd).padding(top = 22.dp, end = 22.dp))
+        }
     }
 }
 
