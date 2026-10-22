@@ -6,6 +6,7 @@ import com.ganpanchange.app.testing.MainDispatcherRule
 import com.ganpanchange.app.ui.UiText
 import com.ganpanchange.domain.fake.FakeContentSource
 import com.ganpanchange.domain.fake.FakePhotoCatalog
+import com.ganpanchange.domain.fake.FakeSpeaker
 import com.ganpanchange.domain.fake.FakeUserDataStore
 import com.ganpanchange.domain.fake.testContent
 import com.ganpanchange.domain.model.CategoryId
@@ -32,12 +33,13 @@ class ViewerViewModelTest {
     private val food = DeckId.Of(CategoryId("food"))
     private val content = testContent { category("food") { repeat(5) { sign("f$it", photo = it % 2 == 0) } } }
     private val store = FakeUserDataStore()
+    private var speaker = FakeSpeaker()
 
     private suspend fun vm(deck: DeckId = food, start: SignId? = null, data: UserData = UserData()): ViewerViewModel {
         store.update { data }
         val contentService = ContentService(FakeContentSource.of(content), FakePhotoCatalog(content.photos))
         contentService.load()
-        return ViewerViewModel(deck, start, DeckService(contentService, store, Random(3)), contentService, SavedService(store) { 1_000L })
+        return ViewerViewModel(deck, start, DeckService(contentService, store, Random(3)), contentService, SavedService(store) { 1_000L }, speaker)
     }
 
     private fun ViewerViewModel.ready() = assertIs<ViewerUiState.Ready>(state.value)
@@ -113,6 +115,27 @@ class ViewerViewModelTest {
             assertFalse(SignId("f1") in v.ready().savedIds)
             assertTrue(store.current.saved.isEmpty())
         }
+    }
+
+    @Test fun `VM-03 🔊 - 읽어 주고 재생 중 표시, 넘기면 멈춤`() = runTest {
+        val v = vm()
+        val first = v.ready().cards[0].sign
+        v.onAction(ViewerAction.Speak(first))
+        assertEquals(listOf(first.korean to first.id), speaker.spoken)
+        assertEquals(first.id, v.ready().playingId)
+        v.onAction(ViewerAction.Next)
+        assertEquals(null, v.ready().playingId)
+    }
+
+    @Test fun `VM-04 녹음도 한국어 음성도 없으면 DLG-03, 녹음이 있는 카드는 재생`() = runTest {
+        speaker = FakeSpeaker(recordings = setOf(SignId("f2")), status = com.ganpanchange.domain.port.TtsStatus.MISSING)
+        val v = vm()
+        assertEquals(setOf(SignId("f2")), v.ready().speakable)
+        v.effects.test {
+            v.onAction(ViewerAction.Speak(v.ready().cards[0].sign))
+            assertEquals(ViewerEffect.VoiceMissing, awaitItem())
+        }
+        assertTrue(speaker.spoken.isEmpty())
     }
 
     @Test fun `빈 Saved 덱이면 닫기`() = runTest {

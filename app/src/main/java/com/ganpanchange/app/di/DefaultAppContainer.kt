@@ -6,11 +6,13 @@ import androidx.datastore.preferences.preferencesDataStore
 import com.ganpanchange.app.adapter.content.AndroidAssetLister
 import com.ganpanchange.app.adapter.content.AssetContentSource
 import com.ganpanchange.app.adapter.content.AssetLister
+import com.ganpanchange.app.adapter.media.AndroidSpeaker
 import com.ganpanchange.app.adapter.media.AssetPhotoCatalog
 import com.ganpanchange.app.adapter.store.DataStoreUserDataStore
 import com.ganpanchange.domain.port.UserDataStore
 import com.ganpanchange.domain.service.ContentService
 import com.ganpanchange.domain.port.Clock
+import com.ganpanchange.domain.port.Speaker
 import com.ganpanchange.domain.service.DeckService
 import com.ganpanchange.domain.service.SavedService
 import kotlin.random.Random
@@ -38,4 +40,6 @@ class DefaultAppContainer(private val app: Application) : AppContainer {
     private val clock = Clock { System.currentTimeMillis() }
 
     override val savedService: SavedService by lazy { SavedService(userDataStore, clock) }
+
+    override val speaker: Speaker by lazy { AndroidSpeaker(app, assets, io) }
 }

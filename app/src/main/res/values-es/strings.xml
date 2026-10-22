@@ -58,4 +58,12 @@
     <string name="no_saved_hint">Toca el ♡ de cualquier tarjeta y aparecerá aquí.</string>
     <string name="browse_categories">Ver los temas</string>
     <string name="study">Repasar</string>
+    <string name="voice_missing_title">Falta la voz en coreano</string>
+    <string name="voice_missing_body">Para oír la pronunciación, añade el coreano en los ajustes de «Texto a voz» del móvil.</string>
+    <string name="not_now">Ahora no</string>
+    <string name="open_settings">Abrir ajustes</string>
+    <string name="korean_voice">Voz en coreano</string>
+    <string name="voice_checking">Comprobando…</string>
+    <string name="voice_ready">Disponible</string>
+    <string name="voice_missing">No instalada</string>
 </resources>

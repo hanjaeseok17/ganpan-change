@@ -33,6 +33,9 @@ import com.ganpanchange.app.R
 import com.ganpanchange.app.ui.component.ChipKind
 import com.ganpanchange.app.ui.component.GanpanChip
 import com.ganpanchange.app.ui.component.HeartButton
+import com.ganpanchange.app.ui.component.SpeakButton
+import com.ganpanchange.app.ui.component.SpeakState
+import androidx.compose.foundation.layout.Row
 import com.ganpanchange.app.ui.component.sign.PhotoFit
 import com.ganpanchange.app.ui.component.sign.SignImage
 import com.ganpanchange.app.ui.theme.GanpanColors
@@ -51,7 +54,15 @@ const val CardBackTag = "cardBack"
  * at rest the card is flat. The back faces the user un-mirrored.
  */
 @Composable
-fun FlipCard(card: ViewerCard, flipped: Boolean, saved: Boolean, onToggleSave: () -> Unit, onTap: () -> Unit) {
+fun FlipCard(
+    card: ViewerCard,
+    flipped: Boolean,
+    saved: Boolean,
+    onToggleSave: () -> Unit,
+    speak: SpeakState,
+    onSpeak: () -> Unit,
+    onTap: () -> Unit,
+) {
     val angle by animateFloatAsState(if (flipped) 180f else 0f, tween(FLIP_MS), label = "flip")
     val label = stringResource(if (flipped) R.string.card_back else R.string.card_front)
     Box(
@@ -66,7 +77,7 @@ fun FlipCard(card: ViewerCard, flipped: Boolean, saved: Boolean, onToggleSave: (
     ) {
         if (angle <= 90f) CardFront(card, saved, onToggleSave)
         else Box(Modifier.fillMaxSize().graphicsLayer { rotationY = 180f }) {
-            CardBack(card)
+            CardBack(card, speak, onSpeak)
             HeartButton(saved, onToggleSave, Modifier.align(Alignment.TopEnd).padding(top = 22.dp, end = 22.dp))
         }
     }
@@ -74,7 +85,7 @@ fun FlipCard(card: ViewerCard, flipped: Boolean, saved: Boolean, onToggleSave: (
 
 /** Card back (PRD §4.8.2): page-sized white card; content scrolls inside the card. */
 @Composable
-private fun CardBack(card: ViewerCard) {
+private fun CardBack(card: ViewerCard, speak: SpeakState, onSpeak: () -> Unit) {
     Column(
         Modifier
             .fillMaxSize()
@@ -94,7 +105,10 @@ private fun CardBack(card: ViewerCard) {
             Modifier.fillMaxWidth().padding(start = 18.dp, top = 14.dp, end = 18.dp, bottom = 18.dp),
             verticalArrangement = Arrangement.spacedBy(0.dp),
         ) {
-            Text(card.sign.korean, style = GanpanType.koWordCard, color = GanpanColors.textPrimary)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(card.sign.korean, style = GanpanType.koWordCard, color = GanpanColors.textPrimary)
+                SpeakButton(speak, onSpeak)
+            }
             card.pronunciation?.let {
                 GanpanChip(it, Modifier.padding(top = 4.dp), ChipKind.Pronunciation, fontSize = 13.sp)
             }

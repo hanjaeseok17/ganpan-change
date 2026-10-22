@@ -14,6 +14,7 @@ import com.ganpanchange.domain.model.SignId
 import com.ganpanchange.domain.service.ContentService
 import com.ganpanchange.domain.service.ContentState
 import com.ganpanchange.domain.service.DeckService
+import com.ganpanchange.domain.port.Speaker
 import com.ganpanchange.domain.service.DeckSession
 import com.ganpanchange.domain.service.SavedService
 import com.ganpanchange.domain.service.UndoToken
@@ -24,6 +25,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -42,6 +44,7 @@ class ViewerViewModel(
     private val decks: DeckService,
     private val content: ContentService,
     private val saved: SavedService,
+    private val speaker: Speaker,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow<ViewerUiState>(ViewerUiState.Loading)
@@ -70,6 +73,12 @@ class ViewerViewModel(
             publish(opened)
         }
         viewModelScope.launch {
+            // The voice check finishing or a recording ending changes what the 🔊 buttons show.
+            combine(speaker.status, speaker.playing) { _, playing -> playing }.collect { playing ->
+                _state.update { if (it is ViewerUiState.Ready) it.copy(playingId = playing, speakable = speakable(it.cards)) else it }
+            }
+        }
+        viewModelScope.launch {
             saved.savedIds.collect { ids ->
                 savedIds = ids.toSet()
                 _state.update { if (it is ViewerUiState.Ready) it.copy(savedIds = savedIds) else it }
@@ -90,9 +99,15 @@ class ViewerViewModel(
 
     fun onAction(action: ViewerAction) {
         when (action) {
-            is ViewerAction.Move -> move { decks.moveTo(it, action.index, action.swiped) }
-            ViewerAction.Previous -> move { decks.moveTo(it, it.index - 1, swiped = false) }
-            ViewerAction.Next -> move { decks.moveTo(it, it.index + 1, swiped = false) }
+            is ViewerAction.Move -> { speaker.stop(); move { decks.moveTo(it, action.index, action.swiped) } }
+            ViewerAction.Previous -> { speaker.stop(); move { decks.moveTo(it, it.index - 1, swiped = false) } }
+            ViewerAction.Next -> { speaker.stop(); move { decks.moveTo(it, it.index + 1, swiped = false) } }
+            is ViewerAction.Speak -> {
+                // No recording and no Korean voice: explain how to add one (DLG-03) instead of staying silent.
+                if (speaker.canSpeak(action.sign.id)) speaker.speak(action.sign.korean, action.sign.id)
+                else viewModelScope.launch { _effects.send(ViewerEffect.VoiceMissing) }
+            }
+            ViewerAction.StopSpeaking -> speaker.stop()
             ViewerAction.StartOver -> move { s ->
                 decks.restartShuffled(s).also { _effects.send(ViewerEffect.Snackbar(UiText.Res(R.string.snack_shuffled))) }
             }
@@ -123,15 +138,22 @@ class ViewerViewModel(
 
     private fun publish(s: DeckSession) {
         val c = loaded ?: return
+        val cards = s.ids.mapNotNull { id -> c.sign(id)?.let { card(c, it) } }
         _state.value = ViewerUiState.Ready(
             title = title(c),
-            cards = s.ids.mapNotNull { id -> c.sign(id)?.let { card(c, it) } },
+            cards = cards,
             index = s.index,
             shuffled = s.shuffled,
             hintVisible = !hintHidden,
             savedIds = savedIds,
+            playingId = speaker.playing.value,
+            speakable = speakable(cards),
         )
     }
+
+    private fun speakable(cards: List<ViewerCard>): Set<SignId> = cards.map { it.sign.id }.filter(speaker::canSpeak).toSet()
+
+    override fun onCleared() = speaker.stop()
 
     private fun card(c: Content, sign: Sign): ViewerCard {
         val text = TextResolver(c)
@@ -165,6 +187,10 @@ sealed interface ViewerUiState {
         val shuffled: Boolean,
         val hintVisible: Boolean,
         val savedIds: Set<SignId> = emptySet(),
+        /** Card whose 🔊 is playing. */
+        val playingId: SignId? = null,
+        /** Cards that have a recording or can use the Korean voice. */
+        val speakable: Set<SignId> = emptySet(),
     ) : ViewerUiState {
         val total: Int get() = cards.size
         val onDonePage: Boolean get() = index >= cards.size
@@ -188,12 +214,18 @@ sealed interface ViewerAction {
     /** ♡ on a card (FR-50). */
     data class ToggleSave(val id: SignId) : ViewerAction
     data class Undo(val token: UndoToken) : ViewerAction
+    /** 🔊 on the card back (FR-30). */
+    data class Speak(val sign: Sign) : ViewerAction
+    /** The card turned to its front: stop the sound. */
+    data object StopSpeaking : ViewerAction
 }
 
 sealed interface ViewerEffect {
     /** [undo] = show an Undo action that sends [ViewerAction.Undo]. */
     data class Snackbar(val message: UiText, val undo: UndoToken? = null) : ViewerEffect
     data object Close : ViewerEffect
+    /** DLG-03: no recording and no Korean voice. */
+    data object VoiceMissing : ViewerEffect
 }
 
 /** One card in the viewer: the front image and everything on the back (PRD §4.8.2). */

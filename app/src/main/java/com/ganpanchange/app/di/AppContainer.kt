@@ -2,6 +2,7 @@ package com.ganpanchange.app.di
 
 import com.ganpanchange.domain.port.UserDataStore
 import com.ganpanchange.domain.service.ContentService
+import com.ganpanchange.domain.port.Speaker
 import com.ganpanchange.domain.service.DeckService
 import com.ganpanchange.domain.service.SavedService
 
@@ -14,4 +15,5 @@ interface AppContainer {
     val userDataStore: UserDataStore
     val deckService: DeckService
     val savedService: SavedService
+    val speaker: Speaker
 }

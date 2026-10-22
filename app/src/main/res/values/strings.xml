@@ -108,4 +108,20 @@
     <string name="browse_categories">Browse categories</string>
     <!-- Saved tab: open the saved cards in the viewer -->
     <string name="study">Study</string>
+    <!-- DLG-03 title: no Korean text-to-speech voice on the device -->
+    <string name="voice_missing_title">Korean voice not installed</string>
+    <!-- DLG-03 body -->
+    <string name="voice_missing_body">To hear pronunciations, add Korean in your device’s text-to-speech settings.</string>
+    <!-- Dialog button: close without doing anything -->
+    <string name="not_now">Not now</string>
+    <!-- DLG-03 button: open the system text-to-speech settings -->
+    <string name="open_settings">Open settings</string>
+    <!-- Settings row: state of the Korean text-to-speech voice -->
+    <string name="korean_voice">Korean voice</string>
+    <!-- Settings row subtitle while checking the voice -->
+    <string name="voice_checking">Checking…</string>
+    <!-- Settings row subtitle: the voice works -->
+    <string name="voice_ready">Ready</string>
+    <!-- Settings row subtitle: no Korean voice -->
+    <string name="voice_missing">Not installed</string>
 </resources>

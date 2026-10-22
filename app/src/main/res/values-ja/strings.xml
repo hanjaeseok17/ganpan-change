@@ -54,4 +54,12 @@
     <string name="no_saved_hint">カードの♡をタップすると、ここに追加されます。</string>
     <string name="browse_categories">カテゴリーを見る</string>
     <string name="study">見なおす</string>
+    <string name="voice_missing_title">韓国語の読み上げ音声がありません</string>
+    <string name="voice_missing_body">発音を聞くには、端末の「テキスト読み上げ」設定で韓国語を追加してください。</string>
+    <string name="not_now">あとで</string>
+    <string name="open_settings">設定を開く</string>
+    <string name="korean_voice">韓国語の読み上げ音声</string>
+    <string name="voice_checking">確認中…</string>
+    <string name="voice_ready">使用できます</string>
+    <string name="voice_missing">未インストール</string>
 </resources>

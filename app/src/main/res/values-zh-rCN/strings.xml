@@ -54,4 +54,12 @@
     <string name="no_saved_hint">点卡片上的♡，就会收藏到这里。</string>
     <string name="browse_categories">去看看分类</string>
     <string name="study">复习</string>
+    <string name="voice_missing_title">没有韩语语音</string>
+    <string name="voice_missing_body">想听发音的话，请在手机的“文字转语音”设置里添加韩语。</string>
+    <string name="not_now">以后再说</string>
+    <string name="open_settings">去设置</string>
+    <string name="korean_voice">韩语语音</string>
+    <string name="voice_checking">检测中…</string>
+    <string name="voice_ready">可以使用</string>
+    <string name="voice_missing">未安装</string>
 </resources>

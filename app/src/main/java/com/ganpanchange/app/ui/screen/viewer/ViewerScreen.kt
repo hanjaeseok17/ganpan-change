@@ -62,6 +62,7 @@ import com.ganpanchange.app.ui.component.GanpanProgressBar
 import com.ganpanchange.app.ui.component.GanpanSnackbarHost
 import com.ganpanchange.app.ui.component.HeartButton
 import com.ganpanchange.app.ui.component.HintPill
+import com.ganpanchange.app.ui.component.SpeakState
 import com.ganpanchange.app.ui.component.RoundIconButton
 import com.ganpanchange.app.ui.component.SnackbarPlace
 import com.ganpanchange.app.ui.component.SubTopBar
@@ -132,10 +133,19 @@ private fun ViewerContent(state: ViewerUiState.Ready, onAction: (ViewerAction) -
         ) { page ->
             val card = state.cards.getOrNull(page)
             if (card != null) {
-                FlipCard(card, flipped = flippedPage == page, saved = card.sign.id in state.savedIds, onToggleSave = { onAction(ViewerAction.ToggleSave(card.sign.id)) }, onTap = {
-                    if (flippedPage != page) onAction(ViewerAction.Flipped)
+                val speak = when (card.sign.id) {
+                    state.playingId -> SpeakState.Playing
+                    in state.speakable -> SpeakState.Ready
+                    else -> SpeakState.Unavailable
+                }
+                FlipCard(
+                    card, flipped = flippedPage == page, saved = card.sign.id in state.savedIds,
+                    onToggleSave = { onAction(ViewerAction.ToggleSave(card.sign.id)) },
+                    speak = speak, onSpeak = { onAction(ViewerAction.Speak(card.sign)) },
+                ) {
+                    if (flippedPage != page) onAction(ViewerAction.Flipped) else onAction(ViewerAction.StopSpeaking)
                     flippedPage = if (flippedPage == page) null else page
-                })
+                }
             } else DonePage(state.total, onTakeQuiz, onStartOver = { onAction(ViewerAction.StartOver) }, onBack = onClose)
         }
         Box(Modifier.fillMaxWidth().height(36.dp), contentAlignment = Alignment.Center) {
