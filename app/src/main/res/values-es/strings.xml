@@ -140,4 +140,20 @@
     <string name="lang_title">Elige tu idioma</string>
     <string name="lang_body">Puedes cambiarlo cuando quieras en Ajustes.</string>
     <string name="lang_go">¡Empezar!</string>
+    <string name="scan_title">Traducir con foto</string>
+    <string name="scan_guide">Encuadra el letrero dentro del recuadro</string>
+    <string name="scan_shoot">Hacer foto</string>
+    <string name="scan_gallery">Elegir de la galería</string>
+    <string name="scan_pick_body">Elige una foto donde se vea un letrero.</string>
+    <string name="scan_reading">Leyendo el texto…</string>
+    <string name="scan_found">Letreros que ya están en la app</string>
+    <string name="scan_maybe">¿Quizá es este?</string>
+    <string name="scan_other">Otras palabras que hemos leído</string>
+    <string name="scan_none">No hemos encontrado texto</string>
+    <string name="scan_none_body">Prueba otra vez con el letrero más grande y nítido.</string>
+    <string name="scan_retake">Repetir la foto</string>
+    <string name="scan_another">Otra foto</string>
+    <string name="scan_no_camera">No se puede abrir la cámara. Prueba a elegir una foto de la galería.</string>
+    <string name="scan_no_translation">Para las palabras que no están en la app te mostramos cómo se pronuncian.</string>
+    <string name="scan_part">«%1$s» quiere decir «%2$s»</string>
 </resources>

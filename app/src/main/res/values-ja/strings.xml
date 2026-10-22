@@ -134,4 +134,20 @@
     <string name="lang_title">言語を選んでください</string>
     <string name="lang_body">あとから設定でいつでも変えられます。</string>
     <string name="lang_go">はじめる</string>
+    <string name="scan_title">写真で翻訳</string>
+    <string name="scan_guide">看板を枠の中に入れて撮影してください</string>
+    <string name="scan_shoot">撮影</string>
+    <string name="scan_gallery">写真を選ぶ</string>
+    <string name="scan_pick_body">看板が写っている写真を選んでください。</string>
+    <string name="scan_reading">文字を読み取っています…</string>
+    <string name="scan_found">アプリに入っている看板</string>
+    <string name="scan_maybe">もしかしてこの看板？</string>
+    <string name="scan_other">ほかに読み取れた文字</string>
+    <string name="scan_none">文字が見つかりませんでした</string>
+    <string name="scan_none_body">看板が大きく、はっきり写るように撮りなおしてください。</string>
+    <string name="scan_retake">撮りなおす</string>
+    <string name="scan_another">別の写真にする</string>
+    <string name="scan_no_camera">カメラを起動できません。「写真を選ぶ」をお使いください。</string>
+    <string name="scan_no_translation">アプリにない言葉は読み方だけを表示しています。</string>
+    <string name="scan_part">「%1$s」は「%2$s」のこと</string>
 </resources>

@@ -267,4 +267,36 @@
     <string name="lang_body">You can change it anytime in Settings.</string>
     <!-- Language picker button -->
     <string name="lang_go">Get started</string>
+    <!-- Photo translate screen title -->
+    <string name="scan_title">Photo translate</string>
+    <!-- Camera: hint inside the frame -->
+    <string name="scan_guide">Fit the sign inside the frame</string>
+    <!-- Camera shutter button, TalkBack label -->
+    <string name="scan_shoot">Take photo</string>
+    <!-- Button to pick a photo from the gallery -->
+    <string name="scan_gallery">Upload photo</string>
+    <!-- Pick-a-photo state text -->
+    <string name="scan_pick_body">Choose a photo with a sign in it.</string>
+    <!-- Chip while reading the photo -->
+    <string name="scan_reading">Reading the text…</string>
+    <!-- Result section: cards that match -->
+    <string name="scan_found">Signs in this app</string>
+    <!-- Result section: a card that almost matches -->
+    <string name="scan_maybe">Is it this sign?</string>
+    <!-- Result section: other Korean text -->
+    <string name="scan_other">Other text found</string>
+    <!-- Result: nothing readable -->
+    <string name="scan_none">No text found</string>
+    <!-- Result: nothing readable, hint -->
+    <string name="scan_none_body">Try again with the sign large and in focus.</string>
+    <!-- Result button: take another photo -->
+    <string name="scan_retake">Retake</string>
+    <!-- Result button: pick another photo -->
+    <string name="scan_another">Another photo</string>
+    <!-- Camera refused or missing -->
+    <string name="scan_no_camera">Can\'t open the camera. Try uploading a photo.</string>
+    <!-- Under Other text found when a line has no translation (FR-116) -->
+    <string name="scan_no_translation">Text that is not a card shows its pronunciation.</string>
+    <!-- Glossary line: %1$s = the sign word, %2$s = its meaning, e.g. '시장' means Market -->
+    <string name="scan_part">\'%1$s\' means %2$s</string>
 </resources>

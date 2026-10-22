@@ -134,4 +134,20 @@
     <string name="lang_title">请选择语言</string>
     <string name="lang_body">之后也可以在设置里随时更改。</string>
     <string name="lang_go">开始使用</string>
+    <string name="scan_title">拍照翻译</string>
+    <string name="scan_guide">把招牌放进框里再拍</string>
+    <string name="scan_shoot">拍照</string>
+    <string name="scan_gallery">从相册选择</string>
+    <string name="scan_pick_body">选一张拍到招牌的照片。</string>
+    <string name="scan_reading">正在识别文字…</string>
+    <string name="scan_found">应用里收录的招牌</string>
+    <string name="scan_maybe">你要找的是不是这个？</string>
+    <string name="scan_other">还识别到这些字</string>
+    <string name="scan_none">没有识别到文字</string>
+    <string name="scan_none_body">请把招牌拍得大一点、清楚一点再试试。</string>
+    <string name="scan_retake">重拍</string>
+    <string name="scan_another">换一张</string>
+    <string name="scan_no_camera">相机打不开，试试从相册选择照片吧。</string>
+    <string name="scan_no_translation">应用里没有收录的字，这里只显示读音。</string>
+    <string name="scan_part">“%1$s”就是“%2$s”的意思</string>
 </resources>

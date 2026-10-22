@@ -10,6 +10,8 @@ import com.ganpanchange.app.ui.screen.quiz.QuizHomeViewModel
 import com.ganpanchange.app.ui.screen.quiz.QuizViewModel
 import com.ganpanchange.app.ui.screen.quiz.ResultViewModel
 import com.ganpanchange.app.ui.screen.saved.SavedViewModel
+import com.ganpanchange.app.ui.screen.scan.ScanViewModel
+import com.ganpanchange.app.ui.nav.ScanMode
 import com.ganpanchange.app.ui.screen.settings.SettingsViewModel
 import com.ganpanchange.app.ui.screen.viewer.ViewerViewModel
 import com.ganpanchange.domain.model.DeckId
@@ -46,6 +48,10 @@ object ViewModels {
 
     fun onboarding(container: AppContainer): ViewModelProvider.Factory = viewModelFactory {
         initializer { OnboardingViewModel(container.settingsService, container.contentService) }
+    }
+
+    fun scan(container: AppContainer, mode: ScanMode): ViewModelProvider.Factory = viewModelFactory {
+        initializer { ScanViewModel(mode, container.scanService, container.contentService, container.savedService, container.speaker) }
     }
 
     fun viewer(container: AppContainer, deck: DeckId, startId: SignId?): ViewModelProvider.Factory = viewModelFactory {

@@ -42,6 +42,7 @@ import com.ganpanchange.app.ui.screen.quiz.QuizRoute
 import com.ganpanchange.app.ui.screen.quiz.ResultRoute
 import androidx.compose.runtime.collectAsState
 import com.ganpanchange.app.ui.screen.saved.SavedRoute
+import com.ganpanchange.app.ui.screen.scan.ScanRoute
 import com.ganpanchange.app.ui.screen.settings.LicensesScreen
 import com.ganpanchange.app.ui.screen.settings.SettingsRoute
 import com.ganpanchange.app.ui.component.GanpanSnackbarHost
@@ -132,7 +133,10 @@ fun GanpanNavHost(
             // First launch goes on to the language picker; Replay intro from Settings does too, with a back button (SET-05).
             OnboardingRoute(onDone = { if (first) go.firstLaunchToLanguage() else go.replayDoneToLanguage() })
         }
-        composable<Scan> { Placeholder("", R.drawable.ms_close, R.string.close, go::back) }
+        composable<Scan> { entry ->
+            // A result card opens the viewer on All at that card; back returns to the result (TC-SCAN-28).
+            ScanRoute(entry.toRoute<Scan>().mode, onClose = go::back, onOpenCard = { id -> go.openViewer(DeckId.All.key, id.value) })
+        }
     }
 }
 
@@ -178,14 +182,5 @@ private fun TabsScreen(initial: MainTab, go: Navigator, pendingSnack: String?, o
             GanpanBottomBar(selected = tab, onSelect = { tab = it })
         }
         GanpanSnackbarHost(snackbar, SnackbarPlace.Tabs, Modifier.align(Alignment.BottomCenter).navigationBarsPadding())
-    }
-}
-
-/** Stand-in for a screen that a later phase builds: its top bar works, so navigation can be tested now. */
-@Composable
-private fun Placeholder(title: String, navIcon: Int, navLabel: Int, onNav: (() -> Unit)?) {
-    Column(Modifier.fillMaxSize().background(GanpanColors.background).statusBarsPadding().navigationBarsPadding()) {
-        SubTopBar(title, navIcon, stringResource(navLabel), onNav)
-        Box(Modifier.fillMaxSize().padding(24.dp))
     }
 }

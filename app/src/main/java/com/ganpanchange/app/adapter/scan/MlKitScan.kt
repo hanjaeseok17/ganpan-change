@@ -2,6 +2,7 @@ package com.ganpanchange.app.adapter.scan
 
 import android.graphics.Bitmap
 import android.util.Log
+import com.ganpanchange.app.media.BitmapScanImage
 import com.ganpanchange.domain.model.LanguageTag
 import com.ganpanchange.domain.port.RecognitionResult
 import com.ganpanchange.domain.port.ScanImage
@@ -20,9 +21,6 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlin.coroutines.resume
-
-/** A photo held in memory only (FR-119): never written to app storage or cache. */
-class BitmapScanImage(val bitmap: Bitmap) : ScanImage
 
 /**
  * ML Kit Korean text recognition with the model bundled in the app, so it works offline (NFR-10).
