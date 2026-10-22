@@ -3,6 +3,7 @@ package com.ganpanchange.app.adapter.store
 import com.ganpanchange.domain.model.BestScore
 import com.ganpanchange.domain.model.DeckId
 import com.ganpanchange.domain.model.DeckProgress
+import com.ganpanchange.domain.model.QuizSession
 import com.ganpanchange.domain.model.SignId
 import com.ganpanchange.domain.model.UserData
 
@@ -26,12 +27,13 @@ object UserDataCodec {
     const val DECK_FINISHED = "deckFinished."
     const val SHUFFLE = "shuffle."
     const val QUIZ_BEST = "quizBest."
+    const val QUIZ_PROGRESS = "quizProgress."
 
     private val FLAT = setOf(SCHEMA, SAVED, LAST_DECK, SHOW_ROMANIZATION, ONBOARDING_DONE, HINT_FLIPPED, HINT_SWIPED)
-    private val PER_DECK = listOf(LAST_POSITION, DECK_ORDER, DECK_FINISHED, SHUFFLE, QUIZ_BEST)
+    private val PER_DECK = listOf(LAST_POSITION, DECK_ORDER, DECK_FINISHED, SHUFFLE, QUIZ_BEST, QUIZ_PROGRESS)
     private val SIGN_ID = Regex("^[a-z0-9]+(-[a-z0-9]+)*$")
 
-    /** Keys this codec writes. Other keys in the file (quiz progress, Phase 5) are left alone. */
+    /** Keys this codec writes. Other keys in the file are left alone. */
     fun isManaged(name: String): Boolean = name in FLAT || PER_DECK.any { name.startsWith(it) }
 
     fun encode(data: UserData): Map<String, Any> = buildMap {
@@ -49,12 +51,14 @@ object UserDataCodec {
             if (p.shuffled) put(SHUFFLE + deck.key, true)
         }
         data.best.forEach { (deck, b) -> put(QUIZ_BEST + deck.key, "${b.percent}@${b.atMillis}") }
+        data.quizzes.filterValues { !it.retry }.forEach { (deck, s) -> put(QUIZ_PROGRESS + deck.key, QuizProgressJson.encode(s)) }
     }
 
     fun decode(values: Map<String, Any?>): UserData {
         val decks = mutableMapOf<DeckId, DeckProgress>()
         fun deck(id: DeckId, change: (DeckProgress) -> DeckProgress) { decks[id] = change(decks[id] ?: DeckProgress()) }
         val best = mutableMapOf<DeckId, BestScore>()
+        val quizzes = mutableMapOf<DeckId, QuizSession>()
 
         values.forEach { (name, value) ->
             val prefix = PER_DECK.firstOrNull { name.startsWith(it) } ?: return@forEach
@@ -65,6 +69,7 @@ object UserDataCodec {
                 DECK_FINISHED -> (value as? Boolean)?.let { f -> deck(id) { it.copy(finished = f) } }
                 SHUFFLE -> (value as? Boolean)?.let { s -> deck(id) { it.copy(shuffled = s) } }
                 QUIZ_BEST -> (value as? String)?.let(::bestScore)?.let { best[id] = it }
+                QUIZ_PROGRESS -> (value as? String)?.let { QuizProgressJson.decode(id, it) }?.let { quizzes[id] = it }
             }
         }
         return UserData(
@@ -72,6 +77,7 @@ object UserDataCodec {
             decks = decks,
             lastDeck = (values[LAST_DECK] as? String)?.let(DeckId::parse),
             best = best,
+            quizzes = quizzes,
             showRomanization = values[SHOW_ROMANIZATION] as? Boolean ?: true,
             onboardingDone = values[ONBOARDING_DONE] as? Boolean ?: false,
             hintFlipped = values[HINT_FLIPPED] as? Boolean ?: false,

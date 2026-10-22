@@ -4,6 +4,9 @@ import com.ganpanchange.domain.model.BestScore
 import com.ganpanchange.domain.model.CategoryId
 import com.ganpanchange.domain.model.DeckId
 import com.ganpanchange.domain.model.DeckProgress
+import com.ganpanchange.domain.model.Question
+import com.ganpanchange.domain.model.QuestionType
+import com.ganpanchange.domain.model.QuizSession
 import com.ganpanchange.domain.model.SignId
 import com.ganpanchange.domain.model.UserData
 import kotlin.test.Test
@@ -93,8 +96,26 @@ class UserDataCodecTest {
         assertTrue(keys.none { it.endsWith(".food") }, "$keys")
     }
 
-    @Test fun `퀴즈 진행 키는 이 코덱이 관리하지 않는다`() {
-        assertFalse(UserDataCodec.isManaged("quizProgress.food"))
+    @Test fun `STORE-06 퀴즈 진행 JSON 왕복 - 문제·보기 순서·답이 같다, Retry는 저장 안 함`() {
+        val q = QuizSession(
+            food,
+            listOf(
+                Question(SignId("a"), QuestionType.SIGN_TO_MEANING, listOf(SignId("c"), SignId("a"), SignId("b"))),
+                Question(SignId("b"), QuestionType.LISTEN_TO_WORD, listOf(SignId("b"), SignId("d"))),
+            ),
+            index = 1, answer = 0, correct = 1, missed = listOf(SignId("x")),
+        )
+        val data = UserData(quizzes = mapOf(food to q, DeckId.All to q.copy(deck = DeckId.All, retry = true)))
+        assertEquals(UserData(quizzes = mapOf(food to q)), UserDataCodec.decode(UserDataCodec.encode(data)))
+    }
+
+    @Test fun `QSES-22 깨진 퀴즈 저장은 그 항목만 버린다`() {
+        val values = UserDataCodec.encode(full) + mapOf("quizProgress.food" to "{not json", "quizProgress.all" to """{"q":[],"i":0,"ok":0}""")
+        assertEquals(full, UserDataCodec.decode(values))
+    }
+
+    @Test fun `관리하는 키 - 퀴즈 진행 포함, 모르는 키는 제외`() {
+        assertTrue(UserDataCodec.isManaged("quizProgress.food"))
         assertTrue(UserDataCodec.isManaged("quizBest.food"))
         assertTrue(UserDataCodec.isManaged("savedIds"))
         assertFalse(UserDataCodec.isManaged("somethingElse"))

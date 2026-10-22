@@ -58,8 +58,8 @@ class DataStoreUserDataStoreTest {
         assertEquals(null, prefs.data.first()[stringPreferencesKey("savedIds")])
     }
 
-    @Test fun `코덱이 모르는 키 (퀴즈 진행) 는 update 후에도 남는다`() = runBlocking {
-        val quiz = stringPreferencesKey("quizProgress.food")
+    @Test fun `코덱이 모르는 키는 update 후에도 남는다`() = runBlocking {
+        val quiz = stringPreferencesKey("futureFeature.food")
         prefs.edit { it[quiz] = "{}" }
         store.update { it.copy(hintFlipped = true) }
         assertEquals("{}", prefs.data.first()[quiz])

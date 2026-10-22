@@ -3,7 +3,6 @@ package com.ganpanchange.domain.model
 /**
  * Everything the app remembers about the user, as one immutable value (docs/IMPLEMENTATION_DESIGN.md §4.1, PRD §6.1).
  * Services change it with copy(); the DataStore adapter (Phase 2) saves it.
- * Quiz progress is added in Phase 5.
  */
 data class UserData(
     /** Saved cards and when they were saved (Saved tab: newest first). */
@@ -12,6 +11,8 @@ data class UserData(
     /** Deck the "Continue" card points to. */
     val lastDeck: DeckId? = null,
     val best: Map<DeckId, BestScore> = emptyMap(),
+    /** Quizzes left in the middle, to continue later (FR-84). Retry rounds are never kept. */
+    val quizzes: Map<DeckId, QuizSession> = emptyMap(),
     val showRomanization: Boolean = true,
     val onboardingDone: Boolean = false,
     val hintFlipped: Boolean = false,
