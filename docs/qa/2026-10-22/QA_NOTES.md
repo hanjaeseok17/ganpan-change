@@ -16,10 +16,15 @@
 | 누를 수 있는 요소의 화면 낭독 이름 (학습·카드 앞뒤·퀴즈 탭·문제) | 이름 없는 요소 없음 | uiautomator 덤프 |
 | 스페인어·중국어 새 화면(퀴즈 탭·설정·Saved 빈 상태) | 현지화 문구 정상 | lang_* |
 | prototype3와 나란히 비교 (학습 탭·카드 앞면·퀴즈 결과·퀴즈 문제(듣기)·설정) | 구성·색·문구 일치. 차이 없음 | prototype3 (localhost) vs d9_*, d15_*, p3_learn_ko |
+| prototype3 비교 추가: 사진 고르기 상태·초기화 대화상자 | 차이 2건 발견 → 수정 (어두운 틀 레이아웃, 취소 버튼 색) | p8_pick_state |
+| 버그: 퀴즈 피드백·사진 번역 결과의 🔊가 소리 불가 기기에서도 사용 가능으로 보이고 눌러도 무반응 | 수정 (회색 + DLG-03), 테스트 추가 | QuizViewModelTest, ScanViewModelTest |
+| SCAN-30 사진 미저장 | 사진 번역 후 앱 files/cache에 사진 파일 없음 | run-as ls |
+| QSES-26 듣기 문제 자동 재생 1회 | 테스트 추가, 통과 | QuizViewModelTest |
+| TalkBack 읽기 순서 (카드 앞/뒷면·퀴즈) | 자연스러운 순서 | uiautomator 덤프 |
+| 전체 테스트 (2026-10-25) | 단위 275개 + 에뮬레이터 UI 35개 모두 통과 | gradlew check connectedDebugAndroidTest |
 
 ## 남은 점
 - 실기기(Galaxy S25) 점검: 실제 간판 촬영, 콜드 스타트 시간, 스와이프 부드러움.
 - 출시 서명 키(현재 릴리스는 디버그 키로 임시 서명).
 - APK 124MB / AAB 68MB: 플레이스토어 배포는 AAB로.
-- TalkBack 실제 낭독 순서 점검(덤프로는 이름 존재만 확인).
-- prototype3 나머지 화면(사진 번역·대화상자 DLG-01~04·SHT-01) 나란히 비교.
+- prototype3에서 퀴즈 중에만 뜨는 DLG-01·DLG-04·SHT-01은 같은 부품이라 직접 비교는 생략.
