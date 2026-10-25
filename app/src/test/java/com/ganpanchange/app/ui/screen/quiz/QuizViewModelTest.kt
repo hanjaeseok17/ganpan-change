@@ -91,6 +91,29 @@ class QuizViewModelTest {
         assertTrue(speaker.spoken.isEmpty())
     }
 
+    @Test fun `QSES-26 듣기 문제는 300ms 뒤 한 번만 자동 재생, 다시 그려도 반복 안 함`() = runTest {
+        val talking = FakeSpeaker(status = com.ganpanchange.domain.port.TtsStatus.READY)
+        val cs = ContentService(FakeContentSource.of(content), FakePhotoCatalog())
+        cs.load()
+        val v = QuizViewModel(food, null, QuizService(cs, store, talking, Random(4), { 10L }), cs, talking).also { it.setLanguage(LanguageTag.ENGLISH) }
+        var listenQuestions = 0
+        repeat(4) {
+            val s = v.playing()
+            main.dispatcher.scheduler.advanceTimeBy(100)
+            if (s.type == com.ganpanchange.domain.model.QuestionType.LISTEN_TO_WORD) {
+                assertEquals(listenQuestions, talking.spoken.size, "not before 300ms")
+                listenQuestions++
+            }
+            main.dispatcher.scheduler.advanceTimeBy(300)
+            v.setLanguage(LanguageTag.ENGLISH)   // redraw
+            main.dispatcher.scheduler.advanceTimeBy(400)
+            assertEquals(listenQuestions, talking.spoken.size)
+            v.onAction(QuizAction.Answer(s.correctIndex))
+            v.onAction(QuizAction.Next)
+        }
+        assertTrue(listenQuestions > 0)
+    }
+
     @Test fun `Retry 회차는 그 카드만, 나가도 저장 없음`() = runTest {
         val v = vm(retry = listOf(SignId("f2")))
         assertEquals(1, v.playing().total)
