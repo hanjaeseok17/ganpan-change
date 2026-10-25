@@ -17,6 +17,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ganpanchange.app.GanpanApplication
 import com.ganpanchange.app.R
 import com.ganpanchange.app.di.ViewModels
+import com.ganpanchange.app.ui.SystemScreens
 import com.ganpanchange.app.ui.component.GanpanDialog
 import com.ganpanchange.app.ui.currentLanguageTag
 import com.ganpanchange.domain.model.DeckId
@@ -39,6 +40,8 @@ fun QuizRoute(deck: DeckId, retryIds: List<SignId>?, onClose: (kept: Boolean) ->
     val haptics = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
     var quitDialog by remember { mutableStateOf<Boolean?>(null) }   // null = hidden, else `kept`
+    var voiceDialog by remember { mutableStateOf(false) }
+    val context = LocalContext.current
 
     LaunchedEffect(vm) {
         vm.effects.collect { effect ->
@@ -52,6 +55,7 @@ fun QuizRoute(deck: DeckId, retryIds: List<SignId>?, onClose: (kept: Boolean) ->
                     }
                 }
                 is QuizEffect.AskQuit -> quitDialog = effect.kept
+                QuizEffect.VoiceMissing -> voiceDialog = true
                 is QuizEffect.Close -> onClose(effect.kept)
                 is QuizEffect.Finished -> onFinished(effect.result)
             }
@@ -69,6 +73,19 @@ fun QuizRoute(deck: DeckId, retryIds: List<SignId>?, onClose: (kept: Boolean) ->
             confirmText = stringResource(R.string.resume_continue),
             onDismiss = { vm.onAction(QuizAction.StartOver) },
             onConfirm = { vm.onAction(QuizAction.Continue) },
+        )
+    }
+    if (voiceDialog) {
+        GanpanDialog(
+            title = stringResource(R.string.voice_missing_title),
+            body = stringResource(R.string.voice_missing_body),
+            dismissText = stringResource(R.string.not_now),
+            confirmText = stringResource(R.string.open_settings),
+            onDismiss = { voiceDialog = false },
+            onConfirm = {
+                voiceDialog = false
+                SystemScreens.openTtsSettings(context)
+            },
         )
     }
     quitDialog?.let { kept ->

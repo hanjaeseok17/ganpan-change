@@ -56,7 +56,10 @@ class ScanViewModel(
             ScanAction.Another -> _state.value = ScanUiState.Pick(noCamera = false)
             ScanAction.CameraUnavailable -> _state.value = ScanUiState.Pick(noCamera = true)
             is ScanAction.ToggleSave -> viewModelScope.launch { saved.toggle(action.id) }
-            is ScanAction.Speak -> if (speaker.canSpeak(action.sign.id)) speaker.speak(action.sign.korean, action.sign.id)
+            is ScanAction.Speak ->
+                if (speaker.canSpeak(action.sign.id)) speaker.speak(action.sign.korean, action.sign.id)
+                else _state.update { if (it is ScanUiState.Result) it.copy(voiceDialog = true) else it }   // DLG-03
+            ScanAction.DismissVoice -> _state.update { if (it is ScanUiState.Result) it.copy(voiceDialog = false) else it }
         }
     }
 
@@ -72,6 +75,7 @@ class ScanViewModel(
                     maybe = r.maybe.map { card(c, it) },
                     others = r.others,
                     savedIds = saved.savedIds.first().toSet(),
+                    speakable = (r.hits + r.maybe).map { it.id }.filter(speaker::canSpeak).toSet(),
                 )
             }
         }
@@ -100,6 +104,10 @@ sealed interface ScanUiState {
         val others: List<OtherText>,
         val savedIds: Set<SignId> = emptySet(),
         val playingId: SignId? = null,
+        /** Cards with a recording or a Korean voice; the rest show a grey 🔊. */
+        val speakable: Set<SignId> = emptySet(),
+        /** DLG-03 is open. */
+        val voiceDialog: Boolean = false,
     ) : ScanUiState {
         /** FR-116: say that untranslated lines show only their pronunciation. */
         val showNoTranslationNote: Boolean get() = others.any { it.translation == null }
@@ -113,4 +121,5 @@ sealed interface ScanAction {
     data object CameraUnavailable : ScanAction
     data class ToggleSave(val id: SignId) : ScanAction
     data class Speak(val sign: Sign) : ScanAction
+    data object DismissVoice : ScanAction
 }

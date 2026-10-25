@@ -33,7 +33,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ganpanchange.app.GanpanApplication
 import com.ganpanchange.app.di.ViewModels
+import com.ganpanchange.app.R
 import com.ganpanchange.app.media.BitmapScanImage
+import com.ganpanchange.app.ui.SystemScreens
+import com.ganpanchange.app.ui.component.GanpanDialog
+import androidx.compose.ui.res.stringResource
 import com.ganpanchange.app.ui.currentLanguageTag
 import com.ganpanchange.app.ui.nav.ScanMode
 import com.ganpanchange.domain.model.SignId
@@ -71,6 +75,20 @@ fun ScanRoute(mode: ScanMode, onClose: () -> Unit, onOpenCard: (SignId) -> Unit)
             if (!hasCamera) vm.onAction(ScanAction.CameraUnavailable)
             else if (!granted) askCamera.launch(Manifest.permission.CAMERA)
         }
+    }
+
+    if ((state as? ScanUiState.Result)?.voiceDialog == true) {
+        GanpanDialog(
+            title = stringResource(R.string.voice_missing_title),
+            body = stringResource(R.string.voice_missing_body),
+            dismissText = stringResource(R.string.not_now),
+            confirmText = stringResource(R.string.open_settings),
+            onDismiss = { vm.onAction(ScanAction.DismissVoice) },
+            onConfirm = {
+                vm.onAction(ScanAction.DismissVoice)
+                SystemScreens.openTtsSettings(context)
+            },
+        )
     }
 
     val capture = remember { ImageCapture.Builder().setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY).build() }

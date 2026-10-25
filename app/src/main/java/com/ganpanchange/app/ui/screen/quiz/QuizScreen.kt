@@ -232,7 +232,11 @@ private fun Feedback(s: QuizUiState.Playing, onAction: (QuizAction) -> Unit) {
                 )
             }
             SpeakButton(
-                state = if (s.playingId == s.sign.id) SpeakState.Playing else SpeakState.Ready,
+                state = when {
+                    s.playingId == s.sign.id -> SpeakState.Playing
+                    s.canSpeak -> SpeakState.Ready
+                    else -> SpeakState.Unavailable
+                },
                 onClick = { onAction(QuizAction.Speak) },
                 style = SpeakStyle.Feedback,
                 feedbackTint = if (ok) GanpanColors.success else GanpanColors.error,

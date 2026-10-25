@@ -79,6 +79,18 @@ class QuizViewModelTest {
         assertTrue(again.playing().answered)
     }
 
+    @Test fun `소리를 못 내는 카드의 피드백 🔊 - 회색, 누르면 DLG-03`() = runTest {
+        val v = vm()
+        val s = v.playing()
+        assertEquals(false, s.canSpeak)
+        v.effects.test {
+            v.onAction(QuizAction.Answer(s.correctIndex)); awaitItem()
+            v.onAction(QuizAction.Speak)
+            assertEquals(QuizEffect.VoiceMissing, awaitItem())
+        }
+        assertTrue(speaker.spoken.isEmpty())
+    }
+
     @Test fun `Retry 회차는 그 카드만, 나가도 저장 없음`() = runTest {
         val v = vm(retry = listOf(SignId("f2")))
         assertEquals(1, v.playing().total)

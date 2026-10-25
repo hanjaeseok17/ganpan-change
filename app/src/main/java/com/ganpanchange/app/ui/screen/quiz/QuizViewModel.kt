@@ -102,7 +102,10 @@ class QuizViewModel(
                             is QuizStep.Finished -> _effects.send(QuizEffect.Finished(step.result))
                         }
                     }
-                    QuizAction.Speak -> session?.let { s -> speak(s.current.sign) }
+                    QuizAction.Speak -> session?.let { s ->
+                        // No recording and no Korean voice: explain (DLG-03) instead of staying silent.
+                        if (speaker.canSpeak(s.current.sign)) speak(s.current.sign) else _effects.send(QuizEffect.VoiceMissing)
+                    }
                     QuizAction.RequestQuit -> {
                         val s = session
                         if (s == null) _effects.send(QuizEffect.Close(kept = false))
@@ -162,6 +165,7 @@ class QuizViewModel(
             correctIndex = q.correctIndex,
             isLast = s.isLast,
             playingId = speaker.playing.value,
+            canSpeak = speaker.canSpeak(q.sign),
         )
     }
 
@@ -189,6 +193,8 @@ sealed interface QuizUiState {
         val correctIndex: Int,
         val isLast: Boolean,
         val playingId: SignId? = null,
+        /** The card has a recording or the device has a Korean voice. */
+        val canSpeak: Boolean = true,
     ) : QuizUiState {
         val answered: Boolean get() = answer != null
         val wasCorrect: Boolean get() = answer == correctIndex
@@ -211,6 +217,8 @@ sealed interface QuizAction {
 sealed interface QuizEffect {
     /** Vibrate once for right, twice for wrong (QSES-27). */
     data class Answered(val correct: Boolean) : QuizEffect
+    /** DLG-03: no recording and no Korean voice. */
+    data object VoiceMissing : QuizEffect
     /** DLG-01; [kept] picks the wording. */
     data class AskQuit(val kept: Boolean) : QuizEffect
     /** Leave the quiz; [kept] = show "Quiz progress saved". */

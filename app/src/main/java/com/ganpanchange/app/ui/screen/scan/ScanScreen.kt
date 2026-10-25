@@ -210,7 +210,12 @@ private fun CardRow(card: ScanCard, s: ScanUiState.Result, onAction: (ScanAction
             Text(listOfNotNull(card.pronunciation, card.meaning).joinToString(" · "), style = GanpanType.rowSubtitle, color = GanpanColors.textSecondary)
             if (card.note.isNotEmpty()) Text(card.note, style = GanpanType.caption.copy(fontWeight = GanpanType.rowSubtitle.fontWeight), color = GanpanColors.textNote, maxLines = 2)
         }
-        SpeakButton(if (s.playingId == card.sign.id) SpeakState.Playing else SpeakState.Ready, { onAction(ScanAction.Speak(card.sign)) }, style = SpeakStyle.Scan)
+        val speak = when {
+            s.playingId == card.sign.id -> SpeakState.Playing
+            card.sign.id in s.speakable -> SpeakState.Ready
+            else -> SpeakState.Unavailable
+        }
+        SpeakButton(speak, { onAction(ScanAction.Speak(card.sign)) }, style = SpeakStyle.Scan)
         HeartButton(card.sign.id in s.savedIds, { onAction(ScanAction.ToggleSave(card.sign.id)) }, style = HeartStyle.InList)
     }
 }
