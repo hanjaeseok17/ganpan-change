@@ -119,17 +119,37 @@ private fun Camera(cameraPreview: @Composable (Modifier) -> Unit, onShoot: () ->
 
 @Composable
 private fun PickPhoto(noCamera: Boolean, onPick: () -> Unit) {
-    Column(
-        Modifier.fillMaxSize().padding(24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
-    ) {
-        if (noCamera) HintPill(stringResource(R.string.scan_no_camera))
-        Box(Modifier.size(128.dp).background(GanpanColors.primaryContainer, CircleShape), contentAlignment = Alignment.Center) {
-            Icon(painterResource(R.drawable.ms_add_photo_alternate), null, tint = GanpanColors.primary, modifier = Modifier.size(64.dp))
+    // Same dark stage as the camera (prototype3): icon and hint inside, the camera note at its bottom,
+    // the gallery button and "Upload photo" below.
+    Column(Modifier.fillMaxSize()) {
+        Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(28.dp)).background(GanpanColors.scanStage)) {
+            Column(
+                Modifier.align(Alignment.Center).padding(24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Icon(painterResource(R.drawable.ms_add_photo_alternate), null, tint = GanpanColors.onPhotoSecondary, modifier = Modifier.size(48.dp))
+                Text(stringResource(R.string.scan_pick_body), style = GanpanType.label, color = GanpanColors.onPhotoSecondary, textAlign = TextAlign.Center)
+            }
+            if (noCamera) {
+                Text(
+                    stringResource(R.string.scan_no_camera), style = GanpanType.label, color = GanpanColors.onPhoto,
+                    modifier = Modifier.align(Alignment.BottomStart).padding(20.dp),
+                )
+            }
         }
-        Text(stringResource(R.string.scan_pick_body), style = GanpanType.body, color = GanpanColors.textSecondary, textAlign = TextAlign.Center)
-        FilledEdgeButton(stringResource(R.string.scan_gallery), onPick, Modifier.padding(top = 8.dp), leadingIcon = R.drawable.ms_upload)
+        Row(Modifier.fillMaxWidth().heightIn(min = 108.dp).padding(horizontal = 32.dp), verticalAlignment = Alignment.CenterVertically) {
+            val galleryLabel = stringResource(R.string.scan_gallery)
+            Box(
+                Modifier.size(52.dp).clip(CircleShape).background(GanpanColors.surface).clickable(role = Role.Button, onClick = onPick)
+                    .semantics { contentDescription = galleryLabel },
+                contentAlignment = Alignment.Center,
+            ) { Icon(painterResource(R.drawable.ms_photo_library), null, tint = GanpanColors.primary) }
+            Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                FilledEdgeButton(galleryLabel, onPick, leadingIcon = R.drawable.ms_upload)
+            }
+            Box(Modifier.size(52.dp))
+        }
     }
 }
 

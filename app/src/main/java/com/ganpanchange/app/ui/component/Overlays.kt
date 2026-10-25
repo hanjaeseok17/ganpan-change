@@ -108,7 +108,7 @@ fun GanpanDialog(
             Text(title, style = GanpanType.dialogTitle, color = GanpanColors.textPrimary, modifier = Modifier.padding(end = 8.dp))
             Text(body, style = GanpanType.dialogBody, color = GanpanColors.textSecondary, modifier = Modifier.padding(top = 16.dp, end = 8.dp))
             Row(Modifier.fillMaxWidth().padding(top = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
-                GanpanTextButton(dismissText, onClick = onDismiss, color = TextButtonColor.Secondary)
+                GanpanTextButton(dismissText, onClick = onDismiss, color = TextButtonColor.Default)
                 GanpanTextButton(confirmText, onClick = onConfirm, color = confirmColor)
             }
         }
