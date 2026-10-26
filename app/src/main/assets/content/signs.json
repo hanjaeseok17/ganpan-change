@@ -74,17 +74,17 @@
       "photoFocus": null
     },
     {
-      "id": "gogitjip",
-      "korean": "고깃집",
-      "pronunciation": "고기찝",
-      "romanization": "gogitjip",
+      "id": "hanjeongsik",
+      "korean": "한정식",
+      "pronunciation": null,
+      "romanization": "hanjeongsik",
       "category": "food",
       "loanword": null,
       "style": {
-        "type": "storefront",
+        "type": "vertical",
         "background": "#4E342E",
-        "foreground": "#FFCC80",
-        "border": "#FFCC80"
+        "foreground": "#FFF8E1",
+        "border": "#D7CCC8"
       },
       "photoFocus": null
     },
@@ -1218,17 +1218,20 @@
       "photoFocus": null
     },
     {
-      "id": "matjip",
-      "korean": "맛집",
-      "pronunciation": "맏찝",
-      "romanization": "matjip",
+      "id": "muhanripil",
+      "korean": "무한리필",
+      "pronunciation": null,
+      "romanization": "muhanripil",
       "category": "food",
-      "loanword": null,
+      "loanword": {
+        "word": "refill",
+        "language": "en"
+      },
       "style": {
-        "type": "sticker",
-        "background": "#FF6F00",
+        "type": "storefront",
+        "background": "#D84315",
         "foreground": "#FFFFFF",
-        "shape": "circle"
+        "border": "#FFEB3B"
       },
       "photoFocus": null
     },
@@ -1263,20 +1266,20 @@
       "photoFocus": null
     },
     {
-      "id": "deureokseutoeo",
-      "korean": "드럭스토어",
+      "id": "muin-aiseukeurim",
+      "korean": "무인 아이스크림",
       "pronunciation": null,
-      "romanization": "deureokseutoeo",
+      "romanization": "muin aiseukeurim",
       "category": "shopping",
       "loanword": {
-        "word": "drugstore",
+        "word": "ice cream",
         "language": "en"
       },
       "style": {
         "type": "storefront",
-        "background": "#FFFFFF",
-        "foreground": "#2E7D32",
-        "border": "#2E7D32"
+        "background": "#E1F5FE",
+        "foreground": "#0277BD",
+        "border": "#0277BD"
       },
       "photoFocus": null
     },

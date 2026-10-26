@@ -983,7 +983,7 @@ const K=(bg,fg,shape,bd)=>({t:'sticker',bg,fg,shape,bd});
 S('food','식당','식땅','sikdang','Restaurant','General word for a place to eat. Often the last part of a name, e.g. 김밥식당 (gimbap restaurant).',H('#B71C1C','#FFFFFF','#FFD54F','☎ 02-123-4567'));
 S('food','전주비빔밥','전주비빔빱','jeonju bibimbap','Jeonju bibimbap','Bibimbap from Jeonju, the city most famous for it: rice topped with seasoned vegetables, beef, egg and gochujang. “전주” on a sign promises that style.',H('#4E342E','#FFF8E1','#D7CCC8'));
 S('food','분식',null,'bunsik','Korean snack food','Cheap, casual eats like tteokbokki, gimbap and ramyeon — great for a quick meal.',H('#F9A825','#3E2723','#3E2723'));
-S('food','고깃집','고기찝','gogitjip','Korean BBQ restaurant','Grill meat at your table. Many places need at least 2 servings per order.',H('#4E342E','#FFCC80','#FFCC80'));
+S('food','한정식',null,'hanjeongsik','Korean set course meal','A traditional full meal: rice, soup and many small side dishes laid out on the table at once. Great for a special dinner.',V('#4E342E','#FFF8E1','#D7CCC8'));
 S('food','치킨',null,'chikin','Fried chicken','Korean fried chicken, often paired with beer: 치맥 (chimaek).',H('#FFC107','#B71C1C','#B71C1C'),'chicken');
 S('food','카페',null,'kape','Café','Sound it out and you already know it! There are cafés on almost every corner.',H('#3E2723','#FFF3E0','#A1887F'),'café');
 S('food','빵집','빵찝','ppangjip','Bakery','빵 (ppang) means bread, 집 (jip) means house or shop.',H('#FFF8E1','#6D4C41','#A1887F'));
@@ -1064,10 +1064,10 @@ S('food','빙수',null,'bingsu','Shaved ice dessert','Fluffy shaved milk ice wit
 S('food','막걸리','막껄리','makgeolli','Rice wine','Milky, lightly fizzy rice wine. On rainy days it goes with pajeon (savory pancake).',V('#FFF8E1','#5D4037','#A1887F'));
 S('food','술집','술찝','suljip','Bar / pub','General word for places to drink. 술 means alcohol. Most expect you to order food (안주) too.',H('#1A237E','#FFD54F','#FFD54F'));
 S('food','떡집','떡찝','tteokjip','Rice cake shop','Sells colorful tteok (rice cakes), a sweet and chewy snack.',V('#FFFFFF','#AD1457','#AD1457'));
-S('food','맛집','맏찝','matjip','Famous local eatery','Means “a place known for great food”. A queue outside is the real proof.',K('#FF6F00','#FFFFFF','circle'));
+S('food','무한리필',null,'muhanripil','All-you-can-eat','Pay one price and refill as much as you like — usually grilled meat or tteokbokki. Some places have a time limit. 무한 means “unlimited”.',H('#D84315','#FFFFFF','#FFEB3B'),'refill');
 S('food','24시간','이십사 시간','24 sigan','Open 24 hours','Read as 이십사 시간. Common on convenience stores, soup shops and saunas.',K('#212121','#FFEB3B','rect'));
 S('shopping','즉시환급','즉씨환급','jeuksihwangeup','Instant tax refund','Tax is taken off right at the till. Show your passport when you pay.',K('#0D47A1','#FFFFFF','rect'));
-S('shopping','드럭스토어',null,'deureokseutoeo','Drugstore','Health and beauty shops full of skincare, vitamins and snacks.',H('#FFFFFF','#2E7D32','#2E7D32'),'drugstore');
+S('shopping','무인 아이스크림',null,'muin aiseukeurim','Self-service ice cream shop','Unstaffed shops lined with freezers. Pick what you like and pay at the self-checkout kiosk. 무인 means “unstaffed”.',H('#E1F5FE','#0277BD','#0277BD'),'ice cream');
 S('shopping','생활용품','생활룡품','saenghwaryongpum','Household goods','Cheap everyday items: kitchen tools, stationery and travel gear.',H('#C62828','#FFFFFF','#FFFFFF'));
 S('shopping','옷가게','옫까게','otgage','Clothing shop','옷 means clothes and 가게 means shop.',H('#FFFFFF','#212121','#212121'));
 S('shopping','신발',null,'sinbal','Shoes','Shoe shops. Remember to take off your shoes in homes and some restaurants!',H('#37474F','#FFFFFF','#FFAB40'));
@@ -1262,7 +1262,7 @@ const NOTE_KO={
  sikdang:'밥 먹는 곳을 두루 이르는 말. 김밥식당처럼 가게 이름 끝에 자주 붙어요.',
  'jeonju-bibimbap':'비빔밥으로 가장 유명한 도시가 전주예요. 간판에 "전주"가 붙으면 나물·소고기·달걀·고추장을 올린 전주식 비빔밥을 판다는 뜻이에요.',
  bunsik:'떡볶이·김밥·라면 같은 싸고 간단한 음식. 빨리 한 끼 먹기 좋아요.',
- gogitjip:'테이블에서 고기를 직접 구워 먹는 곳. 2인분부터 주문받는 곳이 많아요.',
+ hanjeongsik:'밥과 국, 여러 반찬이 한 상에 차려 나오는 전통 한식이에요. 특별한 날 식사로 좋아요.',
  chikin:'한국식 프라이드치킨. 맥주와 함께 먹는 "치맥"이 유명해요.',
  kape:'소리 내어 읽으면 바로 아는 말! 골목마다 카페가 있어요.',
  ppangjip:'빵(ppang)은 bread, 집(jip)은 house·가게라는 뜻이에요.',
@@ -1338,10 +1338,10 @@ const NOTE_KO={
  makgeolli:'뽀얗고 살짝 톡 쏘는 쌀 술. 비 오는 날 파전과 함께 많이 마셔요.',
  suljip:'술 마시는 가게를 두루 이르는 말. 안주를 꼭 시켜야 하는 곳이 많아요.',
  tteokjip:'알록달록한 떡을 파는 가게. 쫀득한 간식으로 좋아요.',
- matjip:'맛있기로 소문난 집이라는 뜻. 앞에 줄이 길면 진짜예요.',
+ muhanripil:'정해진 값에 마음껏 더 먹을 수 있는 가게예요. 고기·떡볶이 무한리필이 많고, 시간 제한이 있는 곳도 있어요.',
  '24-sigan':'이십사 시간이라고 읽어요. 편의점, 국밥집, 찜질방에서 자주 봐요.',
  jeuksihwangeup:'계산할 때 바로 세금을 빼 주는 곳. 여권을 꼭 보여 주세요.',
- deureokseutoeo:'화장품·건강식품·생활용품을 함께 파는 가게예요.',
+ 'muin-aiseukeurim':'직원 없이 운영하는 아이스크림 할인점이에요. 냉동고에서 골라 키오스크에서 직접 계산해요.',
  saenghwaryongpum:'주방용품·문구·여행용품 같은 싼 생활 물건을 팔아요.',
  otgage:'옷을 파는 가게. 동대문과 지하상가에 특히 많아요.',
  sinbal:'신발 가게. 집이나 좌식 식당에선 신발을 벗어요.',
