@@ -40,7 +40,7 @@ object ViewModels {
     }
 
     fun quiz(container: AppContainer, deck: DeckId, retryIds: List<SignId>?): ViewModelProvider.Factory = viewModelFactory {
-        initializer { QuizViewModel(deck, retryIds, container.quizService, container.contentService, container.speaker) }
+        initializer { QuizViewModel(deck, retryIds, container.quizService, container.contentService, container.speaker, container.settingsService) }
     }
 
     fun result(container: AppContainer, total: Int, correct: Int, missed: List<SignId>, newBest: Boolean): ViewModelProvider.Factory =
@@ -51,7 +51,7 @@ object ViewModels {
     }
 
     fun scan(container: AppContainer, mode: ScanMode): ViewModelProvider.Factory = viewModelFactory {
-        initializer { ScanViewModel(mode, container.scanService, container.contentService, container.savedService, container.speaker) }
+        initializer { ScanViewModel(mode, container.scanService, container.contentService, container.savedService, container.speaker, container.settingsService) }
     }
 
     fun viewer(container: AppContainer, deck: DeckId, startId: SignId?): ViewModelProvider.Factory = viewModelFactory {

@@ -16,6 +16,7 @@ import com.ganpanchange.domain.service.OtherText
 import com.ganpanchange.domain.service.SavedService
 import com.ganpanchange.domain.service.ScanReport
 import com.ganpanchange.domain.service.ScanService
+import com.ganpanchange.domain.service.SettingsService
 import com.ganpanchange.domain.text.PronunciationLine
 import com.ganpanchange.domain.text.TextResolver
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -36,13 +37,17 @@ class ScanViewModel(
     private val content: ContentService,
     private val saved: SavedService,
     private val speaker: Speaker,
+    private val settings: SettingsService,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow<ScanUiState>(if (mode == ScanMode.Pick) ScanUiState.Pick(noCamera = false) else ScanUiState.Camera)
     val state: StateFlow<ScanUiState> = _state.asStateFlow()
     private var language = LanguageTag.ENGLISH
+    private var showRomanization = true
 
     init {
+        // FR-60: result cards follow the romanization setting like the card back (QA-06).
+        viewModelScope.launch { settings.showRomanization.collect { showRomanization = it } }
         viewModelScope.launch { saved.savedIds.collect { ids -> _state.update { if (it is ScanUiState.Result) it.copy(savedIds = ids.toSet()) else it } } }
         viewModelScope.launch { speaker.playing.collect { p -> _state.update { if (it is ScanUiState.Result) it.copy(playingId = p) else it } } }
     }
@@ -83,7 +88,7 @@ class ScanViewModel(
 
     private fun card(c: Content, s: Sign): ScanCard {
         val text = TextResolver(c)
-        return ScanCard(s, c.photosOf(s.id).firstOrNull(), PronunciationLine.of(s, showRomanization = true), text.meaning(s.id, language), text.note(s.id, language))
+        return ScanCard(s, c.photosOf(s.id).firstOrNull(), PronunciationLine.of(s, showRomanization), text.meaning(s.id, language), text.note(s.id, language))
     }
 
     override fun onCleared() = speaker.stop()

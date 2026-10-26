@@ -13,6 +13,7 @@ import com.ganpanchange.domain.model.LanguageTag
 import com.ganpanchange.domain.model.SignId
 import com.ganpanchange.domain.service.ContentService
 import com.ganpanchange.domain.service.QuizService
+import com.ganpanchange.domain.service.SettingsService
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
 import kotlin.random.Random
@@ -35,7 +36,7 @@ class QuizViewModelTest {
         val cs = ContentService(FakeContentSource.of(content), FakePhotoCatalog())
         cs.load()
         val quiz = QuizService(cs, store, speaker, Random(2), { 10L })
-        return QuizViewModel(food, retry, quiz, cs, speaker).also { it.setLanguage(LanguageTag.ENGLISH) }
+        return QuizViewModel(food, retry, quiz, cs, speaker, SettingsService(store)).also { it.setLanguage(LanguageTag.ENGLISH) }
     }
 
     private fun QuizViewModel.playing() = assertIs<QuizUiState.Playing>(state.value)
@@ -95,7 +96,7 @@ class QuizViewModelTest {
         val talking = FakeSpeaker(status = com.ganpanchange.domain.port.TtsStatus.READY)
         val cs = ContentService(FakeContentSource.of(content), FakePhotoCatalog())
         cs.load()
-        val v = QuizViewModel(food, null, QuizService(cs, store, talking, Random(4), { 10L }), cs, talking).also { it.setLanguage(LanguageTag.ENGLISH) }
+        val v = QuizViewModel(food, null, QuizService(cs, store, talking, Random(4), { 10L }), cs, talking, SettingsService(store)).also { it.setLanguage(LanguageTag.ENGLISH) }
         var listenQuestions = 0
         repeat(4) {
             val s = v.playing()
@@ -122,5 +123,12 @@ class QuizViewModelTest {
             v.onAction(QuizAction.RequestQuit)
             assertEquals(QuizEffect.AskQuit(kept = false), awaitItem())
         }
+    }
+
+    @Test fun `QA-06 문제의 발음 줄도 로마자 설정을 따른다`() = runTest {
+        val on = vm().playing()
+        assertEquals(on.sign.romanization, on.pronunciation)
+        SettingsService(store).setShowRomanization(false)
+        assertEquals(null, vm().playing().pronunciation)
     }
 }

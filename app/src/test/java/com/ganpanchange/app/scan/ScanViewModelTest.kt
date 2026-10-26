@@ -20,6 +20,7 @@ import com.ganpanchange.domain.port.TtsStatus
 import com.ganpanchange.domain.service.ContentService
 import com.ganpanchange.domain.service.SavedService
 import com.ganpanchange.domain.service.ScanService
+import com.ganpanchange.domain.service.SettingsService
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.filter
@@ -50,7 +51,7 @@ class ScanViewModelTest {
     private fun vm(lines: List<String>?, mode: ScanMode = ScanMode.Camera): ScanViewModel = runBlocking {
         val cs = ContentService(AssetContentSource(FileAssetLister(), Dispatchers.IO), FakePhotoCatalog())
         cs.load()
-        ScanViewModel(mode, ScanService(Reads(lines), NoTranslator, cs), cs, SavedService(store) { 5L }, speaker)
+        ScanViewModel(mode, ScanService(Reads(lines), NoTranslator, cs), cs, SavedService(store) { 5L }, speaker, SettingsService(store))
     }
 
     private fun ScanViewModel.awaitDone() = runBlocking {
@@ -89,5 +90,14 @@ class ScanViewModelTest {
         assertTrue(speaker.spoken.isEmpty())
         v.onAction(ScanAction.DismissVoice)
         assertEquals(false, (v.state.value as ScanUiState.Result).voiceDialog)
+    }
+
+    @Test fun `QA-06 결과 카드 발음도 로마자 설정을 따른다`() {
+        val on = vm(listOf("약국")).also { it.onAction(ScanAction.Photo(Photo)) }
+        assertEquals("[약꾹] · yakguk", assertIs<ScanUiState.Result>(on.awaitDone()).hits.single().pronunciation)
+
+        runBlocking { SettingsService(store).setShowRomanization(false) }
+        val off = vm(listOf("약국")).also { it.onAction(ScanAction.Photo(Photo)) }
+        assertEquals("[약꾹]", assertIs<ScanUiState.Result>(off.awaitDone()).hits.single().pronunciation)
     }
 }

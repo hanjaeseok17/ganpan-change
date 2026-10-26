@@ -19,6 +19,7 @@ import com.ganpanchange.domain.service.ContentState
 import com.ganpanchange.domain.service.QuizService
 import com.ganpanchange.domain.service.QuizStart
 import com.ganpanchange.domain.service.QuizStep
+import com.ganpanchange.domain.service.SettingsService
 import com.ganpanchange.domain.text.PronunciationLine
 import com.ganpanchange.domain.text.TextResolver
 import kotlinx.coroutines.Job
@@ -46,6 +47,7 @@ class QuizViewModel(
     private val quiz: QuizService,
     private val content: ContentService,
     private val speaker: Speaker,
+    private val settings: SettingsService,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow<QuizUiState>(QuizUiState.Loading)
@@ -60,10 +62,18 @@ class QuizViewModel(
     private var language = LanguageTag.ENGLISH
     private var autoPlayed = -1
     private var autoPlay: Job? = null
+    private var showRomanization = true
 
     init {
         viewModelScope.launch {
             speaker.playing.collect { playing -> _state.update { if (it is QuizUiState.Playing) it.copy(playingId = playing) else it } }
+        }
+        viewModelScope.launch {
+            // FR-60: the feedback line follows the romanization setting like the card back (QA-06).
+            settings.showRomanization.collect { show ->
+                showRomanization = show
+                session?.let(::publish)
+            }
         }
     }
 
@@ -158,7 +168,7 @@ class QuizViewModel(
             // Type A shows one fixed photo of the card for the whole question (PRD §4.11.2).
             photo = c.photosOf(q.sign).firstOrNull(),
             meaning = text.meaning(q.sign, language),
-            pronunciation = PronunciationLine.of(sign, showRomanization = true),
+            pronunciation = PronunciationLine.of(sign, showRomanization),
             choices = choices,
             koreanChoices = q.type != QuestionType.SIGN_TO_MEANING,
             answer = s.answer,
