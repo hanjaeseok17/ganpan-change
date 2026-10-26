@@ -248,6 +248,486 @@
     "chungjeon": {
       "meaning": "充电",
       "note": "给手机或充电宝充电。有些咖啡馆可以免费充。"
+    },
+    "naengmyeon": {
+      "meaning": "冷面",
+      "note": "有冰镇汤底的水冷面（물냉면），也有拌辣酱的拌冷面（비빔냉면），夏天必吃。"
+    },
+    "samgyeopsal": {
+      "meaning": "烤五花肉",
+      "note": "在桌上自己烤厚切五花肉，用生菜包上蒜和包饭酱吃，配烧酒是绝配。"
+    },
+    "tteokbokki": {
+      "meaning": "炒年糕",
+      "note": "软糯的年糕裹上甜辣的辣椒酱，是最经典的街头小吃。"
+    },
+    "gimbap": {
+      "meaning": "紫菜包饭",
+      "note": "米饭和馅料用紫菜卷起来切片，便宜又快，适合打包。"
+    },
+    "jokbal-bossam": {
+      "meaning": "猪蹄・菜包肉",
+      "note": "酱卤猪蹄（족발）和用泡菜包着吃的白切肉（보쌈），很多店两样一起卖，是夜宵常客。"
+    },
+    "kalguksu": {
+      "meaning": "刀切面",
+      "note": "手工刀切的小麦面配热汤，칼就是“刀”。"
+    },
+    "samgyetang": {
+      "meaning": "参鸡汤",
+      "note": "整只童子鸡塞入糯米和人参炖煮，韩国人在最热的“伏天”吃来补身体。"
+    },
+    "gamjatang": {
+      "meaning": "土豆排骨汤",
+      "note": "猪脊骨加土豆炖的辣汤，很多店开到很晚。"
+    },
+    "dakgalbi": {
+      "meaning": "铁板辣炒鸡",
+      "note": "鸡肉、包菜和年糕在桌上的大铁板里炒，最后一定要用剩下的酱炒饭。"
+    },
+    "sundubu": {
+      "meaning": "嫩豆腐汤",
+      "note": "滚烫的辣汤里是滑嫩的嫩豆腐，常打一个生鸡蛋进去。"
+    },
+    "galbi": {
+      "meaning": "烤排骨",
+      "note": "用甜酱油腌过的牛排骨或猪排骨，在桌上烤着吃。"
+    },
+    "gopchang": {
+      "meaning": "烤肥肠",
+      "note": "烤牛或猪的小肠，筋道又香，是下烧酒的经典。"
+    },
+    "mandu": {
+      "meaning": "饺子 / 包子",
+      "note": "有蒸的也有煎的，很多店门口就摆着蒸笼现蒸现卖。"
+    },
+    "haejangguk": {
+      "meaning": "解酒汤",
+      "note": "喝完酒第二天用来暖胃的汤，해장就是“解酒”的意思。"
+    },
+    "bingsu": {
+      "meaning": "雪冰",
+      "note": "绵绵的牛奶刨冰，上面铺红豆、水果或黄豆粉年糕。"
+    },
+    "makgeolli": {
+      "meaning": "马格利米酒",
+      "note": "乳白色、微微起泡的米酒，下雨天配葱饼（파전）最常见。"
+    },
+    "suljip": {
+      "meaning": "酒馆",
+      "note": "喝酒的地方的统称，술就是“酒”。很多店要求点下酒菜（안주）。"
+    },
+    "tteokjip": {
+      "meaning": "年糕店",
+      "note": "卖五颜六色的韩式年糕，软糯的小点心。"
+    },
+    "matjip": {
+      "meaning": "人气美食店",
+      "note": "意思是“出了名好吃的店”，门口排长队才是真的。"
+    },
+    "24-sigan": {
+      "meaning": "24小时营业",
+      "note": "读作“이십사 시간”，便利店、汤饭店和汗蒸房常见。"
+    },
+    "jeuksihwangeup": {
+      "meaning": "即时退税",
+      "note": "结账时直接扣除税款，付款时出示护照就行。"
+    },
+    "deureokseutoeo": {
+      "meaning": "美妆药妆店",
+      "note": "护肤品、零食、维生素都有的健康美妆店。"
+    },
+    "saenghwaryongpum": {
+      "meaning": "生活用品",
+      "note": "厨房用品、文具、旅行小物等便宜的日用品，有点像“十元店”。"
+    },
+    "otgage": {
+      "meaning": "服装店",
+      "note": "옷是“衣服”，가게是“店”。"
+    },
+    "sinbal": {
+      "meaning": "鞋",
+      "note": "鞋店。进别人家或坐地的餐厅要脱鞋哦。"
+    },
+    "aullet": {
+      "meaning": "奥特莱斯",
+      "note": "品牌折扣店，大型的多在城外。"
+    },
+    "jihasangga": {
+      "meaning": "地下商街",
+      "note": "和地铁站相连的地下商店街，衣服饰品很便宜。"
+    },
+    "mateu": {
+      "meaning": "超市",
+      "note": "大型超市，买零食、拉面当伴手礼最合适。"
+    },
+    "gwailgage": {
+      "meaning": "水果店",
+      "note": "韩国草莓和阳光玫瑰葡萄很有名。"
+    },
+    "banchangage": {
+      "meaning": "小菜店",
+      "note": "卖做好的韩式小菜和泡菜，按斤称或按盒卖。"
+    },
+    "mungujeom": {
+      "meaning": "文具店",
+      "note": "可爱的韩国文具很适合当伴手礼。"
+    },
+    "seojeom": {
+      "meaning": "书店",
+      "note": "大书店里有韩语教材和K-pop专辑区。"
+    },
+    "hyudaepon-maejang": {
+      "meaning": "手机店",
+      "note": "买手机和电话卡的地方，휴대폰就是“手机”。"
+    },
+    "kkotjip": {
+      "meaning": "花店",
+      "note": "꽃是“花”，집是“店”，和빵집一样。"
+    },
+    "aekseseori": {
+      "meaning": "饰品",
+      "note": "耳环、发夹、手机壳等，明洞和弘大到处都是小店。"
+    },
+    "seil": {
+      "meaning": "打折",
+      "note": "橱窗上常贴着“50% 세일”或“세일 중”。"
+    },
+    "won-peulleoseu-won": {
+      "meaning": "买一送一",
+      "note": "读作“원 플러스 원”，便利店里特别常见。"
+    },
+    "pumjeol": {
+      "meaning": "售罄",
+      "note": "菜单或价签上表示“已经卖完”。"
+    },
+    "gyesandae": {
+      "meaning": "收银台",
+      "note": "付钱的地方，계산就是“结账”。"
+    },
+    "gyohwan-hwanbul": {
+      "meaning": "换货・退款",
+      "note": "退换货窗口或说明，记得保留小票（영수증）。"
+    },
+    "pissibang": {
+      "meaning": "网吧",
+      "note": "配置很高的游戏网吧，通宵营业，还能在座位上点餐。"
+    },
+    "oraksil": {
+      "meaning": "电玩城",
+      "note": "有抓娃娃机、跳舞机和投币练歌房。"
+    },
+    "bollingjang": {
+      "meaning": "保龄球馆",
+      "note": "장表示“做某事的场所”。"
+    },
+    "seukeuringolpeu": {
+      "meaning": "室内模拟高尔夫",
+      "note": "对着大屏幕打的室内高尔夫，在韩国非常流行。"
+    },
+    "jeukseoksajin": {
+      "meaning": "自助拍照亭",
+      "note": "无人照相亭，几秒就能打印出照片条，和朋友必拍。"
+    },
+    "neil": {
+      "meaning": "美甲",
+      "note": "美甲店，门口常贴着价格表。"
+    },
+    "masaji": {
+      "meaning": "按摩",
+      "note": "足疗和全身按摩店，很多营业到深夜。"
+    },
+    "pibugwalli": {
+      "meaning": "皮肤管理",
+      "note": "做面部护理的地方，韩式美容的重头戏。"
+    },
+    "miyongsil": {
+      "meaning": "美发店",
+      "note": "做头发的地方，弘大和江南很多店习惯接待外国客人。"
+    },
+    "peoseuneolkeolleo": {
+      "meaning": "个人色彩诊断",
+      "note": "测出最适合你的颜色，现在很火的体验。"
+    },
+    "bodeugeimkape": {
+      "meaning": "桌游吧",
+      "note": "按小时收费，几百种桌游随便玩。"
+    },
+    "buial-cheheom": {
+      "meaning": "VR体验",
+      "note": "玩VR游戏的地方，체험就是“体验”。"
+    },
+    "dongmulkape": {
+      "meaning": "动物咖啡馆",
+      "note": "能和猫狗等小动物玩的咖啡馆。"
+    },
+    "bukkape": {
+      "meaning": "书咖",
+      "note": "边喝咖啡边看书的咖啡馆。"
+    },
+    "misulgwan": {
+      "meaning": "美术馆",
+      "note": "관就是“馆”，和박물관（博物馆）一样。"
+    },
+    "gongyeonjang": {
+      "meaning": "演出场馆",
+      "note": "剧场和演出厅，也有不用懂韩语的无对白演出。"
+    },
+    "rupeutap": {
+      "meaning": "天台",
+      "note": "天台咖啡馆和酒吧，城市夜景很美。"
+    },
+    "akuarium": {
+      "meaning": "水族馆",
+      "note": "很多都开在大型商场里。"
+    },
+    "peullimaket": {
+      "meaning": "跳蚤市场",
+      "note": "周末的市集，有手工艺品和古着。"
+    },
+    "tempeulseutei": {
+      "meaning": "寺院寄宿",
+      "note": "在佛寺住一晚，体验僧人的日常修行。"
+    },
+    "deoksugung": {
+      "meaning": "德寿宫",
+      "note": "首尔市中心的宫殿，有西式石造建筑，别错过守门将换岗仪式。"
+    },
+    "changgyeonggung": {
+      "meaning": "昌庆宫",
+      "note": "在昌德宫旁边、比较安静的宫殿，有一座漂亮的玻璃温室。"
+    },
+    "jongmyo": {
+      "meaning": "宗庙",
+      "note": "供奉朝鲜王朝历代君王的祠庙，世界文化遗产。"
+    },
+    "bukchon": {
+      "meaning": "北村",
+      "note": "两座宫殿之间山坡上的韩屋胡同，有居民住，请保持安静。"
+    },
+    "seochon": {
+      "meaning": "西村",
+      "note": "景福宫西边的老街区，小画廊和老字号小馆子很多。"
+    },
+    "ikseondong": {
+      "meaning": "益善洞",
+      "note": "小小的韩屋胡同，变成了网红咖啡馆和餐厅街。"
+    },
+    "cheonggyecheon": {
+      "meaning": "清溪川",
+      "note": "穿过市中心的小河和步道，晚上特别美。"
+    },
+    "namdaemunsijang": {
+      "meaning": "南大门市场",
+      "note": "紧挨南大门的首尔最大传统市场，伴手礼便宜。"
+    },
+    "mangwonsijang": {
+      "meaning": "望远市场",
+      "note": "弘大附近的社区市场，便宜小吃很有名。"
+    },
+    "seoulsup": {
+      "meaning": "首尔林",
+      "note": "能看到小鹿的大公园，就在圣水洞旁边。숲是“树林”。"
+    },
+    "seongsudong": {
+      "meaning": "圣水洞",
+      "note": "老工厂改成咖啡馆和快闪店，首尔现在最火的街区。"
+    },
+    "garosugil": {
+      "meaning": "新沙洞林荫道",
+      "note": "江南的林荫购物街，길是“路”。"
+    },
+    "euljiro": {
+      "meaning": "乙支路",
+      "note": "白天是老印刷厂胡同，晚上是隐藏的复古小酒馆，人称“潮支路”。"
+    },
+    "yeouido": {
+      "meaning": "汝矣岛",
+      "note": "汉江上的岛，春天的樱花节很有名。"
+    },
+    "bukhansan": {
+      "meaning": "北汉山",
+      "note": "首尔市内的国家公园山，爬山是韩国的国民爱好。"
+    },
+    "koekseu": {
+      "meaning": "COEX",
+      "note": "江南的超大地下商场，里面巨型书架的图书馆很出名。"
+    },
+    "jamsil": {
+      "meaning": "蚕室",
+      "note": "有大型游乐园、首尔最高的塔和石村湖。"
+    },
+    "gangnamyeok": {
+      "meaning": "江南站",
+      "note": "江南的中心，购物、美食、夜生活都在这儿。역是“站”。"
+    },
+    "naksangongwon": {
+      "meaning": "骆山公园",
+      "note": "沿着古城墙散步的公园，夜景很棒。"
+    },
+    "ihwabyeokhwamaeul": {
+      "meaning": "梨花洞壁画村",
+      "note": "山坡上满是彩色壁画的村子，有居民住，请小声。"
+    },
+    "seunggangjang": {
+      "meaning": "站台",
+      "note": "等车的地方，请站在屏蔽门后面。"
+    },
+    "taneun-got": {
+      "meaning": "上车处",
+      "note": "“从这里上车”，地铁、公交、出租车都会看到。"
+    },
+    "naerineun-got": {
+      "meaning": "下车处",
+      "note": "“在这里下车”，和타는 곳相反。"
+    },
+    "gonghangcheoldo": {
+      "meaning": "机场铁路",
+      "note": "连接仁川机场和首尔站，直达车中途不停。"
+    },
+    "keitiekseu": {
+      "meaning": "KTX（高铁）",
+      "note": "韩国的高铁，首尔到釜山大约两个半小时。"
+    },
+    "gosokbeoseuteomineol": {
+      "meaning": "长途汽车站",
+      "note": "坐高速大巴去其他城市，比火车便宜。"
+    },
+    "gonghangbeoseu": {
+      "meaning": "机场大巴",
+      "note": "从机场开往市区酒店和主要地区的大巴。"
+    },
+    "gyotongkadeu-chungjeon": {
+      "meaning": "交通卡充值",
+      "note": "给交通卡充钱的机器，多数只收现金，便利店也能充。"
+    },
+    "cheotcha-makcha": {
+      "meaning": "首班车・末班车",
+      "note": "首末班车时间，地铁末班车大约在午夜。"
+    },
+    "geupaeng": {
+      "meaning": "快车",
+      "note": "会跳过部分车站，先确认你要下的站停不停。"
+    },
+    "chulbal": {
+      "meaning": "出发",
+      "note": "机场、车站、客运站的“出发”。"
+    },
+    "dochak": {
+      "meaning": "到达",
+      "note": "到达口，接机的人在这里等你。"
+    },
+    "ellibeiteo": {
+      "meaning": "电梯",
+      "note": "拖大行李箱时很方便，地铁出口找找看。"
+    },
+    "eseukeolleiteo": {
+      "meaning": "自动扶梯",
+      "note": "请扶好扶手，地铁里有不少又长又陡的扶梯。"
+    },
+    "noyakjaseok": {
+      "meaning": "老弱病残座",
+      "note": "给老人、残障人士和伤者的座位，空着也最好别坐。"
+    },
+    "imsanbu-baeryeoseok": {
+      "meaning": "孕妇专座",
+      "note": "地铁里粉色的座位，留给孕妇。"
+    },
+    "gonggongjajeongeo": {
+      "meaning": "公共自行车",
+      "note": "用APP解锁的共享单车，首尔的是绿色的。"
+    },
+    "juchajang": {
+      "meaning": "停车场",
+      "note": "장是“场”，和볼링장一样。"
+    },
+    "hoengdanbodo": {
+      "meaning": "人行横道",
+      "note": "车不一定会停，过马路要看两边。"
+    },
+    "renteoka": {
+      "meaning": "租车",
+      "note": "外国人租车需要国际驾照，中国大陆驾照在韩国不能直接用。"
+    },
+    "bisanggu": {
+      "meaning": "安全出口",
+      "note": "绿色奔跑小人的标志，紧急时从这里出去。"
+    },
+    "eunggeupsil": {
+      "meaning": "急诊室",
+      "note": "24小时急诊，叫救护车打119（不是120）。"
+    },
+    "gyeongchalseo": {
+      "meaning": "警察局",
+      "note": "报警打112（相当于国内的110），需要翻译可以打旅游热线1330。"
+    },
+    "pachulso": {
+      "meaning": "派出所",
+      "note": "街区里的小警务站，迷路可以来问。"
+    },
+    "ucheguk": {
+      "meaning": "邮局",
+      "note": "可以把包裹寄回国，很多还能换钱。"
+    },
+    "eitiem": {
+      "meaning": "ATM",
+      "note": "境外卡请找标有“Global”的ATM，很多支持银联。"
+    },
+    "bunsilmulsenteo": {
+      "meaning": "失物招领处",
+      "note": "在地铁里丢了东西就来这里问。"
+    },
+    "koinsetak": {
+      "meaning": "自助洗衣房",
+      "note": "带烘干机的投币洗衣，长途旅行很实用。"
+    },
+    "suyusil": {
+      "meaning": "母婴室",
+      "note": "喂奶、换尿布的房间，车站和商场都有。"
+    },
+    "bullisugeo": {
+      "meaning": "垃圾分类",
+      "note": "普通垃圾、塑料、易拉罐和厨余要分开扔。"
+    },
+    "ipgu": {
+      "meaning": "入口",
+      "note": "和출구（出口）相反。"
+    },
+    "churipgeumji": {
+      "meaning": "禁止入内",
+      "note": "不能进去，금지就是“禁止”。"
+    },
+    "chwaryeonggeumji": {
+      "meaning": "禁止拍照",
+      "note": "博物馆和商店里很常见。"
+    },
+    "wiheom": {
+      "meaning": "危险",
+      "note": "别靠近，常出现在工地和悬崖边。"
+    },
+    "juui": {
+      "meaning": "注意",
+      "note": "小心，比如“미끄럼 주의”（小心地滑）。"
+    },
+    "danggiseyo": {
+      "meaning": "拉",
+      "note": "门上的标识，相反是미세요（推）。"
+    },
+    "miseyo": {
+      "meaning": "推",
+      "note": "门上的标识，相反是당기세요（拉）。"
+    },
+    "hyumu": {
+      "meaning": "休息",
+      "note": "今天不营业，정기휴무是“固定休息日”。"
+    },
+    "yeongeopsigan": {
+      "meaning": "营业时间",
+      "note": "很多餐厅午饭和晚饭之间有休息时间（브레이크 타임）。"
+    },
+    "yeyakje": {
+      "meaning": "预约制",
+      "note": "需要提前预约，不预约可能进不去。"
     }
   },
   "gloss": {

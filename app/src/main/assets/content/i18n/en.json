@@ -248,6 +248,486 @@
     "chungjeon": {
       "meaning": "Charging",
       "note": "Phone or battery charging. Some cafés offer it for free."
+    },
+    "naengmyeon": {
+      "meaning": "Cold noodles",
+      "note": "Chewy buckwheat noodles in icy broth (물냉면) or spicy sauce (비빔냉면). A summer favorite."
+    },
+    "samgyeopsal": {
+      "meaning": "Grilled pork belly",
+      "note": "Thick slices of pork belly grilled at your table and wrapped in lettuce with garlic and ssamjang."
+    },
+    "tteokbokki": {
+      "meaning": "Spicy rice cakes",
+      "note": "Chewy rice cakes in sweet and spicy gochujang sauce. The classic street snack."
+    },
+    "gimbap": {
+      "meaning": "Gimbap (seaweed rice roll)",
+      "note": "Rice and fillings rolled in seaweed and sliced. Cheap, quick and easy to take away."
+    },
+    "jokbal-bossam": {
+      "meaning": "Pig’s trotters & boiled pork",
+      "note": "Two late-night favorites usually sold together: braised pig’s trotters (족발) and boiled pork wrapped with kimchi (보쌈)."
+    },
+    "kalguksu": {
+      "meaning": "Knife-cut noodles",
+      "note": "Hand-cut wheat noodles in warm broth. 칼 means knife."
+    },
+    "samgyetang": {
+      "meaning": "Ginseng chicken soup",
+      "note": "A whole young chicken stuffed with rice and ginseng. Koreans eat it on the hottest days of summer."
+    },
+    "gamjatang": {
+      "meaning": "Pork bone stew",
+      "note": "Spicy stew of pork backbone and potato. Many shops stay open late."
+    },
+    "dakgalbi": {
+      "meaning": "Spicy stir-fried chicken",
+      "note": "Chicken, cabbage and rice cakes stir-fried in a big pan at your table. Finish with fried rice."
+    },
+    "sundubu": {
+      "meaning": "Soft tofu stew",
+      "note": "Bubbling, spicy stew with silky soft tofu, often with a raw egg cracked in."
+    },
+    "galbi": {
+      "meaning": "Marinated ribs",
+      "note": "Beef or pork ribs in a sweet soy marinade, grilled at your table."
+    },
+    "gopchang": {
+      "meaning": "Grilled intestines",
+      "note": "Grilled beef or pork intestines. Chewy, rich and a classic with soju."
+    },
+    "mandu": {
+      "meaning": "Dumplings",
+      "note": "Steamed or pan-fried dumplings. Many shops steam them right by the door."
+    },
+    "haejangguk": {
+      "meaning": "Hangover soup",
+      "note": "Hearty soup eaten the morning after drinking. 해장 means curing a hangover."
+    },
+    "bingsu": {
+      "meaning": "Shaved ice dessert",
+      "note": "Fluffy shaved milk ice with toppings like red beans, fruit or injeolmi rice cake."
+    },
+    "makgeolli": {
+      "meaning": "Rice wine",
+      "note": "Milky, lightly fizzy rice wine. On rainy days it goes with pajeon (savory pancake)."
+    },
+    "suljip": {
+      "meaning": "Bar / pub",
+      "note": "General word for places to drink. 술 means alcohol. Most expect you to order food (안주) too."
+    },
+    "tteokjip": {
+      "meaning": "Rice cake shop",
+      "note": "Sells colorful tteok (rice cakes), a sweet and chewy snack."
+    },
+    "matjip": {
+      "meaning": "Famous local eatery",
+      "note": "Means “a place known for great food”. A queue outside is the real proof."
+    },
+    "24-sigan": {
+      "meaning": "Open 24 hours",
+      "note": "Read as 이십사 시간. Common on convenience stores, soup shops and saunas."
+    },
+    "jeuksihwangeup": {
+      "meaning": "Instant tax refund",
+      "note": "Tax is taken off right at the till. Show your passport when you pay."
+    },
+    "deureokseutoeo": {
+      "meaning": "Drugstore",
+      "note": "Health and beauty shops full of skincare, vitamins and snacks."
+    },
+    "saenghwaryongpum": {
+      "meaning": "Household goods",
+      "note": "Cheap everyday items: kitchen tools, stationery and travel gear."
+    },
+    "otgage": {
+      "meaning": "Clothing shop",
+      "note": "옷 means clothes and 가게 means shop."
+    },
+    "sinbal": {
+      "meaning": "Shoes",
+      "note": "Shoe shops. Remember to take off your shoes in homes and some restaurants!"
+    },
+    "aullet": {
+      "meaning": "Outlet",
+      "note": "Discount stores for brand clothing. The big ones are outside the city."
+    },
+    "jihasangga": {
+      "meaning": "Underground shopping arcade",
+      "note": "Long shopping streets under the roads, often linked to subway stations. Cheap clothes and accessories."
+    },
+    "mateu": {
+      "meaning": "Supermarket",
+      "note": "Big supermarkets, great for snacks, ramyeon and souvenirs to take home."
+    },
+    "gwailgage": {
+      "meaning": "Fruit shop",
+      "note": "Fresh fruit stands. Korean strawberries and shine muscat grapes are famous."
+    },
+    "banchangage": {
+      "meaning": "Side dish shop",
+      "note": "Ready-made banchan (side dishes) and kimchi, sold by weight or by the pack."
+    },
+    "mungujeom": {
+      "meaning": "Stationery shop",
+      "note": "Cute Korean stationery makes a popular souvenir."
+    },
+    "seojeom": {
+      "meaning": "Bookstore",
+      "note": "Big bookstores have K-pop albums and Korean-learning corners."
+    },
+    "hyudaepon-maejang": {
+      "meaning": "Phone shop",
+      "note": "Where you buy phones and SIM cards. 휴대폰 means mobile phone."
+    },
+    "kkotjip": {
+      "meaning": "Flower shop",
+      "note": "꽃 means flower and 집 means shop, just like 빵집."
+    },
+    "aekseseori": {
+      "meaning": "Accessories",
+      "note": "Earrings, hairpins and phone cases. Tiny shops are everywhere in Myeongdong and Hongdae."
+    },
+    "seil": {
+      "meaning": "Sale",
+      "note": "Look for “50% 세일” or “세일 중” in shop windows."
+    },
+    "won-peulleoseu-won": {
+      "meaning": "Buy one, get one free",
+      "note": "Read as 원 플러스 원. Very common in convenience stores."
+    },
+    "pumjeol": {
+      "meaning": "Sold out",
+      "note": "Shown on menus and price tags when an item is gone."
+    },
+    "gyesandae": {
+      "meaning": "Checkout",
+      "note": "Where you pay. 계산 means paying the bill."
+    },
+    "gyohwan-hwanbul": {
+      "meaning": "Exchange / refund",
+      "note": "Counter or notice about returns. Keep your receipt (영수증)!"
+    },
+    "pissibang": {
+      "meaning": "PC room (gaming café)",
+      "note": "Gaming cafés with fast PCs, open all night, where you can order food to your seat."
+    },
+    "oraksil": {
+      "meaning": "Arcade",
+      "note": "Game arcades with claw machines, dance games and coin karaoke booths."
+    },
+    "bollingjang": {
+      "meaning": "Bowling alley",
+      "note": "장 (jang) means a place for an activity."
+    },
+    "seukeuringolpeu": {
+      "meaning": "Screen golf",
+      "note": "Indoor golf simulators, a hugely popular pastime in Korea."
+    },
+    "jeukseoksajin": {
+      "meaning": "Instant photo booth",
+      "note": "Unstaffed photo booths that print photo strips in seconds. A must with friends."
+    },
+    "neil": {
+      "meaning": "Nail salon",
+      "note": "Nail art shops, often with prices posted at the door."
+    },
+    "masaji": {
+      "meaning": "Massage",
+      "note": "Foot and body massage shops, many open late."
+    },
+    "pibugwalli": {
+      "meaning": "Skin care clinic",
+      "note": "Facial and skincare treatments, a big part of K-beauty."
+    },
+    "miyongsil": {
+      "meaning": "Hair salon",
+      "note": "Many salons in Hongdae and Gangnam are used to foreign customers."
+    },
+    "peoseuneolkeolleo": {
+      "meaning": "Personal color analysis",
+      "note": "Find out which colors suit you. A trendy K-beauty experience."
+    },
+    "bodeugeimkape": {
+      "meaning": "Board game café",
+      "note": "Pay by the hour and play hundreds of board games."
+    },
+    "buial-cheheom": {
+      "meaning": "VR experience",
+      "note": "VR game rooms. 체험 means hands-on experience."
+    },
+    "dongmulkape": {
+      "meaning": "Animal café",
+      "note": "Cafés with cats, dogs and other animals to play with."
+    },
+    "bukkape": {
+      "meaning": "Book café",
+      "note": "Cafés where you can read books over coffee."
+    },
+    "misulgwan": {
+      "meaning": "Art museum",
+      "note": "관 (gwan) means hall or building, as in 박물관 (museum)."
+    },
+    "gongyeonjang": {
+      "meaning": "Performance hall",
+      "note": "Theaters and concert halls. Look for nonverbal shows you can enjoy without Korean."
+    },
+    "rupeutap": {
+      "meaning": "Rooftop",
+      "note": "Rooftop bars and cafés with city views."
+    },
+    "akuarium": {
+      "meaning": "Aquarium",
+      "note": "Many are inside big shopping malls."
+    },
+    "peullimaket": {
+      "meaning": "Flea market",
+      "note": "Weekend markets with handmade goods and vintage finds."
+    },
+    "tempeulseutei": {
+      "meaning": "Temple stay",
+      "note": "Stay overnight at a Buddhist temple and follow the monks’ daily routine."
+    },
+    "deoksugung": {
+      "meaning": "Deoksugung Palace",
+      "note": "A palace in central Seoul with stone Western-style halls. Don’t miss the changing of the guard."
+    },
+    "changgyeonggung": {
+      "meaning": "Changgyeonggung Palace",
+      "note": "A quieter palace next to Changdeokgung, with a lovely glass greenhouse."
+    },
+    "jongmyo": {
+      "meaning": "Jongmyo Shrine",
+      "note": "The royal ancestral shrine of the Joseon kings, a UNESCO World Heritage site."
+    },
+    "bukchon": {
+      "meaning": "Bukchon",
+      "note": "Hillside lanes of hanok houses between two palaces. People live here, so please keep quiet."
+    },
+    "seochon": {
+      "meaning": "Seochon",
+      "note": "West of Gyeongbokgung: old alleys, small galleries and long-running local eateries."
+    },
+    "ikseondong": {
+      "meaning": "Ikseondong",
+      "note": "A tiny hanok neighborhood turned into trendy cafés and restaurants."
+    },
+    "cheonggyecheon": {
+      "meaning": "Cheonggyecheon Stream",
+      "note": "A stream through downtown with a walking path. Lovely at night."
+    },
+    "namdaemunsijang": {
+      "meaning": "Namdaemun Market",
+      "note": "Seoul’s biggest traditional market, next to Namdaemun Gate. Great for cheap souvenirs."
+    },
+    "mangwonsijang": {
+      "meaning": "Mangwon Market",
+      "note": "A local market near Hongdae, loved for cheap street food."
+    },
+    "seoulsup": {
+      "meaning": "Seoul Forest",
+      "note": "A big park with deer, right next to trendy Seongsu. 숲 means forest."
+    },
+    "seongsudong": {
+      "meaning": "Seongsu-dong",
+      "note": "Old factories turned into cafés and pop-up stores. Seoul’s hippest area."
+    },
+    "garosugil": {
+      "meaning": "Garosu-gil",
+      "note": "A tree-lined street in Gangnam full of boutiques. 길 means street."
+    },
+    "euljiro": {
+      "meaning": "Euljiro",
+      "note": "Old print shops by day, hidden retro bars by night. Locals call it “Hipjiro”."
+    },
+    "yeouido": {
+      "meaning": "Yeouido",
+      "note": "An island in the Han River with parks, famous for its spring cherry blossoms."
+    },
+    "bukhansan": {
+      "meaning": "Bukhansan",
+      "note": "A national park mountain inside Seoul. Hiking is a national pastime."
+    },
+    "koekseu": {
+      "meaning": "COEX",
+      "note": "A huge underground mall in Gangnam, famous for its giant-bookshelf library."
+    },
+    "jamsil": {
+      "meaning": "Jamsil",
+      "note": "Home to a big theme park, Seoul’s tallest tower and Seokchon Lake."
+    },
+    "gangnamyeok": {
+      "meaning": "Gangnam Station",
+      "note": "The heart of Gangnam: shops, restaurants and nightlife. 역 means station."
+    },
+    "naksangongwon": {
+      "meaning": "Naksan Park",
+      "note": "Walk along the old city wall for great night views."
+    },
+    "ihwabyeokhwamaeul": {
+      "meaning": "Ihwa Mural Village",
+      "note": "A hillside village with colorful murals. Residents live here, so keep your voice down."
+    },
+    "seunggangjang": {
+      "meaning": "Platform",
+      "note": "Where you wait for the train, behind the screen doors."
+    },
+    "taneun-got": {
+      "meaning": "Boarding point",
+      "note": "“Where you get on.” Seen at subway platforms, bus stops and taxi stands."
+    },
+    "naerineun-got": {
+      "meaning": "Drop-off point",
+      "note": "“Where you get off.” The opposite of 타는 곳."
+    },
+    "gonghangcheoldo": {
+      "meaning": "Airport railroad",
+      "note": "Train between Incheon Airport and Seoul Station. The express train runs non-stop."
+    },
+    "keitiekseu": {
+      "meaning": "KTX (high-speed train)",
+      "note": "Korea’s bullet train. Seoul to Busan in about 2.5 hours."
+    },
+    "gosokbeoseuteomineol": {
+      "meaning": "Express bus terminal",
+      "note": "Long-distance buses to other cities. Cheaper than the train."
+    },
+    "gonghangbeoseu": {
+      "meaning": "Airport bus",
+      "note": "Comfortable buses from the airport to hotels and major areas."
+    },
+    "gyotongkadeu-chungjeon": {
+      "meaning": "Transit card top-up",
+      "note": "Machines that add money to your transit card. Most take cash only; convenience stores can top up too."
+    },
+    "cheotcha-makcha": {
+      "meaning": "First / last train",
+      "note": "Times of the first and last trains. The last subway leaves around midnight."
+    },
+    "geupaeng": {
+      "meaning": "Express",
+      "note": "Express trains skip some stations. Check that yours stops."
+    },
+    "chulbal": {
+      "meaning": "Departures",
+      "note": "Departures at airports, stations and bus terminals."
+    },
+    "dochak": {
+      "meaning": "Arrivals",
+      "note": "Arrivals: where people wait to pick you up."
+    },
+    "ellibeiteo": {
+      "meaning": "Elevator",
+      "note": "Handy with big suitcases. Look for the sign at subway exits."
+    },
+    "eseukeolleiteo": {
+      "meaning": "Escalator",
+      "note": "Hold the handrail. Some subway escalators are very long and steep."
+    },
+    "noyakjaseok": {
+      "meaning": "Priority seats",
+      "note": "Seats for elderly, disabled and injured people. Leave them free even when empty."
+    },
+    "imsanbu-baeryeoseok": {
+      "meaning": "Seat for pregnant women",
+      "note": "Pink subway seats kept free for pregnant women."
+    },
+    "gonggongjajeongeo": {
+      "meaning": "Public bike",
+      "note": "City rental bikes you unlock with an app. Seoul’s are green."
+    },
+    "juchajang": {
+      "meaning": "Parking lot",
+      "note": "장 (jang) means place, as in 볼링장."
+    },
+    "hoengdanbodo": {
+      "meaning": "Crosswalk",
+      "note": "Pedestrian crossing. Cars may not stop, so look both ways."
+    },
+    "renteoka": {
+      "meaning": "Rental car",
+      "note": "Foreign visitors need an International Driving Permit to rent one."
+    },
+    "bisanggu": {
+      "meaning": "Emergency exit",
+      "note": "The green running-man sign shows the way out in an emergency."
+    },
+    "eunggeupsil": {
+      "meaning": "Emergency room",
+      "note": "Hospital ER, open 24 hours. Dial 119 for an ambulance."
+    },
+    "gyeongchalseo": {
+      "meaning": "Police station",
+      "note": "Dial 112 for the police. For help with interpreting, call the 1330 travel hotline."
+    },
+    "pachulso": {
+      "meaning": "Police box",
+      "note": "Small neighborhood police posts. Ask here if you are lost."
+    },
+    "ucheguk": {
+      "meaning": "Post office",
+      "note": "Send parcels home. Many also exchange money."
+    },
+    "eitiem": {
+      "meaning": "ATM",
+      "note": "Look for ATMs marked “Global” to use foreign cards."
+    },
+    "bunsilmulsenteo": {
+      "meaning": "Lost and found",
+      "note": "Lost something on the subway? Ask here."
+    },
+    "koinsetak": {
+      "meaning": "Coin laundry",
+      "note": "Self-service laundromats with dryers. Handy on long trips."
+    },
+    "suyusil": {
+      "meaning": "Nursing room",
+      "note": "Rooms for breastfeeding and changing diapers, in stations and malls."
+    },
+    "bullisugeo": {
+      "meaning": "Recycling",
+      "note": "Sort your trash: general waste, plastic, cans and food waste go in different bins."
+    },
+    "ipgu": {
+      "meaning": "Entrance",
+      "note": "The opposite of 출구 (exit)."
+    },
+    "churipgeumji": {
+      "meaning": "No entry",
+      "note": "Do not enter. 금지 means “forbidden”."
+    },
+    "chwaryeonggeumji": {
+      "meaning": "No photos",
+      "note": "Photography is not allowed. Common in museums and shops."
+    },
+    "wiheom": {
+      "meaning": "Danger",
+      "note": "Stay away. Often on construction sites and cliffs."
+    },
+    "juui": {
+      "meaning": "Caution",
+      "note": "Be careful, e.g. 미끄럼 주의 (slippery floor)."
+    },
+    "danggiseyo": {
+      "meaning": "Pull",
+      "note": "On doors. The opposite is 미세요 (push)."
+    },
+    "miseyo": {
+      "meaning": "Push",
+      "note": "On doors. The opposite is 당기세요 (pull)."
+    },
+    "hyumu": {
+      "meaning": "Closed today",
+      "note": "The shop is closed today. 정기휴무 means a regular day off."
+    },
+    "yeongeopsigan": {
+      "meaning": "Business hours",
+      "note": "Opening hours. Many restaurants close between lunch and dinner (브레이크 타임)."
+    },
+    "yeyakje": {
+      "meaning": "Reservations only",
+      "note": "Book ahead. Walk-ins may be turned away."
     }
   },
   "gloss": {

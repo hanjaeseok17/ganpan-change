@@ -37,8 +37,15 @@ class SignMatcherTest {
     @Test fun `SCAN-04 긴 쪽만`() = assertEquals(listOf("selpeu-sajingwan"), scan("셀프 사진관").hitIds)
 
     @Test fun `SCAN-05 한 글자 틀리면 제안`() {
-        val m = scan("칼아타는 곳")
+        val m = scan("갈아타는 곧")
         assertEquals(emptyList(), m.hitIds)
+        assertEquals(listOf("garataneun-got"), m.maybeIds)
+    }
+
+    // Since 타는 곳 became a card, a misread 갈아타는 곳 hits 타는 곳 and still suggests 갈아타는 곳.
+    @Test fun `SCAN-05b 칼아타는 곳 - 타는 곳 + 갈아타는 곳 제안`() {
+        val m = scan("칼아타는 곳")
+        assertEquals(listOf("taneun-got"), m.hitIds)
         assertEquals(listOf("garataneun-got"), m.maybeIds)
     }
 
@@ -79,8 +86,8 @@ class SignMatcherTest {
 
     @Test fun `SCAN-18 여러 줄 - 카드와 사전 풀이 최대 4`() {
         val m = scan("서울역 남산공원 명동시장 인사동 미술관 종로약국")
-        assertEquals(setOf("myeongdong", "insadong", "namsangongwon", "yakguk"), m.hitIds.toSet())
-        assertEquals(listOf("서울역", "명동시장", "인사동 미술관", "종로약국"), m.glossed.map { it.text })
+        assertEquals(setOf("myeongdong", "insadong", "namsangongwon", "yakguk", "misulgwan"), m.hitIds.toSet())
+        assertEquals(listOf("서울역", "명동시장", "종로약국"), m.glossed.map { it.text })
     }
 
     @Test fun `SCAN-19 한글이 없으면 아무것도 없음`() = assertTrue(scan("abc 123").isEmpty)

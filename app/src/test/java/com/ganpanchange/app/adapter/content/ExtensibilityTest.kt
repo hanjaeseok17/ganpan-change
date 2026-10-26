@@ -82,7 +82,7 @@ class ExtensibilityTest {
         val load = assertIs<ContentLoad.Loaded>(AssetContentSource(extended(), StandardTestDispatcher(testScheduler)).load())
         assertEquals(emptyList(), load.skipped)
         val content = load.content
-        assertEquals(61, content.signs.size)
+        assertEquals(181, content.signs.size)
         assertEquals("market", content.categories.last().id.value)
         assertTrue(content.languages.any { it.tag.value == "fr" })
         assertEquals("Spécialités locales", TextResolver(content).meaning(SignId("teuksan"), LanguageTag("fr")))
@@ -90,7 +90,7 @@ class ExtensibilityTest {
         val cs = ContentService(FakeContentSource(load), FakePhotoCatalog())
         cs.load()
         val home = DeckService(cs, FakeUserDataStore(), Random(1)).learnHome().first()
-        assertEquals(61, home.totalSigns)
+        assertEquals(181, home.totalSigns)
         assertTrue(home.tiles.any { it.deck == DeckId.Of(CategoryId("market")) && it.count == 1 })
         assertEquals(listOf("teuksan"), SignMatcher(content).match(listOf("특산물"), LanguageTag("fr")).hits.map { it.id.value })
     }
