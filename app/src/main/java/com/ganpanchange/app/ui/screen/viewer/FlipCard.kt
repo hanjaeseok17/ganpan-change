@@ -96,9 +96,10 @@ private fun CardBack(card: ViewerCard, speak: SpeakState, onSpeak: () -> Unit) {
             .testTag(CardBackTag),
     ) {
         if (card.photo != null) {
+            // QA-05: a 4:3 crop leaves room for the meaning and note, so they show without scrolling.
             SignImage(
-                card.sign, card.photo, PhotoFit.Whole,
-                Modifier.padding(start = 12.dp, top = 12.dp, end = 12.dp).fillMaxWidth().aspectRatio(3f / 4f).clip(GanpanShapes.cardPhoto),
+                card.sign, card.photo, PhotoFit.Crop,
+                Modifier.padding(start = 12.dp, top = 12.dp, end = 12.dp).fillMaxWidth().aspectRatio(4f / 3f).clip(GanpanShapes.cardPhoto),
             )
         }
         Column(
