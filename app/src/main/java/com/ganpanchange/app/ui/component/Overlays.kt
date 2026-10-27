@@ -47,7 +47,8 @@ const val SnackbarTag = "snackbar"
 
 /**
  * CMP-13 snackbar host: dark plum bar, 16dp corners, 14sp 700 text, pink action 800. Material's short
- * duration is the 4 seconds the PRD asks for. Show with `state.showSnackbar(text, actionLabel)`.
+ * duration is the 4 seconds the PRD asks for; pass `duration = SnackbarDuration.Short` with an action
+ * (Undo), or Material keeps that snackbar up until it is dismissed.
  */
 @Composable
 fun GanpanSnackbarHost(state: SnackbarHostState, place: SnackbarPlace, modifier: Modifier = Modifier) {

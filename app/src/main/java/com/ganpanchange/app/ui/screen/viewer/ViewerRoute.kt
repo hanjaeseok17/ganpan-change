@@ -1,5 +1,6 @@
 package com.ganpanchange.app.ui.screen.viewer
 
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.runtime.Composable
@@ -49,6 +50,7 @@ fun ViewerRoute(deck: DeckId, startId: SignId?, onClose: () -> Unit, onTakeQuiz:
                     val result = snackbar.showSnackbar(
                         effect.message.resolve(context),
                         actionLabel = if (undo != null) undoLabel else null,
+                        duration = SnackbarDuration.Short,   // with an action Material would keep it up for good
                     )
                     if (undo != null && result == SnackbarResult.ActionPerformed) vm.onAction(ViewerAction.Undo(undo))
                 }

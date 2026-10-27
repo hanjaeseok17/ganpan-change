@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
@@ -65,7 +66,7 @@ fun ResultRoute(
                 snackbar.currentSnackbarData?.dismiss()
                 when (effect) {
                     is ResultEffect.Toggled -> {
-                        val r = snackbar.showSnackbar(if (effect.nowSaved) savedText else removedText, actionLabel = undoLabel)
+                        val r = snackbar.showSnackbar(if (effect.nowSaved) savedText else removedText, actionLabel = undoLabel, duration = SnackbarDuration.Short)
                         if (r == SnackbarResult.ActionPerformed) vm.undo(effect.undo)
                     }
                     is ResultEffect.SavedAll -> snackbar.showSnackbar(res.getQuantityString(R.plurals.snack_saved_n, effect.count, effect.count))
