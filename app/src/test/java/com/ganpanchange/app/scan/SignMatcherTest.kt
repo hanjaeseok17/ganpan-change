@@ -87,7 +87,7 @@ class SignMatcherTest {
     @Test fun `SCAN-18 여러 줄 - 카드와 사전 풀이 최대 4`() {
         val m = scan("서울역 남산공원 명동시장 인사동 미술관 종로약국")
         assertEquals(setOf("myeongdong", "insadong", "namsangongwon", "yakguk", "misulgwan"), m.hitIds.toSet())
-        assertEquals(listOf("서울역", "명동시장", "종로약국"), m.glossed.map { it.text })
+        assertEquals(listOf("서울역", "명동시장", "인사동 미술관", "종로약국"), m.glossed.map { it.text })
     }
 
     @Test fun `SCAN-19 한글이 없으면 아무것도 없음`() = assertTrue(scan("abc 123").isEmpty)
@@ -99,6 +99,25 @@ class SignMatcherTest {
         val m = scan("편의잠")
         assertTrue(m.maybe.isEmpty())
         assertEquals(listOf("편의잠"), m.words)
+    }
+
+    // A shop name ending in a storefront card word: the name is read (romanized), only the card word is translated.
+    @Test fun `SCAN-25 명륜진사갈비 - 갈비 카드와 이름 풀이`() {
+        val m = scan("명륜진사갈비")
+        assertEquals(listOf("galbi"), m.hitIds)
+        assertEquals(listOf("명륜진사갈비" to "Myeongnyunjinsa Marinated ribs"), m.glossedPairs)
+    }
+
+    @Test fun `SCAN-26 띄어 읽힌 명륜진사 갈비도 붙여서 풀이`() =
+        assertEquals(listOf("명륜진사 갈비" to "Myeongnyunjinsa Marinated ribs"), scan("명륜진사 갈비").glossedPairs)
+
+    @Test fun `SCAN-27 스페인어는 뜻이 앞`() =
+        assertEquals(listOf("명륜진사갈비" to "Costillas marinadas Myeongnyunjinsa"), scan("명륜진사갈비", lang = "es").glossedPairs)
+
+    @Test fun `SCAN-28 안내 스티커 단어는 이름 풀이하지 않음`() {
+        val m = scan("미세먼지 주의")
+        assertEquals(listOf("juui"), m.hitIds)
+        assertTrue(m.glossed.isEmpty())
     }
 
     @Test fun `SCAN-24 한복 대여점`() = assertEquals(listOf("hanbok-daeyeojeom"), scan("한복 대여점").hitIds)

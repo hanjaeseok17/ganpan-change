@@ -2303,8 +2303,10 @@ function scanMatch(lines){
     const tk=line.split(' ').filter(w=>/^[가-힣]+$/.test(w));
     tk.forEach((w,i)=>{
       const g=glossOf(w);
-      if(!g||known(w))return;
+      if(!g)return;
+      // 광양 시장 -> 광양시장, 명륜진사 갈비 -> 명륜진사갈비 (a name read apart from its sign word)
       if(!g.name&&i>0&&!glossOf(tk[i-1])&&tk[i-1].length<=4){const j=glossOf(tk[i-1]+w);if(j)return glossed.push({text:tk[i-1]+' '+w,...j})}
+      if(known(w))return;
       glossed.push({text:w,...g});
     });
   });
@@ -2328,11 +2330,16 @@ const GLOSS={시장:'Market',마트:'Mart',슈퍼:'Supermarket',상가:'Shopping
   주차장:'Parking lot',화장실:'Restroom',출구:'Exit',입구:'Entrance',매표소:'Ticket office',안내소:'Information center',
   거리:'Street',마을:'Village',해수욕장:'Beach',타워:'Tower',빌딩:'Building',센터:'Center',대교:'Bridge'};
 // glossary word in the UI language (es/ja/zh from i18n.js, otherwise English): Gwangyang Market / Mercado Gwangyang / Gwangyang 市場
-function glossWord(k){const i={es:0,ja:1,zh:2}[PREF.lang],g=L10N&&L10N.gloss[k];return i!==undefined&&g?g[i]:GLOSS[k]}
+function glossWord(k){if(!(k in GLOSS)&&shopWords()[k])return meaningOf(shopWords()[k]);const i={es:0,ja:1,zh:2}[PREF.lang],g=L10N&&L10N.gloss[k];return i!==undefined&&g?g[i]:GLOSS[k]}
 function glossName(k,nm){const w=glossWord(k);return !nm?w:PREF.lang==='es'?w+' '+nm:nm+' '+w}
+// Shop-sign cards count as sign words too: 명륜진사갈비 = Myeongnyunjinsa + 갈비. Only the card word is translated,
+// the name is romanized. Stickers and public signs (주의, 출구) are left out so 미세먼지 주의 is not read as a name.
+let SHOPWORDS=null;
+function shopWords(){if(!SHOPWORDS){SHOPWORDS={};SIGNS.forEach(s=>{if(s.style.t==='storefront'||s.style.t==='vertical')SHOPWORDS[s.korean.replace(/ /g,'')]=s})}return SHOPWORDS}
 function glossOf(w){
   let best=null;
   for(const k in GLOSS)if(w.endsWith(k)&&(!best||k.length>best.length))best=k;
+  for(const k in shopWords())if(w.endsWith(k)&&(!best||k.length>best.length))best=k;
   if(!best)return null;
   const name=w.slice(0,-best.length);
   if(name.length>4||(best.length===1&&name.length<2))return null;   // 역/궁 need a real name (서울역), not noise

@@ -4,6 +4,8 @@ import com.ganpanchange.domain.model.CategoryId
 import com.ganpanchange.domain.model.Content
 import com.ganpanchange.domain.model.LanguageTag
 import com.ganpanchange.domain.model.Sign
+import com.ganpanchange.domain.model.StyleType
+import com.ganpanchange.domain.text.TextResolver
 
 /** A word explained by the sign glossary: 광양시장 → "Gwangyang Market" (FR-120). */
 data class Glossed(val text: String, val part: String, val translation: String, val romanization: String)
@@ -38,8 +40,7 @@ class SignMatcher(private val content: Content) {
             val tokens = line.split(" ").filter { HANGUL_WORD.matches(it) }
             tokens.forEachIndexed { i, w ->
                 val g = glossary.of(w) ?: return@forEachIndexed
-                if (known(w)) return@forEachIndexed
-                // A name read apart from its sign word is joined back: 광양 시장 → 광양시장.
+                // A name read apart from its sign word is joined back: 광양 시장 → 광양시장, 명륜진사 갈비 → 명륜진사갈비.
                 if (g.name.isEmpty() && i > 0 && glossary.of(tokens[i - 1]) == null && tokens[i - 1].length <= 4) {
                     val joined = glossary.of(tokens[i - 1] + w)
                     if (joined != null) {
@@ -47,6 +48,7 @@ class SignMatcher(private val content: Content) {
                         return@forEachIndexed
                     }
                 }
+                if (known(w)) return@forEachIndexed
                 glossed += Glossed(w, g.part, g.translation, g.romanization)
             }
         }
@@ -90,10 +92,19 @@ class SignMatcher(private val content: Content) {
     }
 }
 
-/** The sign-word glossary of one UI language (content pack `gloss`, English when missing). */
+/**
+ * The sign-word glossary of one UI language (content pack `gloss`, English when missing), plus the shop-sign cards:
+ * a name in front of a storefront card word is a shop name (명륜진사갈비). Only the card word is translated; the
+ * name is romanized. Stickers and public signs (주의, 출구) are left out, so 미세먼지 주의 is not read as a name.
+ */
 class SignGlossary(content: Content, lang: LanguageTag) {
     private val pack = content.pack(lang)?.takeIf { it.glossWords.isNotEmpty() } ?: content.pack(LanguageTag.ENGLISH)
-    private val words: Map<String, String> = pack?.glossWords.orEmpty()
+    private val words: Map<String, String> = run {
+        val text = TextResolver(content)
+        val shopCards = content.signs.filter { it.style.type == StyleType.STOREFRONT || it.style.type == StyleType.VERTICAL }
+            .associate { it.korean.replace(" ", "") to text.meaning(it.id, lang) }
+        shopCards + pack?.glossWords.orEmpty()   // the glossary wording wins where both have the word
+    }
     private val pattern: String = pack?.glossPattern ?: "{name} {word}"
 
     data class Entry(val name: String, val part: String, val translation: String, val romanization: String)
