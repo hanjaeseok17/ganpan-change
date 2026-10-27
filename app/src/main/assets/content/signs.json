@@ -2952,7 +2952,9 @@
       "sign": "kape",
       "aliases": [
         "TWOSOMEPLACE",
-        "투썸플레이스"
+        "TWOSOME",
+        "투썸플레이스",
+        "투썸"
       ]
     },
     {
@@ -3009,6 +3011,7 @@
       "sign": "ppangjip",
       "aliases": [
         "PARISBAGUETTE",
+        "BAGUETTE",
         "파리바게뜨",
         "파리바게트"
       ]
