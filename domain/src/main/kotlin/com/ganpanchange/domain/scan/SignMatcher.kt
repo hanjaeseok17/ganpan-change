@@ -68,14 +68,12 @@ class SignMatcher(private val content: Content) {
                 .filter { w -> glossed.none { it.text.replace(" ", "").contains(w) } }
                 .take(MAX_WORDS)
 
-        // A brand is explained by its card only: GS25 -> 편의점 · Convenience store (the name is not translated),
-        // and a word read as a brand gets no second reading (교촌치킨 is KYOCHON, not "Gyochon Fried chicken").
-        val text = TextResolver(content)
-        val brandLines = brands.mapNotNull { b ->
-            b.name?.let { Glossed(it, b.sign.korean, text.meaning(b.sign.id, lang), "${b.sign.korean} · ${b.sign.romanization}") }
+        // A shop name is shown by its card only: 명륜진사갈비 -> 갈비, GS25 / 교촌치킨 -> 편의점 / 치킨 (names are not read).
+        val shown = glossed.filterNot { g ->
+            hits.any { key(it) == g.part } ||
+                brands.any { b -> b.name != null && g.text.replace(" ", "").uppercase().contains(b.alias) }
         }
-        val others = glossed.filterNot { g -> brands.any { b -> b.name != null && g.text.replace(" ", "").uppercase().contains(b.alias) } }
-        return ScanMatch(hits, maybe, (brandLines + others).distinctBy { it.text }.take(MAX_GLOSSED), words)
+        return ScanMatch(hits, maybe, shown.distinctBy { it.text }.take(MAX_GLOSSED), words)
     }
 
     private data class BrandHit(val name: String?, val sign: Sign, val alias: String)

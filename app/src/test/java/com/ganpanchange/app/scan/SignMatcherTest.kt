@@ -84,10 +84,10 @@ class SignMatcherTest {
     @Test fun `SCAN-16 스페인어 어순`() = assertEquals(listOf("광양 시장" to "Mercado Gwangyang"), scan("광양 시장", lang = "es").glossedPairs)
     @Test fun `SCAN-17 일본어`() = assertEquals(listOf("광양시장" to "Gwangyang 市場"), scan("광양시장", lang = "ja").glossedPairs)
 
-    @Test fun `SCAN-18 여러 줄 - 카드와 사전 풀이 최대 4`() {
+    @Test fun `SCAN-18 여러 줄 - 카드로 나온 가게 이름은 풀지 않음`() {
         val m = scan("서울역 남산공원 명동시장 인사동 미술관 종로약국")
         assertEquals(setOf("myeongdong", "insadong", "namsangongwon", "yakguk", "misulgwan"), m.hitIds.toSet())
-        assertEquals(listOf("서울역", "명동시장", "인사동 미술관", "종로약국"), m.glossed.map { it.text })
+        assertEquals(listOf("서울역", "명동시장"), m.glossed.map { it.text })
     }
 
     @Test fun `SCAN-19 한글이 없으면 아무것도 없음`() = assertTrue(scan("abc 123").isEmpty)
@@ -101,24 +101,25 @@ class SignMatcherTest {
         assertEquals(listOf("편의잠"), m.words)
     }
 
-    // A shop name ending in a storefront card word: the name is read (romanized), only the card word is translated.
-    @Test fun `SCAN-25 명륜진사갈비 - 갈비 카드와 이름 풀이`() {
+    // A shop name ending in a storefront card word shows that card only; the name is not read (no second line).
+    @Test fun `SCAN-25 명륜진사갈비 - 갈비 카드만`() {
         val m = scan("명륜진사갈비")
         assertEquals(listOf("galbi"), m.hitIds)
-        assertEquals(listOf("명륜진사갈비" to "Myeongnyunjinsa Marinated ribs"), m.glossedPairs)
+        assertTrue(m.glossed.isEmpty())
     }
 
-    @Test fun `SCAN-26 띄어 읽힌 명륜진사 갈비도 붙여서 풀이`() =
-        assertEquals(listOf("명륜진사 갈비" to "Myeongnyunjinsa Marinated ribs"), scan("명륜진사 갈비").glossedPairs)
-
-    // OCR splits one sign: "명륜 진사갈비" on one line or "명륜" / "진사갈비" on two lines.
-    @Test fun `SCAN-26b 이름 일부가 떨어져 읽혀도 합쳐서 풀이`() {
-        assertEquals(listOf("명륜 진사갈비" to "Myeongnyunjinsa Marinated ribs"), scan("명륜 진사갈비").glossedPairs)
-        assertEquals(listOf("명륜 진사갈비" to "Myeongnyunjinsa Marinated ribs"), scan("명륜", "진사갈비").glossedPairs)
+    // OCR splits one sign or misreads the name (명륜 -> 녕): still the 갈비 card only.
+    @Test fun `SCAN-26 띄어 읽히거나 이름을 잘못 읽어도 갈비 카드만`() {
+        for (lines in listOf(listOf("명륜진사 갈비"), listOf("명륜", "진사갈비"), listOf("녕 진사갈비"))) {
+            val m = scan(*lines.toTypedArray())
+            assertEquals(listOf("galbi"), m.hitIds, "$lines")
+            assertTrue(m.glossed.isEmpty(), "$lines")
+            assertTrue(m.words.isEmpty(), "$lines")
+        }
     }
 
-    @Test fun `SCAN-27 스페인어는 뜻이 앞`() =
-        assertEquals(listOf("명륜진사갈비" to "Costillas marinadas Myeongnyunjinsa"), scan("명륜진사갈비", lang = "es").glossedPairs)
+    @Test fun `SCAN-27 카드가 아닌 사전 낱말은 그대로 풀이`() =
+        assertEquals(listOf("광양시장" to "Mercado Gwangyang"), scan("광양시장", lang = "es").glossedPairs)
 
     @Test fun `SCAN-28 안내 스티커 단어는 이름 풀이하지 않음`() {
         val m = scan("미세먼지 주의")
@@ -126,12 +127,11 @@ class SignMatcherTest {
         assertTrue(m.glossed.isEmpty())
     }
 
-    // Brands whose name does not say what they are: the card tells (FR-120). Real assets, so this checks the data too.
-    @Test fun `SCAN-29 GS25는 편의점`() {
+    // Brands whose name does not say what they are: only the card is shown (FR-120). Real assets, so this checks the data too.
+    @Test fun `SCAN-29 GS25는 편의점 카드만`() {
         val m = scan("GS25")
         assertEquals(listOf("pyeonuijeom"), m.hitIds)
-        assertEquals(listOf("GS25" to "Convenience store"), m.glossedPairs)
-        assertEquals("편의점 · pyeonuijeom", m.glossed.single().romanization)
+        assertTrue(m.glossed.isEmpty())
     }
 
     @Test fun `SCAN-30 CU는 낱말로만 - CUP은 아님`() {
@@ -139,13 +139,15 @@ class SignMatcherTest {
         assertTrue(scan("CUP CAKE").isEmpty)
     }
 
-    @Test fun `SCAN-31 BBQ는 치킨, 일본어로 풀이`() =
-        assertEquals(listOf("BBQ" to "フライドチキン"), scan("BBQ", lang = "ja").glossedPairs)
+    @Test fun `SCAN-31 BBQ는 치킨`() = assertEquals(listOf("chikin"), scan("BBQ", lang = "ja").hitIds)
 
     @Test fun `SCAN-32 이마트24는 편의점, 마트 카드는 안 나옴`() = assertEquals(listOf("pyeonuijeom"), scan("이마트24").hitIds)
 
-    @Test fun `SCAN-33 교촌치킨은 브랜드 풀이 한 줄만`() =
-        assertEquals(listOf("KYOCHON" to "Fried chicken"), scan("교촌치킨").glossedPairs)
+    @Test fun `SCAN-33 교촌치킨은 치킨 카드만`() {
+        val m = scan("교촌치킨")
+        assertEquals(listOf("chikin"), m.hitIds)
+        assertTrue(m.glossed.isEmpty())
+    }
 
     @Test fun `SCAN-34 영어로 쓴 카드 ATM KTX`() {
         assertEquals(listOf("eitiem"), scan("ATM").hitIds)

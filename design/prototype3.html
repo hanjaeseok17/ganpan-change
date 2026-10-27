@@ -2321,9 +2321,8 @@ function scanMatch(lines){
   const words=hits.length||maybe.length?[]:[...new Set(all.split(' ').filter(w=>/^[가-힣]{2,8}$/.test(w)&&[...w].every(ch=>commonSyl().has(ch))))]
     .filter(w=>!glossed.some(g=>g.text.replace(/ /g,'').includes(w))).slice(0,3);
   const seen=new Set();
-  // A brand is explained by its card only: GS25 -> 편의점 · Convenience store (the brand name is not translated).
-  for(let i=glossed.length-1;i>=0;i--)if(brands.some(b=>b.name&&glossed[i].text.replace(/ /g,'').toUpperCase().includes(b.alias)))glossed.splice(i,1);   // no second reading of a brand
-  brands.filter(b=>b.name).reverse().forEach(b=>glossed.unshift({text:b.name,roman:b.sign.korean+' · '+b.sign.roman,tr:meaningOf(b.sign),part:null}));
+  // A shop name is shown by its card only: 명륜진사갈비 -> 갈비, GS25 / 교촌치킨 -> 편의점 / 치킨 (names are not read).
+  for(let i=glossed.length-1;i>=0;i--)if(hits.some(h=>key(h)===glossed[i].part)||brands.some(b=>b.name&&glossed[i].text.replace(/ /g,'').toUpperCase().includes(b.alias)))glossed.splice(i,1);
   return {hits,maybe,words,glossed:glossed.filter(g=>!seen.has(g.text)&&seen.add(g.text)).slice(0,4)};
 }
 // Common words on Korean signs (end of a word) -> English. Used for text that is not a card.
@@ -2404,7 +2403,7 @@ function commonSyl(){
 function scanResult(lines){
   const m=scanMatch(lines);
   SCAN={...SCAN,stage:'result',hits:m.hits.map(s=>s.id),maybe:m.maybe.map(s=>s.id),
-    other:[...m.glossed.map(g=>({text:g.text,roman:g.roman!=null&&g.part==null?g.roman:romanize(g.text),tr:g.tr,part:g.part})),...m.words.map(w=>({text:w,roman:romanize(w),tr:null}))]};
+    other:[...m.glossed.map(g=>({text:g.text,roman:romanize(g.text),tr:g.tr,part:g.part})),...m.words.map(w=>({text:w,roman:romanize(w),tr:null}))]};
   render(false);
   scanTranslate();
 }
