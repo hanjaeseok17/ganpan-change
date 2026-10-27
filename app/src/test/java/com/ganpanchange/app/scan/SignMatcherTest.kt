@@ -141,6 +141,9 @@ class SignMatcherTest {
 
     @Test fun `SCAN-31 BBQ는 치킨`() = assertEquals(listOf("chikin"), scan("BBQ", lang = "ja").hitIds)
 
+    // ML Kit reads the green O logo between the words as a letter (real Olive Young storefront photo).
+    @Test fun `SCAN-31b OLIVE O YOUNG은 화장품`() = assertEquals(listOf("hwajangpum"), scan("OLIVE O YOUNG").hitIds)
+
     @Test fun `SCAN-32 이마트24는 편의점, 마트 카드는 안 나옴`() = assertEquals(listOf("pyeonuijeom"), scan("이마트24").hitIds)
 
     @Test fun `SCAN-33 교촌치킨은 치킨 카드만`() {
