@@ -982,7 +982,7 @@ const K=(bg,fg,shape,bd)=>({t:'sticker',bg,fg,shape,bd});
 // Food & Drink
 S('food','식당','식땅','sikdang','Restaurant','General word for a place to eat. Often the last part of a name, e.g. 김밥식당 (gimbap restaurant).',H('#B71C1C','#FFFFFF','#FFD54F','☎ 02-123-4567'));
 S('food','전주비빔밥','전주비빔빱','jeonju bibimbap','Jeonju bibimbap','Bibimbap from Jeonju, the city most famous for it: rice topped with seasoned vegetables, beef, egg and gochujang. “전주” on a sign promises that style.',H('#4E342E','#FFF8E1','#D7CCC8'));
-S('food','분식',null,'bunsik','Korean snack food','Cheap, casual eats like tteokbokki, gimbap and ramyeon — great for a quick meal.',H('#F9A825','#3E2723','#3E2723'));
+S('food','보쌈',null,'bossam','Boiled pork wraps','Tender slices of boiled pork wrapped in cabbage or lettuce with spicy radish kimchi.',H('#FFF8E1','#5D4037','#5D4037'));
 S('food','한정식',null,'hanjeongsik','Korean set course meal','A traditional full meal: rice, soup and many small side dishes laid out on the table at once. Great for a special dinner.',V('#4E342E','#FFF8E1','#D7CCC8'));
 S('food','치킨',null,'chikin','Fried chicken','Korean fried chicken, often paired with beer: 치맥 (chimaek).',H('#FFC107','#B71C1C','#B71C1C'),'chicken');
 S('food','카페',null,'kape','Café','Sound it out and you already know it! There are cafés on almost every corner.',H('#3E2723','#FFF3E0','#A1887F'),'café');
@@ -1050,7 +1050,7 @@ S('food','냉면',null,'naengmyeon','Cold noodles','Chewy buckwheat noodles in i
 S('food','삼겹살','삼겹쌀','samgyeopsal','Grilled pork belly','Thick slices of pork belly grilled at your table and wrapped in lettuce with garlic and ssamjang.',H('#3E2723','#FFAB91','#FFAB91'));
 S('food','떡볶이','떡뽀끼','tteokbokki','Spicy rice cakes','Chewy rice cakes in sweet and spicy gochujang sauce. The classic street snack.',H('#D50000','#FFFFFF','#FFEB3B'));
 S('food','김밥',null,'gimbap','Gimbap (seaweed rice roll)','Rice and fillings rolled in seaweed and sliced. Cheap, quick and easy to take away.',H('#1B5E20','#FFFFFF','#A5D6A7'));
-S('food','족발 보쌈','족빨 보쌈','jokbal bossam','Pig’s trotters & boiled pork','Two late-night favorites usually sold together: braised pig’s trotters (족발) and boiled pork wrapped with kimchi (보쌈).',H('#4E342E','#FFE0B2','#FFE0B2'));
+S('food','족발','족빨','jokbal','Braised pig’s trotters','Pig’s trotters slow-cooked in soy sauce and spices, sliced and eaten wrapped in lettuce. A favorite late-night delivery food.',H('#4E342E','#FFE0B2','#FFE0B2'));
 S('food','칼국수','칼국쑤','kalguksu','Knife-cut noodles','Hand-cut wheat noodles in warm broth. 칼 means knife.',H('#FFF8E1','#5D4037','#8D6E63'));
 S('food','삼계탕',null,'samgyetang','Ginseng chicken soup','A whole young chicken stuffed with rice and ginseng. Koreans eat it on the hottest days of summer.',H('#FFFFFF','#33691E','#33691E'));
 S('food','감자탕',null,'gamjatang','Pork bone stew','Spicy stew of pork backbone and potato. Many shops stay open late.',H('#BF360C','#FFFFFF','#FFCC80'));
@@ -1261,7 +1261,7 @@ const CAT_KO={food:'음식점',shopping:'편의점·쇼핑',hot:'핫플레이스
 const NOTE_KO={
  sikdang:'밥 먹는 곳을 두루 이르는 말. 김밥식당처럼 가게 이름 끝에 자주 붙어요.',
  'jeonju-bibimbap':'비빔밥으로 가장 유명한 도시가 전주예요. 간판에 "전주"가 붙으면 나물·소고기·달걀·고추장을 올린 전주식 비빔밥을 판다는 뜻이에요.',
- bunsik:'떡볶이·김밥·라면 같은 싸고 간단한 음식. 빨리 한 끼 먹기 좋아요.',
+ bossam:'삶은 돼지고기를 얇게 썰어 무김치와 함께 배추나 상추에 싸 먹는 음식이에요.',
  hanjeongsik:'밥과 국, 여러 반찬이 한 상에 차려 나오는 전통 한식이에요. 특별한 날 식사로 좋아요.',
  chikin:'한국식 프라이드치킨. 맥주와 함께 먹는 "치맥"이 유명해요.',
  kape:'소리 내어 읽으면 바로 아는 말! 골목마다 카페가 있어요.',
@@ -1324,7 +1324,7 @@ const NOTE_KO={
  samgyeopsal:'두툼한 돼지고기를 테이블에서 구워 상추에 쌈장·마늘과 싸 먹어요. 소주와 단짝이에요.',
  tteokbokki:'쫄깃한 떡을 달콤 매콤한 고추장 양념에 끓인 대표 길거리 간식이에요.',
  gimbap:'밥과 속재료를 김으로 말아 썬 음식. 싸고 빠르고 포장하기도 좋아요.',
- 'jokbal-bossam':'간장에 조린 족발과, 삶은 돼지고기를 김치에 싸 먹는 보쌈. 함께 파는 곳이 많아요.',
+ jokbal:'간장 양념에 푹 삶은 돼지 족발을 썰어 쌈을 싸 먹어요. 야식 배달 단골 메뉴예요.',
  kalguksu:'칼로 썬 밀가루 면을 따뜻한 국물에 끓인 음식이에요.',
  samgyetang:'어린 닭에 찹쌀과 인삼을 넣어 푹 끓인 보양식. 가장 더운 복날에 많이 먹어요.',
  gamjatang:'돼지 등뼈와 감자를 넣은 얼큰한 탕. 늦게까지 여는 곳이 많아요.',

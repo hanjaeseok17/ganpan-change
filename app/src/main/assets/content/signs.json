@@ -59,17 +59,17 @@
       "photoFocus": null
     },
     {
-      "id": "bunsik",
-      "korean": "분식",
+      "id": "bossam",
+      "korean": "보쌈",
       "pronunciation": null,
-      "romanization": "bunsik",
+      "romanization": "bossam",
       "category": "food",
       "loanword": null,
       "style": {
         "type": "storefront",
-        "background": "#F9A825",
-        "foreground": "#3E2723",
-        "border": "#3E2723"
+        "background": "#FFF8E1",
+        "foreground": "#5D4037",
+        "border": "#5D4037"
       },
       "photoFocus": null
     },
@@ -1008,10 +1008,10 @@
       "photoFocus": null
     },
     {
-      "id": "jokbal-bossam",
-      "korean": "족발 보쌈",
-      "pronunciation": "족빨 보쌈",
-      "romanization": "jokbal bossam",
+      "id": "jokbal",
+      "korean": "족발",
+      "pronunciation": "족빨",
+      "romanization": "jokbal",
       "category": "food",
       "loanword": null,
       "style": {

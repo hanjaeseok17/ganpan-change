@@ -17,9 +17,9 @@
       "meaning": "Jeonju bibimbap",
       "note": "Bibimbap from Jeonju, the city most famous for it: rice topped with seasoned vegetables, beef, egg and gochujang. “전주” on a sign promises that style."
     },
-    "bunsik": {
-      "meaning": "Korean snack food",
-      "note": "Cheap, casual eats like tteokbokki, gimbap and ramyeon — great for a quick meal."
+    "bossam": {
+      "meaning": "Boiled pork wraps",
+      "note": "Tender slices of boiled pork wrapped in cabbage or lettuce with spicy radish kimchi."
     },
     "hanjeongsik": {
       "meaning": "Korean set course meal",
@@ -265,9 +265,9 @@
       "meaning": "Gimbap (seaweed rice roll)",
       "note": "Rice and fillings rolled in seaweed and sliced. Cheap, quick and easy to take away."
     },
-    "jokbal-bossam": {
-      "meaning": "Pig’s trotters & boiled pork",
-      "note": "Two late-night favorites usually sold together: braised pig’s trotters (족발) and boiled pork wrapped with kimchi (보쌈)."
+    "jokbal": {
+      "meaning": "Braised pig’s trotters",
+      "note": "Pig’s trotters slow-cooked in soy sauce and spices, sliced and eaten wrapped in lettuce. A favorite late-night delivery food."
     },
     "kalguksu": {
       "meaning": "Knife-cut noodles",

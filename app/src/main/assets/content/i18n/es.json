@@ -17,9 +17,9 @@
       "meaning": "Bibimbap de Jeonju",
       "note": "El bibimbap es un bol de arroz con verduras, carne, huevo y salsa picante (gochujang). Jeonju es la ciudad más famosa por él, así que «전주» en el letrero es una garantía."
     },
-    "bunsik": {
-      "meaning": "Snacks coreanos",
-      "note": "Comida rápida, barata y sin complicaciones: tteokbokki (pastelitos de arroz picantes), gimbap y ramen."
+    "bossam": {
+      "meaning": "Bossam (cerdo cocido para envolver)",
+      "note": "Lonchas tiernas de cerdo cocido que se envuelven en col o lechuga con kimchi de rábano picante."
     },
     "hanjeongsik": {
       "meaning": "Menú tradicional coreano",
@@ -265,9 +265,9 @@
       "meaning": "Gimbap (rollo de arroz y alga)",
       "note": "Arroz y relleno enrollados en alga y cortados en rodajas. Barato, rápido y perfecto para llevar."
     },
-    "jokbal-bossam": {
-      "meaning": "Manitas de cerdo y cerdo cocido",
-      "note": "Dos clásicos de la noche que suelen ir juntos: manitas de cerdo estofadas (족발) y cerdo cocido para envolver con kimchi (보쌈)."
+    "jokbal": {
+      "meaning": "Manitas de cerdo",
+      "note": "Manitas de cerdo cocidas a fuego lento en salsa de soja y especias; se comen en lonchas envueltas en lechuga. Un clásico para pedir a domicilio por la noche."
     },
     "kalguksu": {
       "meaning": "Fideos cortados a cuchillo",
