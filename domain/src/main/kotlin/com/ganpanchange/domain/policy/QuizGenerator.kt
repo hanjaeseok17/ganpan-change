@@ -37,19 +37,26 @@ class QuizGenerator(private val random: Random) {
         return QuizSession(deck, questions, retry = retry)
     }
 
-    /** The answer plus up to three wrong cards: same category first, never two choices that read the same. */
+    /**
+     * The answer plus up to three wrong cards: same category first. No two choices read the same, and no wrong
+     * card means the same as the answer: in Chinese 할인 and 세일 are both 打折, so "打折 → which word?" would
+     * have had two right choices.
+     */
     private fun choices(content: Content, text: TextResolver, answer: SignId, type: QuestionType, lang: LanguageTag): List<SignId> {
-        fun label(id: SignId): String =
-            if (type == QuestionType.SIGN_TO_MEANING) text.meaning(id, lang).trim().lowercase()
-            else content.sign(id)?.korean.orEmpty()
+        fun meaning(id: SignId): String = text.meaning(id, lang).trim().lowercase()
+        fun word(id: SignId): String = content.sign(id)?.korean.orEmpty()
         val category = content.sign(answer)?.category
         val others = content.signs.filter { it.id != answer }
         val candidates = others.filter { it.category == category }.shuffled(random) + others.filter { it.category != category }.shuffled(random)
-        val labels = mutableSetOf(label(answer))
+        val meanings = mutableSetOf(meaning(answer))
+        val words = mutableSetOf(word(answer))
         val wrong = mutableListOf<SignId>()
         for (s in candidates) {
             if (wrong.size == WRONG_CHOICES) break
-            if (labels.add(label(s.id))) wrong += s.id
+            if (meaning(s.id) in meanings || word(s.id) in words) continue
+            meanings += meaning(s.id)
+            words += word(s.id)
+            wrong += s.id
         }
         return (wrong + answer).shuffled(random)
     }

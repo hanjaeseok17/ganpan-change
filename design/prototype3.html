@@ -2015,8 +2015,10 @@ function makeQuiz(pool,count=10){
     const val=c=>key==='meaning'?meaningOf(c):c.korean;
     const same=shuffleArr(SIGNS.filter(x=>x.id!==id&&x.category===s.category));
     const other=shuffleArr(SIGNS.filter(x=>x.id!==id&&x.category!==s.category));
-    const seen=new Set([val(s)]),dis=[];
-    for(const c of same.concat(other)){if(dis.length===3)break;if(seen.has(val(c)))continue;seen.add(val(c));dis.push(c)}
+    // no two choices read the same, and no wrong card means the same as the answer (zh: 할인 and 세일 are both 打折)
+    const m=c=>meaningOf(c).trim().toLowerCase();
+    const seen=new Set([s.korean]),seenM=new Set([m(s)]),dis=[];
+    for(const c of same.concat(other)){if(dis.length===3)break;if(seen.has(c.korean)||seenM.has(m(c)))continue;seen.add(c.korean);seenM.add(m(c));dis.push(c)}
     return {id,type,choices:shuffleArr([s,...dis]).map(c=>({id:c.id,text:val(c)}))};
   });
 }

@@ -24,6 +24,7 @@ class ContentBuilder {
     private val categories = mutableListOf<Category>()
     private val signs = mutableListOf<Sign>()
     private val photos = mutableMapOf<SignId, List<Photo>>()
+    private val meanings = mutableMapOf<SignId, String>()
 
     fun category(id: String, order: Int = categories.size + 1, cards: CategoryScope.() -> Unit = {}) {
         val cat = CategoryId(id)
@@ -32,12 +33,13 @@ class ContentBuilder {
     }
 
     inner class CategoryScope(private val category: CategoryId) {
-        /** A card; [photo] = true gives it one AI photo. */
-        fun sign(id: String, korean: String = id, photo: Boolean = false) {
+        /** A card; [photo] = true gives it one AI photo; [meaning] defaults to "meaning of <id>". */
+        fun sign(id: String, korean: String = id, photo: Boolean = false, meaning: String = "meaning of $id") {
             signs += Sign(
                 id = SignId(id), korean = korean, pronunciation = null, romanization = id, category = category,
                 loanword = null, style = STYLE, photoFocus = null,
             )
+            meanings[SignId(id)] = meaning
             if (photo) photos[SignId(id)] = listOf(Photo("photos/ai/$id.jpg", isAi = true))
         }
     }
@@ -52,7 +54,7 @@ class ContentBuilder {
                 en to LanguagePack(
                     tag = en,
                     categoryTitles = categories.associate { it.id to it.id.value.replaceFirstChar(Char::uppercase) },
-                    meanings = signs.associate { it.id to "meaning of ${it.id.value}" },
+                    meanings = meanings.toMap(),
                     notes = emptyMap(), glossWords = emptyMap(), glossPattern = "{name} {word}",
                 ),
             ),

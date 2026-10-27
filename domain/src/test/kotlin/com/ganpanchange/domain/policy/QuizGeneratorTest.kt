@@ -114,4 +114,20 @@ class QuizGeneratorTest {
         // Korean UI shows English meanings (meaningFrom = en); the generator compares those texts.
         assertEquals("meaning of f0", TextResolver(content).meaning(SignId("f0"), LanguageTag("ko")))
     }
+
+    // In Chinese 할인 and 세일 were both 打折: "打折 → which word?" must not offer both.
+    @Test fun `QGEN-16 정답과 뜻이 같은 카드는 오답 보기로 쓰지 않음`() {
+        val c = testContent {
+            category("shop") {
+                sign("harin", korean = "할인", meaning = "Discount")
+                sign("seil", korean = "세일", meaning = "Discount")
+                repeat(3) { sign("s$it", korean = "가게$it") }
+            }
+        }
+        repeat(30) { seed ->
+            val q = QuizGenerator(Random(seed)).generate(c, DeckId.Of(CategoryId("shop")), listOf(SignId("harin")), en, { true }).questions.single()
+            assertFalse(SignId("seil") in q.choices, "seed $seed: ${q.choices}")
+            assertEquals(4, q.choices.size)
+        }
+    }
 }
