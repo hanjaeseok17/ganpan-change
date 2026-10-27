@@ -3,5 +3,7 @@
     <!-- Window and launcher colors only. Compose colors: ui/theme/GanpanColors (PRD §4.2.1). -->
     <color name="ganpan_background">#FFF6F3</color>
     <color name="ganpan_primary">#D6336C</color>
+    <!-- launcher icon background (PRD §4.17, "Logo — A + C mix") -->
+    <color name="ganpan_icon_background">#EE82A8</color>
     <color name="ganpan_on_primary">#FFFFFF</color>
 </resources>

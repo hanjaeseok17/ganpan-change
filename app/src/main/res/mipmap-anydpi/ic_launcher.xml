@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Launcher icon (PRD §4.17): pink background, white sign plate with a pink "간". -->
+<!-- Launcher icon (PRD §4.17): soft pink background, shop sign "간판" with an awning. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@color/ganpan_primary" />
+    <background android:drawable="@color/ganpan_icon_background" />
     <foreground android:drawable="@drawable/ic_launcher_foreground" />
     <monochrome android:drawable="@drawable/ic_launcher_monochrome" />
 </adaptive-icon>

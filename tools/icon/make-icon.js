@@ -1,48 +1,92 @@
 // Regenerate the launcher icon drawables (app/src/main/res/drawable/ic_launcher_*.xml).
-// 1) Put Noto Sans KR Black subset for "간" next to this file as gan.ttf:
-//    curl the TTF URL from https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@900&text=%EA%B0%84
-// 2) npm install opentype.js@1.3.4
-// 3) node tools/icon/make-icon.js app/src/main/res/drawable
-// Builds the launcher icon foreground (PRD §4.17): white sign plate (2.2:1, 72% wide, radius 6%)
-// with a pink Black "간", as Android vector drawables. Glyph from Noto Sans KR Black (SIL OFL).
+// Design: "Logo — A + C mix" (Claude Design, 2026-10-28): a shop sign with a striped awning on #EE82A8,
+// a white-rimmed cream plate with a pink Jua "간판", a heart pin, a yellow sparkle and two dots.
+// The design's 200 × 200 coordinates are kept as they are and scaled into the adaptive icon's visible 72dp.
+//   npm i opentype.js   (once, in any folder on NODE_PATH)
+//   node tools/icon/make-icon.js app/src/main/res/drawable
+// The glyphs come from the app's own Jua font (app/src/main/res/font/jua_regular.ttf, SIL OFL).
 const fs = require('fs');
 const path = require('path');
 const opentype = require('opentype.js');
 
 const out = process.argv[2];
-const font = opentype.loadSync(path.join(__dirname, 'gan.ttf'));
-
-const VIEW = 108;          // adaptive icon canvas
-const S = 72;              // visible icon area (prototype .appicon size)
-const cx = VIEW / 2, cy = VIEW / 2;
-const plateW = S * 0.72, plateH = plateW / 2.2, r = S * 0.06;
-const fontSize = S * 0.30;
-
+const font = opentype.loadSync(path.join(__dirname, '..', '..', 'app', 'src', 'main', 'res', 'font', 'jua_regular.ttf'));
 const f = (n) => Number(n.toFixed(2));
-const plate = (() => {
-  const x = cx - plateW / 2, y = cy - plateH / 2;
-  return `M${f(x + r)},${f(y)}h${f(plateW - 2 * r)}a${f(r)},${f(r)} 0,0 1,${f(r)},${f(r)}v${f(plateH - 2 * r)}` +
-    `a${f(r)},${f(r)} 0,0 1,${f(-r)},${f(r)}h${f(-(plateW - 2 * r))}a${f(r)},${f(r)} 0,0 1,${f(-r)},${f(-r)}` +
-    `v${f(-(plateH - 2 * r))}a${f(r)},${f(r)} 0,0 1,${f(r)},${f(-r)}z`;
-})();
 
-// center the glyph's ink box on the plate
-const probe = font.getPath('간', 0, 0, fontSize);
-const bb = probe.getBoundingBox();
-const glyph = font.getPath('간', cx - (bb.x1 + bb.x2) / 2, cy - (bb.y1 + bb.y2) / 2, fontSize).toPathData(2);
+/** A rectangle with its own radius at each corner (top-left, top-right, bottom-right, bottom-left). */
+function rect(x, y, w, h, tl, tr = tl, br = tl, bl = tl) {
+  return `M${f(x + tl)},${f(y)}H${f(x + w - tr)}` + (tr ? `A${f(tr)},${f(tr)} 0 0 1 ${f(x + w)},${f(y + tr)}` : '') +
+    `V${f(y + h - br)}` + (br ? `A${f(br)},${f(br)} 0 0 1 ${f(x + w - br)},${f(y + h)}` : '') +
+    `H${f(x + bl)}` + (bl ? `A${f(bl)},${f(bl)} 0 0 1 ${f(x)},${f(y + h - bl)}` : '') +
+    `V${f(y + tl)}` + (tl ? `A${f(tl)},${f(tl)} 0 0 1 ${f(x + tl)},${f(y)}` : '') + 'Z';
+}
+const circle = (cx, cy, r) => `M${f(cx - r)},${f(cy)}A${f(r)},${f(r)} 0 1 1 ${f(cx + r)},${f(cy)}A${f(r)},${f(r)} 0 1 1 ${f(cx - r)},${f(cy)}Z`;
 
+// The sign column is centred in the 200 box: awning 22 + scallops 11 + gap 14 + plate 72, 2 px lower (margin-top).
+const top = (200 - (22 + 11 + 14 + 72 + 2)) / 2 + 2;   // 41.5
+const awning = rect(25, top, 150, 22, 11, 11, 0, 0);
+const stripes = [0, 2, 4, 6].map((i) => rect(25 + i * 18.75, top, 18.75, 22, 0)).join('');
+// radius 10 clamped to half the width; 0.5 up into the awning so no hairline shows between them
+const scallop = (i) => rect(25 + i * 18.75, top + 21.5, 18.75, 11.5, 0, 0, 9.375, 9.375);
+const scallopsWhite = [0, 2, 4, 6].map(scallop).join('');
+const scallopsPink = [1, 3, 5, 7].map(scallop).join('');
+const plateY = top + 22 + 11 + 14;                         // 88.5
+const shade = rect(28, plateY - 5 + 8, 144, 82, 23);       // box-shadow 0 8px 0 5px #C2306A
+const rim = rect(28, plateY - 5, 144, 82, 23);             // box-shadow 0 0 0 5px #FFFFFF
+const plate = rect(33, plateY, 134, 72, 18);
+
+// "간판" in Jua 46px, its ink box centred on the plate
+const probe = font.getPath('간판', 0, 0, 46).getBoundingBox();
+const glyphs = font.getPath('간판', 100 - (probe.x1 + probe.x2) / 2, plateY + 36 - (probe.y1 + probe.y2) / 2, 46).toPathData(2);
+
+const sparkle = 'M12 3c.7 5 3.9 8.3 9 9-5.1.7-8.3 4-9 9-.7-5-3.9-8.3-9-9 5.1-.7 8.3-4 9-9z';
+const heart = 'M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.1a4.3 4.3 0 0 1 7.5 2.7C19.5 15.4 12 20 12 20z';
+
+const p = (fill, d, extra = '') => `        <path android:fillColor="${fill}"${extra} android:pathData="${d}" />\n`;
 const header = (comment) => `<?xml version="1.0" encoding="utf-8"?>\n<!-- ${comment} -->\n` +
   `<vector xmlns:android="http://schemas.android.com/apk/res/android"\n    android:width="108dp"\n    android:height="108dp"\n` +
-  `    android:viewportWidth="108"\n    android:viewportHeight="108">\n`;
+  `    android:viewportWidth="108"\n    android:viewportHeight="108">\n` +
+  // design 200 → the visible 72dp, centred in the 108dp canvas
+  `    <group android:translateX="18" android:translateY="18" android:scaleX="0.36" android:scaleY="0.36">\n`;
+const footer = '    </group>\n</vector>\n';
+const signGroup = (body) => `    <group android:rotation="-6" android:pivotX="100" android:pivotY="${f(top + 59.5)}">\n${body}    </group>\n`;
 
-const foreground = header('Launcher icon (PRD §4.17): white sign plate with a pink "간". Generated by tools/icon/make-icon.js; glyph from Noto Sans KR Black (SIL OFL).') +
-  `    <path\n        android:fillColor="@color/ganpan_on_primary"\n        android:pathData="${plate}" />\n` +
-  `    <path\n        android:fillColor="@color/ganpan_primary"\n        android:pathData="${glyph}" />\n</vector>\n`;
+const foreground = header('Launcher icon foreground (PRD §4.17): shop sign "간판" with an awning. Generated by tools/icon/make-icon.js; glyphs from Jua (SIL OFL).') +
+  p('#FFD66B', sparkle).replace('<path', '<group android:translateX="154" android:translateY="16" android:scaleX="1.1667" android:scaleY="1.1667"><path').replace(' />\n', ' /></group>\n') +
+  p('#BFFFFFFF', circle(28, 170, 6)) +
+  p('#FFD66B', circle(38, 30, 4)) +
+  signGroup(
+    `        <group>\n            <clip-path android:pathData="${awning}" />\n` +
+    p('#D6336C', awning).replace('        ', '            ') + p('#FFFFFF', stripes).replace('        ', '            ') + '        </group>\n' +
+    p('#FFFFFF', scallopsWhite) + p('#D6336C', scallopsPink) +
+    p('#C2306A', shade) + p('#FFFFFF', rim) + p('#FFF6F3', plate) + p('#D6336C', glyphs) +
+    `        <group android:translateX="155" android:translateY="${f(plateY - 14)}" android:rotation="14" android:pivotX="12" android:pivotY="12">\n` +
+    `            <path android:fillColor="#D6336C" android:strokeColor="#FFFFFF" android:strokeWidth="2.5" android:strokeLineJoin="round" android:pathData="${heart}" />\n` +
+    '        </group>\n',
+  ) + footer;
 
-// themed (monochrome) icon: the plate with the letter cut out
-const monochrome = header('Themed launcher icon: sign plate with "간" cut out. Generated by tools/icon/make-icon.js.') +
-  `    <path\n        android:fillColor="#FFFFFFFF"\n        android:fillType="evenOdd"\n        android:pathData="${plate} ${glyph}" />\n</vector>\n`;
+// themed (monochrome) icon: awning and plate in one colour, the letters cut out of the plate
+const monochrome = header('Themed launcher icon: awning and sign plate, "간판" cut out. Generated by tools/icon/make-icon.js.') +
+  signGroup(p('#FFFFFFFF', awning + scallopsWhite + scallopsPink) + p('#FFFFFFFF', rim + glyphs, ' android:fillType="evenOdd"')) + footer;
 
 fs.writeFileSync(path.join(out, 'ic_launcher_foreground.xml'), foreground);
 fs.writeFileSync(path.join(out, 'ic_launcher_monochrome.xml'), monochrome);
-console.log('glyph box', bb, 'plate', f(plateW), 'x', f(plateH));
+
+// Optional 2nd argument: the same icon as an SVG (rounded square, 200 × 200), for slides and docs.
+const svgOut = process.argv[3];
+if (svgOut) {
+  const sp = (fill, d, extra = '') => `<path fill="${fill}"${extra} d="${d}"/>`;
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 200 200">' +
+    `<clipPath id="icon"><rect width="200" height="200" rx="46"/></clipPath><clipPath id="awning"><path d="${awning}"/></clipPath>` +
+    '<g clip-path="url(#icon)"><rect width="200" height="200" fill="#EE82A8"/>' +
+    `<g transform="translate(154 16) scale(1.1667)">${sp('#FFD66B', sparkle)}</g>` +
+    sp('#FFFFFF', circle(28, 170, 6), ' fill-opacity="0.75"') + sp('#FFD66B', circle(38, 30, 4)) +
+    `<g transform="rotate(-6 100 ${f(top + 59.5)})">` +
+    `<g clip-path="url(#awning)">${sp('#D6336C', awning)}${sp('#FFFFFF', stripes)}</g>` +
+    sp('#FFFFFF', scallopsWhite) + sp('#D6336C', scallopsPink) +
+    sp('#C2306A', shade) + sp('#FFFFFF', rim) + sp('#FFF6F3', plate) + sp('#D6336C', glyphs) +
+    `<g transform="translate(155 ${f(plateY - 14)}) rotate(14 12 12)">${sp('#D6336C', heart, ' stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"')}</g>` +
+    '</g></g></svg>\n';
+  fs.writeFileSync(svgOut, svg);
+}
+console.log('glyph box', probe, 'sign top', top, 'plate y', plateY);
