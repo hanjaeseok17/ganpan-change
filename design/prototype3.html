@@ -2156,7 +2156,7 @@ function scrSettings(){
 /* ---- SCR-50 Photo translate (FR-110~117) ----
    Snap a sign (live camera) or upload a photo -> read the Korean text -> show the matching cards
    (meaning, pronunciation, save, open) plus any other text with its romanization.
-   Prototype: OCR is Tesseract.js (Korean, loaded on first use); the Android app uses ML Kit
+   Prototype: OCR is Tesseract.js (Korean + English, loaded on first use); the Android app uses ML Kit
    text recognition + on-device translation instead. */
 let SCAN={stage:'camera'},scanStream=null,ocrWorker=null;
 function openScan(mode,replaceTop){
@@ -2230,7 +2230,8 @@ function scanMsg(t){SCAN.msg=t;const el=$('#scanMsg');if(el)el.textContent=t}
 async function ocrReady(){
   if(ocrWorker)return ocrWorker;
   if(!window.Tesseract)await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
-  ocrWorker=await Tesseract.createWorker('kor',1,{logger:m=>{
+  ocrWorker=await Tesseract.createWorker('kor+eng',1,   // eng too: brands and cards are often Latin (GS25, CU, ATM)
+    {logger:m=>{
     if(m.status==='recognizing text')scanMsg(tr('scanReading',Math.round(m.progress*100)));
   }});
   return ocrWorker;
