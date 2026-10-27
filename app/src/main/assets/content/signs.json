@@ -1638,17 +1638,17 @@
       "photoFocus": null
     },
     {
-      "id": "jeukseoksajin",
-      "korean": "즉석사진",
-      "pronunciation": "즉썩사진",
-      "romanization": "jeukseoksajin",
+      "id": "sajukape",
+      "korean": "사주카페",
+      "pronunciation": null,
+      "romanization": "sajukape",
       "category": "hot",
       "loanword": null,
       "style": {
-        "type": "sticker",
-        "background": "#000000",
-        "foreground": "#FFFFFF",
-        "shape": "rect"
+        "type": "storefront",
+        "background": "#4A148C",
+        "foreground": "#FFD54F",
+        "border": "#FFD54F"
       },
       "photoFocus": null
     },
