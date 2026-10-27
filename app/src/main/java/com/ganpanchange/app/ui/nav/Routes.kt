@@ -20,7 +20,8 @@ sealed interface Route
 @Serializable data class Tabs(val tab: MainTab = MainTab.Learn) : Route
 
 /** SCR-11 / 12 card viewer. [startId] = open at this card instead of the remembered one. */
-@Serializable data class Viewer(val deck: String, val startId: String? = null) : Route
+/** [keepPlace] = false: one card opened from Saved or Photo translate, so the deck position is not saved. */
+@Serializable data class Viewer(val deck: String, val startId: String? = null, val keepPlace: Boolean = true) : Route
 
 /** SCR-21. [retryIds] = only these cards (Retry mistakes). */
 @Serializable data class QuizRun(val deck: String, val retryIds: List<String>? = null) : Route

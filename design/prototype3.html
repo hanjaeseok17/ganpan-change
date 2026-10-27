@@ -1845,11 +1845,12 @@ function deckOrder(deckId){
 // Deck complete -> [Start over]: a new round right away, in a new random order (FR-46).
 function restartShuffled(){
   const d=VW.deckId, ids=shuffleArr(deckOrder(d));
-  VW.ids=ids;VW.index=0;
-  DB.order[d]=ids;DB.shuffle[d]=true;DB.finished[d]=false;DB.lastPos[d]=ids[0];DB.lastDeck=d;save();
+  VW.ids=ids;VW.index=0;VW.shuf=true;
+  if(!VW.peek){DB.order[d]=ids;DB.shuffle[d]=true;DB.finished[d]=false;DB.lastPos[d]=ids[0];DB.lastDeck=d;save()}
   render(false);snack(tr('snShuffled'));
 }
-function openDeck(deckId,startId){
+// peek = one card opened from Saved or Photo translate: moving through it saves no position ("Continue" stays put)
+function openDeck(deckId,startId,peek){
   let ids=deckOrder(deckId);
   if(!ids.length)return;
   if(!startId&&DB.finished[deckId]){
@@ -1857,12 +1858,12 @@ function openDeck(deckId,startId){
     DB.finished[deckId]=false;DB.lastPos[deckId]=ids[0];
   }
   const sid=startId||DB.lastPos[deckId];
-  VW={deckId,ids,index:Math.max(0,ids.indexOf(sid))};
-  DB.lastDeck=deckId;DB.lastPos[deckId]=ids[VW.index];save();
+  VW={deckId,ids,index:Math.max(0,ids.indexOf(sid)),peek:!!peek,shuf:!!DB.shuffle[deckId]};
+  if(!peek){DB.lastDeck=deckId;DB.lastPos[deckId]=ids[VW.index];save()}
   push('viewer');
 }
 function scrViewer(){
-  const v=VW, n=v.ids.length, sh=!!DB.shuffle[v.deckId];
+  const v=VW, n=v.ids.length, sh=!!v.shuf;
   const pages=v.ids.map(id=>{const s=byId[id];return `<div class="page"><div class="flip ${hasPhoto(s)?'ph34':''}" data-id="${id}">
       <div class="flip-in">
         <div class="face front ${hasPhoto(s)?'photo':''}" aria-label="${tr('ariaFront',esc(s.korean))}">${starBtn(id)}<div class="bdw">${signHTML(s,false,true)}</div><span class="tapchip" aria-hidden="true"><span class="ms">touch_app</span>${tr('tapReveal')}</span></div>
@@ -1907,8 +1908,10 @@ function viewerGo(i,swiped){
     if(f)setTimeout(()=>{f.classList.remove('on');setFaces(f,false)},300);
     VW.index=i;stopSpeech();
     if(swiped)DB.hintSwiped=true;
-    if(i<n){DB.lastPos[VW.deckId]=VW.ids[i];DB.lastDeck=VW.deckId}
-    if(i>=n-1)DB.finished[VW.deckId]=true;
+    if(!VW.peek){
+      if(i<n){DB.lastPos[VW.deckId]=VW.ids[i];DB.lastDeck=VW.deckId}
+      if(i>=n-1)DB.finished[VW.deckId]=true;
+    }
     save();
   }
   viewerChrome();
@@ -2479,16 +2482,19 @@ const ACT={
   settings:()=>push('settings'),
   openDeck:el=>openDeck(el.dataset.deck),
   continue:()=>openDeck(DB.lastDeck),
-  openSaved:(el,e)=>{if(e.target.closest('[data-act=star]'))return;openDeck('saved',el.dataset.id)},
+  openSaved:(el,e)=>{if(e.target.closest('[data-act=star]'))return;openDeck('saved',el.dataset.id,true)},
   star:(el,e)=>{e.stopPropagation();toggleSave(el.dataset.id,el)},
   say:el=>speak(el.dataset.say),
   prev:()=>viewerGo(VW.index-1),
   next:()=>viewerGo(VW.index+1),
   shuffle:()=>{
-    const on=!DB.shuffle[VW.deckId];DB.shuffle[VW.deckId]=on;save();
+    const on=!VW.shuf;VW.shuf=on;
     VW.ids=on?shuffleArr(deckIds(VW.deckId)):deckIds(VW.deckId);VW.index=0;
-    if(on)DB.order[VW.deckId]=VW.ids;else delete DB.order[VW.deckId];DB.finished[VW.deckId]=false;
-    DB.lastPos[VW.deckId]=VW.ids[0];save();
+    if(!VW.peek){
+      DB.shuffle[VW.deckId]=on;
+      if(on)DB.order[VW.deckId]=VW.ids;else delete DB.order[VW.deckId];DB.finished[VW.deckId]=false;
+      DB.lastPos[VW.deckId]=VW.ids[0];save();
+    }
     render(false);snack(on?tr('snShuffled'):tr('snOrder'));
   },
   startOver:()=>restartShuffled(),
@@ -2517,7 +2523,7 @@ const ACT={
   scanShoot:()=>scanShoot(),
   scanSample:()=>scanSample(),
   scanAgain:()=>openScan('camera',true),
-  scanCard:el=>openDeck('all',el.dataset.id)
+  scanCard:el=>openDeck('all',el.dataset.id,true)
 };
 function onAct(e){
   const el=e.target.closest('[data-act]');

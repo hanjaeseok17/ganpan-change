@@ -54,7 +54,9 @@ object ViewModels {
         initializer { ScanViewModel(mode, container.scanService, container.contentService, container.savedService, container.speaker, container.settingsService) }
     }
 
-    fun viewer(container: AppContainer, deck: DeckId, startId: SignId?): ViewModelProvider.Factory = viewModelFactory {
-        initializer { ViewerViewModel(deck, startId, container.deckService, container.contentService, container.savedService, container.speaker, container.settingsService) }
+    fun viewer(container: AppContainer, deck: DeckId, startId: SignId?, keepPlace: Boolean = true): ViewModelProvider.Factory = viewModelFactory {
+        initializer {
+            ViewerViewModel(deck, startId, container.deckService, container.contentService, container.savedService, container.speaker, container.settingsService, keepPlace)
+        }
     }
 }

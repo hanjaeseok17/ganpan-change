@@ -202,4 +202,18 @@ class DeckServiceTest {
         assertEquals(SignId("f0"), s.ids.first())
         assertEquals(SignId("s2"), s.ids.last())
     }
+
+    // A card opened from Saved or Photo translate must not move "Continue" (user request 2026-10-28).
+    @Test fun `DECK-30 keepPlace=false로 연 카드는 위치를 저장하지 않음`() = runTest {
+        val svc = service()
+        svc.moveTo(assertNotNull(svc.open(food)), 6, swiped = false)          // the user was at f6
+        val peek = assertNotNull(svc.open(DeckId.All, SignId("s1"), keepPlace = false))
+        assertEquals(SignId("s1"), peek.ids[peek.index])
+        val moved = svc.moveTo(peek, peek.index + 1, swiped = true)
+        svc.toggleShuffle(moved)
+        assertEquals(food, store.current.lastDeck)
+        assertEquals(SignId("f6"), progress().lastPosition)
+        assertNull(store.current.decks[DeckId.All])
+        assertTrue(store.current.hintSwiped)                                   // the swipe hint still counts
+    }
 }

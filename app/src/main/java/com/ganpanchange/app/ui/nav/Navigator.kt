@@ -10,7 +10,8 @@ class Navigator(private val nav: NavHostController) {
 
     fun back() { nav.popBackStack() }
 
-    fun openViewer(deck: String, startId: String? = null) = nav.navigate(Viewer(deck, startId)) { launchSingleTop = true }
+    fun openViewer(deck: String, startId: String? = null, keepPlace: Boolean = true) =
+        nav.navigate(Viewer(deck, startId, keepPlace)) { launchSingleTop = true }
 
     fun openQuiz(deck: String, retryIds: List<String>? = null) = nav.navigate(QuizRun(deck, retryIds)) { launchSingleTop = true }
 

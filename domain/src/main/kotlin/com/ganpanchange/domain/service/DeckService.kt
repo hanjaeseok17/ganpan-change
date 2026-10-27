@@ -17,7 +17,14 @@ import kotlinx.coroutines.flow.map
 import kotlin.random.Random
 
 /** An open deck in the card viewer. [index] runs 0..ids.size; ids.size is the "all seen" page (SCR-12). */
-data class DeckSession(val deck: DeckId, val ids: List<SignId>, val index: Int, val shuffled: Boolean = false) {
+/** [keepPlace] = false: a card opened from Saved or Photo translate; moving through it saves no position. */
+data class DeckSession(
+    val deck: DeckId,
+    val ids: List<SignId>,
+    val index: Int,
+    val shuffled: Boolean = false,
+    val keepPlace: Boolean = true,
+) {
     val size: Int get() = ids.size
     val onDonePage: Boolean get() = index >= ids.size
 }
@@ -46,9 +53,19 @@ class DeckService(
 ) {
     private suspend fun content(): Content = contentService.state.filterIsInstance<ContentState.Ready>().first().content
 
-    /** Opens [deck] at [startId], or where the user left it. Null when the deck has no cards (DECK-12). */
-    suspend fun open(deck: DeckId, startId: SignId? = null): DeckSession? {
+    /**
+     * Opens [deck] at [startId], or where the user left it. Null when the deck has no cards (DECK-12).
+     * [keepPlace] = false (a card opened from Saved or Photo translate) leaves "Continue" where it was.
+     */
+    suspend fun open(deck: DeckId, startId: SignId? = null, keepPlace: Boolean = true): DeckSession? {
         val content = content()
+        if (!keepPlace) {
+            val data = store.data.first()
+            val base = DeckOrderPolicy.baseIds(content, deck, data)
+            if (base.isEmpty()) return null
+            val ids = DeckOrderPolicy.orderOf(base, data.decks[deck] ?: DeckProgress())
+            return DeckSession(deck, ids, DeckOrderPolicy.startIndex(ids, startId), data.decks[deck]?.shuffled == true, keepPlace = false)
+        }
         var session: DeckSession? = null
         store.update { data ->
             val base = DeckOrderPolicy.baseIds(content, deck, data)
@@ -73,6 +90,10 @@ class DeckService(
     suspend fun moveTo(session: DeckSession, index: Int, swiped: Boolean): DeckSession {
         val target = index.coerceIn(0, session.size)
         if (target == session.index) return session
+        if (!session.keepPlace) {
+            if (swiped) store.update { it.copy(hintSwiped = true) }
+            return session.copy(index = target)
+        }
         store.update { data ->
             var progress = data.decks[session.deck] ?: DeckProgress()
             if (target < session.size) progress = progress.copy(lastPosition = session.ids[target])
@@ -89,6 +110,11 @@ class DeckService(
     /** 🔀: on = a new shuffled order, off = original order; both restart at the first card. */
     suspend fun toggleShuffle(session: DeckSession): DeckSession {
         val content = content()
+        if (!session.keepPlace) {
+            val base = DeckOrderPolicy.baseIds(content, session.deck, store.data.first()).ifEmpty { session.ids }
+            val ids = if (session.shuffled) base else DeckOrderPolicy.reshuffle(base, session.ids, random)
+            return session.copy(ids = ids, index = 0, shuffled = !session.shuffled)
+        }
         var next = session
         store.update { data ->
             val base = DeckOrderPolicy.baseIds(content, session.deck, data).ifEmpty { session.ids }
@@ -107,6 +133,7 @@ class DeckService(
     /** "Shuffle & start over" on the all-seen page (DECK-08). */
     suspend fun restartShuffled(session: DeckSession): DeckSession {
         val ids = DeckOrderPolicy.reshuffle(session.ids, session.ids, random)
+        if (!session.keepPlace) return session.copy(ids = ids, index = 0, shuffled = true)
         store.update { data ->
             val progress = (data.decks[session.deck] ?: DeckProgress())
                 .copy(order = ids, shuffled = true, finished = false, lastPosition = ids.first())

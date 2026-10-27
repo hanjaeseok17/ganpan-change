@@ -47,6 +47,8 @@ class ViewerViewModel(
     private val saved: SavedService,
     private val speaker: Speaker,
     private val settings: SettingsService,
+    /** False when a single card was opened from Saved or Photo translate: "Continue" stays where it was. */
+    private val keepPlace: Boolean = true,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow<ViewerUiState>(ViewerUiState.Loading)
@@ -67,7 +69,7 @@ class ViewerViewModel(
         viewModelScope.launch {
             val c = content.state.filterIsInstance<ContentState.Ready>().first().content
             loaded = c
-            val opened = lock.withLock { decks.open(deck, startId) }
+            val opened = lock.withLock { decks.open(deck, startId, keepPlace) }
             if (opened == null) {
                 _effects.send(ViewerEffect.Close)      // empty deck (e.g. every saved card was removed)
                 return@launch

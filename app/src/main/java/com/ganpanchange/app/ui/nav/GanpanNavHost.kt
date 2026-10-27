@@ -93,7 +93,7 @@ fun GanpanNavHost(
             val r = entry.toRoute<Viewer>()
             val deck = DeckId.parse(r.deck)
             if (deck == null) LaunchedEffect(Unit) { go.back() }   // malformed route: nothing to show
-            else ViewerRoute(deck, r.startId?.let(::SignId), onClose = go::back, onTakeQuiz = { go.openQuiz(it.key) })
+            else ViewerRoute(deck, r.startId?.let(::SignId), onClose = go::back, onTakeQuiz = { go.openQuiz(it.key) }, keepPlace = r.keepPlace)
         }
         composable<QuizRun> { entry ->
             val r = entry.toRoute<QuizRun>()
@@ -135,7 +135,7 @@ fun GanpanNavHost(
         }
         composable<Scan> { entry ->
             // A result card opens the viewer on All at that card; back returns to the result (TC-SCAN-28).
-            ScanRoute(entry.toRoute<Scan>().mode, onClose = go::back, onOpenCard = { id -> go.openViewer(DeckId.All.key, id.value) })
+            ScanRoute(entry.toRoute<Scan>().mode, onClose = go::back, onOpenCard = { id -> go.openViewer(DeckId.All.key, id.value, keepPlace = false) })
         }
     }
 }
@@ -173,7 +173,7 @@ private fun TabsScreen(initial: MainTab, go: Navigator, pendingSnack: String?, o
                         onCount = { savedCount = it },
                         onStudy = { go.openViewer(DeckId.Saved.key) },
                         onQuiz = { go.openQuiz(DeckId.Saved.key) },
-                        onOpenCard = { id -> go.openViewer(DeckId.Saved.key, id.value) },
+                        onOpenCard = { id -> go.openViewer(DeckId.Saved.key, id.value, keepPlace = false) },
                         onBrowse = { tab = MainTab.Learn },
                     )
                     MainTab.Quiz -> QuizHomeRoute(onStart = { deck -> go.openQuiz(deck.key) })
