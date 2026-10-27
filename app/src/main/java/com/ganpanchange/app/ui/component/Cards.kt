@@ -148,7 +148,7 @@ fun CategoryTile(
             ),
         )
         Column(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(start = 14.dp, end = 14.dp, bottom = 12.dp)) {
-            Text(name, style = GanpanType.cardName, color = GanpanColors.onPhoto, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(name, style = GanpanType.cardName, color = GanpanColors.onPhoto, maxLines = 2, overflow = TextOverflow.Ellipsis)   // QA-08: long English names wrap
             Text(subtitle, style = GanpanType.captionMedium, color = GanpanColors.onPhotoSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (progress != null) GanpanProgressBar(progress, Modifier.padding(top = 6.dp), ProgressStyle.OnPhoto)
         }

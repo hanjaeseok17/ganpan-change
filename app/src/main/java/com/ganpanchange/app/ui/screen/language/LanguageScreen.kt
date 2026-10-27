@@ -6,8 +6,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -66,12 +68,14 @@ fun LanguageScreen(
                 stringResource(R.string.lang_title), style = GanpanType.resultMsg, color = GanpanColors.textPrimary, textAlign = TextAlign.Center,
                 modifier = Modifier.padding(top = 16.dp).semantics { heading() },
             )
-            Text(stringResource(R.string.lang_body), style = GanpanType.body, color = GanpanColors.textSecondary, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 6.dp, bottom = 20.dp))
+            // QA-11: "change it in Settings" only on first launch; from Settings the screen just confirms.
+            if (first) Text(stringResource(R.string.lang_body), style = GanpanType.body, color = GanpanColors.textSecondary, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 6.dp, bottom = 20.dp))
+            else Spacer(Modifier.height(20.dp))
             Column(Modifier.fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 languages.forEach { lang -> LanguageRow(lang, lang.tag == selected) { onSelect(lang.tag) } }
             }
         }
-        FilledEdgeButton(stringResource(R.string.lang_go), onDone, Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, bottom = 16.dp, top = 8.dp))
+        FilledEdgeButton(stringResource(if (first) R.string.lang_go else R.string.position_done), onDone, Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, bottom = 16.dp, top = 8.dp))
     }
 }
 

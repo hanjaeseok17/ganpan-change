@@ -123,7 +123,7 @@ window.GANPAN_I18N = {
       snSaved: '已加入收藏', snRemoved: '已取消收藏', undo: '撤销', snShuffled: '已打乱顺序', snOrder: '已恢复原来的顺序', snSavedN: n => '已收藏' + n + '张', snReset: '学习记录已清空',
       protoExit: '原型：这里会退出应用', protoTts: '原型：这里会打开系统语音设置', protoLic: '原型：这里会打开开源许可页面',
       loan: (w, l) => '来自' + ({ en: '英语', fr: '法语' }[l] || '') + '“' + w + '”', tapReveal: '点一下看意思', aiBadge: 'AI生成图片', saveSign: '加入收藏', unsaveSign: '取消收藏', playPron: '听发音', playing: '播放中',
-      scanCam: '拍照翻译', scanPick: '从相册翻译', scanTitle: '拍照翻译', scanGuide: '把招牌放进框里再拍', scanShoot: '拍照', scanGallery: '从相册选择',
+      scanCam: '拍照翻译', scanPick: '从相册翻译', scanTitle: '图片翻译', scanGuide: '把招牌放进框里再拍', scanShoot: '拍照', scanGallery: '从相册选择',
       scanPickD: '选一张拍到招牌的照片。', scanSample: '用示例照片试试', scanLoading: '正在准备文字识别…', scanReading: p => '正在识别文字… ' + p + '%',
       scanFound: '应用里收录的招牌', scanMaybe: '你要找的是不是这个？', scanReadingW: '正在识别文字…', scanOther: '还识别到这些字', scanPart: (k, e) => '“' + k + '”就是“' + e + '”的意思',
       scanNone: '没有识别到文字', scanNoneD: '请把招牌拍得大一点、清楚一点再试试。', scanAgain: '重拍', scanAnother: '换一张',

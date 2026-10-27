@@ -2394,10 +2394,10 @@ function scrLang(p){
     <header class="appbar sub">${p.first?'<span style="width:44px;height:44px"></span>':`<button class="ib gl" data-act="back" aria-label="${tr('back')}"><span class="ms">arrow_back</span></button>`}</header>
     <main class="content">
       <span class="ms lang-ic">translate</span>
-      <h1 class="lang-h">${tr('langT')}</h1><p class="lang-d">${tr('langD')}</p>
+      <h1 class="lang-h">${tr('langT')}</h1>${p.first?`<p class="lang-d">${tr('langD')}</p>`:''}
       <div class="lang-list" role="radiogroup" aria-label="${tr('langT')}">${LANGS.map(([c,n,e])=>{const on=PREF.lang===c;return `<button class="lang-row ${on?'on':''}" role="radio" aria-checked="${on}" data-act="pickLang" data-lang="${c}" lang="${c}"><span class="ln">${n}</span><span class="le">${c==='en'?'':e}</span><span class="ms ${on?'f':''}">${on?'radio_button_checked':'radio_button_unchecked'}</span></button>`}).join('')}</div>
     </main>
-    <div class="lang-go"><button class="btn filled lg" data-act="langDone">${tr('langGo')}</button></div>
+    <div class="lang-go"><button class="btn filled lg" data-act="langDone">${tr(p.first?'langGo':'done')}</button></div>
   </div>`;
 }
 function scrError(){

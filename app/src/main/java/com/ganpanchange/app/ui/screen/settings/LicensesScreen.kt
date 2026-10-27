@@ -36,8 +36,8 @@ fun LicensesScreen(onBack: () -> Unit) {
     var licenses by remember { mutableStateOf<List<Pair<String, String>>>(emptyList()) }
     LaunchedEffect(assets) {
         licenses = withContext(Dispatchers.IO) {
-            assets.list("licenses").orEmpty().sorted().map { name ->
-                name.substringBeforeLast('.') to assets.open("licenses/$name").bufferedReader().use { it.readText() }
+            assets.list("licenses").orEmpty().sortedBy { LICENSE_ORDER.indexOf(it).let { i -> if (i < 0) Int.MAX_VALUE else i } }.map { name ->
+                (LICENSE_TITLES[name] ?: name.substringBeforeLast('.')) to reflow(assets.open("licenses/$name").bufferedReader().use { it.readText() })
             }
         }
     }
@@ -54,3 +54,28 @@ fun LicensesScreen(onBack: () -> Unit) {
         }
     }
 }
+
+/** QA-09: readable titles instead of file names; libraries first. */
+private val LICENSE_TITLES = mapOf(
+    "libraries.txt" to "Open-source libraries (Apache License 2.0)",
+    "jua-OFL.txt" to "Jua font (SIL Open Font License 1.1)",
+    "nunito-OFL.txt" to "Nunito font (SIL Open Font License 1.1)",
+    "material-symbols-LICENSE.txt" to "Material Symbols (Apache License 2.0)",
+)
+private val LICENSE_ORDER = LICENSE_TITLES.keys.toList()
+private val LIST_ITEM = Regex("""^(\d+\.|\(?[a-z0-9]\)|[•*]).*""")
+
+/**
+ * QA-09: licence files are hard-wrapped at about 80 columns, which breaks oddly on a phone. Lines inside a
+ * paragraph are joined; blank lines, rules (----) and list items keep their line breaks.
+ */
+internal fun reflow(text: String): String =
+    text.replace("\r\n", "\n").split(Regex("\n[ \t]*\n")).joinToString("\n\n") { para ->
+        para.lines().fold(StringBuilder()) { out, raw ->
+            val line = raw.trim()
+            val keepBreak = out.isEmpty() || line.startsWith("-") || line.matches(LIST_ITEM) ||
+                out.endsWith("-") || out.lines().last().trim().all { it == '-' }
+            if (out.isNotEmpty()) out.append(if (keepBreak) "\n" else " ")
+            out.append(line)
+        }.toString()
+    }
