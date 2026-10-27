@@ -559,8 +559,6 @@ button.srow:hover{background:color-mix(in srgb,var(--textPrimary) 5%,transparent
 .scan .stage{flex:1;position:relative;overflow:hidden;background:#000;margin:0 12px;border-radius:24px}
 .scan video,.scan .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .scan .stage img.fit{object-fit:contain}
-.scan .guide{position:absolute;left:10%;right:10%;top:32%;bottom:32%;border:2px solid rgba(255,255,255,.9);border-radius:16px;box-shadow:0 0 0 999px rgba(0,0,0,.28)}
-.scan .gtext{position:absolute;left:0;right:0;top:calc(32% - 36px);text-align:center;color:#fff;font:600 14px/20px 'Nunito','Noto Sans KR',sans-serif;z-index:1}
 .scan .pickbox{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#C9CDD6;text-align:center;padding:24px;font:500 14px/21px 'Nunito','Noto Sans KR',sans-serif}
 .scan .pickbox .ms{font-size:64px;color:#8A90A0}
 .scan .busy{position:absolute;left:0;right:0;bottom:18px;margin:0 auto;width:max-content;max-width:88%;min-height:40px;padding:8px 16px;border-radius:20px;background:rgba(12,13,17,.8);color:#F5F6F8;display:flex;align-items:center;gap:10px;font:600 14px/20px 'Nunito','Noto Sans KR',sans-serif;z-index:2}
@@ -1210,7 +1208,7 @@ const STR={
   snSaved:'저장했어요',snRemoved:'저장을 해제했어요',undo:'되돌리기',snShuffled:'섞었어요',snOrder:'원래 순서로 돌아왔어요',snSavedN:n=>n+'장을 저장했어요',snReset:'기록을 초기화했어요',
   protoExit:'프로토타입: 여기서 앱이 종료돼요',protoTts:'프로토타입: 기기의 TTS 설정이 열려요',protoLic:'프로토타입: 라이선스 화면이 열려요',
   loan:w=>w+'에서 온 말',tapReveal:'탭해서 뜻 보기',aiBadge:'AI 이미지',saveSign:'카드 저장',unsaveSign:'저장 해제',playPron:'발음 듣기',playing:'재생 중',
-  scanCam:'촬영해서 번역',scanPick:'사진 올려서 번역',scanTitle:'사진 번역',scanGuide:'간판을 네모 안에 맞춰 찍어 주세요',scanShoot:'촬영',scanGallery:'사진 올리기',
+  scanCam:'촬영해서 번역',scanPick:'사진 올려서 번역',scanTitle:'사진 번역',scanShoot:'촬영',scanGallery:'사진 올리기',
   scanPickD:'간판이 찍힌 사진을 골라 주세요.',scanSample:'예시 사진으로 해 보기',scanLoading:'글자 인식 준비 중…',scanReading:p=>'글자를 읽는 중… '+p+'%',
   scanFound:'앱에 있는 간판',scanMaybe:'혹시 이 간판인가요?',scanReadingW:'글자를 읽는 중…',scanOther:'그 밖에 읽은 글자',scanPart:(k,e)=>`'${k}' = ${e}`,scanNone:'글자를 찾지 못했어요',scanNoneD:'간판이 크고 또렷하게 나오도록 다시 찍어 보세요.',
   scanAgain:'다시 찍기',scanAnother:'다른 사진',scanNoCam:'카메라를 열 수 없어요. 사진 올리기를 써 보세요.',scanAllowCam:'카메라 허용하기',
@@ -1243,7 +1241,7 @@ const STR={
   snSaved:'Saved to your list',snRemoved:'Removed from Saved',undo:'Undo',snShuffled:'Shuffled',snOrder:'Original order',snSavedN:n=>n+' sign'+(n>1?'s':'')+' saved',snReset:'Progress reset',
   protoExit:'Prototype: the app would close here',protoTts:'Prototype: would open system TTS settings',protoLic:'Prototype: would open the licenses screen',
   loan:w=>'from '+w,tapReveal:'Tap to reveal the meaning',aiBadge:'AI image',saveSign:'Save sign',unsaveSign:'Remove from saved',playPron:'Play pronunciation',playing:'Playing',
-  scanCam:'Snap & translate',scanPick:'Translate a photo',scanTitle:'Photo translate',scanGuide:'Fit the sign inside the frame',scanShoot:'Take photo',scanGallery:'Upload photo',
+  scanCam:'Snap & translate',scanPick:'Translate a photo',scanTitle:'Photo translate',scanShoot:'Take photo',scanGallery:'Upload photo',
   scanPickD:'Choose a photo with a sign in it.',scanSample:'Try a sample photo',scanLoading:'Getting text reader ready…',scanReading:p=>'Reading the text… '+p+'%',
   scanFound:'Signs in this app',scanMaybe:'Is it this sign?',scanReadingW:'Reading the text…',scanOther:'Other text found',scanPart:(k,e)=>`'${k}' means ${e}`,scanNone:'No text found',scanNoneD:'Try again with the sign large and in focus.',
   scanAgain:'Retake',scanAnother:'Another photo',scanNoCam:"Can't open the camera. Try uploading a photo.",scanAllowCam:'Allow camera',
@@ -2178,7 +2176,7 @@ function scrScan(){
   const file=`<input type="file" id="scanFile" accept="image/*" hidden>`;
   if(s.stage==='camera'||s.stage==='pick')return `<div class="scr full scan">${head}
     <div class="stage">${s.stage==='camera'
-      ?`<video id="scanVid" playsinline muted autoplay></video><div class="guide"></div><div class="gtext">${tr('scanGuide')}</div>`
+      ?`<video id="scanVid" playsinline muted autoplay></video>`
       :`<div class="pickbox"><span class="ms">add_photo_alternate</span>${tr('scanPickD')}</div>`}
       ${s.err?`<div class="busy">${esc(s.err)}${s.err===tr('scanNoCam')?` <button class="btn tonal sm" data-act="scanAgain">${tr('scanAllowCam')}</button>`:''}</div>`:''}</div>
     <div class="shoot">

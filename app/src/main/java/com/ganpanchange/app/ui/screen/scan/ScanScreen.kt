@@ -2,7 +2,6 @@ package com.ganpanchange.app.ui.screen.scan
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -95,10 +94,8 @@ fun ScanScreen(
 private fun Camera(cameraPreview: @Composable (Modifier) -> Unit, onShoot: () -> Unit, onPick: () -> Unit) {
     Column(Modifier.fillMaxSize()) {
         Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(28.dp)).background(GanpanColors.scanStage)) {
+            // The whole photo is read, so there is no frame to aim at: fitting the sign into one only made it smaller.
             cameraPreview(Modifier.fillMaxSize())
-            // Guide frame: where to put the sign.
-            Box(Modifier.align(Alignment.Center).fillMaxWidth(0.8f).heightIn(min = 160.dp).border(3.dp, GanpanColors.onPhoto, RoundedCornerShape(20.dp)))
-            HintPill(stringResource(R.string.scan_guide), Modifier.align(Alignment.BottomCenter).padding(bottom = 20.dp))
         }
         Row(Modifier.fillMaxWidth().heightIn(min = 108.dp).padding(horizontal = 32.dp), verticalAlignment = Alignment.CenterVertically) {
             val galleryLabel = stringResource(R.string.scan_gallery)

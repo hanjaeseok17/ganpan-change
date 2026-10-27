@@ -141,7 +141,6 @@
     <string name="lang_body">Puedes cambiarlo cuando quieras en Ajustes.</string>
     <string name="lang_go">¡Empezar!</string>
     <string name="scan_title">Traducir con foto</string>
-    <string name="scan_guide">Encuadra el letrero dentro del recuadro</string>
     <string name="scan_shoot">Hacer foto</string>
     <string name="scan_gallery">Elegir de la galería</string>
     <string name="scan_pick_body">Elige una foto donde se vea un letrero.</string>

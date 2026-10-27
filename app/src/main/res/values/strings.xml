@@ -270,7 +270,6 @@
     <!-- Photo translate screen title -->
     <string name="scan_title">Photo translate</string>
     <!-- Camera: hint inside the frame -->
-    <string name="scan_guide">Fit the sign inside the frame</string>
     <!-- Camera shutter button, TalkBack label -->
     <string name="scan_shoot">Take photo</string>
     <!-- Button to pick a photo from the gallery -->

@@ -135,7 +135,6 @@
     <string name="lang_body">あとから設定でいつでも変えられます。</string>
     <string name="lang_go">はじめる</string>
     <string name="scan_title">写真で翻訳</string>
-    <string name="scan_guide">看板を枠の中に入れて撮影してください</string>
     <string name="scan_shoot">撮影</string>
     <string name="scan_gallery">写真を選ぶ</string>
     <string name="scan_pick_body">看板が写っている写真を選んでください。</string>

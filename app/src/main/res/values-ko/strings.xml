@@ -135,7 +135,6 @@
     <string name="lang_body">설정에서 언제든 바꿀 수 있어요.</string>
     <string name="lang_go">시작하기</string>
     <string name="scan_title">사진 번역</string>
-    <string name="scan_guide">간판을 네모 안에 맞춰 찍어 주세요</string>
     <string name="scan_shoot">촬영</string>
     <string name="scan_gallery">사진 올리기</string>
     <string name="scan_pick_body">간판이 찍힌 사진을 골라 주세요.</string>
