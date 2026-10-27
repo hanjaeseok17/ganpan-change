@@ -2358,7 +2358,10 @@ const BRANDS=[
   {name:'ARTBOX',sign:'mungujeom',aliases:['ARTBOX','아트박스']},
   {name:'ABC-MART',sign:'sinbal',aliases:['ABCMART','ABC마트']},
   {name:'MODERN HOUSE',sign:'saenghwaryongpum',aliases:['MODERNHOUSE','모던하우스']},
-  {name:'Tudari',sign:'suljip',aliases:['투다리']}
+  {name:'Tudari',sign:'suljip',aliases:['투다리']},
+  // English words a sign often carries next to a logo that cannot be read (bb·q -> "bba CHICKEN & BEER"): the word says the shop.
+  {name:'CHICKEN',sign:'chikin',aliases:['CHICKEN']},{name:'COFFEE',sign:'kape',aliases:['COFFEE','CAFE']},
+  {name:'BAKERY',sign:'ppangjip',aliases:['BAKERY']}
 ];
 function brandHits(lines){
   // Accents are dropped (OCR reads GOOBNE as Goobňe); Hangul is precomposed again after NFD.

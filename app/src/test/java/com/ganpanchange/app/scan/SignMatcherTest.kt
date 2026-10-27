@@ -151,6 +151,8 @@ class SignMatcherTest {
         assertTrue(scan("YCU").isEmpty)   // a short alias (CU) still has to be a whole word
         assertEquals(listOf("kape"), scan("TWOSOME").hitIds)
         assertEquals(listOf("ppangjip"), scan("RISBAGUETTE").hitIds)   // the logo cuts off PA
+        assertEquals(listOf("chikin"), scan("bba CHICKEN &BEER").hitIds)   // the bb·q logo is not readable, the word is
+        assertEquals(listOf("kape"), scan("ONA CAFE").hitIds)
     }
 
     @Test fun `SCAN-32 이마트24는 편의점, 마트 카드는 안 나옴`() = assertEquals(listOf("pyeonuijeom"), scan("이마트24").hitIds)

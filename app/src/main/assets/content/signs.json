@@ -3140,6 +3140,28 @@
       "aliases": [
         "투다리"
       ]
+    },
+    {
+      "name": "CHICKEN",
+      "sign": "chikin",
+      "aliases": [
+        "CHICKEN"
+      ]
+    },
+    {
+      "name": "COFFEE",
+      "sign": "kape",
+      "aliases": [
+        "COFFEE",
+        "CAFE"
+      ]
+    },
+    {
+      "name": "BAKERY",
+      "sign": "ppangjip",
+      "aliases": [
+        "BAKERY"
+      ]
     }
   ]
 }
