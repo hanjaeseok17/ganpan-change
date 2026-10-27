@@ -10,7 +10,11 @@ data class RawContent(
     val signs: List<RawSign>,
     val languages: List<RawLanguage>,
     val packs: List<RawPack>,
+    val brands: List<RawBrand> = emptyList(),
 )
+
+/** A chain brand (GS25) and the card that says what kind of shop it is. */
+data class RawBrand(val name: String?, val sign: String?, val aliases: List<String>)
 
 data class RawCategory(val id: String?, val order: Int?)
 

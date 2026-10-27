@@ -126,5 +126,31 @@ class SignMatcherTest {
         assertTrue(m.glossed.isEmpty())
     }
 
+    // Brands whose name does not say what they are: the card tells (FR-120). Real assets, so this checks the data too.
+    @Test fun `SCAN-29 GS25는 편의점`() {
+        val m = scan("GS25")
+        assertEquals(listOf("pyeonuijeom"), m.hitIds)
+        assertEquals(listOf("GS25" to "Convenience store"), m.glossedPairs)
+        assertEquals("편의점 · pyeonuijeom", m.glossed.single().romanization)
+    }
+
+    @Test fun `SCAN-30 CU는 낱말로만 - CUP은 아님`() {
+        assertEquals(listOf("pyeonuijeom"), scan("CU").hitIds)
+        assertTrue(scan("CUP CAKE").isEmpty)
+    }
+
+    @Test fun `SCAN-31 BBQ는 치킨, 일본어로 풀이`() =
+        assertEquals(listOf("BBQ" to "フライドチキン"), scan("BBQ", lang = "ja").glossedPairs)
+
+    @Test fun `SCAN-32 이마트24는 편의점, 마트 카드는 안 나옴`() = assertEquals(listOf("pyeonuijeom"), scan("이마트24").hitIds)
+
+    @Test fun `SCAN-33 교촌치킨은 브랜드 풀이 한 줄만`() =
+        assertEquals(listOf("KYOCHON" to "Fried chicken"), scan("교촌치킨").glossedPairs)
+
+    @Test fun `SCAN-34 영어로 쓴 카드 ATM KTX`() {
+        assertEquals(listOf("eitiem"), scan("ATM").hitIds)
+        assertEquals(setOf("keitiekseu", "seunggangjang"), scan("KTX 승강장").hitIds.toSet())
+    }
+
     @Test fun `SCAN-24 한복 대여점`() = assertEquals(listOf("hanbok-daeyeojeom"), scan("한복 대여점").hitIds)
 }

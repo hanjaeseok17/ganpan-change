@@ -1,6 +1,7 @@
 package com.ganpanchange.app.adapter.content
 
 import com.ganpanchange.domain.content.ContentValidator
+import com.ganpanchange.domain.content.RawBrand
 import com.ganpanchange.domain.content.RawCategory
 import com.ganpanchange.domain.content.RawContent
 import com.ganpanchange.domain.content.RawLanguage
@@ -39,7 +40,7 @@ class AssetContentSource(
                     // the file name decides the language; a pack whose tag disagrees is left out
                     ?.takeIf { it.tag == tag }
             }
-            validator.validate(RawContent(signs.categories.map { it.raw() }, signs.signs.map { it.raw() }, languages.map { it.raw() }, packs.map { it.raw() }))
+            validator.validate(RawContent(signs.categories.map { it.raw() }, signs.signs.map { it.raw() }, languages.map { it.raw() }, packs.map { it.raw() }, signs.brands.map { RawBrand(it.name, it.sign, it.aliases) }))
         } catch (e: SerializationException) {
             ContentLoad.Failed("Broken content JSON: ${e.message}")
         } catch (e: IllegalArgumentException) {

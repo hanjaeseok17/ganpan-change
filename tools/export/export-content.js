@@ -30,7 +30,8 @@ function slice(start, end) {
 const dataCode = slice('const CATS=[', 'const KEY=');                 // CATS, SIGNS, S, H, V, P, K
 const noteKoCode = slice('const CAT_KO=', '\n/* ===== Helpers');      // CAT_KO, NOTE_KO
 const glossCode = slice('const GLOSS={', '\n// glossary word in the UI language');
-const proto = new Function(`${dataCode}\n${noteKoCode}\n${glossCode}\nreturn {CATS, SIGNS, CAT_KO, NOTE_KO, GLOSS};`)();
+const brandCode = slice('const BRANDS=[', '\nfunction brandHits(');            // chain brands -> card (photo translate)
+const proto = new Function(`${dataCode}\n${noteKoCode}\n${glossCode}\n${brandCode}\nreturn {CATS, SIGNS, CAT_KO, NOTE_KO, GLOSS, BRANDS};`)();
 
 global.window = {};
 require(path.join(root, 'design', 'i18n.js'));
@@ -68,6 +69,8 @@ const signs = {
     style: style(s.style),
     photoFocus: s.focus || null,
   })),
+  // GS25 / 스타벅스 -> the card that says what kind of shop it is (photo translate)
+  brands: proto.BRANDS.map((b) => ({ name: b.name, sign: b.sign, aliases: b.aliases })),
 };
 
 // ---- languages.json ------------------------------------------------------------------------

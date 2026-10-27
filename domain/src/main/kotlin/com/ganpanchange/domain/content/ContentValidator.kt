@@ -1,5 +1,6 @@
 package com.ganpanchange.domain.content
 
+import com.ganpanchange.domain.model.Brand
 import com.ganpanchange.domain.model.Category
 import com.ganpanchange.domain.model.CategoryId
 import com.ganpanchange.domain.model.Content
@@ -44,9 +45,23 @@ class ContentValidator {
         if (signs.isEmpty()) return ContentLoad.Failed("No valid sign in the content")
 
         return ContentLoad.Loaded(
-            Content(signs = signs, categories = categories, languages = usableLanguages, packs = packs),
+            Content(signs = signs, categories = categories, languages = usableLanguages, packs = packs, brands = validBrands(raw.brands, signs, skipped)),
             skipped,
         )
+    }
+
+    /** A brand needs a name, a card that exists and at least one alias. */
+    private fun validBrands(raw: List<RawBrand>, signs: List<Sign>, skipped: MutableList<String>): List<Brand> {
+        val ids = signs.map { it.id.value }.toSet()
+        return raw.mapNotNull { b ->
+            val name = b.name.clean()
+            val sign = b.sign.clean()
+            val aliases = b.aliases.mapNotNull { it.clean() }
+            if (name == null || sign == null || sign !in ids || aliases.isEmpty()) {
+                skipped += "brand ${b.name}: needs a name, an existing card and an alias"
+                null
+            } else Brand(name, SignId(sign), aliases)
+        }
     }
 
     private fun usableLanguages(languages: List<Language>, packs: Map<LanguageTag, LanguagePack>) =

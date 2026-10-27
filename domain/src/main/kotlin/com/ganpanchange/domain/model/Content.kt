@@ -14,6 +14,9 @@ data class Sign(
     val photoFocus: Focus?,
 )
 
+/** A chain brand whose name does not say what it sells (CU, BBQ). [aliases]: Latin ones in capitals, or Hangul. */
+data class Brand(val name: String, val sign: SignId, val aliases: List<String>)
+
 /** Word a loanword comes from, e.g. café (French). [language] = null when unknown (FR-13). */
 data class Loanword(val word: String, val language: LanguageTag?)
 
@@ -81,6 +84,8 @@ data class Content(
     val languages: List<Language>,
     val packs: Map<LanguageTag, LanguagePack>,
     val photos: Map<SignId, List<Photo>> = emptyMap(),
+    /** Chain brands for photo translate: GS25 -> 편의점. */
+    val brands: List<Brand> = emptyList(),
 ) {
     private val signsById: Map<SignId, Sign> = signs.associateBy { it.id }
 

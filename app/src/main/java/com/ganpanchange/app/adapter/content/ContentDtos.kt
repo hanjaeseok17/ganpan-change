@@ -10,7 +10,11 @@ internal data class SignsFileDto(
     val version: Int? = null,
     val categories: List<CategoryDto> = emptyList(),
     val signs: List<SignDto> = emptyList(),
+    val brands: List<BrandDto> = emptyList(),
 )
+
+@Serializable
+internal data class BrandDto(val name: String? = null, val sign: String? = null, val aliases: List<String> = emptyList())
 
 @Serializable
 internal data class CategoryDto(val id: String? = null, val order: Int? = null)

@@ -2292,6 +2292,11 @@ function scanMatch(lines){
   const near=(k,t)=>{for(let i=0;i+k.length<=t.length;i++){let d=0;for(let j=0;j<k.length&&d<2;j++)if(k[j]!==t[i+j])d++;if(d<2)return true}return false};
   const longest=l=>l.filter(h=>!l.some(o=>o!==h&&key(o).includes(key(h))));   // a longer card word wins over a shorter one inside it
   const hits=longest(SIGNS.filter(s=>flat.includes(key(s))));
+  // Brands (GS25, 스타벅스) and Latin-only cards (ATM, KTX) are found in every line, Hangul or not.
+  const brands=brandHits(lines);
+  // A card word inside a brand name is part of the name (마트 in 이마트24), not a sign of its own.
+  for(let i=hits.length-1;i>=0;i--)if(brands.some(b=>b.name&&b.sign!==hits[i]&&b.alias.includes(key(hits[i]))))hits.splice(i,1);
+  brands.forEach(b=>{if(!hits.includes(b.sign))hits.push(b.sign)});
   // Landmark names are proper nouns: only an exact read counts (광양시장 is not 광장시장).
   const maybe=longest(SIGNS.filter(s=>!hits.includes(s)&&s.category!=='landmarks'&&key(s).length>=4&&near(key(s),flat)))
     .filter(s=>!hits.some(h=>key(h).includes(key(s))||(key(h).length===key(s).length&&near(key(s),key(h)))));
@@ -2316,9 +2321,50 @@ function scanMatch(lines){
   const words=hits.length||maybe.length?[]:[...new Set(all.split(' ').filter(w=>/^[가-힣]{2,8}$/.test(w)&&[...w].every(ch=>commonSyl().has(ch))))]
     .filter(w=>!glossed.some(g=>g.text.replace(/ /g,'').includes(w))).slice(0,3);
   const seen=new Set();
+  // A brand is explained by its card only: GS25 -> 편의점 · Convenience store (the brand name is not translated).
+  for(let i=glossed.length-1;i>=0;i--)if(brands.some(b=>b.name&&glossed[i].text.replace(/ /g,'').toUpperCase().includes(b.alias)))glossed.splice(i,1);   // no second reading of a brand
+  brands.filter(b=>b.name).reverse().forEach(b=>glossed.unshift({text:b.name,roman:b.sign.korean+' · '+b.sign.roman,tr:meaningOf(b.sign),part:null}));
   return {hits,maybe,words,glossed:glossed.filter(g=>!seen.has(g.text)&&seen.add(g.text)).slice(0,4)};
 }
 // Common words on Korean signs (end of a word) -> English. Used for text that is not a card.
+/* Common chain brands on Korean streets -> the card that says what kind of shop it is (data; add or remove freely).
+   Latin aliases are matched as whole words (CU is not CUP); Hangul aliases anywhere; the longer alias wins (이마트24 over 이마트). */
+const BRANDS=[
+  {name:'CU',sign:'pyeonuijeom',aliases:['CU','씨유']},{name:'GS25',sign:'pyeonuijeom',aliases:['GS25','지에스25']},
+  {name:'7-Eleven',sign:'pyeonuijeom',aliases:['7ELEVEN','SEVENELEVEN','세븐일레븐']},{name:'emart24',sign:'pyeonuijeom',aliases:['EMART24','이마트24']},
+  {name:'OLIVE YOUNG',sign:'hwajangpum',aliases:['OLIVEYOUNG','올리브영']},{name:'innisfree',sign:'hwajangpum',aliases:['INNISFREE','이니스프리']},
+  {name:'NATURE REPUBLIC',sign:'hwajangpum',aliases:['NATUREREPUBLIC','네이처리퍼블릭']},{name:'DAISO',sign:'saenghwaryongpum',aliases:['DAISO','다이소']},
+  {name:'STARBUCKS',sign:'kape',aliases:['STARBUCKS','스타벅스']},{name:'EDIYA',sign:'kape',aliases:['EDIYA','EDIYACOFFEE','이디야']},
+  {name:'MEGA COFFEE',sign:'kape',aliases:['MEGACOFFEE','MEGAMGCCOFFEE','메가커피','메가MGC커피']},{name:'COMPOSE COFFEE',sign:'kape',aliases:['COMPOSECOFFEE','컴포즈커피']},
+  {name:'TWOSOME PLACE',sign:'kape',aliases:['TWOSOMEPLACE','투썸플레이스']},{name:'PAIK\x27S COFFEE',sign:'kape',aliases:['PAIKSCOFFEE','빽다방']},
+  {name:'HOLLYS',sign:'kape',aliases:['HOLLYS','HOLLYSCOFFEE','할리스']},
+  {name:'BBQ',sign:'chikin',aliases:['BBQ','비비큐']},{name:'bhc',sign:'chikin',aliases:['BHC','비에이치씨']},
+  {name:'KYOCHON',sign:'chikin',aliases:['KYOCHON','교촌']},{name:'GOOBNE',sign:'chikin',aliases:['GOOBNE','굽네']},
+  {name:'PARIS BAGUETTE',sign:'ppangjip',aliases:['PARISBAGUETTE','파리바게뜨','파리바게트']},{name:'TOUS les JOURS',sign:'ppangjip',aliases:['TOUSLESJOURS','뚜레쥬르']},
+  {name:'E-MART',sign:'mateu',aliases:['EMART','이마트']},{name:'HOMEPLUS',sign:'mateu',aliases:['HOMEPLUS','홈플러스']},
+  {name:'LOTTE MART',sign:'mateu',aliases:['LOTTEMART','롯데마트']},{name:'DUTY FREE',sign:'myeonsejeom',aliases:['DUTYFREE']},
+  {name:'Gong cha',sign:'kape',aliases:['GONGCHA','공차']},
+  {name:'SULBING',sign:'bingsu',aliases:['SULBING','설빙']},
+  {name:'Norang Tongdak',sign:'chikin',aliases:['노랑통닭']},
+  {name:'Cheogajip',sign:'chikin',aliases:['처갓집']},
+  {name:'Pelicana',sign:'chikin',aliases:['PELICANA','페리카나']},
+  {name:'MISSHA',sign:'hwajangpum',aliases:['MISSHA','미샤']},
+  {name:'ETUDE',sign:'hwajangpum',aliases:['ETUDE','ETUDEHOUSE','에뛰드']},
+  {name:'ARTBOX',sign:'mungujeom',aliases:['ARTBOX','아트박스']},
+  {name:'ABC-MART',sign:'sinbal',aliases:['ABCMART','ABC마트']},
+  {name:'MODERN HOUSE',sign:'saenghwaryongpum',aliases:['MODERNHOUSE','모던하우스']},
+  {name:'Tudari',sign:'suljip',aliases:['투다리']}
+];
+function brandHits(lines){
+  const raw=lines.map(String).join(' '), hangul=raw.replace(/[^가-힣0-9A-Za-z]/g,'').toUpperCase();
+  const tk=raw.toUpperCase().split(/[^A-Z0-9가-힣]+/).filter(Boolean), words=new Set();
+  for(let i=0;i<tk.length;i++)for(let n=1;n<=3&&i+n<=tk.length;n++)words.add(tk.slice(i,i+n).join(''));
+  const found=[];   // {name, sign, alias}
+  BRANDS.forEach(b=>{const s=byId[b.sign];if(!s)return;const a=b.aliases.find(a=>/[가-힣]/.test(a)?hangul.includes(a.toUpperCase()):words.has(a));if(a)found.push({name:b.name,sign:s,alias:a.toUpperCase()})});
+  // Cards written without Hangul (ATM, KTX, 1+1) match as words too; they need no extra line.
+  SIGNS.filter(s=>!/[가-힣]/.test(s.korean)).forEach(s=>{const k=s.korean.toUpperCase();if(/^[A-Z0-9]+$/.test(k)?words.has(k):raw.replace(/ /g,'').includes(s.korean))found.push({name:null,sign:s,alias:k})});
+  return found.filter(f=>!found.some(o=>o!==f&&o.alias.length>f.alias.length&&o.alias.includes(f.alias)));
+}
 const GLOSS={시장:'Market',마트:'Mart',슈퍼:'Supermarket',상가:'Shopping arcade',쇼핑몰:'Shopping mall',아울렛:'Outlet',
   공원:'Park',역:'Station',지하철역:'Subway station',터미널:'Terminal',정류장:'Stop',공항:'Airport',항구:'Port',
   궁:'Palace',사찰:'Temple',성당:'Cathedral',교회:'Church',박물관:'Museum',미술관:'Art museum',도서관:'Library',
@@ -2358,7 +2404,7 @@ function commonSyl(){
 function scanResult(lines){
   const m=scanMatch(lines);
   SCAN={...SCAN,stage:'result',hits:m.hits.map(s=>s.id),maybe:m.maybe.map(s=>s.id),
-    other:[...m.glossed.map(g=>({text:g.text,roman:romanize(g.text),tr:g.tr,part:g.part})),...m.words.map(w=>({text:w,roman:romanize(w),tr:null}))]};
+    other:[...m.glossed.map(g=>({text:g.text,roman:g.roman!=null&&g.part==null?g.roman:romanize(g.text),tr:g.tr,part:g.part})),...m.words.map(w=>({text:w,roman:romanize(w),tr:null}))]};
   render(false);
   scanTranslate();
 }

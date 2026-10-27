@@ -28,7 +28,14 @@ class SignMatcher(private val content: Content) {
         val all = clean.joinToString(" ")
         val flat = all.replace(" ", "")
 
-        val hits = longest(content.signs.filter { flat.contains(key(it)) })
+        // Brands (GS25, 스타벅스) and Latin-only cards (ATM, KTX) are looked for in every line, Hangul or not.
+        // A card word inside a brand name is part of the name (마트 in 이마트24), not a sign of its own.
+        val brands = brandHits(lines)
+        val hits = (
+            longest(content.signs.filter { flat.contains(key(it)) })
+                .filterNot { h -> brands.any { b -> b.name != null && b.sign != h && b.alias.contains(key(h)) } } +
+                brands.map { it.sign }
+            ).distinct()
         val maybe = longest(
             content.signs.filter { it !in hits && it.category != LANDMARKS && key(it).length >= 4 && near(key(it), flat) },
         ).filter { s -> hits.none { h -> key(h).contains(key(s)) || (key(h).length == key(s).length && near(key(s), key(h))) } }
@@ -61,7 +68,37 @@ class SignMatcher(private val content: Content) {
                 .filter { w -> glossed.none { it.text.replace(" ", "").contains(w) } }
                 .take(MAX_WORDS)
 
-        return ScanMatch(hits, maybe, glossed.distinctBy { it.text }.take(MAX_GLOSSED), words)
+        // A brand is explained by its card only: GS25 -> 편의점 · Convenience store (the name is not translated),
+        // and a word read as a brand gets no second reading (교촌치킨 is KYOCHON, not "Gyochon Fried chicken").
+        val text = TextResolver(content)
+        val brandLines = brands.mapNotNull { b ->
+            b.name?.let { Glossed(it, b.sign.korean, text.meaning(b.sign.id, lang), "${b.sign.korean} · ${b.sign.romanization}") }
+        }
+        val others = glossed.filterNot { g -> brands.any { b -> b.name != null && g.text.replace(" ", "").uppercase().contains(b.alias) } }
+        return ScanMatch(hits, maybe, (brandLines + others).distinctBy { it.text }.take(MAX_GLOSSED), words)
+    }
+
+    private data class BrandHit(val name: String?, val sign: Sign, val alias: String)
+
+    /**
+     * Brands from the content (Latin aliases as whole words, so CU is not CUP; Hangul aliases anywhere) and the cards
+     * written without Hangul (ATM, KTX, 1+1). The longer alias wins (이마트24 over 이마트). Same as prototype3 brandHits().
+     */
+    private fun brandHits(lines: List<String>): List<BrandHit> {
+        val raw = lines.joinToString(" ")
+        val compact = raw.replace(NOT_LETTER, "").uppercase()
+        val tokens = raw.uppercase().split(TOKEN_SPLIT).filter { it.isNotEmpty() }
+        val words = buildSet { for (i in tokens.indices) for (n in 1..3) if (i + n <= tokens.size) add(tokens.subList(i, i + n).joinToString("")) }
+        val found = content.brands.mapNotNull { b ->
+            val sign = content.sign(b.sign) ?: return@mapNotNull null
+            val alias = b.aliases.firstOrNull { a -> if (HANGUL.containsMatchIn(a)) compact.contains(a.uppercase()) else a.uppercase() in words }
+            alias?.let { BrandHit(b.name, sign, it.uppercase()) }
+        } + content.signs.filter { !HANGUL.containsMatchIn(it.korean) }.mapNotNull { s ->
+            val k = s.korean.uppercase()
+            val seen = if (LATIN_WORD.matches(k)) k in words else raw.replace(" ", "").contains(s.korean)
+            if (seen) BrandHit(null, s, k) else null
+        }
+        return found.filter { f -> found.none { o -> o !== f && o.alias.length > f.alias.length && o.alias.contains(f.alias) } }
     }
 
     private fun key(s: Sign) = s.korean.replace(" ", "")
@@ -88,6 +125,9 @@ class SignMatcher(private val content: Content) {
         val HANGUL = Regex("[가-힣]")
         val HANGUL_WORD = Regex("^[가-힣]+$")
         val WORD_2_8 = Regex("^[가-힣]{2,8}$")
+        val NOT_LETTER = Regex("[^가-힣0-9A-Za-z]")
+        val TOKEN_SPLIT = Regex("[^A-Z0-9가-힣]+")
+        val LATIN_WORD = Regex("^[A-Z0-9]+$")
         val LANDMARKS = CategoryId("landmarks")
         const val MAX_WORDS = 3
         const val MAX_GLOSSED = 4

@@ -2844,5 +2844,298 @@
       },
       "photoFocus": null
     }
+  ],
+  "brands": [
+    {
+      "name": "CU",
+      "sign": "pyeonuijeom",
+      "aliases": [
+        "CU",
+        "씨유"
+      ]
+    },
+    {
+      "name": "GS25",
+      "sign": "pyeonuijeom",
+      "aliases": [
+        "GS25",
+        "지에스25"
+      ]
+    },
+    {
+      "name": "7-Eleven",
+      "sign": "pyeonuijeom",
+      "aliases": [
+        "7ELEVEN",
+        "SEVENELEVEN",
+        "세븐일레븐"
+      ]
+    },
+    {
+      "name": "emart24",
+      "sign": "pyeonuijeom",
+      "aliases": [
+        "EMART24",
+        "이마트24"
+      ]
+    },
+    {
+      "name": "OLIVE YOUNG",
+      "sign": "hwajangpum",
+      "aliases": [
+        "OLIVEYOUNG",
+        "올리브영"
+      ]
+    },
+    {
+      "name": "innisfree",
+      "sign": "hwajangpum",
+      "aliases": [
+        "INNISFREE",
+        "이니스프리"
+      ]
+    },
+    {
+      "name": "NATURE REPUBLIC",
+      "sign": "hwajangpum",
+      "aliases": [
+        "NATUREREPUBLIC",
+        "네이처리퍼블릭"
+      ]
+    },
+    {
+      "name": "DAISO",
+      "sign": "saenghwaryongpum",
+      "aliases": [
+        "DAISO",
+        "다이소"
+      ]
+    },
+    {
+      "name": "STARBUCKS",
+      "sign": "kape",
+      "aliases": [
+        "STARBUCKS",
+        "스타벅스"
+      ]
+    },
+    {
+      "name": "EDIYA",
+      "sign": "kape",
+      "aliases": [
+        "EDIYA",
+        "EDIYACOFFEE",
+        "이디야"
+      ]
+    },
+    {
+      "name": "MEGA COFFEE",
+      "sign": "kape",
+      "aliases": [
+        "MEGACOFFEE",
+        "MEGAMGCCOFFEE",
+        "메가커피",
+        "메가MGC커피"
+      ]
+    },
+    {
+      "name": "COMPOSE COFFEE",
+      "sign": "kape",
+      "aliases": [
+        "COMPOSECOFFEE",
+        "컴포즈커피"
+      ]
+    },
+    {
+      "name": "TWOSOME PLACE",
+      "sign": "kape",
+      "aliases": [
+        "TWOSOMEPLACE",
+        "투썸플레이스"
+      ]
+    },
+    {
+      "name": "PAIK'S COFFEE",
+      "sign": "kape",
+      "aliases": [
+        "PAIKSCOFFEE",
+        "빽다방"
+      ]
+    },
+    {
+      "name": "HOLLYS",
+      "sign": "kape",
+      "aliases": [
+        "HOLLYS",
+        "HOLLYSCOFFEE",
+        "할리스"
+      ]
+    },
+    {
+      "name": "BBQ",
+      "sign": "chikin",
+      "aliases": [
+        "BBQ",
+        "비비큐"
+      ]
+    },
+    {
+      "name": "bhc",
+      "sign": "chikin",
+      "aliases": [
+        "BHC",
+        "비에이치씨"
+      ]
+    },
+    {
+      "name": "KYOCHON",
+      "sign": "chikin",
+      "aliases": [
+        "KYOCHON",
+        "교촌"
+      ]
+    },
+    {
+      "name": "GOOBNE",
+      "sign": "chikin",
+      "aliases": [
+        "GOOBNE",
+        "굽네"
+      ]
+    },
+    {
+      "name": "PARIS BAGUETTE",
+      "sign": "ppangjip",
+      "aliases": [
+        "PARISBAGUETTE",
+        "파리바게뜨",
+        "파리바게트"
+      ]
+    },
+    {
+      "name": "TOUS les JOURS",
+      "sign": "ppangjip",
+      "aliases": [
+        "TOUSLESJOURS",
+        "뚜레쥬르"
+      ]
+    },
+    {
+      "name": "E-MART",
+      "sign": "mateu",
+      "aliases": [
+        "EMART",
+        "이마트"
+      ]
+    },
+    {
+      "name": "HOMEPLUS",
+      "sign": "mateu",
+      "aliases": [
+        "HOMEPLUS",
+        "홈플러스"
+      ]
+    },
+    {
+      "name": "LOTTE MART",
+      "sign": "mateu",
+      "aliases": [
+        "LOTTEMART",
+        "롯데마트"
+      ]
+    },
+    {
+      "name": "DUTY FREE",
+      "sign": "myeonsejeom",
+      "aliases": [
+        "DUTYFREE"
+      ]
+    },
+    {
+      "name": "Gong cha",
+      "sign": "kape",
+      "aliases": [
+        "GONGCHA",
+        "공차"
+      ]
+    },
+    {
+      "name": "SULBING",
+      "sign": "bingsu",
+      "aliases": [
+        "SULBING",
+        "설빙"
+      ]
+    },
+    {
+      "name": "Norang Tongdak",
+      "sign": "chikin",
+      "aliases": [
+        "노랑통닭"
+      ]
+    },
+    {
+      "name": "Cheogajip",
+      "sign": "chikin",
+      "aliases": [
+        "처갓집"
+      ]
+    },
+    {
+      "name": "Pelicana",
+      "sign": "chikin",
+      "aliases": [
+        "PELICANA",
+        "페리카나"
+      ]
+    },
+    {
+      "name": "MISSHA",
+      "sign": "hwajangpum",
+      "aliases": [
+        "MISSHA",
+        "미샤"
+      ]
+    },
+    {
+      "name": "ETUDE",
+      "sign": "hwajangpum",
+      "aliases": [
+        "ETUDE",
+        "ETUDEHOUSE",
+        "에뛰드"
+      ]
+    },
+    {
+      "name": "ARTBOX",
+      "sign": "mungujeom",
+      "aliases": [
+        "ARTBOX",
+        "아트박스"
+      ]
+    },
+    {
+      "name": "ABC-MART",
+      "sign": "sinbal",
+      "aliases": [
+        "ABCMART",
+        "ABC마트"
+      ]
+    },
+    {
+      "name": "MODERN HOUSE",
+      "sign": "saenghwaryongpum",
+      "aliases": [
+        "MODERNHOUSE",
+        "모던하우스"
+      ]
+    },
+    {
+      "name": "Tudari",
+      "sign": "suljip",
+      "aliases": [
+        "투다리"
+      ]
+    }
   ]
 }
