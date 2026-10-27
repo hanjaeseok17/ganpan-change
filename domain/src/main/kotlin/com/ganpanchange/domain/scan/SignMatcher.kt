@@ -6,6 +6,7 @@ import com.ganpanchange.domain.model.LanguageTag
 import com.ganpanchange.domain.model.Sign
 import com.ganpanchange.domain.model.StyleType
 import com.ganpanchange.domain.text.TextResolver
+import java.text.Normalizer
 
 /** A word explained by the sign glossary: 광양시장 → "Gwangyang Market" (FR-120). */
 data class Glossed(val text: String, val part: String, val translation: String, val romanization: String)
@@ -83,13 +84,16 @@ class SignMatcher(private val content: Content) {
      * written without Hangul (ATM, KTX, 1+1). The longer alias wins (이마트24 over 이마트). Same as prototype3 brandHits().
      */
     private fun brandHits(lines: List<String>): List<BrandHit> {
-        val raw = lines.joinToString(" ")
+        // Accents are dropped (OCR reads GOOBNE as Goobňe); Hangul is precomposed again after NFD.
+        val raw = Normalizer.normalize(Normalizer.normalize(lines.joinToString(" "), Normalizer.Form.NFD).replace(ACCENT, ""), Normalizer.Form.NFC)
         val compact = raw.replace(NOT_LETTER, "").uppercase()
         val tokens = raw.uppercase().split(TOKEN_SPLIT).filter { it.isNotEmpty() }
         val words = buildSet { for (i in tokens.indices) for (n in 1..3) if (i + n <= tokens.size) add(tokens.subList(i, i + n).joinToString("")) }
+        // A long Latin alias may sit inside a word with a stray letter from the logo (eGONG CHA); short ones (CU) must be whole.
+        val latin = { a: String -> a in words || (a.length >= 5 && words.any { it.contains(a) }) }
         val found = content.brands.mapNotNull { b ->
             val sign = content.sign(b.sign) ?: return@mapNotNull null
-            val alias = b.aliases.firstOrNull { a -> if (HANGUL.containsMatchIn(a)) compact.contains(a.uppercase()) else a.uppercase() in words }
+            val alias = b.aliases.firstOrNull { a -> if (HANGUL.containsMatchIn(a)) compact.contains(a.uppercase()) else latin(a.uppercase()) }
             alias?.let { BrandHit(b.name, sign, it.uppercase()) }
         } + content.signs.filter { !HANGUL.containsMatchIn(it.korean) }.mapNotNull { s ->
             val k = s.korean.uppercase()
@@ -126,6 +130,7 @@ class SignMatcher(private val content: Content) {
         val NOT_LETTER = Regex("[^가-힣0-9A-Za-z]")
         val TOKEN_SPLIT = Regex("[^A-Z0-9가-힣]+")
         val LATIN_WORD = Regex("^[A-Z0-9]+$")
+        val ACCENT = Regex("\\p{Mn}")
         val LANDMARKS = CategoryId("landmarks")
         const val MAX_WORDS = 3
         const val MAX_GLOSSED = 4

@@ -144,6 +144,13 @@ class SignMatcherTest {
     // ML Kit reads the green O logo between the words as a letter (real Olive Young storefront photo).
     @Test fun `SCAN-31b OLIVE O YOUNG은 화장품`() = assertEquals(listOf("hwajangpum"), scan("OLIVE O YOUNG").hitIds)
 
+    // Real storefront photos (Wikimedia Commons) through ML Kit: a stray logo letter, an accent from the font.
+    @Test fun `SCAN-31c 로고 글자가 붙거나 악센트가 붙어도 브랜드`() {
+        assertEquals(listOf("kape"), scan("eGONG CHA", "Tea.coffee.juice").hitIds)
+        assertEquals(listOf("chikin"), scan("Goobňe").hitIds)
+        assertTrue(scan("YCU").isEmpty)   // a short alias (CU) still has to be a whole word
+    }
+
     @Test fun `SCAN-32 이마트24는 편의점, 마트 카드는 안 나옴`() = assertEquals(listOf("pyeonuijeom"), scan("이마트24").hitIds)
 
     @Test fun `SCAN-33 교촌치킨은 치킨 카드만`() {

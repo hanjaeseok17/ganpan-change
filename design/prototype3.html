@@ -2361,11 +2361,14 @@ const BRANDS=[
   {name:'Tudari',sign:'suljip',aliases:['투다리']}
 ];
 function brandHits(lines){
-  const raw=lines.map(String).join(' '), hangul=raw.replace(/[^가-힣0-9A-Za-z]/g,'').toUpperCase();
+  // Accents are dropped (OCR reads GOOBNE as Goobňe); Hangul is precomposed again after NFD.
+  const raw=lines.map(String).join(' ').normalize('NFD').replace(/[̀-ͯ]/g,'').normalize('NFC'), hangul=raw.replace(/[^가-힣0-9A-Za-z]/g,'').toUpperCase();
   const tk=raw.toUpperCase().split(/[^A-Z0-9가-힣]+/).filter(Boolean), words=new Set();
   for(let i=0;i<tk.length;i++)for(let n=1;n<=3&&i+n<=tk.length;n++)words.add(tk.slice(i,i+n).join(''));
+  // A long Latin alias may sit inside a word with a stray letter from the logo (eGONG CHA); short ones (CU) must be whole.
+  const latin=a=>words.has(a)||(a.length>=5&&[...words].some(w=>w.includes(a)));
   const found=[];   // {name, sign, alias}
-  BRANDS.forEach(b=>{const s=byId[b.sign];if(!s)return;const a=b.aliases.find(a=>/[가-힣]/.test(a)?hangul.includes(a.toUpperCase()):words.has(a));if(a)found.push({name:b.name,sign:s,alias:a.toUpperCase()})});
+  BRANDS.forEach(b=>{const s=byId[b.sign];if(!s)return;const a=b.aliases.find(a=>/[가-힣]/.test(a)?hangul.includes(a.toUpperCase()):latin(a));if(a)found.push({name:b.name,sign:s,alias:a.toUpperCase()})});
   // Cards written without Hangul (ATM, KTX, 1+1) match as words too; they need no extra line.
   SIGNS.filter(s=>!/[가-힣]/.test(s.korean)).forEach(s=>{const k=s.korean.toUpperCase();if(/^[A-Z0-9]+$/.test(k)?words.has(k):raw.replace(/ /g,'').includes(s.korean))found.push({name:null,sign:s,alias:k})});
   return found.filter(f=>!found.some(o=>o!==f&&o.alias.length>f.alias.length&&o.alias.includes(f.alias)));
