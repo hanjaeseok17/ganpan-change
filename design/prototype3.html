@@ -2158,7 +2158,7 @@ function scrSettings(){
    (meaning, pronunciation, save, open) plus any other text with its romanization.
    Prototype: OCR is Tesseract.js (Korean + English, loaded on first use); the Android app uses ML Kit
    text recognition + on-device translation instead. */
-let SCAN={stage:'camera'},scanStream=null,ocrWorker=null;
+let SCAN={stage:'camera'},scanStream=null,ocrWorker=null,ocrEngWorker=null;
 function openScan(mode,replaceTop){
   if(SCAN.url)URL.revokeObjectURL(SCAN.url);
   SCAN={stage:mode==='pick'?'pick':'camera',hits:[],other:[]};
@@ -2230,8 +2230,7 @@ function scanMsg(t){SCAN.msg=t;const el=$('#scanMsg');if(el)el.textContent=t}
 async function ocrReady(){
   if(ocrWorker)return ocrWorker;
   if(!window.Tesseract)await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
-  ocrWorker=await Tesseract.createWorker('kor+eng',1,   // eng too: brands and cards are often Latin (GS25, CU, ATM)
-    {logger:m=>{
+  ocrWorker=await Tesseract.createWorker('kor',1,{logger:m=>{
     if(m.status==='recognizing text')scanMsg(tr('scanReading',Math.round(m.progress*100)));
   }});
   return ocrWorker;
@@ -2259,6 +2258,12 @@ async function ocrTesseract(c){
     const {data}=await w.recognize(img);
     out.push(...(data.lines&&data.lines.length?data.lines.filter(l=>l.confidence>=40).map(l=>l.text):String(data.text||'').split('\n')));
   }
+  // Korean reading turns Latin brands into Hangul (GS25 -> 삐삐띠), so English is read once more. Its lines
+  // have no Hangul, so they only feed brandHits(), which needs a whole known word (GS25, CU, ATM): low confidence is fine.
+  ocrEngWorker=ocrEngWorker||await Tesseract.createWorker('eng',1);
+  await ocrEngWorker.setParameters({tessedit_pageseg_mode:'11'});
+  const {data}=await ocrEngWorker.recognize(c);
+  out.push(...(data.lines||[]).map(l=>l.text.replace(/[가-힣]/g,'')));
   return out;
 }
 async function scanRun(blob){
