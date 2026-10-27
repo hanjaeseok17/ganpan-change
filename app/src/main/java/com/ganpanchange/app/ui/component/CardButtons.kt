@@ -15,10 +15,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
@@ -102,12 +103,13 @@ fun SpeakButton(
     feedbackTint: Color = GanpanColors.primary,
 ) {
     val label = stringResource(if (state == SpeakState.Playing) R.string.playing else R.string.play_pronunciation)
-    val blink = if (state == SpeakState.Playing) {
+    // Read while drawing only, so the blink does not recompose the button every frame (QA T-01).
+    val blink: State<Float>? = if (state == SpeakState.Playing) {
         rememberInfiniteTransition(label = "speak").animateFloat(
             initialValue = 1f, targetValue = 0.4f,
             animationSpec = infiniteRepeatable(tween(400), RepeatMode.Reverse), label = "blink",
-        ).value
-    } else 1f
+        )
+    } else null
     val (container, icon) = when {
         state == SpeakState.Unavailable -> GanpanColors.surfaceVariant to GanpanColors.textDisabled
         style == SpeakStyle.Feedback -> GanpanColors.surface to feedbackTint
@@ -134,7 +136,7 @@ fun SpeakButton(
                 painterResource(if (state == SpeakState.Playing) R.drawable.ms_graphic_eq else R.drawable.ms_volume_up),
                 contentDescription = null,
                 tint = icon,
-                modifier = Modifier.size(if (style.size > 40.dp) 24.dp else 20.dp).alpha(blink),
+                modifier = Modifier.size(if (style.size > 40.dp) 24.dp else 20.dp).graphicsLayer { alpha = blink?.value ?: 1f },
             )
         }
     }

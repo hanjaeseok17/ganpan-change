@@ -51,7 +51,7 @@ window.GANPAN_I18N = {
       scanPickD: 'Elige una foto donde se vea un letrero.', scanSample: 'Probar con una foto de ejemplo', scanLoading: 'Preparando el lector de texto…', scanReading: p => 'Leyendo el texto… ' + p + '%',
       scanFound: 'Letreros que ya están en la app', scanMaybe: '¿Quizá es este?', scanReadingW: 'Leyendo el texto…', scanOther: 'Otras palabras que hemos leído', scanPart: (k, e) => '«' + k + '» quiere decir «' + e + '»',
       scanNone: 'No hemos encontrado texto', scanNoneD: 'Prueba otra vez con el letrero más grande y nítido.', scanAgain: 'Repetir la foto', scanAnother: 'Otra foto',
-      scanNoCam: 'No se puede abrir la cámara. Prueba a elegir una foto de la galería.', scanNoTr: 'Para las palabras que no están en la app te mostramos cómo se pronuncian. La app final también te dirá qué significan (traducción en el móvil con ML Kit).',
+      scanNoCam: 'No se puede abrir la cámara. Prueba a elegir una foto de la galería.', scanAllowCam: 'Permitir la cámara', scanNoTr: 'Para las palabras que no están en la app te mostramos cómo se pronuncian. La app final también te dirá qué significan (traducción en el móvil con ML Kit).',
       scanFail: 'No se ha podido cargar el lector de texto. Comprueba tu conexión.', scanSampleFail: 'Las fotos de ejemplo solo funcionan si abres el prototipo desde localhost.',
       langT: 'Elige tu idioma', langD: 'Puedes cambiarlo cuando quieras en Ajustes.', langGo: '¡Empezar!'
     },
@@ -89,7 +89,7 @@ window.GANPAN_I18N = {
       scanPickD: '看板が写っている写真を選んでください。', scanSample: 'サンプル写真で試す', scanLoading: '文字を読む準備をしています…', scanReading: p => '文字を読み取っています… ' + p + '%',
       scanFound: 'アプリに入っている看板', scanMaybe: 'もしかしてこの看板？', scanReadingW: '文字を読み取っています…', scanOther: 'ほかに読み取れた文字', scanPart: (k, e) => '「' + k + '」は「' + e + '」のこと',
       scanNone: '文字が見つかりませんでした', scanNoneD: '看板が大きく、はっきり写るように撮りなおしてください。', scanAgain: '撮りなおす', scanAnother: '別の写真にする',
-      scanNoCam: 'カメラを起動できません。「写真を選ぶ」をお使いください。', scanNoTr: 'アプリにない言葉は読み方だけを表示しています。正式版では端末内の翻訳（ML Kit）で意味も表示します。',
+      scanNoCam: 'カメラを起動できません。「写真を選ぶ」をお使いください。', scanAllowCam: 'カメラを許可する', scanNoTr: 'アプリにない言葉は読み方だけを表示しています。正式版では端末内の翻訳（ML Kit）で意味も表示します。',
       scanFail: '文字の読み取り機能を読み込めませんでした。ネット接続を確認してください。', scanSampleFail: 'サンプル写真は、プロトタイプをlocalhostで開いたときだけ使えます。',
       langT: '言語を選んでください', langD: 'あとから設定でいつでも変えられます。', langGo: 'はじめる'
     },
@@ -127,7 +127,7 @@ window.GANPAN_I18N = {
       scanPickD: '选一张拍到招牌的照片。', scanSample: '用示例照片试试', scanLoading: '正在准备文字识别…', scanReading: p => '正在识别文字… ' + p + '%',
       scanFound: '应用里收录的招牌', scanMaybe: '你要找的是不是这个？', scanReadingW: '正在识别文字…', scanOther: '还识别到这些字', scanPart: (k, e) => '“' + k + '”就是“' + e + '”的意思',
       scanNone: '没有识别到文字', scanNoneD: '请把招牌拍得大一点、清楚一点再试试。', scanAgain: '重拍', scanAnother: '换一张',
-      scanNoCam: '相机打不开，试试从相册选择照片吧。', scanNoTr: '应用里没有收录的字，这里只显示读音。正式版会用手机自带的翻译（ML Kit）显示意思。',
+      scanNoCam: '相机打不开，试试从相册选择照片吧。', scanAllowCam: '允许使用相机', scanNoTr: '应用里没有收录的字，这里只显示读音。正式版会用手机自带的翻译（ML Kit）显示意思。',
       scanFail: '文字识别功能加载失败，请检查网络。', scanSampleFail: '示例照片只有用 localhost 打开原型时才能用。',
       langT: '请选择语言', langD: '之后也可以在设置里随时更改。', langGo: '开始使用'
     }
@@ -255,7 +255,7 @@ window.GANPAN_I18N = {
       bollingjang: ['Bolera', '장 significa «lugar para» una actividad.'],
       seukeuringolpeu: ['Golf virtual', 'Simuladores de golf en interior; en Corea es un pasatiempo muy popular.'],
       sajukape: ['Café de adivinación', 'Te leen el futuro según tu fecha y hora de nacimiento (사주) o con cartas del tarot. Hay muchos en Hongdae.'],
-      neil: ['Uñas', 'Salones de manicura; muchos ponen los precios en la puerta.'],
+      neil: ['Salón de uñas', 'Salones de manicura; muchos ponen los precios en la puerta.'],
       masaji: ['Masajes', 'Masajes de pies y cuerpo; muchos abren hasta tarde.'],
       pibugwalli: ['Centro de estética facial', 'Tratamientos faciales y de piel: pura K-beauty.'],
       miyongsil: ['Peluquería', 'En Hongdae y Gangnam muchas están acostumbradas a clientes extranjeros.'],
@@ -594,7 +594,7 @@ window.GANPAN_I18N = {
       gopchang: ['烤肥肠', '烤牛或猪的小肠，筋道又香，是下烧酒的经典。'],
       mandu: ['饺子 / 包子', '有蒸的也有煎的，很多店门口就摆着蒸笼现蒸现卖。'],
       haejangguk: ['解酒汤', '喝完酒第二天用来暖胃的汤，해장就是“解酒”的意思。'],
-      bingsu: ['雪冰', '绵绵的牛奶刨冰，上面铺红豆、水果或黄豆粉年糕。'],
+      bingsu: ['韩式刨冰', '绵绵的牛奶刨冰，上面铺红豆、水果或黄豆粉年糕。'],
       makgeolli: ['马格利米酒', '乳白色、微微起泡的米酒，下雨天配葱饼（파전）最常见。'],
       suljip: ['酒馆', '喝酒的地方的统称，술就是“酒”。很多店要求点下酒菜（안주）。'],
       tteokjip: ['年糕店', '卖五颜六色的韩式年糕，软糯的小点心。'],

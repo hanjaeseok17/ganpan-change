@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import com.ganpanchange.app.R
 import com.ganpanchange.app.media.BitmapScanImage
 import com.ganpanchange.app.ui.component.FilledEdgeButton
+import com.ganpanchange.app.ui.component.GanpanTextButton
 import com.ganpanchange.app.ui.component.HeartButton
 import com.ganpanchange.app.ui.component.HeartStyle
 import com.ganpanchange.app.ui.component.HintPill
@@ -51,6 +52,7 @@ import com.ganpanchange.app.ui.component.sign.PhotoFit
 import com.ganpanchange.app.ui.component.sign.SignImage
 import com.ganpanchange.app.ui.theme.GanpanColors
 import com.ganpanchange.app.ui.theme.GanpanShadow
+import com.ganpanchange.app.ui.theme.GanpanShapes
 import com.ganpanchange.app.ui.theme.GanpanType
 import com.ganpanchange.app.ui.theme.edge
 import com.ganpanchange.app.ui.theme.ganpanShadow
@@ -67,12 +69,13 @@ fun ScanScreen(
     onAction: (ScanAction) -> Unit,
     onClose: () -> Unit,
     onOpenCard: (SignId) -> Unit,
+    onAllowCamera: (() -> Unit)? = null,   // camera refused: ask again or open the app settings (QA T-06)
 ) {
     Column(Modifier.fillMaxSize().background(GanpanColors.background).statusBarsPadding().navigationBarsPadding()) {
         SubTopBar(stringResource(R.string.scan_title), R.drawable.ms_close, stringResource(R.string.close), onClose)
         when (state) {
             ScanUiState.Camera -> Camera(cameraPreview, onShoot, onPick)
-            is ScanUiState.Pick -> PickPhoto(state.noCamera, onPick)
+            is ScanUiState.Pick -> PickPhoto(state.noCamera, onPick, onAllowCamera)
             is ScanUiState.Reading -> Column(Modifier.fillMaxSize().padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 PhotoView(state.image)
                 HintPill(stringResource(R.string.scan_reading), Modifier.padding(top = 16.dp))
@@ -118,7 +121,7 @@ private fun Camera(cameraPreview: @Composable (Modifier) -> Unit, onShoot: () ->
 }
 
 @Composable
-private fun PickPhoto(noCamera: Boolean, onPick: () -> Unit) {
+private fun PickPhoto(noCamera: Boolean, onPick: () -> Unit, onAllowCamera: (() -> Unit)?) {
     // Same dark stage as the camera (prototype3): icon and hint inside, the camera note at its bottom,
     // the gallery button and "Upload photo" below.
     Column(Modifier.fillMaxSize()) {
@@ -132,10 +135,14 @@ private fun PickPhoto(noCamera: Boolean, onPick: () -> Unit) {
                 Text(stringResource(R.string.scan_pick_body), style = GanpanType.label, color = GanpanColors.onPhotoSecondary, textAlign = TextAlign.Center)
             }
             if (noCamera) {
-                Text(
-                    stringResource(R.string.scan_no_camera), style = GanpanType.label, color = GanpanColors.onPhoto,
-                    modifier = Modifier.align(Alignment.BottomStart).padding(20.dp),
-                )
+                Column(Modifier.align(Alignment.BottomStart).padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(stringResource(R.string.scan_no_camera), style = GanpanType.label, color = GanpanColors.onPhoto)
+                    if (onAllowCamera != null) {
+                        Box(Modifier.clip(GanpanShapes.pill).background(GanpanColors.surface)) {
+                            GanpanTextButton(stringResource(R.string.scan_allow_camera), onClick = onAllowCamera)
+                        }
+                    }
+                }
             }
         }
         Row(Modifier.fillMaxWidth().heightIn(min = 108.dp).padding(horizontal = 32.dp), verticalAlignment = Alignment.CenterVertically) {

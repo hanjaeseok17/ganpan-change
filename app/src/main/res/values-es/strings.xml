@@ -154,6 +154,7 @@
     <string name="scan_retake">Repetir la foto</string>
     <string name="scan_another">Otra foto</string>
     <string name="scan_no_camera">No se puede abrir la cámara. Prueba a elegir una foto de la galería.</string>
+    <string name="scan_allow_camera">Permitir la cámara</string>
     <string name="scan_no_translation">Para las palabras que no están en la app te mostramos cómo se pronuncian.</string>
     <string name="scan_part">«%1$s» quiere decir «%2$s»</string>
 </resources>

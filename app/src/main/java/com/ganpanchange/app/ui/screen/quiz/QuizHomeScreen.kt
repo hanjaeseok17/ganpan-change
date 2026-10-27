@@ -141,7 +141,8 @@ private fun subtitle(row: QuizRowUi): String {
             parts += "${stringResource(R.string.best_label)} ${best.percent}%"
             if (row.deck != DeckId.Saved) parts += dateFormat.format(Instant.ofEpochMilli(best.atMillis).atZone(ZoneId.systemDefault()))
         }
-        row.deck != DeckId.Saved -> parts += stringResource(R.string.not_taken)
+        // A paused quiz is already "taken": "Paused at 1/10 · Not taken yet" contradicted itself (QA T-05).
+        row.deck != DeckId.Saved && row.paused == null -> parts += stringResource(R.string.not_taken)
     }
     return parts.joinToString(" · ")
 }

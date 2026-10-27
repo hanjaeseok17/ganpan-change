@@ -295,6 +295,7 @@
     <string name="scan_another">Another photo</string>
     <!-- Camera refused or missing -->
     <string name="scan_no_camera">Can\'t open the camera. Try uploading a photo.</string>
+    <string name="scan_allow_camera">Allow camera</string>
     <!-- Under Other text found when a line has no translation (FR-116) -->
     <string name="scan_no_translation">Text that is not a card shows its pronunciation.</string>
     <!-- Glossary line: %1$s = the sign word, %2$s = its meaning, e.g. '시장' means Market -->

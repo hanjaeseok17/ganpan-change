@@ -11,6 +11,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.test.espresso.Espresso
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.ganpanchange.app.R
@@ -59,6 +60,25 @@ class OverlaysTest {
         rule.onNodeWithText("Reset").performClick()
         rule.onNodeWithText("Reset all progress?").assertDoesNotExist()
         assertEquals(1 to 0, confirmed to dismissed)
+    }
+
+    // QA T-03: back on "Continue your quiz?" must not act as "Start over".
+    @Test fun backClosesTheDialogWithoutTheDismissButton() {
+        var dismissButton = 0
+        var dismissRequest = 0
+        rule.setContent {
+            var open by remember { mutableStateOf(true) }
+            GanpanTheme {
+                if (open) GanpanDialog(
+                    "Continue your quiz?", "Last time you answered 1 of 10.", "Start over", "Continue",
+                    onDismiss = { dismissButton++; open = false }, onConfirm = { open = false },
+                    onDismissRequest = { dismissRequest++; open = false },
+                )
+            }
+        }
+        Espresso.pressBack()
+        rule.onNodeWithText("Continue your quiz?").assertDoesNotExist()
+        assertEquals(0 to 1, dismissButton to dismissRequest)
     }
 
     @Test fun sheetShowsItsContent() {

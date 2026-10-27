@@ -148,6 +148,7 @@
     <string name="scan_retake">撮りなおす</string>
     <string name="scan_another">別の写真にする</string>
     <string name="scan_no_camera">カメラを起動できません。「写真を選ぶ」をお使いください。</string>
+    <string name="scan_allow_camera">カメラを許可する</string>
     <string name="scan_no_translation">アプリにない言葉は読み方だけを表示しています。</string>
     <string name="scan_part">「%1$s」は「%2$s」のこと</string>
 </resources>

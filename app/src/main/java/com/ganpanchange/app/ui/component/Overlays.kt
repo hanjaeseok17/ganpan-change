@@ -93,8 +93,9 @@ fun GanpanDialog(
     onDismiss: () -> Unit,
     onConfirm: () -> Unit,
     confirmColor: TextButtonColor = TextButtonColor.Default,
+    onDismissRequest: () -> Unit = onDismiss,   // back / tap outside, when that must not mean the dismiss button
 ) {
-    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    Dialog(onDismissRequest = onDismissRequest, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Column(
             Modifier
                 .padding(horizontal = 24.dp)

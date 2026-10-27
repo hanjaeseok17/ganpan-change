@@ -148,6 +148,7 @@
     <string name="scan_retake">다시 찍기</string>
     <string name="scan_another">다른 사진</string>
     <string name="scan_no_camera">카메라를 열 수 없어요. 사진 올리기를 써 보세요.</string>
+    <string name="scan_allow_camera">카메라 허용하기</string>
     <string name="scan_no_translation">카드에 없는 글자는 발음만 보여 줘요.</string>
     <string name="scan_part">\'%1$s\' = %2$s</string>
 </resources>

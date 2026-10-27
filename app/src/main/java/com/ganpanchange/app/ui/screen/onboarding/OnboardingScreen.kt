@@ -34,6 +34,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -75,7 +76,9 @@ fun OnboardingScreen(backgrounds: List<CardImage>, onFinish: () -> Unit) {
     val pager = rememberPagerState { PAGES.size }
     val scope = rememberCoroutineScope()
     Box(Modifier.fillMaxSize().background(GanpanColors.background)) {
-        Crossfade(backgrounds.getOrNull(shown), Modifier.fillMaxSize(), animationSpec = tween(FADE_MS), label = "photo") { card ->
+        // Decorative backdrop that changes every 2.5s: no description for screen readers. Each photo's own label
+        // lagged behind the photo on screen and read a different sign (QA T-04).
+        Crossfade(backgrounds.getOrNull(shown), Modifier.fillMaxSize().clearAndSetSemantics {}, animationSpec = tween(FADE_MS), label = "photo") { card ->
             if (card != null) {
                 val zoom = remember { Animatable(1.12f) }
                 LaunchedEffect(Unit) { zoom.animateTo(1f, tween(ZOOM_MS, easing = LinearEasing)) }

@@ -40,7 +40,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -200,15 +200,19 @@ internal fun CardFront(card: ViewerCard, saved: Boolean, onToggleSave: () -> Uni
     }
 }
 
-/** [C] pink chip that blinks every 1.4s (PRD §4.2.4). Taps go through to the card. */
+/**
+ * [C] pink chip that blinks every 1.4s (PRD §4.2.4). Taps go through to the card.
+ * The blink is read only while drawing the layer: reading it in composition re-recorded the text 60 times a
+ * second, which filled the GPU text cache until screen changes froze for ~10 s on a Galaxy Tab (QA T-01).
+ */
 @Composable
 private fun RevealChip(modifier: Modifier = Modifier) {
-    val alpha by rememberInfiniteTransition(label = "reveal").animateFloat(
+    val blink = rememberInfiniteTransition(label = "reveal").animateFloat(
         initialValue = 1f, targetValue = 0.55f, animationSpec = infiniteRepeatable(tween(700), RepeatMode.Reverse), label = "blink",
     )
     Row(
         modifier
-            .alpha(alpha)
+            .graphicsLayer { alpha = blink.value }
             .heightIn(min = 40.dp)
             .edge(GanpanColors.primaryEdge, 3.dp)
             .clip(GanpanShapes.pill)

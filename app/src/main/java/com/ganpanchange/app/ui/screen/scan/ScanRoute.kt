@@ -1,6 +1,7 @@
 package com.ganpanchange.app.ui.screen.scan
 
 import android.Manifest
+import android.app.Activity
 import android.content.Context
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
@@ -27,6 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -65,9 +67,14 @@ fun ScanRoute(mode: ScanMode, onClose: () -> Unit, onOpenCard: (SignId) -> Unit)
     LaunchedEffect(Unit) { if (mode == ScanMode.Pick && !autoPicked) { autoPicked = true; pick() } }
 
     var granted by remember { mutableStateOf(ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) }
+    // Refused twice, Android stops asking: then "Allow camera" opens the app's settings page instead (QA T-06).
+    var blocked by remember { mutableStateOf(false) }
     val askCamera = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
         granted = ok
-        if (!ok) vm.onAction(ScanAction.CameraUnavailable)
+        if (!ok) {
+            blocked = (context as? Activity)?.let { !ActivityCompat.shouldShowRequestPermissionRationale(it, Manifest.permission.CAMERA) } ?: false
+            vm.onAction(ScanAction.CameraUnavailable)
+        }
     }
     val hasCamera = remember { context.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY) }
     LaunchedEffect(state is ScanUiState.Camera) {
@@ -108,6 +115,9 @@ fun ScanRoute(mode: ScanMode, onClose: () -> Unit, onOpenCard: (SignId) -> Unit)
         onAction = vm::onAction,
         onClose = onClose,
         onOpenCard = onOpenCard,
+        onAllowCamera = if (!hasCamera || granted) null else {
+            { if (blocked) SystemScreens.openAppSettings(context) else vm.onAction(ScanAction.Retake) }
+        },
     )
 }
 

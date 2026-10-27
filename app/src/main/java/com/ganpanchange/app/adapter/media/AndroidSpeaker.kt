@@ -39,7 +39,15 @@ class AndroidSpeaker(
     @Volatile private var recordings: Set<String> = emptySet()
     private var player: MediaPlayer? = null
 
-    private val tts: TextToSpeech = TextToSpeech(context.applicationContext) { result -> onTtsReady(result) }
+    private val progress = object : UtteranceProgressListener() {
+        override fun onStart(utteranceId: String?) = Unit
+        override fun onDone(utteranceId: String?) { _playing.compareAndSet(utteranceId?.let(::SignId), null) }
+        @Deprecated("Deprecated in Java")
+        override fun onError(utteranceId: String?) { _playing.compareAndSet(utteranceId?.let(::SignId), null) }
+    }
+
+    /** The device's default engine first; replaced by Google's engine when the default has no Korean voice. */
+    @Volatile private var tts: TextToSpeech = engine(null)
 
     init {
         scope.launch {
@@ -49,21 +57,29 @@ class AndroidSpeaker(
             delay(TTS_TIMEOUT_MS)
             _status.compareAndSet(TtsStatus.CHECKING, TtsStatus.MISSING)
         }
-        tts.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
-            override fun onStart(utteranceId: String?) = Unit
-            override fun onDone(utteranceId: String?) { _playing.compareAndSet(utteranceId?.let(::SignId), null) }
-            @Deprecated("Deprecated in Java")
-            override fun onError(utteranceId: String?) { _playing.compareAndSet(utteranceId?.let(::SignId), null) }
-        })
     }
 
-    private fun onTtsReady(result: Int) {
+    private fun engine(name: String?): TextToSpeech =
+        TextToSpeech(context.applicationContext, { result -> onTtsReady(result, triedGoogle = name != null) }, name)
+            .apply { setOnUtteranceProgressListener(progress) }
+
+    private fun onTtsReady(result: Int, triedGoogle: Boolean) {
         val ok = result == TextToSpeech.SUCCESS &&
             tts.isLanguageAvailable(Locale.KOREAN) >= TextToSpeech.LANG_AVAILABLE &&
             tts.setLanguage(Locale.KOREAN) >= TextToSpeech.LANG_AVAILABLE
+        // Samsung devices default to Samsung TTS, often without Korean data, even when Google's engine is
+        // installed (QA T-02). Try Google's engine once before telling the user the voice is missing.
+        if (!ok && !triedGoogle && tts.defaultEngine != GOOGLE_TTS && googleTtsInstalled()) {
+            tts.shutdown()
+            tts = engine(GOOGLE_TTS)
+            return
+        }
         if (ok) tts.setSpeechRate(SPEECH_RATE)
         _status.value = if (ok) TtsStatus.READY else TtsStatus.MISSING
     }
+
+    private fun googleTtsInstalled(): Boolean =
+        runCatching { context.packageManager.getPackageInfo(GOOGLE_TTS, 0) }.isSuccess
 
     override fun canSpeak(sign: SignId): Boolean = sign.value in recordings || _status.value == TtsStatus.READY
 
@@ -105,5 +121,6 @@ class AndroidSpeaker(
         const val AUDIO_DIR = "audio"
         const val TTS_TIMEOUT_MS = 1_500L
         const val SPEECH_RATE = 0.9f
+        const val GOOGLE_TTS = "com.google.android.tts"
     }
 }

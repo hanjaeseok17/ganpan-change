@@ -148,6 +148,7 @@
     <string name="scan_retake">重拍</string>
     <string name="scan_another">换一张</string>
     <string name="scan_no_camera">相机打不开，试试从相册选择照片吧。</string>
+    <string name="scan_allow_camera">允许使用相机</string>
     <string name="scan_no_translation">应用里没有收录的字，这里只显示读音。</string>
     <string name="scan_part">“%1$s”就是“%2$s”的意思</string>
 </resources>

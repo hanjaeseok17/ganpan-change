@@ -73,6 +73,8 @@ fun QuizRoute(deck: DeckId, retryIds: List<SignId>?, onClose: (kept: Boolean) ->
             confirmText = stringResource(R.string.resume_continue),
             onDismiss = { vm.onAction(QuizAction.StartOver) },
             onConfirm = { vm.onAction(QuizAction.Continue) },
+            // Back or a tap outside leaves the quiz and keeps the paused one; only "Start over" discards it (QA T-03).
+            onDismissRequest = { onClose(false) },
         )
     }
     if (voiceDialog) {
