@@ -36,12 +36,14 @@ class SignMatcher(private val content: Content) {
         val glossary = SignGlossary(content, lang)
         val known = { w: String -> hits.any { key(it) == w } }
         val glossed = mutableListOf<Glossed>()
-        for (line in clean) {
-            val tokens = line.split(" ").filter { HANGUL_WORD.matches(it) }
+        // One sign is often read in pieces (명륜 / 진사갈비), so a word may join the one before it, even across lines.
+        val tokens = clean.flatMap { line -> line.split(" ").filter { HANGUL_WORD.matches(it) } }
+        run {
             tokens.forEachIndexed { i, w ->
                 val g = glossary.of(w) ?: return@forEachIndexed
-                // A name read apart from its sign word is joined back: 광양 시장 → 광양시장, 명륜진사 갈비 → 명륜진사갈비.
-                if (g.name.isEmpty() && i > 0 && glossary.of(tokens[i - 1]) == null && tokens[i - 1].length <= 4) {
+                // A name read apart from its sign word is joined back: 광양 시장 → 광양시장, 명륜 진사갈비 → 명륜진사갈비.
+                // The joined name is still at most four syllables (SignGlossary.of), so unrelated words stay apart.
+                if (i > 0 && glossary.of(tokens[i - 1]) == null && tokens[i - 1].length <= 4) {
                     val joined = glossary.of(tokens[i - 1] + w)
                     if (joined != null) {
                         glossed += Glossed("${tokens[i - 1]} $w", joined.part, joined.translation, joined.romanization)

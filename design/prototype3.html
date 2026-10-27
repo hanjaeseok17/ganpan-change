@@ -2299,17 +2299,18 @@ function scanMatch(lines){
   // 광양시장 / 광양 시장 -> Gwangyang Market. A name split from its sign word is joined back.
   const known=w=>hits.some(h=>key(h)===w);
   const glossed=[];
-  clean.forEach(line=>{
-    const tk=line.split(' ').filter(w=>/^[가-힣]+$/.test(w));
+  // One sign is often read in pieces (명륜 / 진사갈비), so a word may join the one before it, even across lines.
+  {
+    const tk=clean.flatMap(line=>line.split(' ').filter(w=>/^[가-힣]+$/.test(w)));
     tk.forEach((w,i)=>{
       const g=glossOf(w);
       if(!g)return;
       // 광양 시장 -> 광양시장, 명륜진사 갈비 -> 명륜진사갈비 (a name read apart from its sign word)
-      if(!g.name&&i>0&&!glossOf(tk[i-1])&&tk[i-1].length<=4){const j=glossOf(tk[i-1]+w);if(j)return glossed.push({text:tk[i-1]+' '+w,...j})}
+      if(i>0&&!glossOf(tk[i-1])&&tk[i-1].length<=4){const j=glossOf(tk[i-1]+w);if(j)return glossed.push({text:tk[i-1]+' '+w,...j})}
       if(known(w))return;
       glossed.push({text:w,...g});
     });
-  });
+  }
   // Other text is mostly OCR noise when a card was found, so it is only offered when nothing matched,
   // and only words made of the 2,350 everyday syllables (KS X 1001) — noise is full of rare ones.
   const words=hits.length||maybe.length?[]:[...new Set(all.split(' ').filter(w=>/^[가-힣]{2,8}$/.test(w)&&[...w].every(ch=>commonSyl().has(ch))))]

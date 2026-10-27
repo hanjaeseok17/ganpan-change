@@ -111,6 +111,12 @@ class SignMatcherTest {
     @Test fun `SCAN-26 띄어 읽힌 명륜진사 갈비도 붙여서 풀이`() =
         assertEquals(listOf("명륜진사 갈비" to "Myeongnyunjinsa Marinated ribs"), scan("명륜진사 갈비").glossedPairs)
 
+    // OCR splits one sign: "명륜 진사갈비" on one line or "명륜" / "진사갈비" on two lines.
+    @Test fun `SCAN-26b 이름 일부가 떨어져 읽혀도 합쳐서 풀이`() {
+        assertEquals(listOf("명륜 진사갈비" to "Myeongnyunjinsa Marinated ribs"), scan("명륜 진사갈비").glossedPairs)
+        assertEquals(listOf("명륜 진사갈비" to "Myeongnyunjinsa Marinated ribs"), scan("명륜", "진사갈비").glossedPairs)
+    }
+
     @Test fun `SCAN-27 스페인어는 뜻이 앞`() =
         assertEquals(listOf("명륜진사갈비" to "Costillas marinadas Myeongnyunjinsa"), scan("명륜진사갈비", lang = "es").glossedPairs)
 
