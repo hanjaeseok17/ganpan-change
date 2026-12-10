@@ -15,3 +15,11 @@ captures/
 .externalNativeBuild/
 .cxx/
 .kotlin/
+
+# Presentation and personal files kept next to the project — not part of the source
+/*.pptx
+/*.mp4
+/*.zip
+/스크린샷*.png
+# Full emulator screenshot dump (only evidence/ is kept in the repo)
+docs/qa/2026-10-26/shots/
